@@ -122,3 +122,4 @@ services:
       - ./docker/grafana-dashboard-sageai.json:/var/lib/grafana/dashboards/sageai.json:ro
     depends_on:
       - prometheus
+

@@ -81,3 +81,4 @@ def test_staging_health_and_authenticated_metrics():
         assert "capabilities" in caps.json()
     finally:
         app.dependency_overrides.pop(get_current_user, None)
+

@@ -69,3 +69,4 @@ def test_revops_404_error_handling():
 
 def test_outreach_service_singleton():
     assert get_outreach_service() is get_outreach_service()
+

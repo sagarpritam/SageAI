@@ -31,3 +31,4 @@ export async function GET() {
   }
   return NextResponse.json(FALLBACK_REVOPS_METRICS);
 }
+

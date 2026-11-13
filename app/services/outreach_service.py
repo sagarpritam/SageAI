@@ -225,3 +225,4 @@ _outreach_service = OutreachService()
 
 def get_outreach_service() -> OutreachService:
     return _outreach_service
+

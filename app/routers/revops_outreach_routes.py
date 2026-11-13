@@ -61,3 +61,4 @@ async def get_revops_metrics_route():
     """Return aggregate RevOps and CISO outreach campaign pipeline telemetry."""
     svc = get_outreach_service()
     return svc.get_revops_metrics()
+
