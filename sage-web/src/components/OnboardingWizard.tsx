@@ -39,10 +39,21 @@ export function OnboardingWizard() {
   });
 
   useEffect(() => {
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      const urlDomain = params.get("domain");
+      const urlToken = params.get("token");
+      if (urlDomain) setDomain(urlDomain);
+      if (urlToken) setChallengeToken(urlToken);
+      if (params.get("onboarding") === "true" || urlDomain || urlToken) {
+        setOpen(true);
+        return;
+      }
+    }
     const dismissed = localStorage.getItem("sageai_onboarding_done");
     if (!dismissed) {
       setTimeout(() => {
-        setChallengeToken(`sageai-token-${Math.random().toString(36).substring(2, 10)}`);
+        setChallengeToken((prev) => prev || `sageai-token-${Math.random().toString(36).substring(2, 10)}`);
         setOpen(true);
       }, 500);
     }

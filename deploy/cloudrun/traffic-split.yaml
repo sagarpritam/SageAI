@@ -1,0 +1,36 @@
+# Global Multi-Region Anycast Routing & Traffic Split Spec
+apiVersion: networking.gke.io/v1
+kind: MultiClusterIngress
+metadata:
+  name: sageai-global-multicluster-ingress
+  namespace: sageai
+spec:
+  template:
+    spec:
+      rules:
+        - host: staging.sageai.security
+          http:
+            paths:
+              - path: /
+                pathType: Prefix
+                backend:
+                  service:
+                    name: sageai-global-backend-service
+                    port:
+                      number: 8000
+---
+apiVersion: networking.gke.io/v1
+kind: MultiClusterService
+metadata:
+  name: sageai-global-backend-service
+  namespace: sageai
+spec:
+  template:
+    spec:
+      selector:
+        app: sageai-backend
+      ports:
+        - name: http
+          protocol: TCP
+          port: 8000
+          targetPort: 8000

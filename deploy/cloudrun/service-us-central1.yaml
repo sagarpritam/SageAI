@@ -1,0 +1,59 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: sageai-backend-us
+  labels:
+    cloud.googleapis.com/location: us-central1
+    app.kubernetes.io/name: sageai-backend
+    app.kubernetes.io/version: "8.6.0"
+  annotations:
+    run.googleapis.com/ingress: all
+    run.googleapis.com/description: "SageAI Sovereign Enterprise Backend - US-Central1 (Iowa)"
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: "2"
+        autoscaling.knative.dev/maxScale: "50"
+        run.googleapis.com/cpu-throttling: "false"
+        run.googleapis.com/execution-environment: gen2
+        run.googleapis.com/startup-cpu-boost: "true"
+        prometheus.io/scrape: "true"
+        prometheus.io/path: "/metrics"
+        prometheus.io/port: "8000"
+    spec:
+      containerConcurrency: 80
+      timeoutSeconds: 300
+      containers:
+        - image: gcr.io/sageai-881c7/sageai-backend:v8.6.0
+          ports:
+            - name: http1
+              containerPort: 8000
+          env:
+            - name: ENVIRONMENT
+              value: "staging"
+            - name: REGION
+              value: "us-central1"
+            - name: PROMETHEUS_METRICS_ENABLED
+              value: "true"
+            - name: LOG_LEVEL
+              value: "INFO"
+            - name: DATABASE_POOL_SIZE
+              value: "20"
+          resources:
+            limits:
+              cpu: "2000m"
+              memory: "2Gi"
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 30
+            timeoutSeconds: 5

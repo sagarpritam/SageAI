@@ -1,0 +1,27 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+  scrape_timeout: 4s
+
+scrape_configs:
+  - job_name: "sageai-backend"
+    metrics_path: "/metrics"
+    static_configs:
+      - targets: ["backend:8000"]
+        labels:
+          service: "sageai-backend"
+          environment: "staging"
+          region: "us-central1"
+
+  - job_name: "sageai-backend-eu"
+    metrics_path: "/metrics"
+    static_configs:
+      - targets: ["backend-eu:8000"]
+        labels:
+          service: "sageai-backend"
+          environment: "staging"
+          region: "europe-west1"
+
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]

@@ -198,6 +198,7 @@ from app.routers import (
     redteam_routes,
     regulatory_commander_routes,
     report_routes,
+    revops_outreach_routes,
     resurgence_transseries_routes,
     rule_synthesizer_routes,
     ryu_takayanagi_routes,
@@ -350,6 +351,7 @@ async def log_requests(request: Request, call_next):
 app.include_router(auth_routes.router)
 app.include_router(scan_routes.router)
 app.include_router(report_routes.router)
+app.include_router(revops_outreach_routes.router)
 app.include_router(explain_routes.router)
 app.include_router(org_routes.router)
 app.include_router(apikey_routes.router)
