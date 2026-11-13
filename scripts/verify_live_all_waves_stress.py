@@ -1820,6 +1820,78 @@ def build_wave_endpoints() -> List[EndpointSpec]:
             },
             "Wave 45 (Opt B): Majorana Supergrid Baseload Harvest",
         ),
+        # Wave 46 (Caps 158-160 & Option B)
+        (
+            "GET",
+            "/api/khovanov-rozansky-homology/complexes",
+            None,
+            "Wave 46 (Cap 158): Khovanov-Rozansky Complexes List",
+        ),
+        (
+            "POST",
+            "/api/khovanov-rozansky-homology/seal-rozansky",
+            {
+                "complex_id": "KR-GL2-HOPF-01",
+                "lie_algebra_n": 3,
+                "crossing_number": 6,
+                "filtration_depth": 8,
+                "kr_gain": 1.6,
+            },
+            "Wave 46 (Cap 158): Khovanov-Rozansky Homology Seal",
+        ),
+        (
+            "GET",
+            "/api/perverse-sheaf-deligne/strata",
+            None,
+            "Wave 46 (Cap 159): Perverse Sheaf Strata List",
+        ),
+        (
+            "POST",
+            "/api/perverse-sheaf-deligne/seal-perverse",
+            {
+                "stratum_id": "BBDG-SCHUBERT-STRATA-01",
+                "variety_dimension": 6,
+                "strata_depth": 8,
+                "frobenius_weight": 4,
+                "perverse_gain": 1.6,
+            },
+            "Wave 46 (Cap 159): Perverse Sheaf & Deligne Character Seal",
+        ),
+        (
+            "GET",
+            "/api/tannakian-motivic-shield/categories",
+            None,
+            "Wave 46 (Cap 160): Tannakian Categories List",
+        ),
+        (
+            "POST",
+            "/api/tannakian-motivic-shield/seal-tannakian",
+            {
+                "category_id": "TANNAKA-MOTIVE-NUM-01",
+                "tannakian_rank": 4,
+                "period_dimension": 8,
+                "hodge_weight": 2,
+                "tannakian_gain": 1.6,
+            },
+            "Wave 46 (Cap 160): Tannakian Motivic Galois Seal",
+        ),
+        (
+            "GET",
+            "/api/polariton-bec-supergrid/arrays",
+            None,
+            "Wave 46 (Opt B): Polariton Supergrid Arrays List",
+        ),
+        (
+            "POST",
+            "/api/polariton-bec-supergrid/harvest-polariton",
+            {
+                "array_id": "POLARITON-BEC-ARRAY-01",
+                "condensate_density": 4.8e14,
+                "detuning_mev": 0.0,
+                "pump_power_mw": 350.0,
+            },
+            "Wave 46 (Opt B): Polariton Supergrid Baseload Harvest",
+        ),
     ]
 
 
@@ -1985,7 +2057,7 @@ def run_live_all_waves_stress_test(
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
-        description="SageAI All-Waves (Waves 1-45, Capabilities 1-157) Live & In-Process Stress Verifier"
+        description="SageAI All-Waves (Waves 1-46, Capabilities 1-160) Live & In-Process Stress Verifier"
     )
     parser.add_argument(
         "--in-process",

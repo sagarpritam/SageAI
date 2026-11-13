@@ -279,6 +279,10 @@ import DonaldsonThomasStudio from "@/components/DonaldsonThomasStudio";
 import FloerNovikovStudio from "@/components/FloerNovikovStudio";
 import BeilinsonDrinfeldStudio from "@/components/BeilinsonDrinfeldStudio";
 import MajoranaSupergridPowerStudio from "@/components/MajoranaSupergridPowerStudio";
+import KhovanovRozanskyStudio from "@/components/KhovanovRozanskyStudio";
+import PerverseSheafStudio from "@/components/PerverseSheafStudio";
+import TannakianMotivicStudio from "@/components/TannakianMotivicStudio";
+import PolaritonSupergridPowerStudio from "@/components/PolaritonSupergridPowerStudio";
 import {
   PLATFORM_CAPABILITIES_COUNT,
   PLATFORM_VERSION,
@@ -287,6 +291,10 @@ import {
 
 const tabs = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
+  { id: "khovanov-rozansky-homology", label: "Khovanov-Rozansky (Cap 158)", icon: Orbit },
+  { id: "perverse-sheaf-deligne", label: "Perverse Sheaf (Cap 159)", icon: Layers },
+  { id: "tannakian-motivic-shield", label: "Tannakian Motivic (Cap 160)", icon: ShieldCheck },
+  { id: "polariton-bec-supergrid", label: "Polariton Supergrid (Option B)", icon: Zap },
   { id: "donaldson-thomas-sheaf", label: "Donaldson-Thomas (Cap 155)", icon: ShieldCheck },
   { id: "floer-novikov-gradient", label: "Floer-Novikov (Cap 156)", icon: Activity },
   { id: "beilinson-drinfeld-chiral", label: "Beilinson-Drinfeld (Cap 157)", icon: GitBranch },
@@ -714,6 +722,10 @@ export default function DashboardPage() {
         {/* Tab Content */}
         <div className="min-h-[500px]">
           {activeTab === "overview" && <DashboardOverview />}
+          {activeTab === "khovanov-rozansky-homology" && <KhovanovRozanskyStudio />}
+          {activeTab === "perverse-sheaf-deligne" && <PerverseSheafStudio />}
+          {activeTab === "tannakian-motivic-shield" && <TannakianMotivicStudio />}
+          {activeTab === "polariton-bec-supergrid" && <PolaritonSupergridPowerStudio />}
           {activeTab === "donaldson-thomas-sheaf" && <DonaldsonThomasStudio />}
           {activeTab === "floer-novikov-gradient" && <FloerNovikovStudio />}
           {activeTab === "beilinson-drinfeld-chiral" && <BeilinsonDrinfeldStudio />}

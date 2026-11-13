@@ -142,6 +142,7 @@ from app.routers import (
     jt_wormhole_routes,
     kagome_supergrid_routes,
     khovanov_foam_routes,
+    khovanov_rozansky_routes,
     kms_hsm_routes,
     ktheory_dbrane_routes,
     kugelblitz_hawking_routes,
@@ -179,7 +180,9 @@ from app.routers import (
     p_adic_holography_routes,
     password_routes,
     payment_routes,
+    perverse_sheaf_routes,
     photonic_quantum_routes,
+    polariton_supergrid_routes,
     plasma_shield_routes,
     posture_routes,
     pqc_routes,
@@ -227,6 +230,7 @@ from app.routers import (
     threat_modeling_routes,
     time_crystal_routes,
     tmf_cohomology_routes,
+    tannakian_motivic_routes,
     topos_grothendieck_routes,
     twisted_supergrid_routes,
     twistor_holonomy_routes,
@@ -572,6 +576,10 @@ app.include_router(donaldson_thomas_routes.router)
 app.include_router(floer_novikov_routes.router)
 app.include_router(beilinson_drinfeld_routes.router)
 app.include_router(majorana_supergrid_routes.router)
+app.include_router(khovanov_rozansky_routes.router)
+app.include_router(perverse_sheaf_routes.router)
+app.include_router(tannakian_motivic_routes.router)
+app.include_router(polariton_supergrid_routes.router)
 
 
 # ---------------------
