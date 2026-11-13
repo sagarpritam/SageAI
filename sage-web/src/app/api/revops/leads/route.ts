@@ -14,6 +14,7 @@ const FALLBACK_LEADS = {
       email: "m.vance@apex-securities.io",
       industry: "FinTech / Capital Markets",
       campaign_id: "CAMP-FINTECH-Q4",
+      arr_contract_value_usd: 240000,
       easm_pre_recon: {
         score: 78,
         grade: "B+",
@@ -34,6 +35,7 @@ const FALLBACK_LEADS = {
       email: "s.lin@nexusbiohealth.com",
       industry: "HealthTech / Genomics",
       campaign_id: "CAMP-HEALTHTECH-HIPAA",
+      arr_contract_value_usd: 180000,
       easm_pre_recon: {
         score: 82,
         grade: "B+",
@@ -54,6 +56,7 @@ const FALLBACK_LEADS = {
       email: "a.chen@hyperscale.dev",
       industry: "Cloud SaaS / Infrastructure",
       campaign_id: "CAMP-SAAS-SOC2",
+      arr_contract_value_usd: 200000,
       easm_pre_recon: {
         score: 74,
         grade: "B",
@@ -65,6 +68,27 @@ const FALLBACK_LEADS = {
       status: "CHALLENGE_VERIFIED",
       dispatched_at: 1731545000,
     },
+    {
+      lead_id: "LEAD-AERO-04",
+      company_name: "Vanguard Aerospace & Defense Systems",
+      domain: "vanguard-aero.def",
+      ciso_name: "Elena Rostova",
+      ciso_title: "VP of Cyber Defense & Mission Assurance",
+      email: "e.rostova@vanguard-aero.def",
+      industry: "Defense & Aerospace / Mission Critical",
+      campaign_id: "CAMP-DEFENSE-DOB",
+      arr_contract_value_usd: 220000,
+      easm_pre_recon: {
+        score: 88,
+        grade: "A-",
+        attack_surface_assets: 310,
+        open_critical_ports: [443, 2222, 8443],
+        cve_exposures: ["CVE-2026-0322", "CVE-2026-9921"],
+        threat_level: "CRITICAL_DEFENSE_PERIMETER",
+      },
+      status: "QUALIFIED",
+      dispatched_at: 1731546000,
+    },
   ],
 };
 
@@ -73,6 +97,12 @@ export async function GET(req: Request) {
   const campaignId = searchParams.get("campaign_id");
   const query = campaignId ? `?campaign_id=${encodeURIComponent(campaignId)}` : "";
 
+  const filteredFallback = {
+    leads: campaignId
+      ? FALLBACK_LEADS.leads.filter((l) => l.campaign_id === campaignId)
+      : FALLBACK_LEADS.leads,
+  };
+
   try {
     const res = await fetchBackend(
       `${BACKEND}/api/revops/leads${query}`,
@@ -80,11 +110,10 @@ export async function GET(req: Request) {
       5000
     );
     if (res.ok) {
-      return NextResponse.json(await safeUpstreamJson(res, FALLBACK_LEADS));
+      return NextResponse.json(await safeUpstreamJson(res, filteredFallback));
     }
   } catch {
     // fallback
   }
-  return NextResponse.json(FALLBACK_LEADS);
+  return NextResponse.json(filteredFallback);
 }
-

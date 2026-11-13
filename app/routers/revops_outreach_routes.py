@@ -22,6 +22,11 @@ class DispatchInviteRequest(BaseModel):
     lead_id: str = Field(..., description="ID of the lead to dispatch email and wizard token to")
 
 
+class DripTouchRequest(BaseModel):
+    lead_id: str = Field(..., description="Target lead ID")
+    touch_number: int = Field(..., ge=1, le=3, description="Drip touch sequence number (1, 2, or 3)")
+
+
 @router.get("/campaigns")
 async def list_campaigns():
     """List active RevOps outreach campaigns and sequences."""
@@ -56,9 +61,25 @@ async def dispatch_invite_route(request: DispatchInviteRequest):
         raise HTTPException(status_code=404, detail=str(e))
 
 
+@router.post("/drip-touch")
+async def drip_touch_route(request: DripTouchRequest):
+    """Execute an automated multi-touch drip step for a specific enterprise lead."""
+    svc = get_outreach_service()
+    try:
+        return svc.execute_drip_touch(lead_id=request.lead_id, touch_number=request.touch_number)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+@router.post("/run-drip")
+async def run_drip_campaign_route():
+    """Execute automated batch drip sequence across all qualified enterprise leads."""
+    svc = get_outreach_service()
+    return svc.run_automated_drip_campaign()
+
+
 @router.get("/metrics")
 async def get_revops_metrics_route():
     """Return aggregate RevOps and CISO outreach campaign pipeline telemetry."""
     svc = get_outreach_service()
     return svc.get_revops_metrics()
-

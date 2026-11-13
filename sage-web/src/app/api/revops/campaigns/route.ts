@@ -41,6 +41,18 @@ const FALLBACK_CAMPAIGNS = {
       status: "ACTIVE",
       created_at: 1731542000,
     },
+    {
+      campaign_id: "CAMP-DEFENSE-DOB",
+      name: "Aerospace & Defense CISOs — FedRAMP High & Sovereign Zero-Egress Air-Gap Pilot",
+      target_vertical: "Defense & Aerospace / CMMC Level 3",
+      sequence_stages: [
+        "Step 1: Automated EASM Recon Briefing (Perimeter Air-Gap & Port Canary)",
+        "Step 2: 3-Click DNS Verification Challenge & Instant Scorecard",
+        "Step 3: Classified Workload Pilot Agreement & FIPS 203/204 PQC Enclave",
+      ],
+      status: "ACTIVE",
+      created_at: 1731543000,
+    },
   ],
 };
 
@@ -59,4 +71,3 @@ export async function GET() {
   }
   return NextResponse.json(FALLBACK_CAMPAIGNS);
 }
-

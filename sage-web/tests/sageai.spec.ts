@@ -21,6 +21,11 @@ async function mockAuthenticatedSession(context: BrowserContext, page: Page) {
 }
 
 test.describe('SageAI Web E2E Test Suite', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+      window.localStorage.setItem('sageai_onboarding_done', 'true');
+    });
+  });
 
   test('Landing page loads and displays core brand and CTA', async ({ page }) => {
     await page.goto('/');
@@ -912,7 +917,7 @@ test.describe('SageAI Web E2E Test Suite', () => {
     await autofixTabBtn.click();
 
     // Verify engine status banner
-    await expect(page.locator('text=SagePatch Remediation Engine Ready')).toBeVisible();
+    await expect(page.locator('text=SagePatch Remediation Engine Ready').first()).toBeVisible();
 
     // Verify Review Queue contains proposed patch item
     await expect(page.locator('text=SQL_INJECTION').first()).toBeVisible();
