@@ -850,4 +850,104 @@ test.describe('SageAI Web E2E Test Suite', () => {
     expect(downloadTriggered).toBe(false);
   });
 
+  test('AutoFix & SagePatch Review Queue renders proposed patch, verifies AST diff, and enforces rejection rationale', async ({ context, page }) => {
+    await mockAuthenticatedSession(context, page);
+
+    await page.route('/api/notifications*', async (route) => {
+      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify([]) });
+    });
+    await page.route('/api/scans*', async (route) => {
+      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify([]) });
+    });
+    await page.route('/api/analytics*', async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ trend: [], severityCounts: { Critical: 1, High: 0, Medium: 0, Low: 0 }, totalCompleted: 1 }),
+      });
+    });
+
+    await page.route('/api/autofix', async (route) => {
+      if (route.request().method() === 'GET') {
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({ ready: true, message: 'SagePatch Remediation Engine Ready' }),
+        });
+      } else {
+        await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ status: 'ok' }) });
+      }
+    });
+
+    const mockPatches = [
+      {
+        id: 'patch-e2e-sqli-01',
+        repository: 'sageai/demo-repo',
+        base_branch: 'main',
+        patch_branch: 'sagepatch/sqli-01',
+        file_path: 'app/db/repositories.py',
+        vulnerability_type: 'SQL_INJECTION',
+        severity: 'CRITICAL',
+        diff: '--- a/app/db/repositories.py\n+++ b/app/db/repositories.py\n- query = f"SELECT * FROM users WHERE email = \'{email}\'"\n+ stmt = select(User).where(User.email == email)',
+        lines_changed: 2,
+        status: 'proposed',
+        sandbox_passed: true,
+        sandbox_details: { safe: true, syntax_valid: true, security_valid: true },
+        requested_by: 'sec-operator@sageai.com',
+        created_at: '2026-11-13T20:00:00Z',
+      },
+    ];
+
+    await page.route('/api/autofix/patches', async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(mockPatches),
+      });
+    });
+
+    await page.goto('/dashboard');
+    const autofixTabBtn = page.locator('button:has-text("Auto-Fix")');
+    await expect(autofixTabBtn).toBeVisible();
+    await autofixTabBtn.click();
+
+    // Verify engine status banner
+    await expect(page.locator('text=SagePatch Remediation Engine Ready')).toBeVisible();
+
+    // Verify Review Queue contains proposed patch item
+    await expect(page.locator('text=SQL_INJECTION').first()).toBeVisible();
+    await expect(page.locator('text=CRITICAL').first()).toBeVisible();
+    await expect(page.locator('text=app/db/repositories.py').first()).toBeVisible();
+
+    // Verify unified diff inspection toggle
+    const inspectDiffBtn = page.locator('button:has-text("Inspect Unified Diff")').first();
+    await expect(inspectDiffBtn).toBeVisible();
+    await inspectDiffBtn.click();
+    await expect(page.locator('text=stmt = select(User).where(User.email == email)')).toBeVisible();
+
+    // Verify Rejection Modal requires non-empty rationale
+    const rejectBtn = page.locator('button:has-text("Reject Patch")').first();
+    await expect(rejectBtn).toBeVisible();
+    await rejectBtn.click();
+
+    await expect(page.locator('text=Reject Remediation Patch')).toBeVisible();
+    const confirmRejectBtn = page.locator('button:has-text("Confirm Rejection")');
+    await expect(confirmRejectBtn).toBeVisible();
+    await confirmRejectBtn.click();
+
+    await expect(page.locator('text=Please specify a reason for rejecting the patch.')).toBeVisible();
+    const cancelModalBtn = page.locator('button:has-text("Cancel")');
+    await expect(cancelModalBtn).toBeVisible();
+    await cancelModalBtn.click();
+    await expect(page.locator('text=Reject Remediation Patch')).not.toBeVisible();
+
+    // Switch to Propose Sandbox Fix tab
+    const proposeTabBtn = page.locator('button:has-text("Propose Sandbox Fix")');
+    await expect(proposeTabBtn).toBeVisible();
+    await proposeTabBtn.click();
+
+    await expect(page.locator('text=SagePatch AST Sandbox Validator & Remediation Studio')).toBeVisible();
+    await expect(page.locator('button:has-text("SQL Injection → Parameterized ORM")')).toBeVisible();
+  });
+
 });
