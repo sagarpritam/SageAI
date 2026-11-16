@@ -1,0 +1,18 @@
+apiVersion: v2
+name: sageai
+description: Sovereign Enterprise AI Security & Autonomous AST Remediation Platform Helm Chart
+type: application
+version: 8.7.0
+appVersion: "8.7.0"
+keywords:
+  - security
+  - zero-trust
+  - ast-remediation
+  - quantum-safe
+  - easm
+  - post-quantum
+home: https://sageai.enterprise
+maintainers:
+  - name: SageAI Sovereign Core Engineering
+    email: devops@sageai.enterprise
+

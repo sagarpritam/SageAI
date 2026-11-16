@@ -1,0 +1,63 @@
+{{- if .Values.istio.enabled -}}
+apiVersion: networking.istio.io/v1alpha3
+kind: Gateway
+metadata:
+  name: {{ .Release.Name }}-edge-gateway
+  namespace: {{ .Release.Namespace | default "default" }}
+  labels:
+    app.kubernetes.io/name: {{ .Chart.Name }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+spec:
+  selector:
+    istio: ingressgateway
+  servers:
+    - port:
+        number: 443
+        name: https-pqc
+        protocol: HTTPS
+      tls:
+        mode: {{ .Values.istio.pqcTlsMode | default "SIMPLE" }}
+        credentialName: {{ .Release.Name }}-pqc-edge-cert
+        minProtocolVersion: TLSV1_3
+        cipherSuites:
+          - "ECDHE-ECDSA-AES256-GCM-SHA384"
+          - "ECDHE-RSA-AES256-GCM-SHA384"
+      hosts:
+        {{- range .Values.istio.virtualService.hosts }}
+        - {{ . | quote }}
+        {{- end }}
+---
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: {{ .Release.Name }}-virtual-service
+  namespace: {{ .Release.Namespace | default "default" }}
+  labels:
+    app.kubernetes.io/name: {{ .Chart.Name }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+spec:
+  hosts:
+    {{- range .Values.istio.virtualService.hosts }}
+    - {{ . | quote }}
+    {{- end }}
+  gateways:
+    - {{ .Release.Name }}-edge-gateway
+  http:
+    - match:
+        - uri:
+            prefix: /api
+      route:
+        - destination:
+            host: {{ .Release.Name }}-backend
+            port:
+              number: {{ .Values.backend.service.port }}
+    - match:
+        - uri:
+            prefix: /
+      route:
+        - destination:
+            host: {{ .Release.Name }}-frontend
+            port:
+              number: {{ .Values.frontend.service.port }}
+{{- end }}
+

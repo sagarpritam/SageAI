@@ -50,6 +50,8 @@ from app.routers import (
     beilinson_drinfeld_routes,
     berry_curvature_routes,
     billing_routes,
+    bgg_category_o_routes,
+    fibonacci_anyon_braiding_routes,
     binary_deobfuscator_routes,
     bloch_schwinger_routes,
     bloodhound_routes,
@@ -70,6 +72,7 @@ from app.routers import (
     chromatic_morava_routes,
     ci_routes,
     cislunar_relay_routes,
+    cryogenic_flux_qubit_routes,
     cloud_forensics_routes,
     cluster_associahedron_routes,
     cluster_federation_routes,
@@ -152,6 +155,7 @@ from app.routers import (
     magneto_inertial_fusion_routes,
     magnetosphere_dynamo_routes,
     majorana_supergrid_routes,
+    majorana_supergrid_power_routes,
     malware_routes,
     mantle_geoneutrino_routes,
     marine_sonar_routes,
@@ -582,6 +586,10 @@ app.include_router(khovanov_rozansky_routes.router)
 app.include_router(perverse_sheaf_routes.router)
 app.include_router(tannakian_motivic_routes.router)
 app.include_router(polariton_supergrid_routes.router)
+app.include_router(bgg_category_o_routes.router)
+app.include_router(cryogenic_flux_qubit_routes.router)
+app.include_router(fibonacci_anyon_braiding_routes.router)
+app.include_router(majorana_supergrid_power_routes.router)
 
 
 # ---------------------

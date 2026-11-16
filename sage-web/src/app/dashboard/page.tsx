@@ -283,6 +283,10 @@ import KhovanovRozanskyStudio from "@/components/KhovanovRozanskyStudio";
 import PerverseSheafStudio from "@/components/PerverseSheafStudio";
 import TannakianMotivicStudio from "@/components/TannakianMotivicStudio";
 import PolaritonSupergridPowerStudio from "@/components/PolaritonSupergridPowerStudio";
+import FibonacciAnyonBraidingStudio from "@/components/FibonacciAnyonBraidingStudio";
+import BggCategoryOStudio from "@/components/BggCategoryOStudio";
+import CryogenicFluxQubitStudio from "@/components/CryogenicFluxQubitStudio";
+import MajoranaZeroModePowerStudio from "@/components/MajoranaZeroModePowerStudio";
 import {
   PLATFORM_CAPABILITIES_COUNT,
   PLATFORM_VERSION,
@@ -291,6 +295,10 @@ import {
 
 const tabs = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
+  { id: "fibonacci-anyon-braiding", label: "Fibonacci Anyon (Cap 161)", icon: Cpu },
+  { id: "bgg-category-o-shield", label: "BGG Category O (Cap 162)", icon: Layers },
+  { id: "cryogenic-flux-qubit", label: "Cryogenic Qubit (Cap 163)", icon: ShieldCheck },
+  { id: "majorana-supergrid-power", label: "Majorana Supergrid (Option B)", icon: Zap },
   { id: "khovanov-rozansky-homology", label: "Khovanov-Rozansky (Cap 158)", icon: Orbit },
   { id: "perverse-sheaf-deligne", label: "Perverse Sheaf (Cap 159)", icon: Layers },
   { id: "tannakian-motivic-shield", label: "Tannakian Motivic (Cap 160)", icon: ShieldCheck },
@@ -722,6 +730,10 @@ export default function DashboardPage() {
         {/* Tab Content */}
         <div className="min-h-[500px]">
           {activeTab === "overview" && <DashboardOverview />}
+          {activeTab === "fibonacci-anyon-braiding" && <FibonacciAnyonBraidingStudio />}
+          {activeTab === "bgg-category-o-shield" && <BggCategoryOStudio />}
+          {activeTab === "cryogenic-flux-qubit" && <CryogenicFluxQubitStudio />}
+          {activeTab === "majorana-supergrid-power" && <MajoranaZeroModePowerStudio />}
           {activeTab === "khovanov-rozansky-homology" && <KhovanovRozanskyStudio />}
           {activeTab === "perverse-sheaf-deligne" && <PerverseSheafStudio />}
           {activeTab === "tannakian-motivic-shield" && <TannakianMotivicStudio />}

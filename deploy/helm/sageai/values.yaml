@@ -1,0 +1,135 @@
+# Default values for SageAI Sovereign Enterprise Kubernetes Helm Chart.
+# Configured for High-Availability, Zero-Trust, and Multi-Cloud deployments.
+
+global:
+  environment: production
+  domain: enterprise.sageai.io
+  multiRegion:
+    primary: us-central1
+    secondary: europe-west1
+  pqcCipherSuites:
+    - Kyber768
+    - Dilithium3
+    - BikeL3
+
+backend:
+  replicaCount: 3
+  image:
+    repository: gcr.io/sageai-production/sovereign-backend
+    tag: v8.7.0
+    pullPolicy: IfNotPresent
+  containerPort: 8000
+  service:
+    type: ClusterIP
+    port: 8000
+  resources:
+    limits:
+      cpu: "4000m"
+      memory: "8Gi"
+    requests:
+      cpu: "1000m"
+      memory: "2Gi"
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    runAsGroup: 10001
+    readOnlyRootFilesystem: true
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+        - ALL
+  probes:
+    liveness:
+      path: /health
+      initialDelaySeconds: 15
+      periodSeconds: 10
+      timeoutSeconds: 3
+      failureThreshold: 3
+    readiness:
+      path: /health/ready
+      initialDelaySeconds: 10
+      periodSeconds: 5
+      timeoutSeconds: 2
+      failureThreshold: 2
+  env:
+    APP_ENV: production
+    LOG_LEVEL: INFO
+    RATE_LIMIT_BURST: "100"
+    WAF_LATENCY_CEILING_MS: "0.20"
+    FIPS_PQC_ENCLAVE: "enabled"
+
+frontend:
+  replicaCount: 3
+  image:
+    repository: gcr.io/sageai-production/sage-web
+    tag: v8.7.0
+    pullPolicy: IfNotPresent
+  containerPort: 3000
+  service:
+    type: ClusterIP
+    port: 3000
+  resources:
+    limits:
+      cpu: "2000m"
+      memory: "4Gi"
+    requests:
+      cpu: "500m"
+      memory: "1Gi"
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    runAsGroup: 10001
+    readOnlyRootFilesystem: true
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+        - ALL
+  probes:
+    liveness:
+      path: /
+      initialDelaySeconds: 20
+      periodSeconds: 15
+    readiness:
+      path: /
+      initialDelaySeconds: 10
+      periodSeconds: 5
+
+istio:
+  enabled: true
+  gatewayName: sageai-edge-gateway
+  mTLS: STRICT
+  virtualService:
+    hosts:
+      - "api.sageai.enterprise"
+      - "app.sageai.enterprise"
+  pqcTlsMode: MUTUAL_PQC_HYBRID
+
+keda:
+  enabled: true
+  minReplicaCount: 3
+  maxReplicaCount: 20
+  triggers:
+    - type: prometheus
+      metadata:
+        serverAddress: http://prometheus-server.monitoring.svc.cluster.local:9090
+        metricName: http_requests_per_second
+        threshold: "250"
+        query: sum(rate(http_requests_total{job="sageai-backend"}[1m]))
+    - type: cpu
+      metadata:
+        type: Utilization
+        value: "75"
+
+networkPolicy:
+  enabled: true
+  zeroEgressStrict: true
+  allowDns: true
+  allowInternalVpc: true
+
+serviceAccount:
+  create: true
+  name: sageai-sovereign-sa
+  annotations:
+    iam.gke.io/gcp-service-account: sageai-workload@sageai-production.iam.gserviceaccount.com
+    eks.amazonaws.com/role-arn: arn:aws:iam::123456789012:role/sageai-workload-role
+
