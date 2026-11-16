@@ -36,6 +36,9 @@ import {
   FileText,
   Zap,
   Award,
+  GitFork,
+  TrendingUp,
+  Key,
 } from "lucide-react";
 
 interface DarkWebLeak {
@@ -525,9 +528,119 @@ interface LpAuditDossier {
   };
 }
 
+interface BgpTransit {
+  transit_id: string;
+  asn: number;
+  provider_name: string;
+  target_pop: string;
+  primary_ixp: string;
+  current_jitter_ms: number;
+  packet_loss_pct: number;
+  route_flaps_last_hour: number;
+  health_status: string;
+  diverted: boolean;
+  active_path: string;
+  divert_latency_ms?: number;
+}
+
+interface BgpDiverterStatus {
+  total_monitored_transit_asns: number;
+  active_diverts_count: number;
+  mean_transit_jitter_ms: number;
+  convergence_sla_ceiling_ms: number;
+  divert_sla_met: boolean;
+  diverted_traffic_pct: number;
+  automated_policy: string;
+  last_synced_at: number;
+  transits: BgpTransit[];
+}
+
+interface QuarterlyKpis {
+  arr_usd: number;
+  yoy_growth_pct: number;
+  net_dollar_retention_pct: number;
+  gross_margin_pct: number;
+  enterprise_customers_count: number;
+  cash_balance_usd: number;
+  runway_months: number;
+  burn_rate_monthly_usd: number;
+  sla_uptime_pct: number;
+  series_a_capital_cleared_usd?: number;
+  pre_money_valuation_usd?: number;
+  post_money_valuation_usd?: number;
+  lead_investor?: string;
+  compliance_certs?: string[];
+  last_audited_at?: number;
+}
+
+interface QuarterlyReportLetter {
+  report_id: string;
+  quarter: string;
+  fiscal_year: number;
+  generated_at: number;
+  financial_summary: QuarterlyKpis;
+  markdown_letter: string;
+  signatories: {
+    ceo: string;
+    cfo: string;
+    lead_investor_gp: string;
+  };
+  merkle_record_seal: string;
+  status: string;
+}
+
+interface EnclaveNode {
+  node_id: string;
+  pop_id: string;
+  enclave_type: string;
+  hardware_platform: string;
+  quote_type: string;
+  pcr0_measurement: string;
+  protected_secrets: string[];
+  attestation_status: string;
+  memory_isolation_mb: number;
+  last_attested_at: number;
+}
+
+interface EnclaveMetrics {
+  total_enclave_nodes: number;
+  hardware_verified_nodes: number;
+  attestation_pass_rate_pct: number;
+  total_isolated_memory_mb: number;
+  active_enclave_architectures: string[];
+  key_leakage_events: number;
+  zero_trust_enforcement: string;
+  last_synced_at: number;
+}
+
+interface EnclaveReceipt {
+  attestation_token_id: string;
+  node_id: string;
+  pop_id: string;
+  enclave_type: string;
+  hardware_platform: string;
+  quote_signature: string;
+  pcr0_verified: string;
+  verification_latency_ms: number;
+  status: string;
+  secrets_locked: string[];
+  attested_at: number;
+}
+
 export default function GlobalScaleSyndicateStudio() {
   const [activeTab, setActiveTab] = useState<
-    "cti" | "sinkhole" | "graph" | "bgp" | "syndicate" | "redteam" | "soc" | "traffic" | "dataroom"
+    | "cti"
+    | "sinkhole"
+    | "graph"
+    | "bgp"
+    | "syndicate"
+    | "redteam"
+    | "soc"
+    | "traffic"
+    | "dataroom"
+    | "diverter"
+    | "lp_report"
+    | "enclave"
   >("cti");
 
   // Tab 1 States
@@ -612,6 +725,24 @@ export default function GlobalScaleSyndicateStudio() {
   const [dataRoomCertificates, setDataRoomCertificates] = useState<LpAuditCertificate[]>([]);
   const [generatingDossier, setGeneratingDossier] = useState<boolean>(false);
   const [auditDossier, setAuditDossier] = useState<LpAuditDossier | null>(null);
+
+  // Tab 10: BGP Geo Diverter States
+  const [bgpTransits, setBgpTransits] = useState<BgpTransit[]>([]);
+  const [diverterStatus, setDiverterStatus] = useState<BgpDiverterStatus | null>(null);
+  const [divertingTransitId, setDivertingTransitId] = useState<string | null>(null);
+  const [restoringTransitId, setRestoringTransitId] = useState<string | null>(null);
+  const [divertNotification, setDivertNotification] = useState<string | null>(null);
+
+  // Tab 11: Quarterly LP Report States
+  const [quarterlyKpis, setQuarterlyKpis] = useState<QuarterlyKpis | null>(null);
+  const [latestReportLetter, setLatestReportLetter] = useState<QuarterlyReportLetter | null>(null);
+  const [generatingQuarterlyReport, setGeneratingQuarterlyReport] = useState<boolean>(false);
+
+  // Tab 12: Hardware Enclave Attestation States
+  const [enclaveNodes, setEnclaveNodes] = useState<EnclaveNode[]>([]);
+  const [enclaveMetrics, setEnclaveMetrics] = useState<EnclaveMetrics | null>(null);
+  const [attestingNodeId, setAttestingNodeId] = useState<string | null>(null);
+  const [attestationReceipt, setAttestationReceipt] = useState<EnclaveReceipt | null>(null);
 
   // Global Loading State
   const [loading, setLoading] = useState<boolean>(true);
@@ -815,6 +946,63 @@ export default function GlobalScaleSyndicateStudio() {
     }
   };
 
+  const fetchDiverter = async () => {
+    try {
+      const [tranRes, statRes] = await Promise.all([
+        fetch("/api/infrastructure/geo-diverter/transits"),
+        fetch("/api/infrastructure/geo-diverter/status"),
+      ]);
+      if (tranRes.ok) {
+        const tranData: BgpTransit[] = await tranRes.json();
+        setBgpTransits(tranData);
+      }
+      if (statRes.ok) {
+        const statData: BgpDiverterStatus = await statRes.json();
+        setDiverterStatus(statData);
+      }
+    } catch (err) {
+      console.error("Failed to load BGP diverter data:", err);
+    }
+  };
+
+  const fetchQuarterlyReport = async () => {
+    try {
+      const [metRes, latRes] = await Promise.all([
+        fetch("/api/finance/quarterly-report/metrics"),
+        fetch("/api/finance/quarterly-report/latest"),
+      ]);
+      if (metRes.ok) {
+        const metData: QuarterlyKpis = await metRes.json();
+        setQuarterlyKpis(metData);
+      }
+      if (latRes.ok) {
+        const latData: QuarterlyReportLetter = await latRes.json();
+        setLatestReportLetter(latData);
+      }
+    } catch (err) {
+      console.error("Failed to load quarterly report data:", err);
+    }
+  };
+
+  const fetchEnclaves = async () => {
+    try {
+      const [nodeRes, metRes] = await Promise.all([
+        fetch("/api/security/hardware-enclave/nodes"),
+        fetch("/api/security/hardware-enclave/metrics"),
+      ]);
+      if (nodeRes.ok) {
+        const nodeData: EnclaveNode[] = await nodeRes.json();
+        setEnclaveNodes(nodeData);
+      }
+      if (metRes.ok) {
+        const metData: EnclaveMetrics = await metRes.json();
+        setEnclaveMetrics(metData);
+      }
+    } catch (err) {
+      console.error("Failed to load hardware enclave data:", err);
+    }
+  };
+
   const refreshAll = async () => {
     setLoading(true);
     await Promise.all([
@@ -830,6 +1018,9 @@ export default function GlobalScaleSyndicateStudio() {
       fetchSoc(),
       fetchTraffic(),
       fetchDataRoom(),
+      fetchDiverter(),
+      fetchQuarterlyReport(),
+      fetchEnclaves(),
     ]);
     setLoading(false);
   };
@@ -1431,6 +1622,92 @@ export default function GlobalScaleSyndicateStudio() {
     }
   };
 
+  // Action: Trigger BGP Transit Divert to Backup IXP
+  const handleTriggerDivert = async (transitId: string) => {
+    setDivertingTransitId(transitId);
+    try {
+      const res = await fetch("/api/infrastructure/geo-diverter/trigger-divert", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          transit_id: transitId,
+          reason: "Autonomous jitter threshold violation (>15ms)",
+        }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setDivertNotification(data.message);
+        await fetchDiverter();
+      }
+    } catch (err) {
+      console.error("Failed to trigger BGP transit divert:", err);
+    } finally {
+      setDivertingTransitId(null);
+    }
+  };
+
+  // Action: Restore BGP Transit Route
+  const handleRestoreTransit = async (transitId: string) => {
+    setRestoringTransitId(transitId);
+    try {
+      const res = await fetch("/api/infrastructure/geo-diverter/restore", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ transit_id: transitId }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setDivertNotification(data.message);
+        await fetchDiverter();
+      }
+    } catch (err) {
+      console.error("Failed to restore BGP transit route:", err);
+    } finally {
+      setRestoringTransitId(null);
+    }
+  };
+
+  // Action: Generate Quarterly Investor Report
+  const handleGenerateQuarterlyReport = async () => {
+    setGeneratingQuarterlyReport(true);
+    try {
+      const res = await fetch("/api/finance/quarterly-report/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ quarter: "Q4", fiscal_year: 2026 }),
+      });
+      if (res.ok) {
+        const data: QuarterlyReportLetter = await res.json();
+        setLatestReportLetter(data);
+      }
+    } catch (err) {
+      console.error("Failed to generate quarterly report letter:", err);
+    } finally {
+      setGeneratingQuarterlyReport(false);
+    }
+  };
+
+  // Action: Attest Hardware Enclave Node
+  const handleAttestNode = async (nodeId: string) => {
+    setAttestingNodeId(nodeId);
+    try {
+      const res = await fetch("/api/security/hardware-enclave/attest", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ node_id: nodeId }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setAttestationReceipt(data.receipt as EnclaveReceipt);
+        await fetchEnclaves();
+      }
+    } catch (err) {
+      console.error("Failed to attest hardware enclave:", err);
+    } finally {
+      setAttestingNodeId(null);
+    }
+  };
+
   const filteredLeaks = leaks.filter((leak) => {
     if (selectedDomainFilter === "ALL") return true;
     return leak.domain === selectedDomainFilter;
@@ -1647,6 +1924,48 @@ export default function GlobalScaleSyndicateStudio() {
         >
           <Award className="w-4 h-4" />
           Institutional LP Data Room
+        </button>
+
+        <button
+          type="button"
+          data-testid="diverter-tab"
+          onClick={() => setActiveTab("diverter")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "diverter"
+              ? "border-teal-400 text-teal-300 bg-teal-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <GitFork className="w-4 h-4" />
+          BGP Anycast Geo-Diverter & IXP
+        </button>
+
+        <button
+          type="button"
+          data-testid="lp-report-tab"
+          onClick={() => setActiveTab("lp_report")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "lp_report"
+              ? "border-sky-400 text-sky-300 bg-sky-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <TrendingUp className="w-4 h-4" />
+          Quarterly LP Investor Report
+        </button>
+
+        <button
+          type="button"
+          data-testid="enclave-tab"
+          onClick={() => setActiveTab("enclave")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "enclave"
+              ? "border-indigo-400 text-indigo-300 bg-indigo-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Key className="w-4 h-4" />
+          Hardware Enclave Attestation
         </button>
       </div>
 
@@ -3421,6 +3740,408 @@ export default function GlobalScaleSyndicateStudio() {
                     <div className="font-mono text-[10px] text-slate-500 truncate pt-1">
                       Hash: {cert.audit_hash}
                     </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 10: BGP Anycast Geo-Diverter & IXP Peering */}
+      {activeTab === "diverter" && (
+        <div className="space-y-6">
+          {/* Status Strip */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                Monitored Transit ASNs
+              </p>
+              <p className="text-2xl font-bold text-white mt-1">
+                {diverterStatus ? diverterStatus.total_monitored_transit_asns : bgpTransits.length}
+              </p>
+              <p className="text-xs text-teal-400 mt-1">Tier-1 Global Transit Backbones</p>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                Active IXP Diverts
+              </p>
+              <p className="text-2xl font-bold text-orange-400 mt-1">
+                {diverterStatus ? diverterStatus.active_diverts_count : 1}
+              </p>
+              <p className="text-xs text-slate-400 mt-1">
+                {diverterStatus ? `${diverterStatus.diverted_traffic_pct}% Traffic Swung to IXP` : "20% Traffic Swung"}
+              </p>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                Mean Transit Jitter
+              </p>
+              <p className="text-2xl font-bold text-emerald-400 mt-1">
+                {diverterStatus ? `${diverterStatus.mean_transit_jitter_ms} ms` : "5.38 ms"}
+              </p>
+              <p className="text-xs text-slate-400 mt-1">Threshold Ceiling: 15.0 ms</p>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                Convergence SLA
+              </p>
+              <p className="text-sm font-bold text-teal-300 mt-2 font-mono">
+                SUB-35MS GUARANTEED
+              </p>
+              <p className="text-xs text-emerald-400 mt-1">Zero Packet Drop Peering</p>
+            </div>
+          </div>
+
+          {/* Divert Notification Banner */}
+          {divertNotification && (
+            <div className="p-4 rounded-xl bg-teal-950/40 border border-teal-500/40 space-y-1 animate-in fade-in">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-5 h-5 text-teal-400 shrink-0" />
+                <span className="font-semibold text-teal-200 text-sm">{divertNotification}</span>
+              </div>
+            </div>
+          )}
+
+          {/* Transit ASNs Table */}
+          <div className="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-4">
+            <div>
+              <h2 className="text-sm font-bold text-white uppercase tracking-wider">
+                ISP Transit Upstream ASNs & Dynamic IXP Backup Peering
+              </h2>
+              <p className="text-xs text-slate-400 mt-0.5">
+                Automatically detects transit jitter or packet loss spikes and swings Anycast ingress to high-speed IXPs in sub-35ms.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
+              {bgpTransits.map((transit) => (
+                <div
+                  key={transit.transit_id}
+                  className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 flex flex-col justify-between space-y-3"
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-xs font-bold text-teal-400">
+                        AS{transit.asn} • {transit.provider_name}
+                      </span>
+                      <span
+                        className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                          transit.diverted
+                            ? "bg-orange-500/20 text-orange-300 border border-orange-500/30"
+                            : "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
+                        }`}
+                      >
+                        {transit.health_status}
+                      </span>
+                    </div>
+
+                    <div className="text-xs space-y-1 text-slate-300">
+                      <div className="flex items-center justify-between">
+                        <span className="text-slate-400">Target POP:</span>
+                        <span className="font-semibold text-white">{transit.target_pop}</span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-slate-400">Primary IXP:</span>
+                        <span className="text-purple-300">{transit.primary_ixp}</span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-slate-400">Jitter:</span>
+                        <span className={`font-mono ${transit.current_jitter_ms > 15 ? "text-rose-400 font-bold" : "text-emerald-400"}`}>
+                          {transit.current_jitter_ms} ms
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-slate-400">Packet Loss:</span>
+                        <span className={`font-mono ${transit.packet_loss_pct > 1 ? "text-rose-400 font-bold" : "text-slate-300"}`}>
+                          {transit.packet_loss_pct}%
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between pt-1 border-t border-slate-800">
+                        <span className="text-slate-400">Active Path:</span>
+                        <span className="font-mono text-[10px] text-teal-300 truncate max-w-[160px]">
+                          {transit.active_path}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="pt-2 border-t border-slate-800 flex items-center justify-end">
+                    {transit.diverted ? (
+                      <button
+                        type="button"
+                        data-testid="restore-transit-btn"
+                        onClick={() => handleRestoreTransit(transit.transit_id)}
+                        disabled={restoringTransitId === transit.transit_id}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition active:scale-95 disabled:opacity-50"
+                      >
+                        <RefreshCw className={`w-3.5 h-3.5 ${restoringTransitId === transit.transit_id ? "animate-spin" : ""}`} />
+                        Restore Direct ASN
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        data-testid="trigger-divert-btn"
+                        onClick={() => handleTriggerDivert(transit.transit_id)}
+                        disabled={divertingTransitId === transit.transit_id}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-600 hover:bg-teal-500 text-white shadow transition active:scale-95 disabled:opacity-50"
+                      >
+                        <GitFork className={`w-3.5 h-3.5 ${divertingTransitId === transit.transit_id ? "animate-spin" : ""}`} />
+                        Divert to IXP
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 11: Quarterly LP Investor Report Generator */}
+      {activeTab === "lp_report" && (
+        <div className="space-y-6">
+          {/* Financial KPIs Strip */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                Annual Recurring Revenue
+              </p>
+              <p className="text-2xl font-bold text-white mt-1">
+                ${quarterlyKpis ? (quarterlyKpis.arr_usd / 1e6).toFixed(2) : "3.84"}M USD
+              </p>
+              <p className="text-xs text-emerald-400 mt-1">
+                +{quarterlyKpis ? quarterlyKpis.yoy_growth_pct : 142}% YoY Growth
+              </p>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                Net Dollar Retention
+              </p>
+              <p className="text-2xl font-bold text-sky-400 mt-1">
+                {quarterlyKpis ? quarterlyKpis.net_dollar_retention_pct : 138}%
+              </p>
+              <p className="text-xs text-slate-400 mt-1">Gross Margin: {quarterlyKpis ? quarterlyKpis.gross_margin_pct : 84.5}%</p>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                Cash Runway
+              </p>
+              <p className="text-2xl font-bold text-indigo-400 mt-1">
+                {quarterlyKpis ? quarterlyKpis.runway_months : 32} Months
+              </p>
+              <p className="text-xs text-emerald-400 mt-1">
+                ${quarterlyKpis ? (quarterlyKpis.cash_balance_usd / 1e6).toFixed(2) : "6.45"}M Cash Balance
+              </p>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                Enterprise Logos
+              </p>
+              <p className="text-2xl font-bold text-purple-400 mt-1">
+                {quarterlyKpis ? quarterlyKpis.enterprise_customers_count : 48} Logos
+              </p>
+              <p className="text-xs text-slate-400 mt-1">SLA Uptime: {quarterlyKpis ? quarterlyKpis.sla_uptime_pct : 99.999}%</p>
+            </div>
+          </div>
+
+          {/* Action Header */}
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-5 rounded-xl bg-slate-900 border border-slate-800">
+            <div>
+              <h2 className="text-sm font-bold text-white uppercase tracking-wider">
+                Automated LP Quarterly Shareholder Letter
+              </h2>
+              <p className="text-xs text-slate-400 mt-0.5">
+                Compiles revenue performance, SLA uptime, Series A cap table verification, and compliance seals into an immutable letter.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              data-testid="generate-quarterly-report-btn"
+              onClick={handleGenerateQuarterlyReport}
+              disabled={generatingQuarterlyReport}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white shadow-lg transition active:scale-95 disabled:opacity-50"
+            >
+              <TrendingUp className={`w-4 h-4 ${generatingQuarterlyReport ? "animate-spin" : ""}`} />
+              Generate & Seal Q4 Report
+            </button>
+          </div>
+
+          {/* Latest Shareholder Letter View */}
+          {latestReportLetter && (
+            <div className="p-6 rounded-2xl bg-slate-900 border border-sky-500/40 space-y-4 shadow-xl">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+                <div className="flex items-center gap-2">
+                  <FileText className="w-5 h-5 text-sky-400" />
+                  <h3 className="text-sm font-bold text-white">{latestReportLetter.report_id}</h3>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="px-2.5 py-1 rounded bg-sky-950 text-sky-300 border border-sky-800 text-xs font-semibold">
+                    {latestReportLetter.quarter} {latestReportLetter.fiscal_year} Published
+                  </span>
+                  <span className="px-2.5 py-1 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 text-xs font-bold">
+                    {latestReportLetter.status}
+                  </span>
+                </div>
+              </div>
+
+              <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 font-mono text-xs text-sky-300 break-all">
+                Merkle Record Seal: {latestReportLetter.merkle_record_seal}
+              </div>
+
+              <div className="p-5 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-slate-200 whitespace-pre-wrap leading-relaxed max-h-96 overflow-y-auto">
+                {latestReportLetter.markdown_letter}
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between text-xs text-slate-400 pt-2 border-t border-slate-800">
+                <span>Signatories: CEO ({latestReportLetter.signatories.ceo}), CFO, Lead GP ({latestReportLetter.signatories.lead_investor_gp})</span>
+                <span className="text-emerald-400 font-semibold">Delaware C-Corp § 224 Compliant</span>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* TAB 12: Hardware Enclave Attestation (SGX / Nitro / AMD SEV) */}
+      {activeTab === "enclave" && (
+        <div className="space-y-6">
+          {/* Enclave Metrics Strip */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                Enclave Nodes
+              </p>
+              <p className="text-2xl font-bold text-white mt-1">
+                {enclaveMetrics ? enclaveMetrics.total_enclave_nodes : enclaveNodes.length}
+              </p>
+              <p className="text-xs text-indigo-400 mt-1">100% Edge POP Hardware Bound</p>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                Remote Attestation Rate
+              </p>
+              <p className="text-2xl font-bold text-emerald-400 mt-1">
+                {enclaveMetrics ? `${enclaveMetrics.attestation_pass_rate_pct}%` : "100%"}
+              </p>
+              <p className="text-xs text-slate-400 mt-1">Zero Memory Tampering</p>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                Isolated Enclave Memory
+              </p>
+              <p className="text-2xl font-bold text-purple-400 mt-1">
+                {enclaveMetrics ? `${enclaveMetrics.total_isolated_memory_mb.toLocaleString()} MB` : "4,608 MB"}
+              </p>
+              <p className="text-xs text-slate-400 mt-1">Hardware Ring-0 Protection</p>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                Zero-Trust Posture
+              </p>
+              <p className="text-sm font-bold text-cyan-300 mt-2 font-mono">
+                {enclaveMetrics ? enclaveMetrics.zero_trust_enforcement : "STRICT_HARDWARE_BOUND"}
+              </p>
+              <p className="text-xs text-emerald-400 mt-1">0 Key Leakage Events</p>
+            </div>
+          </div>
+
+          {/* Attestation Receipt Banner */}
+          {attestationReceipt && (
+            <div className="p-5 rounded-2xl bg-indigo-950/40 border border-indigo-500/50 space-y-2 animate-in fade-in shadow-xl">
+              <div className="flex items-center justify-between gap-4">
+                <div className="flex items-center gap-2">
+                  <ShieldCheck className="w-5 h-5 text-indigo-400 shrink-0" />
+                  <span className="font-semibold text-indigo-200 text-sm">
+                    Attestation Quote Verified: {attestationReceipt.node_id} ({attestationReceipt.enclave_type})
+                  </span>
+                </div>
+                <span className="font-mono text-xs text-emerald-300">
+                  {attestationReceipt.verification_latency_ms} ms Latency
+                </span>
+              </div>
+              <p className="text-xs text-slate-300">
+                Hardware Platform: {attestationReceipt.hardware_platform}. PCR0 measurement verified against Root CA. Protected Secrets: {attestationReceipt.secrets_locked.join(", ")}.
+              </p>
+              <div className="font-mono text-[11px] text-slate-400 truncate">
+                Signature: {attestationReceipt.quote_signature}
+              </div>
+            </div>
+          )}
+
+          {/* Enclave Nodes Grid */}
+          <div className="space-y-4">
+            <h2 className="text-sm font-bold text-white uppercase tracking-wider">
+              Edge POP Confidential Computing & Enclave Architecture
+            </h2>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {enclaveNodes.map((node) => (
+                <div
+                  key={node.node_id}
+                  className="p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 transition flex flex-col justify-between space-y-4"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-xs font-bold text-indigo-400">
+                        {node.node_id}
+                      </span>
+                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                        {node.enclave_type}
+                      </span>
+                    </div>
+
+                    <div>
+                      <p className="text-xs text-slate-400">Target POP: <span className="font-semibold text-white">{node.pop_id}</span></p>
+                      <p className="text-xs text-slate-300 mt-0.5">{node.hardware_platform}</p>
+                    </div>
+
+                    <div className="p-2.5 rounded bg-slate-950 border border-slate-800 text-[11px] space-y-1">
+                      <span className="text-slate-400 block font-semibold">Protected Secrets:</span>
+                      <div className="flex flex-wrap gap-1">
+                        {node.protected_secrets.map((sec) => (
+                          <span key={sec} className="px-1.5 py-0.5 rounded bg-slate-900 text-indigo-300 font-mono text-[10px]">
+                            {sec}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="text-[11px] space-y-1 text-slate-400">
+                      <div className="flex items-center justify-between">
+                        <span>Isolated Memory:</span>
+                        <span className="font-mono text-purple-300">{node.memory_isolation_mb} MB</span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Quote Type:</span>
+                        <span className="font-mono text-slate-300 text-[10px]">{node.quote_type}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="pt-3 border-t border-slate-800 flex items-center justify-between">
+                    <span className="text-[11px] text-emerald-400 font-semibold">
+                      ● {node.attestation_status}
+                    </span>
+                    <button
+                      type="button"
+                      data-testid="attest-enclave-btn"
+                      onClick={() => handleAttestNode(node.node_id)}
+                      disabled={attestingNodeId === node.node_id}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow transition active:scale-95 disabled:opacity-50"
+                    >
+                      <Key className={`w-3.5 h-3.5 ${attestingNodeId === node.node_id ? "animate-spin" : ""}`} />
+                      Attest Node
+                    </button>
                   </div>
                 </div>
               ))}

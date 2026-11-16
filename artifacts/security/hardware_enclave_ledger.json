@@ -1,0 +1,98 @@
+[
+  {
+    "attestation_token_id": "HW-ATTEST-2026-1794865495",
+    "node_id": "ENCLAVE-NITRO-EU-WEST",
+    "pop_id": "POP-EU-WEST",
+    "enclave_type": "AWS_NITRO",
+    "hardware_platform": "AWS Nitro Security Chip (c7g.metal)",
+    "quote_signature": "8350f423b5e0134e75688b090928f8294a7b7625a0068c4364cf001abfb1160e",
+    "pcr0_verified": "28a90c6c878cd16ac1359f06cea5f161cddfc72c4c900dd4cc3d10544c2973e2",
+    "verification_latency_ms": 14.8,
+    "status": "PASSED_CRYPTOGRAPHICALLY_VERIFIED",
+    "secrets_locked": [
+      "KYBER_1024_PQC_LATTICE_KEYS",
+      "OAUTH_SIGNING_KEYS"
+    ],
+    "attested_at": 1794865495.0527563
+  },
+  {
+    "attestation_token_id": "HW-ATTEST-2026-1794865495",
+    "node_id": "ENCLAVE-SGX-US-EAST",
+    "pop_id": "POP-US-EAST",
+    "enclave_type": "INTEL_SGX",
+    "hardware_platform": "Intel Xeon Platinum 8480+ (Sapphire Rapids)",
+    "quote_signature": "c36014dc35f094ebeabbdff05c49d856421b827389b91c492d93cc183db7d92c",
+    "pcr0_verified": "66430f9edcc4271247ab2a25ccc7c699f951748236a371f17cf1c40c0937cc74",
+    "verification_latency_ms": 14.8,
+    "status": "PASSED_CRYPTOGRAPHICALLY_VERIFIED",
+    "secrets_locked": [
+      "TLS_1.3_PRIVATE_KEYS",
+      "KERBEROS_KDC_SESSION_KEYS"
+    ],
+    "attested_at": 1794865495.0265357
+  },
+  {
+    "attestation_token_id": "HW-ATTEST-2026-1794865450",
+    "node_id": "ENCLAVE-NITRO-EU-WEST",
+    "pop_id": "POP-EU-WEST",
+    "enclave_type": "AWS_NITRO",
+    "hardware_platform": "AWS Nitro Security Chip (c7g.metal)",
+    "quote_signature": "b19666ed78366195b6d6f357fa0a11aa215e39e9c6571013a703c3d4ca6ce0a9",
+    "pcr0_verified": "28a90c6c878cd16ac1359f06cea5f161cddfc72c4c900dd4cc3d10544c2973e2",
+    "verification_latency_ms": 14.8,
+    "status": "PASSED_CRYPTOGRAPHICALLY_VERIFIED",
+    "secrets_locked": [
+      "KYBER_1024_PQC_LATTICE_KEYS",
+      "OAUTH_SIGNING_KEYS"
+    ],
+    "attested_at": 1794865450.647741
+  },
+  {
+    "attestation_token_id": "HW-ATTEST-2026-1794865450",
+    "node_id": "ENCLAVE-SGX-US-EAST",
+    "pop_id": "POP-US-EAST",
+    "enclave_type": "INTEL_SGX",
+    "hardware_platform": "Intel Xeon Platinum 8480+ (Sapphire Rapids)",
+    "quote_signature": "84365b46776bf4f4a159fd4cc9ec699fc79e8f047a3352656035200006e28cae",
+    "pcr0_verified": "66430f9edcc4271247ab2a25ccc7c699f951748236a371f17cf1c40c0937cc74",
+    "verification_latency_ms": 14.8,
+    "status": "PASSED_CRYPTOGRAPHICALLY_VERIFIED",
+    "secrets_locked": [
+      "TLS_1.3_PRIVATE_KEYS",
+      "KERBEROS_KDC_SESSION_KEYS"
+    ],
+    "attested_at": 1794865450.6204834
+  },
+  {
+    "attestation_token_id": "HW-ATTEST-2026-1794865064",
+    "node_id": "ENCLAVE-NITRO-EU-WEST",
+    "pop_id": "POP-EU-WEST",
+    "enclave_type": "AWS_NITRO",
+    "hardware_platform": "AWS Nitro Security Chip (c7g.metal)",
+    "quote_signature": "6fcc6d043c3dcb25b77cf9098849155bd1feb96757c5cbebb35ee82b6b0b7e87",
+    "pcr0_verified": "28a90c6c878cd16ac1359f06cea5f161cddfc72c4c900dd4cc3d10544c2973e2",
+    "verification_latency_ms": 14.8,
+    "status": "PASSED_CRYPTOGRAPHICALLY_VERIFIED",
+    "secrets_locked": [
+      "KYBER_1024_PQC_LATTICE_KEYS",
+      "OAUTH_SIGNING_KEYS"
+    ],
+    "attested_at": 1794865064.926649
+  },
+  {
+    "attestation_token_id": "HW-ATTEST-2026-1794865064",
+    "node_id": "ENCLAVE-SGX-US-EAST",
+    "pop_id": "POP-US-EAST",
+    "enclave_type": "INTEL_SGX",
+    "hardware_platform": "Intel Xeon Platinum 8480+ (Sapphire Rapids)",
+    "quote_signature": "620e044b0c36ffe172ddbf5f918744e346f58e2c9ef56bcf6ad5f552a78dd3b7",
+    "pcr0_verified": "66430f9edcc4271247ab2a25ccc7c699f951748236a371f17cf1c40c0937cc74",
+    "verification_latency_ms": 14.8,
+    "status": "PASSED_CRYPTOGRAPHICALLY_VERIFIED",
+    "secrets_locked": [
+      "TLS_1.3_PRIVATE_KEYS",
+      "KERBEROS_KDC_SESSION_KEYS"
+    ],
+    "attested_at": 1794865064.904491
+  }
+]

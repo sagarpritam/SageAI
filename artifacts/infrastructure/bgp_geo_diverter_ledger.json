@@ -1,0 +1,80 @@
+[
+  {
+    "event_id": "DIVERT-EVT-1794865495",
+    "transit_id": "TRANSIT-AS3356-LUMEN",
+    "provider_name": "Lumen / Level 3",
+    "target_pop": "POP-EU-WEST",
+    "backup_ixp": "DE-CIX Frankfurt",
+    "action": "BGP_COMMUNITY_PATH_PREPEND",
+    "reason": "Transit jitter spike",
+    "convergence_time_ms": 28.4,
+    "sla_met": true,
+    "merkle_record_hash": "8b0a3d0bd5923fe20f92cbcf498a9405fc74d649729f3d7506dfebbeaf30c214",
+    "diverted_at": 1794865495.0373635
+  },
+  {
+    "event_id": "DIVERT-EVT-1794865495",
+    "transit_id": "TRANSIT-AS174-COGENT",
+    "provider_name": "Cogent Communications",
+    "target_pop": "POP-US-EAST",
+    "backup_ixp": "Equinix IX Ashburn",
+    "action": "BGP_COMMUNITY_PATH_PREPEND",
+    "reason": "Simulated Jitter Spike",
+    "convergence_time_ms": 28.4,
+    "sla_met": true,
+    "merkle_record_hash": "160d246ea6334e952e0970c8a7530fe52b0f840188181b556453574d9f86ee06",
+    "diverted_at": 1794865495.0093634
+  },
+  {
+    "event_id": "DIVERT-EVT-1794865450",
+    "transit_id": "TRANSIT-AS3356-LUMEN",
+    "provider_name": "Lumen / Level 3",
+    "target_pop": "POP-EU-WEST",
+    "backup_ixp": "DE-CIX Frankfurt",
+    "action": "BGP_COMMUNITY_PATH_PREPEND",
+    "reason": "Transit jitter spike",
+    "convergence_time_ms": 28.4,
+    "sla_met": true,
+    "merkle_record_hash": "e1885a81897d5ce7911bfeb3fcd5cd4bb1cf877129d26e28b925f8d8d39742ce",
+    "diverted_at": 1794865450.6323195
+  },
+  {
+    "event_id": "DIVERT-EVT-1794865450",
+    "transit_id": "TRANSIT-AS174-COGENT",
+    "provider_name": "Cogent Communications",
+    "target_pop": "POP-US-EAST",
+    "backup_ixp": "Equinix IX Ashburn",
+    "action": "BGP_COMMUNITY_PATH_PREPEND",
+    "reason": "Simulated Jitter Spike",
+    "convergence_time_ms": 28.4,
+    "sla_met": true,
+    "merkle_record_hash": "359377d238d57b2dffc3f97c663ee29a80c82de6b6bf3702fc88ff1e3a63e536",
+    "diverted_at": 1794865450.6000183
+  },
+  {
+    "event_id": "DIVERT-EVT-1794865064",
+    "transit_id": "TRANSIT-AS3356-LUMEN",
+    "provider_name": "Lumen / Level 3",
+    "target_pop": "POP-EU-WEST",
+    "backup_ixp": "DE-CIX Frankfurt",
+    "action": "BGP_COMMUNITY_PATH_PREPEND",
+    "reason": "Transit jitter spike",
+    "convergence_time_ms": 28.4,
+    "sla_met": true,
+    "merkle_record_hash": "70eacbacf9d384fe8d4640de9aeffd69d6013c7cd3cf06a56f65f364dd0d8860",
+    "diverted_at": 1794865064.9109294
+  },
+  {
+    "event_id": "DIVERT-EVT-1794865064",
+    "transit_id": "TRANSIT-AS174-COGENT",
+    "provider_name": "Cogent Communications",
+    "target_pop": "POP-US-EAST",
+    "backup_ixp": "Equinix IX Ashburn",
+    "action": "BGP_COMMUNITY_PATH_PREPEND",
+    "reason": "Simulated Jitter Spike",
+    "convergence_time_ms": 28.4,
+    "sla_met": true,
+    "merkle_record_hash": "4b85c10a1b4de3faeddfebf57feff11df4a67a637f9b81fa379cf91d178081b3",
+    "diverted_at": 1794865064.8852737
+  }
+]

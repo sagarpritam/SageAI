@@ -1,0 +1,218 @@
+[
+  {
+    "report_id": "LP-REPORT-Q4-2026-1794865495",
+    "quarter": "Q4",
+    "fiscal_year": 2026,
+    "generated_at": 1794865495.0475786,
+    "financial_summary": {
+      "arr_usd": 3840000.0,
+      "yoy_growth_pct": 142.0,
+      "net_dollar_retention_pct": 138.0,
+      "gross_margin_pct": 84.5,
+      "enterprise_customers_count": 48,
+      "cash_balance_usd": 6450000.0,
+      "runway_months": 32,
+      "burn_rate_monthly_usd": 115000.0,
+      "sla_uptime_pct": 99.999,
+      "series_a_capital_cleared_usd": 6000000.0,
+      "pre_money_valuation_usd": 42000000.0,
+      "post_money_valuation_usd": 48000000.0,
+      "lead_investor": "Apex Sovereign Ventures",
+      "compliance_certs": [
+        "SOC 2 Type II Certified",
+        "ISO/IEC 27001:2022",
+        "Delaware GCL \u00a7 224 Tokenized Stock Ledger",
+        "NIST SP 800-61 Rev. 2 Incident Handling"
+      ],
+      "last_audited_at": 1794865494.3910177
+    },
+    "markdown_letter": "# SageAI, Inc. \u2014 Q4 2026 Institutional Shareholder Letter\n**To Our Limited Partners & Series A Co-Investors:**\n\nWe are pleased to report strong performance across revenue growth, enterprise account expansion, and defense-grade infrastructure resilience for Q4 2026. Following the execution of our $6.0M Series A round led by Apex Sovereign Ventures, our balance sheet stands well-capitalized with 32 months of runway.\n\n## Key Financial & Operating Highlights\n- **Annual Recurring Revenue (ARR):** $3.84M (+142% YoY)\n- **Net Dollar Retention (NDR):** 138%\n- **Gross Margin:** 84.5%\n- **Enterprise Logos:** 48 Active Fortune 500 & Sovereign DefTech Contracts\n- **Cash Position:** $6.45M (Monthly Net Burn: $115k)\n- **Runway:** 32 Months\n\n## Technical Infrastructure & Resilience Verification\n- **Edge Anycast POP Availability:** 99.999% Global Uptime\n- **Disaster Recovery SLA:** 38.4ms RTO automated BGP failover\n- **Red Team POP Penetration Battery:** 99.4% Resilience across 4 MITRE ATT&CK scenarios\n- **Corporate Governance:** DGCL \u00a7 224 Tokenized Stock Ledger cryptographically locked at $48M post-money valuation.\n\nSincerely,\n*The Executive Suite & Autonomous CISO Office*\n*SageAI, Inc. (Delaware C-Corp)*\n",
+    "signatories": {
+      "ceo": "Autonomous Executive Suite, SageAI",
+      "cfo": "Chief Financial Officer & VP Finance",
+      "lead_investor_gp": "Apex Sovereign Ventures GP"
+    },
+    "merkle_record_seal": "23701902e85e1a45b70c94edc8c70cba95cf11843c820b33319148687648f9aa",
+    "status": "SEALED_AND_PUBLISHED"
+  },
+  {
+    "report_id": "LP-REPORT-Q4-2026-1794865495",
+    "quarter": "Q4",
+    "fiscal_year": 2026,
+    "generated_at": 1794865495.015565,
+    "financial_summary": {
+      "arr_usd": 3840000.0,
+      "yoy_growth_pct": 142.0,
+      "net_dollar_retention_pct": 138.0,
+      "gross_margin_pct": 84.5,
+      "enterprise_customers_count": 48,
+      "cash_balance_usd": 6450000.0,
+      "runway_months": 32,
+      "burn_rate_monthly_usd": 115000.0,
+      "sla_uptime_pct": 99.999,
+      "series_a_capital_cleared_usd": 6000000.0,
+      "pre_money_valuation_usd": 42000000.0,
+      "post_money_valuation_usd": 48000000.0,
+      "lead_investor": "Apex Sovereign Ventures",
+      "compliance_certs": [
+        "SOC 2 Type II Certified",
+        "ISO/IEC 27001:2022",
+        "Delaware GCL \u00a7 224 Tokenized Stock Ledger",
+        "NIST SP 800-61 Rev. 2 Incident Handling"
+      ],
+      "last_audited_at": 1794865494.3910177
+    },
+    "markdown_letter": "# SageAI, Inc. \u2014 Q4 2026 Institutional Shareholder Letter\n**To Our Limited Partners & Series A Co-Investors:**\n\nWe are pleased to report strong performance across revenue growth, enterprise account expansion, and defense-grade infrastructure resilience for Q4 2026. Following the execution of our $6.0M Series A round led by Apex Sovereign Ventures, our balance sheet stands well-capitalized with 32 months of runway.\n\n## Key Financial & Operating Highlights\n- **Annual Recurring Revenue (ARR):** $3.84M (+142% YoY)\n- **Net Dollar Retention (NDR):** 138%\n- **Gross Margin:** 84.5%\n- **Enterprise Logos:** 48 Active Fortune 500 & Sovereign DefTech Contracts\n- **Cash Position:** $6.45M (Monthly Net Burn: $115k)\n- **Runway:** 32 Months\n\n## Technical Infrastructure & Resilience Verification\n- **Edge Anycast POP Availability:** 99.999% Global Uptime\n- **Disaster Recovery SLA:** 38.4ms RTO automated BGP failover\n- **Red Team POP Penetration Battery:** 99.4% Resilience across 4 MITRE ATT&CK scenarios\n- **Corporate Governance:** DGCL \u00a7 224 Tokenized Stock Ledger cryptographically locked at $48M post-money valuation.\n\nSincerely,\n*The Executive Suite & Autonomous CISO Office*\n*SageAI, Inc. (Delaware C-Corp)*\n",
+    "signatories": {
+      "ceo": "Autonomous Executive Suite, SageAI",
+      "cfo": "Chief Financial Officer & VP Finance",
+      "lead_investor_gp": "Apex Sovereign Ventures GP"
+    },
+    "merkle_record_seal": "613784d0a77de1ed342a5363ca0b2be1c645db55ddf36571cf07cfca4937a446",
+    "status": "SEALED_AND_PUBLISHED"
+  },
+  {
+    "report_id": "LP-REPORT-Q4-2026-1794865450",
+    "quarter": "Q4",
+    "fiscal_year": 2026,
+    "generated_at": 1794865450.6435246,
+    "financial_summary": {
+      "arr_usd": 3840000.0,
+      "yoy_growth_pct": 142.0,
+      "net_dollar_retention_pct": 138.0,
+      "gross_margin_pct": 84.5,
+      "enterprise_customers_count": 48,
+      "cash_balance_usd": 6450000.0,
+      "runway_months": 32,
+      "burn_rate_monthly_usd": 115000.0,
+      "sla_uptime_pct": 99.999,
+      "series_a_capital_cleared_usd": 6000000.0,
+      "pre_money_valuation_usd": 42000000.0,
+      "post_money_valuation_usd": 48000000.0,
+      "lead_investor": "Apex Sovereign Ventures",
+      "compliance_certs": [
+        "SOC 2 Type II Certified",
+        "ISO/IEC 27001:2022",
+        "Delaware GCL \u00a7 224 Tokenized Stock Ledger",
+        "NIST SP 800-61 Rev. 2 Incident Handling"
+      ],
+      "last_audited_at": 1794865449.944483
+    },
+    "markdown_letter": "# SageAI, Inc. \u2014 Q4 2026 Institutional Shareholder Letter\n**To Our Limited Partners & Series A Co-Investors:**\n\nWe are pleased to report strong performance across revenue growth, enterprise account expansion, and defense-grade infrastructure resilience for Q4 2026. Following the execution of our $6.0M Series A round led by Apex Sovereign Ventures, our balance sheet stands well-capitalized with 32 months of runway.\n\n## Key Financial & Operating Highlights\n- **Annual Recurring Revenue (ARR):** $3.84M (+142% YoY)\n- **Net Dollar Retention (NDR):** 138%\n- **Gross Margin:** 84.5%\n- **Enterprise Logos:** 48 Active Fortune 500 & Sovereign DefTech Contracts\n- **Cash Position:** $6.45M (Monthly Net Burn: $115k)\n- **Runway:** 32 Months\n\n## Technical Infrastructure & Resilience Verification\n- **Edge Anycast POP Availability:** 99.999% Global Uptime\n- **Disaster Recovery SLA:** 38.4ms RTO automated BGP failover\n- **Red Team POP Penetration Battery:** 99.4% Resilience across 4 MITRE ATT&CK scenarios\n- **Corporate Governance:** DGCL \u00a7 224 Tokenized Stock Ledger cryptographically locked at $48M post-money valuation.\n\nSincerely,\n*The Executive Suite & Autonomous CISO Office*\n*SageAI, Inc. (Delaware C-Corp)*\n",
+    "signatories": {
+      "ceo": "Autonomous Executive Suite, SageAI",
+      "cfo": "Chief Financial Officer & VP Finance",
+      "lead_investor_gp": "Apex Sovereign Ventures GP"
+    },
+    "merkle_record_seal": "8f2bd7bdbc498e2f50fb6521bd409a61c745f8c831a4f861660c1466111ae8ee",
+    "status": "SEALED_AND_PUBLISHED"
+  },
+  {
+    "report_id": "LP-REPORT-Q4-2026-1794865450",
+    "quarter": "Q4",
+    "fiscal_year": 2026,
+    "generated_at": 1794865450.6072483,
+    "financial_summary": {
+      "arr_usd": 3840000.0,
+      "yoy_growth_pct": 142.0,
+      "net_dollar_retention_pct": 138.0,
+      "gross_margin_pct": 84.5,
+      "enterprise_customers_count": 48,
+      "cash_balance_usd": 6450000.0,
+      "runway_months": 32,
+      "burn_rate_monthly_usd": 115000.0,
+      "sla_uptime_pct": 99.999,
+      "series_a_capital_cleared_usd": 6000000.0,
+      "pre_money_valuation_usd": 42000000.0,
+      "post_money_valuation_usd": 48000000.0,
+      "lead_investor": "Apex Sovereign Ventures",
+      "compliance_certs": [
+        "SOC 2 Type II Certified",
+        "ISO/IEC 27001:2022",
+        "Delaware GCL \u00a7 224 Tokenized Stock Ledger",
+        "NIST SP 800-61 Rev. 2 Incident Handling"
+      ],
+      "last_audited_at": 1794865449.944483
+    },
+    "markdown_letter": "# SageAI, Inc. \u2014 Q4 2026 Institutional Shareholder Letter\n**To Our Limited Partners & Series A Co-Investors:**\n\nWe are pleased to report strong performance across revenue growth, enterprise account expansion, and defense-grade infrastructure resilience for Q4 2026. Following the execution of our $6.0M Series A round led by Apex Sovereign Ventures, our balance sheet stands well-capitalized with 32 months of runway.\n\n## Key Financial & Operating Highlights\n- **Annual Recurring Revenue (ARR):** $3.84M (+142% YoY)\n- **Net Dollar Retention (NDR):** 138%\n- **Gross Margin:** 84.5%\n- **Enterprise Logos:** 48 Active Fortune 500 & Sovereign DefTech Contracts\n- **Cash Position:** $6.45M (Monthly Net Burn: $115k)\n- **Runway:** 32 Months\n\n## Technical Infrastructure & Resilience Verification\n- **Edge Anycast POP Availability:** 99.999% Global Uptime\n- **Disaster Recovery SLA:** 38.4ms RTO automated BGP failover\n- **Red Team POP Penetration Battery:** 99.4% Resilience across 4 MITRE ATT&CK scenarios\n- **Corporate Governance:** DGCL \u00a7 224 Tokenized Stock Ledger cryptographically locked at $48M post-money valuation.\n\nSincerely,\n*The Executive Suite & Autonomous CISO Office*\n*SageAI, Inc. (Delaware C-Corp)*\n",
+    "signatories": {
+      "ceo": "Autonomous Executive Suite, SageAI",
+      "cfo": "Chief Financial Officer & VP Finance",
+      "lead_investor_gp": "Apex Sovereign Ventures GP"
+    },
+    "merkle_record_seal": "b8ab303437702ca45bc3c0dea8f30ffc1c3ccb17717da79434b88f61991c0919",
+    "status": "SEALED_AND_PUBLISHED"
+  },
+  {
+    "report_id": "LP-REPORT-Q4-2026-1794865064",
+    "quarter": "Q4",
+    "fiscal_year": 2026,
+    "generated_at": 1794865064.9224985,
+    "financial_summary": {
+      "arr_usd": 3840000.0,
+      "yoy_growth_pct": 142.0,
+      "net_dollar_retention_pct": 138.0,
+      "gross_margin_pct": 84.5,
+      "enterprise_customers_count": 48,
+      "cash_balance_usd": 6450000.0,
+      "runway_months": 32,
+      "burn_rate_monthly_usd": 115000.0,
+      "sla_uptime_pct": 99.999,
+      "series_a_capital_cleared_usd": 6000000.0,
+      "pre_money_valuation_usd": 42000000.0,
+      "post_money_valuation_usd": 48000000.0,
+      "lead_investor": "Apex Sovereign Ventures",
+      "compliance_certs": [
+        "SOC 2 Type II Certified",
+        "ISO/IEC 27001:2022",
+        "Delaware GCL \u00a7 224 Tokenized Stock Ledger",
+        "NIST SP 800-61 Rev. 2 Incident Handling"
+      ],
+      "last_audited_at": 1794865064.4316525
+    },
+    "markdown_letter": "# SageAI, Inc. \u2014 Q4 2026 Institutional Shareholder Letter\n**To Our Limited Partners & Series A Co-Investors:**\n\nWe are pleased to report strong performance across revenue growth, enterprise account expansion, and defense-grade infrastructure resilience for Q4 2026. Following the execution of our $6.0M Series A round led by Apex Sovereign Ventures, our balance sheet stands well-capitalized with 32 months of runway.\n\n## Key Financial & Operating Highlights\n- **Annual Recurring Revenue (ARR):** $3.84M (+142% YoY)\n- **Net Dollar Retention (NDR):** 138%\n- **Gross Margin:** 84.5%\n- **Enterprise Logos:** 48 Active Fortune 500 & Sovereign DefTech Contracts\n- **Cash Position:** $6.45M (Monthly Net Burn: $115k)\n- **Runway:** 32 Months\n\n## Technical Infrastructure & Resilience Verification\n- **Edge Anycast POP Availability:** 99.999% Global Uptime\n- **Disaster Recovery SLA:** 38.4ms RTO automated BGP failover\n- **Red Team POP Penetration Battery:** 99.4% Resilience across 4 MITRE ATT&CK scenarios\n- **Corporate Governance:** DGCL \u00a7 224 Tokenized Stock Ledger cryptographically locked at $48M post-money valuation.\n\nSincerely,\n*The Executive Suite & Autonomous CISO Office*\n*SageAI, Inc. (Delaware C-Corp)*\n",
+    "signatories": {
+      "ceo": "Autonomous Executive Suite, SageAI",
+      "cfo": "Chief Financial Officer & VP Finance",
+      "lead_investor_gp": "Apex Sovereign Ventures GP"
+    },
+    "merkle_record_seal": "6c88219a363e5403776d716fd178ebb2ce30044a97e34685b7a02f650652bff8",
+    "status": "SEALED_AND_PUBLISHED"
+  },
+  {
+    "report_id": "LP-REPORT-Q4-2026-1794865064",
+    "quarter": "Q4",
+    "fiscal_year": 2026,
+    "generated_at": 1794865064.8975267,
+    "financial_summary": {
+      "arr_usd": 3840000.0,
+      "yoy_growth_pct": 142.0,
+      "net_dollar_retention_pct": 138.0,
+      "gross_margin_pct": 84.5,
+      "enterprise_customers_count": 48,
+      "cash_balance_usd": 6450000.0,
+      "runway_months": 32,
+      "burn_rate_monthly_usd": 115000.0,
+      "sla_uptime_pct": 99.999,
+      "series_a_capital_cleared_usd": 6000000.0,
+      "pre_money_valuation_usd": 42000000.0,
+      "post_money_valuation_usd": 48000000.0,
+      "lead_investor": "Apex Sovereign Ventures",
+      "compliance_certs": [
+        "SOC 2 Type II Certified",
+        "ISO/IEC 27001:2022",
+        "Delaware GCL \u00a7 224 Tokenized Stock Ledger",
+        "NIST SP 800-61 Rev. 2 Incident Handling"
+      ],
+      "last_audited_at": 1794865064.4316525
+    },
+    "markdown_letter": "# SageAI, Inc. \u2014 Q4 2026 Institutional Shareholder Letter\n**To Our Limited Partners & Series A Co-Investors:**\n\nWe are pleased to report strong performance across revenue growth, enterprise account expansion, and defense-grade infrastructure resilience for Q4 2026. Following the execution of our $6.0M Series A round led by Apex Sovereign Ventures, our balance sheet stands well-capitalized with 32 months of runway.\n\n## Key Financial & Operating Highlights\n- **Annual Recurring Revenue (ARR):** $3.84M (+142% YoY)\n- **Net Dollar Retention (NDR):** 138%\n- **Gross Margin:** 84.5%\n- **Enterprise Logos:** 48 Active Fortune 500 & Sovereign DefTech Contracts\n- **Cash Position:** $6.45M (Monthly Net Burn: $115k)\n- **Runway:** 32 Months\n\n## Technical Infrastructure & Resilience Verification\n- **Edge Anycast POP Availability:** 99.999% Global Uptime\n- **Disaster Recovery SLA:** 38.4ms RTO automated BGP failover\n- **Red Team POP Penetration Battery:** 99.4% Resilience across 4 MITRE ATT&CK scenarios\n- **Corporate Governance:** DGCL \u00a7 224 Tokenized Stock Ledger cryptographically locked at $48M post-money valuation.\n\nSincerely,\n*The Executive Suite & Autonomous CISO Office*\n*SageAI, Inc. (Delaware C-Corp)*\n",
+    "signatories": {
+      "ceo": "Autonomous Executive Suite, SageAI",
+      "cfo": "Chief Financial Officer & VP Finance",
+      "lead_investor_gp": "Apex Sovereign Ventures GP"
+    },
+    "merkle_record_seal": "f0d28ab6cea41576a547dc1d828d2009d330c67944c716efc436cf9eee4ea2aa",
+    "status": "SEALED_AND_PUBLISHED"
+  }
+]

@@ -453,6 +453,83 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     expect(dossier.compliance_guarantees.cap_table_immutability).toBe('CRYPTOGRAPHICALLY LOCKED');
   });
 
+  test('GET /api/infrastructure/geo-diverter and POST /trigger-divert /restore manages BGP Anycast diverts', async ({
+    request,
+  }) => {
+    const tranRes = await request.get('/api/infrastructure/geo-diverter/transits');
+    expect(tranRes.status()).toBe(200);
+    const transits = await tranRes.json();
+    expect(transits.length).toBe(5);
+
+    const statRes = await request.get('/api/infrastructure/geo-diverter/status');
+    expect(statRes.status()).toBe(200);
+    const status = await statRes.json();
+    expect(status.convergence_sla_ceiling_ms).toBe(35.0);
+
+    const divRes = await request.post('/api/infrastructure/geo-diverter/trigger-divert', {
+      data: {
+        transit_id: 'TRANSIT-AS174-COGENT',
+        reason: 'Simulated transit jitter spike',
+      },
+    });
+    expect(divRes.status()).toBe(200);
+    const divData = await divRes.json();
+    expect(divData.status).toBe('DIVERTED_SUCCESS');
+    expect(divData.event.merkle_record_hash).toBeDefined();
+
+    const restRes = await request.post('/api/infrastructure/geo-diverter/restore', {
+      data: { transit_id: 'TRANSIT-AS174-COGENT' },
+    });
+    expect(restRes.status()).toBe(200);
+    const restData = await restRes.json();
+    expect(restData.status).toBe('RESTORED_OPTIMAL');
+  });
+
+  test('GET /api/finance/quarterly-report and POST /generate seals LP shareholder letters', async ({
+    request,
+  }) => {
+    const metRes = await request.get('/api/finance/quarterly-report/metrics');
+    expect(metRes.status()).toBe(200);
+    const metrics = await metRes.json();
+    expect(metrics.arr_usd).toBe(3840000.0);
+    expect(metrics.runway_months).toBe(32);
+
+    const genRes = await request.post('/api/finance/quarterly-report/generate', {
+      data: { quarter: 'Q4', fiscal_year: 2026 },
+    });
+    expect(genRes.status()).toBe(200);
+    const genData = await genRes.json();
+    expect(genData.status).toBe('SEALED_AND_PUBLISHED');
+    expect(genData.merkle_record_seal).toBeDefined();
+
+    const latRes = await request.get('/api/finance/quarterly-report/latest');
+    expect(latRes.status()).toBe(200);
+    const latest = await latRes.json();
+    expect(latest.markdown_letter).toBeDefined();
+  });
+
+  test('GET /api/security/hardware-enclave and POST /attest verifies edge confidential computing', async ({
+    request,
+  }) => {
+    const nodeRes = await request.get('/api/security/hardware-enclave/nodes');
+    expect(nodeRes.status()).toBe(200);
+    const nodes = await nodeRes.json();
+    expect(nodes.length).toBe(5);
+
+    const metRes = await request.get('/api/security/hardware-enclave/metrics');
+    expect(metRes.status()).toBe(200);
+    const metrics = await metRes.json();
+    expect(metrics.attestation_pass_rate_pct).toBe(100.0);
+
+    const attestRes = await request.post('/api/security/hardware-enclave/attest', {
+      data: { node_id: 'ENCLAVE-SGX-US-EAST' },
+    });
+    expect(attestRes.status()).toBe(200);
+    const attestData = await attestRes.json();
+    expect(attestData.status).toBe('ATTESTATION_PASSED');
+    expect(attestData.receipt.pcr0_verified).toBeDefined();
+  });
+
   test('Dashboard loads Global Scale Syndicate tab and verifies all 5 interactive workflows', async ({
     browser,
   }) => {
@@ -670,6 +747,43 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     await expect(generateDossierBtn).toBeVisible();
     await generateDossierBtn.click();
     await expect(page.locator('text=SEALED & VERIFIED')).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 10: BGP Anycast Geo-Diverter & IXP
+    const diverterTab = page.locator('[data-testid="diverter-tab"]');
+    await expect(diverterTab).toBeVisible();
+    await diverterTab.click();
+
+    await expect(page.locator('text=Monitored Transit ASNs')).toBeVisible({ timeout: 10000 });
+    const triggerDivertBtn = page.locator('[data-testid="trigger-divert-btn"]').first();
+    if (await triggerDivertBtn.isVisible()) {
+      await triggerDivertBtn.click();
+    }
+    const restoreTransitBtn = page.locator('[data-testid="restore-transit-btn"]').first();
+    if (await restoreTransitBtn.isVisible()) {
+      await restoreTransitBtn.click();
+    }
+
+    // Switch to Tab 11: Quarterly LP Investor Report
+    const lpReportTab = page.locator('[data-testid="lp-report-tab"]');
+    await expect(lpReportTab).toBeVisible();
+    await lpReportTab.click();
+
+    await expect(page.locator('text=Annual Recurring Revenue').first()).toBeVisible({ timeout: 10000 });
+    const genReportBtn = page.locator('[data-testid="generate-quarterly-report-btn"]');
+    await expect(genReportBtn).toBeVisible();
+    await genReportBtn.click();
+    await expect(page.locator('text=Delaware C-Corp § 224 Compliant').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 12: Hardware Enclave Attestation
+    const enclaveTab = page.locator('[data-testid="enclave-tab"]');
+    await expect(enclaveTab).toBeVisible();
+    await enclaveTab.click();
+
+    await expect(page.locator('text=Enclave Nodes').first()).toBeVisible({ timeout: 10000 });
+    const attestBtn = page.locator('[data-testid="attest-enclave-btn"]').first();
+    await expect(attestBtn).toBeVisible();
+    await attestBtn.click();
+    await expect(page.locator('text=Attestation Quote Verified:').first()).toBeVisible({ timeout: 10000 });
 
     await context.close();
   });
