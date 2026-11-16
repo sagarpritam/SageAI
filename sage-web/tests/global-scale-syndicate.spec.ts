@@ -70,6 +70,77 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     expect(data.merkle_record_hash).toBeDefined();
   });
 
+  test('GET /api/intelligence/sinkhole/summary reports honeynet metrics', async ({
+    request,
+  }) => {
+    const res = await request.get('/api/intelligence/sinkhole/summary');
+    expect(res.status()).toBe(200);
+
+    const data = await res.json();
+    expect(data.total_active_campaigns).toBe(4);
+    expect(data.total_adversary_probes_intercepted).toBeGreaterThanOrEqual(19);
+    expect(data.de_masked_apt_actors).toBe(4);
+    expect(data.sinkhole_gateway_status).toBe('HIGH_CONFIDENCE_HONEYNET_ONLINE');
+  });
+
+  test('GET /api/intelligence/sinkhole/campaigns lists campaigns with domain filter', async ({
+    request,
+  }) => {
+    const res = await request.get('/api/intelligence/sinkhole/campaigns');
+    expect(res.status()).toBe(200);
+    const camps = await res.json();
+    expect(camps.length).toBeGreaterThanOrEqual(4);
+
+    const apexRes = await request.get('/api/intelligence/sinkhole/campaigns?domain=apex-securities.io');
+    expect(apexRes.status()).toBe(200);
+    const apexCamps = await apexRes.json();
+    expect(apexCamps.length).toBe(1);
+    expect(apexCamps[0].targeted_actor).toBe('APT-FIN8');
+  });
+
+  test('POST /api/intelligence/sinkhole/deploy-bait and trigger-intercept de-masks adversary', async ({
+    request,
+  }) => {
+    const deployRes = await request.post('/api/intelligence/sinkhole/deploy-bait', {
+      data: {
+        domain: 'apex-securities.io',
+        bait_type: 'CANARY_STS_KEY',
+        underground_channel: 'Telegram Russian Market',
+      },
+    });
+    expect(deployRes.status()).toBe(200);
+    const deployData = await deployRes.json();
+    expect(deployData.status).toBe('BAIT_DEPLOYED');
+    expect(deployData.canary_token_id).toBeDefined();
+
+    const interRes = await request.post('/api/intelligence/sinkhole/trigger-intercept', {
+      data: {
+        campaign_id: 'SINK-APEX-01',
+        simulated_ip: '194.26.29.114',
+      },
+    });
+    expect(interRes.status()).toBe(200);
+    const interData = await interRes.json();
+    expect(interData.status).toBe('ADVERSARY_DE_MASKED');
+    expect(interData.threat_actor).toBe('APT-FIN8');
+    expect(interData.adversary_ip).toBe('194.26.29.114');
+    expect(interData.merkle_record_hash).toBeDefined();
+  });
+
+  test('GET /api/intelligence/sinkhole/actors returns 4 adversary profiles', async ({
+    request,
+  }) => {
+    const res = await request.get('/api/intelligence/sinkhole/actors');
+    expect(res.status()).toBe(200);
+    const actors = await res.json();
+    expect(actors.length).toBe(4);
+    const actorIds = actors.map((a: { actor_id: string }) => a.actor_id);
+    expect(actorIds).toContain('APT-FIN8');
+    expect(actorIds).toContain('APT-41');
+    expect(actorIds).toContain('Lazarus Group');
+    expect(actorIds).toContain('APT-28');
+  });
+
   test('GET /api/infrastructure/bgp-failover/status reports sub-0.20ms SLA and 5 POPs', async ({
     request,
   }) => {
@@ -132,7 +203,7 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     expect(data.contract_receipt_path).toBeDefined();
   });
 
-  test('Dashboard loads Global Scale Syndicate tab and verifies all 3 interactive workflows', async ({
+  test('Dashboard loads Global Scale Syndicate tab and verifies all 4 interactive workflows', async ({
     browser,
   }) => {
     const context = await browser.newContext();
@@ -156,7 +227,6 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     await expect(page.locator('[data-testid="cti-tab"]')).toBeVisible();
     await expect(page.locator('text=Panopticon Stream:')).toBeVisible();
 
-    // Check if an eBPF synthesize button is present; if so, click it
     const synthBtn = page.locator('[data-testid="synthesize-ebpf-btn"]').first();
     if (await synthBtn.isVisible()) {
       await synthBtn.click();
@@ -165,7 +235,30 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
       ).toBeVisible({ timeout: 10000 });
     }
 
-    // Switch to Tab 2: BGP Anycast Failover
+    // Switch to Tab 2: Dark Web Sinkhole & De-Masking
+    const sinkholeTab = page.locator('[data-testid="sinkhole-tab"]');
+    await expect(sinkholeTab).toBeVisible();
+    await sinkholeTab.click();
+
+    await expect(page.locator('text=De-Masked Adversary Dossiers')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('[data-testid="deploy-canary-bait-btn"]')).toBeVisible();
+
+    // Deploy Canary Bait
+    await page.locator('[data-testid="deploy-canary-bait-btn"]').click();
+    await expect(
+      page.locator('text=Canary Bait Secret Deployed to Darknet Channel')
+    ).toBeVisible({ timeout: 10000 });
+
+    // Trigger De-Masking Probe
+    const probeBtn = page.locator('[data-testid="trigger-sinkhole-intercept-btn"]').first();
+    await expect(probeBtn).toBeVisible();
+    await probeBtn.click();
+
+    await expect(
+      page.locator('text=Adversary De-Masked:')
+    ).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 3: BGP Anycast Failover
     const bgpTab = page.locator('[data-testid="bgp-tab"]');
     await expect(bgpTab).toBeVisible();
     await bgpTab.click();
@@ -184,7 +277,7 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     await expect(restoreBtn).toBeVisible({ timeout: 10000 });
     await restoreBtn.click();
 
-    // Switch to Tab 3: Series A Term Sheet & Syndicate Closing
+    // Switch to Tab 4: Series A Term Sheet & Syndicate Closing
     const syndicateTab = page.locator('[data-testid="syndicate-tab"]');
     await expect(syndicateTab).toBeVisible();
     await syndicateTab.click();

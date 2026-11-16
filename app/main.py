@@ -93,6 +93,7 @@ from app.routers import (
     d3fend_alignment_routes,
     dark_energy_routes,
     darkweb_radar_routes,
+    darkweb_sinkhole_routes,
     dbrane_tadpole_routes,
     deception_routes,
     deep_analysis_routes,
@@ -396,6 +397,7 @@ app.include_router(sensor_mesh_routes.router)
 app.include_router(tenant_portal_routes.router)
 app.include_router(series_a_routes.router)
 app.include_router(global_panopticon_routes.router)
+app.include_router(darkweb_sinkhole_routes.router)
 app.include_router(bgp_failover_routes.router)
 app.include_router(term_sheet_routes.router)
 app.include_router(autofix_routes.router)

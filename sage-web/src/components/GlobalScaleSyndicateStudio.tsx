@@ -21,6 +21,10 @@ import {
   Check,
   Activity,
   Terminal,
+  Crosshair,
+  Target,
+  Skull,
+  Eye,
 } from "lucide-react";
 
 interface DarkWebLeak {
@@ -47,6 +51,56 @@ interface PanopticonSummary {
   predictive_containment_ratio: number;
   feed_status: string;
   last_synced_at: number;
+}
+
+interface SinkholeIntercept {
+  adversary_ip: string;
+  asn: string;
+  country: string;
+  city: string;
+  user_agent: string;
+  threat_actor: string;
+  attribution_confidence_pct: number;
+  attack_type: string;
+  intercepted_at: number;
+  ebpf_action: string;
+}
+
+interface SinkholeCampaign {
+  campaign_id: string;
+  domain: string;
+  company_name: string;
+  targeted_actor: string;
+  bait_type: string;
+  canary_token_id: string;
+  underground_channel: string;
+  sinkhole_listener_url: string;
+  status: string;
+  intercept_count: number;
+  last_intercept: SinkholeIntercept | null;
+  created_at: number;
+}
+
+interface SinkholeSummary {
+  total_active_campaigns: number;
+  total_adversary_probes_intercepted: number;
+  de_masked_apt_actors: number;
+  active_canary_bait_tokens: number;
+  ebpf_xdp_ip_drops_enforced: number;
+  sinkhole_gateway_status: string;
+  last_synced_at: number;
+}
+
+interface DeMaskedActor {
+  actor_id: string;
+  aliases: string[];
+  origin: string;
+  targeted_vertical: string;
+  associated_domain: string;
+  attack_vector: string;
+  c2_infrastructure: string[];
+  mitigation_policy: string;
+  de_masked_status: string;
 }
 
 interface AnycastPop {
@@ -121,7 +175,7 @@ interface TermSheetResponse {
 }
 
 export default function GlobalScaleSyndicateStudio() {
-  const [activeTab, setActiveTab] = useState<"cti" | "bgp" | "syndicate">("cti");
+  const [activeTab, setActiveTab] = useState<"cti" | "sinkhole" | "bgp" | "syndicate">("cti");
 
   // Tab 1 States
   const [panopticonSummary, setPanopticonSummary] = useState<PanopticonSummary | null>(null);
@@ -130,12 +184,22 @@ export default function GlobalScaleSyndicateStudio() {
   const [synthesizingLeakId, setSynthesizingLeakId] = useState<string | null>(null);
   const [synthesisResult, setSynthesisResult] = useState<Record<string, string> | null>(null);
 
-  // Tab 2 States
+  // Tab 2: Sinkhole States
+  const [sinkholeSummary, setSinkholeSummary] = useState<SinkholeSummary | null>(null);
+  const [campaigns, setCampaigns] = useState<SinkholeCampaign[]>([]);
+  const [actors, setActors] = useState<DeMaskedActor[]>([]);
+  const [selectedSinkholeDomain, setSelectedSinkholeDomain] = useState<string>("ALL");
+  const [interceptingCampaignId, setInterceptingCampaignId] = useState<string | null>(null);
+  const [interceptResult, setInterceptResult] = useState<Record<string, unknown> | null>(null);
+  const [deployingBait, setDeployingBait] = useState<boolean>(false);
+  const [deployedBaitResult, setDeployedBaitResult] = useState<Record<string, unknown> | null>(null);
+
+  // Tab 3: BGP States
   const [bgpStatus, setBgpStatus] = useState<BgpStatusResponse | null>(null);
   const [failingOverPopId, setFailingOverPopId] = useState<string | null>(null);
   const [failoverNotification, setFailoverNotification] = useState<string | null>(null);
 
-  // Tab 3 States
+  // Tab 4: Term Sheet States
   const [termSheetData, setTermSheetData] = useState<TermSheetResponse | null>(null);
   const [executingTermSheet, setExecutingTermSheet] = useState<boolean>(false);
   const [executionReceipt, setExecutionReceipt] = useState<Record<string, unknown> | null>(null);
@@ -159,6 +223,30 @@ export default function GlobalScaleSyndicateStudio() {
       }
     } catch (err) {
       console.error("Failed to load Panopticon CTI data:", err);
+    }
+  };
+
+  const fetchSinkhole = async () => {
+    try {
+      const [sumRes, campRes, actRes] = await Promise.all([
+        fetch("/api/intelligence/sinkhole/summary"),
+        fetch("/api/intelligence/sinkhole/campaigns"),
+        fetch("/api/intelligence/sinkhole/actors"),
+      ]);
+      if (sumRes.ok) {
+        const sumData: SinkholeSummary = await sumRes.json();
+        setSinkholeSummary(sumData);
+      }
+      if (campRes.ok) {
+        const campData: SinkholeCampaign[] = await campRes.json();
+        setCampaigns(campData);
+      }
+      if (actRes.ok) {
+        const actData: DeMaskedActor[] = await actRes.json();
+        setActors(actData);
+      }
+    } catch (err) {
+      console.error("Failed to load Sinkhole data:", err);
     }
   };
 
@@ -188,7 +276,7 @@ export default function GlobalScaleSyndicateStudio() {
 
   const refreshAll = async () => {
     setLoading(true);
-    await Promise.all([fetchPanopticon(), fetchBgp(), fetchTermSheet()]);
+    await Promise.all([fetchPanopticon(), fetchSinkhole(), fetchBgp(), fetchTermSheet()]);
     setLoading(false);
   };
 
@@ -225,6 +313,62 @@ export default function GlobalScaleSyndicateStudio() {
       console.error("eBPF synthesis error:", err);
     } finally {
       setSynthesizingLeakId(null);
+    }
+  };
+
+  // Action: Trigger Sinkhole De-Masking Intercept
+  const handleTriggerSinkholeIntercept = async (campaignId: string) => {
+    setInterceptingCampaignId(campaignId);
+    try {
+      const res = await fetch("/api/intelligence/sinkhole/trigger-intercept", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ campaign_id: campaignId }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setInterceptResult(data);
+        setCampaigns((prev) =>
+          prev.map((c) =>
+            c.campaign_id === campaignId
+              ? {
+                  ...c,
+                  intercept_count: c.intercept_count + 1,
+                  last_intercept: data.intercept as SinkholeIntercept,
+                }
+              : c
+          )
+        );
+      }
+    } catch (err) {
+      console.error("Sinkhole intercept error:", err);
+    } finally {
+      setInterceptingCampaignId(null);
+    }
+  };
+
+  // Action: Deploy New Canary Bait
+  const handleDeployCanaryBait = async () => {
+    setDeployingBait(true);
+    try {
+      const res = await fetch("/api/intelligence/sinkhole/deploy-bait", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          domain: "apex-securities.io",
+          bait_type: "CANARY_AWS_STS_EXPIRING_CRED",
+          underground_channel: "BreachForums / Russian Market Telegram",
+        }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setDeployedBaitResult(data);
+        await fetchSinkhole();
+      }
+    } catch (err) {
+      console.error("Deploy canary bait error:", err);
+    } finally {
+      setDeployingBait(false);
     }
   };
 
@@ -326,6 +470,11 @@ export default function GlobalScaleSyndicateStudio() {
     return leak.domain === selectedDomainFilter;
   });
 
+  const filteredCampaigns = campaigns.filter((camp) => {
+    if (selectedSinkholeDomain === "ALL") return true;
+    return camp.domain === selectedSinkholeDomain;
+  });
+
   return (
     <div className="space-y-6">
       {/* Header Banner */}
@@ -337,8 +486,11 @@ export default function GlobalScaleSyndicateStudio() {
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                 <Globe className="w-3.5 h-3.5" /> 4 Domains Synchronized
               </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                <Crosshair className="w-3.5 h-3.5" /> 4 Honeynet Feeds Armed
+              </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30">
-                <Radio className="w-3.5 h-3.5" /> Sub-45ms BGP Anycast SLA
+                <Radio className="w-3.5 h-3.5" /> Sub-45ms Anycast SLA
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/30">
                 <DollarSign className="w-3.5 h-3.5" /> $6.0M Series A (100% Subscribed)
@@ -348,7 +500,7 @@ export default function GlobalScaleSyndicateStudio() {
               Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate
             </h1>
             <p className="text-sm text-slate-300 max-w-3xl">
-              Continuous dark-web surveillance across enterprise customer perimeters, sub-45ms Anycast BGP disaster recovery to preserve the $10M SLA warranty boundary, and institutional Series A syndicate execution.
+              Continuous dark-web surveillance across enterprise customer perimeters, proactive canary bait sinkholes de-masking adversary APTs, sub-45ms Anycast BGP disaster recovery preserving the $10M SLA warranty, and institutional Series A syndicate execution.
             </p>
           </div>
 
@@ -378,6 +530,16 @@ export default function GlobalScaleSyndicateStudio() {
           </div>
 
           <div className="p-3.5 rounded-xl bg-slate-800/50 border border-slate-700/50">
+            <p className="text-xs font-medium text-slate-400">De-Masked APT Actors</p>
+            <p className="text-xl font-bold text-rose-400 mt-1">
+              {sinkholeSummary ? `${sinkholeSummary.de_masked_apt_actors} APT Groups` : "4 APT Groups"}
+            </p>
+            <p className="text-xs text-slate-400 mt-0.5">
+              {sinkholeSummary ? `${sinkholeSummary.total_adversary_probes_intercepted} Intercepted Probes` : "19 Intercepts"}
+            </p>
+          </div>
+
+          <div className="p-3.5 rounded-xl bg-slate-800/50 border border-slate-700/50">
             <p className="text-xs font-medium text-slate-400">Anycast Mean Latency</p>
             <p className="text-xl font-bold text-cyan-400 mt-1">
               {bgpStatus ? `${bgpStatus.overall_mean_latency_ms} ms` : "0.165 ms"}
@@ -388,24 +550,18 @@ export default function GlobalScaleSyndicateStudio() {
           <div className="p-3.5 rounded-xl bg-slate-800/50 border border-slate-700/50">
             <p className="text-xs font-medium text-slate-400">Series A Raise</p>
             <p className="text-xl font-bold text-emerald-400 mt-1">$6,000,000</p>
-            <p className="text-xs text-purple-300 mt-0.5">$25M Pre-Money / 19.35% Stake</p>
-          </div>
-
-          <div className="p-3.5 rounded-xl bg-slate-800/50 border border-slate-700/50">
-            <p className="text-xs font-medium text-slate-400">Syndicate Allocation</p>
-            <p className="text-xl font-bold text-indigo-400 mt-1">100.0% Closed</p>
-            <p className="text-xs text-emerald-400 mt-0.5">Apex Sovereign Lead ($4M)</p>
+            <p className="text-xs text-purple-300 mt-0.5">100% Closed (Apex Lead $4M)</p>
           </div>
         </div>
       </div>
 
       {/* Tabs Bar */}
-      <div className="flex border-b border-slate-800 space-x-2">
+      <div className="flex border-b border-slate-800 space-x-2 overflow-x-auto">
         <button
           type="button"
           data-testid="cti-tab"
           onClick={() => setActiveTab("cti")}
-          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all ${
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
             activeTab === "cti"
               ? "border-emerald-500 text-emerald-400 bg-emerald-500/5"
               : "border-transparent text-slate-400 hover:text-slate-200"
@@ -417,9 +573,23 @@ export default function GlobalScaleSyndicateStudio() {
 
         <button
           type="button"
+          data-testid="sinkhole-tab"
+          onClick={() => setActiveTab("sinkhole")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "sinkhole"
+              ? "border-rose-500 text-rose-400 bg-rose-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Crosshair className="w-4 h-4" />
+          Dark Web Sinkhole & De-Masking
+        </button>
+
+        <button
+          type="button"
           data-testid="bgp-tab"
           onClick={() => setActiveTab("bgp")}
-          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all ${
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
             activeTab === "bgp"
               ? "border-cyan-500 text-cyan-400 bg-cyan-500/5"
               : "border-transparent text-slate-400 hover:text-slate-200"
@@ -433,7 +603,7 @@ export default function GlobalScaleSyndicateStudio() {
           type="button"
           data-testid="syndicate-tab"
           onClick={() => setActiveTab("syndicate")}
-          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all ${
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
             activeTab === "syndicate"
               ? "border-purple-500 text-purple-400 bg-purple-500/5"
               : "border-transparent text-slate-400 hover:text-slate-200"
@@ -585,7 +755,210 @@ export default function GlobalScaleSyndicateStudio() {
         </div>
       )}
 
-      {/* TAB 2: BGP Anycast Autonomous Failover */}
+      {/* TAB 2: Dark Web Sinkhole & De-Masking */}
+      {activeTab === "sinkhole" && (
+        <div className="space-y-6">
+          {/* Sinkhole Notification Alerts */}
+          {interceptResult && (
+            <div className="p-4 rounded-xl bg-rose-950/40 border border-rose-500/40 space-y-2 animate-in fade-in">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2 text-rose-300 font-semibold text-sm">
+                  <Skull className="w-4 h-4 text-rose-400" />
+                  Adversary De-Masked: {String(interceptResult.threat_actor)} Intercepted at {String(interceptResult.adversary_ip)}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setInterceptResult(null)}
+                  className="text-xs text-slate-400 hover:text-white"
+                >
+                  Dismiss
+                </button>
+              </div>
+              <p className="text-xs text-slate-300">
+                {String(interceptResult.message)} Policy: <span className="font-mono text-cyan-300">{String(interceptResult.ebpf_policy_applied)}</span>.
+              </p>
+              <p className="text-xs text-slate-400 font-mono">
+                Cryptographic Merkle Record: {String(interceptResult.merkle_record_hash)}
+              </p>
+            </div>
+          )}
+
+          {deployedBaitResult && (
+            <div className="p-4 rounded-xl bg-indigo-950/40 border border-indigo-500/40 flex items-start justify-between gap-4 animate-in fade-in">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2 text-indigo-300 font-semibold text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                  Canary Bait Secret Deployed to Darknet Channel
+                </div>
+                <p className="text-xs text-slate-300">
+                  Canary Token: <span className="font-mono text-cyan-300">{String(deployedBaitResult.canary_token_id)}</span> deployed for {String(deployedBaitResult.domain)} on {String(deployedBaitResult.underground_channel)}.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setDeployedBaitResult(null)}
+                className="text-xs text-slate-400 hover:text-white"
+              >
+                Dismiss
+              </button>
+            </div>
+          )}
+
+          {/* Action Bar & Domain Filter */}
+          <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-slate-900 border border-slate-800">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider mr-2">
+                Filter Domain:
+              </span>
+              {["ALL", "apex-securities.io", "nexusbiohealth.com", "hyperscale.dev", "vanguard-aero.def"].map((dom) => (
+                <button
+                  type="button"
+                  key={dom}
+                  onClick={() => setSelectedSinkholeDomain(dom)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition ${
+                    selectedSinkholeDomain === dom
+                      ? "bg-rose-600 text-white font-semibold"
+                      : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                  }`}
+                >
+                  {dom === "ALL" ? "All Targets (4)" : dom}
+                </button>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              data-testid="deploy-canary-bait-btn"
+              onClick={handleDeployCanaryBait}
+              disabled={deployingBait}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-rose-600 to-indigo-600 hover:from-rose-500 hover:to-indigo-500 text-white transition active:scale-95 disabled:opacity-50"
+            >
+              <Target className={`w-3.5 h-3.5 ${deployingBait ? "animate-spin" : ""}`} />
+              Deploy Canary Bait Token
+            </button>
+          </div>
+
+          {/* Active Campaigns Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {filteredCampaigns.map((camp) => (
+              <div
+                key={camp.campaign_id}
+                className="p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 transition flex flex-col justify-between space-y-4"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                      {camp.campaign_id}
+                    </span>
+                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/30">
+                      Target: {camp.targeted_actor}
+                    </span>
+                  </div>
+
+                  <div>
+                    <h3 className="text-base font-bold text-white">{camp.company_name}</h3>
+                    <p className="text-xs text-slate-400 mt-0.5">
+                      Bait Type: <span className="text-indigo-300 font-mono">{camp.bait_type}</span>
+                    </p>
+                  </div>
+
+                  <div className="p-3 rounded-lg bg-slate-950/60 border border-slate-800/80 space-y-1.5 text-xs">
+                    <div className="flex items-center justify-between">
+                      <span className="text-slate-400">Canary Token:</span>
+                      <span className="font-mono text-cyan-300">{camp.canary_token_id}</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-slate-400">Underground Channel:</span>
+                      <span className="text-slate-200">{camp.underground_channel}</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-slate-400">Probes Intercepted:</span>
+                      <span className="font-bold text-rose-400 font-mono">{camp.intercept_count} Probes</span>
+                    </div>
+
+                    {camp.last_intercept && (
+                      <div className="mt-2 pt-2 border-t border-slate-800/80 space-y-1">
+                        <div className="flex items-center justify-between">
+                          <span className="text-slate-400">Last Adversary IP:</span>
+                          <span className="font-mono text-emerald-400 font-bold">{camp.last_intercept.adversary_ip}</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-slate-400">ASN / Origin:</span>
+                          <span className="text-slate-300">{camp.last_intercept.asn} ({camp.last_intercept.country})</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-slate-400">Confidence / eBPF:</span>
+                          <span className="text-cyan-400 font-semibold">{camp.last_intercept.attribution_confidence_pct}% • {camp.last_intercept.ebpf_action}</span>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                <div className="pt-3 border-t border-slate-800 flex items-center justify-between gap-3">
+                  <span className="text-xs text-slate-400">
+                    Status: <span className="text-emerald-400 font-semibold">{camp.status}</span>
+                  </span>
+
+                  <button
+                    type="button"
+                    data-testid="trigger-sinkhole-intercept-btn"
+                    onClick={() => handleTriggerSinkholeIntercept(camp.campaign_id)}
+                    disabled={interceptingCampaignId === camp.campaign_id}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white transition active:scale-95 disabled:opacity-50"
+                  >
+                    <Eye className={`w-3.5 h-3.5 ${interceptingCampaignId === camp.campaign_id ? "animate-spin" : ""}`} />
+                    Trigger De-Masking Probe
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Adversary Intelligence Dossiers Section */}
+          <div className="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="text-base font-bold text-white flex items-center gap-2">
+                  <Skull className="w-4 h-4 text-rose-400" /> De-Masked Adversary Dossiers
+                </h3>
+                <p className="text-xs text-slate-400">
+                  Forensic infrastructure mapping and active zero-copy eBPF containment policies
+                </p>
+              </div>
+              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                4 APT GROUPS DE-MASKED
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {actors.map((actor) => (
+                <div key={actor.actor_id} className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h4 className="text-sm font-bold text-white">{actor.actor_id}</h4>
+                      <p className="text-xs text-slate-400">AKA: {actor.aliases.join(", ")}</p>
+                    </div>
+                    <span className="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                      {actor.de_masked_status}
+                    </span>
+                  </div>
+
+                  <div className="space-y-1 text-xs text-slate-300">
+                    <p><span className="text-slate-400">Origin / Vertical:</span> {actor.origin} • {actor.targeted_vertical}</p>
+                    <p><span className="text-slate-400">Target Domain:</span> <span className="font-mono text-indigo-300">{actor.associated_domain}</span></p>
+                    <p><span className="text-slate-400">Attack Vector:</span> {actor.attack_vector}</p>
+                    <p><span className="text-slate-400">Identified C2 Nodes:</span> <span className="font-mono text-rose-300">{actor.c2_infrastructure.join(", ")}</span></p>
+                    <p><span className="text-slate-400">eBPF Policy:</span> <span className="font-mono text-cyan-300">{actor.mitigation_policy}</span></p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 3: BGP Anycast Autonomous Failover */}
       {activeTab === "bgp" && (
         <div className="space-y-6">
           {/* Notification Alert */}
@@ -711,7 +1084,7 @@ export default function GlobalScaleSyndicateStudio() {
         </div>
       )}
 
-      {/* TAB 3: Series A Term Sheet & Syndicate Closing */}
+      {/* TAB 4: Series A Term Sheet & Syndicate Closing */}
       {activeTab === "syndicate" && (
         <div className="space-y-6">
           {/* Execution Receipt Banner */}
