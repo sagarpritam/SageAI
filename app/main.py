@@ -256,6 +256,9 @@ from app.routers import (
     soc2_auditor_room_routes,
     post_quantum_lattice_routes,
     rpki_roa_guard_routes,
+    edge_ai_waf_routes,
+    sovereign_hsm_routes,
+    esop_liquidity_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -435,6 +438,9 @@ app.include_router(hardware_enclave_routes.router)
 app.include_router(soc2_auditor_room_routes.router)
 app.include_router(post_quantum_lattice_routes.router)
 app.include_router(rpki_roa_guard_routes.router)
+app.include_router(edge_ai_waf_routes.router)
+app.include_router(sovereign_hsm_routes.router)
+app.include_router(esop_liquidity_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)

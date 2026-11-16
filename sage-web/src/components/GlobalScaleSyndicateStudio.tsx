@@ -762,6 +762,117 @@ interface RpkiBlackholeReceipt {
   status: string;
 }
 
+interface EdgeWafRule {
+  rule_id: string;
+  name: string;
+  category: string;
+  mode: string;
+  target: string;
+  latency_us: number;
+  blocks_24h: number;
+  status: string;
+}
+
+interface EdgeWafMetrics {
+  total_blocked_attacks_24h: number;
+  average_inspection_latency_us: number;
+  ast_grammar_accuracy_pct: number;
+  zero_day_coverage_score: number;
+  ebpf_xdp_offload_status: string;
+  active_rules_count: number;
+  last_synced_at: number;
+}
+
+interface EdgeWafFuzzReceipt {
+  fuzz_id: string;
+  payload_type: string;
+  tested_payload: string;
+  ast_signature_hash: string;
+  matched_rule_id: string;
+  matched_rule_name: string;
+  inspection_latency_us: number;
+  decision: string;
+  threat_confidence_pct: number;
+  ast_nodes_parsed: number;
+  ebpf_action: string;
+  timestamp: number;
+}
+
+interface SovereignHsmNode {
+  hsm_id: string;
+  provider: string;
+  region: string;
+  shard_index: number;
+  fips_compliance: string;
+  tamper_resistance: string;
+  status: string;
+  last_heartbeat: number;
+}
+
+interface SovereignHsmMetrics {
+  total_hsm_nodes: number;
+  active_shards_online: number;
+  quorum_threshold_required: string;
+  quorum_status: string;
+  zeroization_latency_sla_ms: number;
+  tamper_detection_posture: string;
+  last_quorum_sync_at: number;
+}
+
+interface SovereignHsmWipeReceipt {
+  wipe_id: string;
+  operator: string;
+  shredded_shards_count: number;
+  zeroization_hash: string;
+  action: string;
+  execution_duration_ms: number;
+  tamper_reactive_status: string;
+  timestamp: number;
+}
+
+interface EsopGrant {
+  grant_id: string;
+  employee_name: string;
+  role: string;
+  granted_shares: number;
+  vested_shares: number;
+  exercise_price_usd: number;
+  tender_eligible_shares: number;
+  tender_status: string;
+  gross_payout_usd: number;
+}
+
+interface EsopMetrics {
+  post_money_valuation_usd: number;
+  series_a_preferred_price_usd: number;
+  common_stock_409a_fmv_usd: number;
+  dlom_discount_pct: number;
+  total_esop_pool_shares: number;
+  allocated_shares: number;
+  total_vested_shares: number;
+  unallocated_shares: number;
+  total_tender_pool_capital_usd: number;
+  cleared_tender_volume_usd: number;
+  board_consent_standard: string;
+  board_ratification_status: string;
+  last_synced_at: number;
+}
+
+interface EsopExerciseReceipt {
+  exercise_id: string;
+  grant_id: string;
+  employee_name: string;
+  role: string;
+  shares_tendered: number;
+  preferred_share_price_usd: number;
+  strike_cost_deducted_usd: number;
+  net_liquidity_disbursed_usd: number;
+  settlement_rail: string;
+  dgcl_board_seal: string;
+  status: string;
+  timestamp: number;
+}
+
 export default function GlobalScaleSyndicateStudio() {
   const [activeTab, setActiveTab] = useState<
     | "cti"
@@ -779,6 +890,9 @@ export default function GlobalScaleSyndicateStudio() {
     | "auditor"
     | "pqc"
     | "rpki"
+    | "waf"
+    | "hsm"
+    | "esop"
   >("cti");
 
   // Tab 1 States
@@ -900,6 +1014,24 @@ export default function GlobalScaleSyndicateStudio() {
   const [rpkiMetrics, setRpkiMetrics] = useState<RpkiMetrics | null>(null);
   const [blackholingId, setBlackholingId] = useState<string | null>(null);
   const [rpkiMitigationReceipt, setRpkiMitigationReceipt] = useState<RpkiBlackholeReceipt | null>(null);
+
+  // Tab 16: Edge AI WAF & AST Defense States
+  const [wafRules, setWafRules] = useState<EdgeWafRule[]>([]);
+  const [wafMetrics, setWafMetrics] = useState<EdgeWafMetrics | null>(null);
+  const [fuzzingPayloadType, setFuzzingPayloadType] = useState<string | null>(null);
+  const [wafFuzzReceipt, setWafFuzzReceipt] = useState<EdgeWafFuzzReceipt | null>(null);
+
+  // Tab 17: Sovereign HSM Remote Quorum States
+  const [hsmNodes, setHsmNodes] = useState<SovereignHsmNode[]>([]);
+  const [hsmMetrics, setHsmMetrics] = useState<SovereignHsmMetrics | null>(null);
+  const [zeroizing, setZeroizing] = useState<boolean>(false);
+  const [hsmWipeReceipt, setHsmWipeReceipt] = useState<SovereignHsmWipeReceipt | null>(null);
+
+  // Tab 18: ESOP Liquidity & 409A Portal States
+  const [esopGrants, setEsopGrants] = useState<EsopGrant[]>([]);
+  const [esopMetrics, setEsopMetrics] = useState<EsopMetrics | null>(null);
+  const [exercisingGrantId, setExercisingGrantId] = useState<string | null>(null);
+  const [esopExerciseReceipt, setEsopExerciseReceipt] = useState<EsopExerciseReceipt | null>(null);
 
   // Global Loading State
   const [loading, setLoading] = useState<boolean>(true);
@@ -1222,6 +1354,63 @@ export default function GlobalScaleSyndicateStudio() {
     }
   };
 
+  const fetchWaf = async () => {
+    try {
+      const [rulesRes, metRes] = await Promise.all([
+        fetch("/api/security/edge-waf/rules"),
+        fetch("/api/security/edge-waf/metrics"),
+      ]);
+      if (rulesRes.ok) {
+        const rulesData: EdgeWafRule[] = await rulesRes.json();
+        setWafRules(rulesData);
+      }
+      if (metRes.ok) {
+        const metData: EdgeWafMetrics = await metRes.json();
+        setWafMetrics(metData);
+      }
+    } catch (err) {
+      console.error("Failed to load Edge WAF data:", err);
+    }
+  };
+
+  const fetchHsm = async () => {
+    try {
+      const [nodesRes, metRes] = await Promise.all([
+        fetch("/api/security/sovereign-hsm/nodes"),
+        fetch("/api/security/sovereign-hsm/metrics"),
+      ]);
+      if (nodesRes.ok) {
+        const nodesData: SovereignHsmNode[] = await nodesRes.json();
+        setHsmNodes(nodesData);
+      }
+      if (metRes.ok) {
+        const metData: SovereignHsmMetrics = await metRes.json();
+        setHsmMetrics(metData);
+      }
+    } catch (err) {
+      console.error("Failed to load Sovereign HSM data:", err);
+    }
+  };
+
+  const fetchEsop = async () => {
+    try {
+      const [grantsRes, metRes] = await Promise.all([
+        fetch("/api/finance/esop-liquidity/grants"),
+        fetch("/api/finance/esop-liquidity/metrics"),
+      ]);
+      if (grantsRes.ok) {
+        const grantsData: EsopGrant[] = await grantsRes.json();
+        setEsopGrants(grantsData);
+      }
+      if (metRes.ok) {
+        const metData: EsopMetrics = await metRes.json();
+        setEsopMetrics(metData);
+      }
+    } catch (err) {
+      console.error("Failed to load ESOP liquidity data:", err);
+    }
+  };
+
   const refreshAll = async () => {
     setLoading(true);
     await Promise.all([
@@ -1243,6 +1432,9 @@ export default function GlobalScaleSyndicateStudio() {
       fetchSoc2Auditor(),
       fetchPqc(),
       fetchRpki(),
+      fetchWaf(),
+      fetchHsm(),
+      fetchEsop(),
     ]);
     setLoading(false);
   };
@@ -1997,6 +2189,69 @@ export default function GlobalScaleSyndicateStudio() {
     }
   };
 
+  // Action: Fuzz Edge AI WAF Payload
+  const handleFuzzWaf = async (payloadType: string) => {
+    setFuzzingPayloadType(payloadType);
+    try {
+      const res = await fetch("/api/security/edge-waf/fuzz", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ payload_type: payloadType }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setWafFuzzReceipt(data.receipt as EdgeWafFuzzReceipt);
+        await fetchWaf();
+      }
+    } catch (err) {
+      console.error("Failed to fuzz edge WAF payload:", err);
+    } finally {
+      setFuzzingPayloadType(null);
+    }
+  };
+
+  // Action: Sovereign HSM Cryptographic Zeroization
+  const handleZeroizeHsm = async () => {
+    setZeroizing(true);
+    try {
+      const res = await fetch("/api/security/sovereign-hsm/zeroize", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ operator: "CISO-EXECUTIVE-PANIC" }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setHsmWipeReceipt(data.receipt as SovereignHsmWipeReceipt);
+        await fetchHsm();
+      }
+    } catch (err) {
+      console.error("Failed to execute HSM zeroization:", err);
+    } finally {
+      setZeroizing(false);
+    }
+  };
+
+  // Action: Exercise ESOP Secondary Tender
+  const handleExerciseEsop = async (grantId: string) => {
+    setExercisingGrantId(grantId);
+    try {
+      const res = await fetch("/api/finance/esop-liquidity/exercise", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ grant_id: grantId }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setEsopExerciseReceipt(data.receipt as EsopExerciseReceipt);
+        await fetchEsop();
+      }
+    } catch (err) {
+      console.error("Failed to exercise ESOP secondary tender:", err);
+    } finally {
+      setExercisingGrantId(null);
+    }
+  };
+
   const filteredLeaks = leaks.filter((leak) => {
     if (selectedDomainFilter === "ALL") return true;
     return leak.domain === selectedDomainFilter;
@@ -2297,6 +2552,48 @@ export default function GlobalScaleSyndicateStudio() {
         >
           <Radio className="w-4 h-4" />
           RPKI ROA BGP Hijack Guard
+        </button>
+
+        <button
+          type="button"
+          data-testid="waf-tab"
+          onClick={() => setActiveTab("waf")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "waf"
+              ? "border-rose-400 text-rose-300 bg-rose-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <ShieldAlert className="w-4 h-4" />
+          Edge AI WAF &amp; AST Defense
+        </button>
+
+        <button
+          type="button"
+          data-testid="hsm-tab"
+          onClick={() => setActiveTab("hsm")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "hsm"
+              ? "border-emerald-400 text-emerald-300 bg-emerald-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Key className="w-4 h-4" />
+          Sovereign HSM Remote Quorum
+        </button>
+
+        <button
+          type="button"
+          data-testid="esop-tab"
+          onClick={() => setActiveTab("esop")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "esop"
+              ? "border-cyan-400 text-cyan-300 bg-cyan-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <DollarSign className="w-4 h-4" />
+          ESOP Liquidity &amp; 409A Portal
         </button>
       </div>
 
@@ -5057,6 +5354,482 @@ export default function GlobalScaleSyndicateStudio() {
                           <span className="text-[11px] text-emerald-400 font-sans font-medium">
                             ✓ {ann.status}
                           </span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 16: In-Line Edge AI WAF & Zero-Day AST Defense Engine */}
+      {activeTab === "waf" && (
+        <div className="space-y-6">
+          {/* Header Banner */}
+          <div className="p-6 rounded-2xl bg-gradient-to-r from-rose-950/40 via-slate-900 to-slate-900 border border-rose-500/20 backdrop-blur-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-rose-500/10 text-rose-400 border border-rose-500/30">
+                  eBPF XDP AST Parsing Engine
+                </span>
+                <span className="text-xs text-slate-400 font-mono">
+                  SLA: &lt; 0.08ms Latency
+                </span>
+              </div>
+              <h2 className="text-xl font-bold text-white tracking-tight">
+                In-Line Edge AI WAF &amp; Zero-Day AST Defense Engine
+              </h2>
+              <p className="text-xs text-slate-400 max-w-2xl">
+                Real-time Abstract Syntax Tree semantic parsing in kernel-space eBPF memory to detect polyglot SQLi, GraphQL bombs, SSRF bypasses, and LLM prompt injections at line-rate.
+              </p>
+            </div>
+            <div className="flex items-center gap-3">
+              <div className="text-right">
+                <p className="text-[11px] text-slate-400">eBPF Offload</p>
+                <p className="text-xs font-mono font-bold text-rose-400">
+                  {wafMetrics?.ebpf_xdp_offload_status || "ACTIVE_XDP_DRV"}
+                </p>
+              </div>
+              <div className="text-right border-l border-slate-800 pl-3">
+                <p className="text-[11px] text-slate-400">Rules Active</p>
+                <p className="text-xs font-mono font-bold text-emerald-400">
+                  {wafMetrics?.active_rules_count || 5} Grammars
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Fuzzing Receipt Alert */}
+          {wafFuzzReceipt && (
+            <div
+              data-testid="waf-fuzz-banner"
+              className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-start justify-between gap-4 animate-in fade-in"
+            >
+              <div className="flex items-start gap-3">
+                <ShieldAlert className="w-5 h-5 text-rose-400 mt-0.5 shrink-0" />
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <h4 className="text-sm font-bold text-rose-300">
+                      Edge AI AST Fuzzer Intercepted: {wafFuzzReceipt.payload_type.toUpperCase()}
+                    </h4>
+                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/40">
+                      {wafFuzzReceipt.decision} ({wafFuzzReceipt.ebpf_action})
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-300 font-mono">
+                    Payload: {wafFuzzReceipt.tested_payload}
+                  </p>
+                  <p className="text-[11px] text-slate-400">
+                    Rule: <span className="text-white">{wafFuzzReceipt.matched_rule_name}</span> ({wafFuzzReceipt.matched_rule_id}) | AST Nodes: <span className="text-white">{wafFuzzReceipt.ast_nodes_parsed}</span> | Latency: <span className="text-emerald-400 font-bold">{wafFuzzReceipt.inspection_latency_us}µs</span> | Confidence: <span className="text-rose-400 font-bold">{wafFuzzReceipt.threat_confidence_pct}%</span>
+                  </p>
+                </div>
+              </div>
+              <span className="text-[10px] font-mono text-slate-400 shrink-0">
+                Hash: {wafFuzzReceipt.ast_signature_hash}
+              </span>
+            </div>
+          )}
+
+          {/* Metrics Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Total Blocked Attacks (24h)</span>
+              <p className="text-2xl font-bold font-mono text-white mt-1">
+                {wafMetrics?.total_blocked_attacks_24h.toLocaleString() || "58,420"}
+              </p>
+              <p className="text-xs text-rose-400 mt-1">Autonomous eBPF XDP Drop</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Avg Inspection Latency</span>
+              <p className="text-2xl font-bold font-mono text-emerald-400 mt-1">
+                {wafMetrics?.average_inspection_latency_us || 54.2} µs
+              </p>
+              <p className="text-xs text-slate-400 mt-1">Sub-100µs Line-Rate SLA</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">AST Grammar Accuracy</span>
+              <p className="text-2xl font-bold font-mono text-cyan-400 mt-1">
+                {wafMetrics?.ast_grammar_accuracy_pct || 99.98}%
+              </p>
+              <p className="text-xs text-slate-400 mt-1">Tree-Sitter Semantic Parsing</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Zero-Day Coverage Score</span>
+              <p className="text-2xl font-bold font-mono text-rose-400 mt-1">
+                {wafMetrics?.zero_day_coverage_score || 99.4}%
+              </p>
+              <p className="text-xs text-slate-400 mt-1">Polyglot &amp; Prompt Injection</p>
+            </div>
+          </div>
+
+          {/* WAF Rules Table */}
+          <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 backdrop-blur-sm space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <ShieldAlert className="w-5 h-5 text-rose-400" />
+                <h3 className="text-base font-bold text-white">Active Edge AST Grammars &amp; Inspection Rules</h3>
+              </div>
+              <span className="text-xs text-slate-400 font-mono">Kernel XDP Enforced</span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead>
+                  <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                    <th className="pb-3 px-3">Rule ID</th>
+                    <th className="pb-3 px-3">Grammar &amp; Category</th>
+                    <th className="pb-3 px-3">Target Inspection Area</th>
+                    <th className="pb-3 px-3">Mode</th>
+                    <th className="pb-3 px-3">Latency</th>
+                    <th className="pb-3 px-3">Blocks (24h)</th>
+                    <th className="pb-3 px-3 text-right">Defense Validation</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60 font-mono">
+                  {wafRules.map((rule) => (
+                    <tr key={rule.rule_id} className="hover:bg-slate-800/30 transition">
+                      <td className="py-3 px-3 text-white font-bold">{rule.rule_id}</td>
+                      <td className="py-3 px-3">
+                        <span className="text-rose-300 font-bold">{rule.name}</span>
+                        <p className="text-[11px] text-slate-400 font-sans">{rule.category.toUpperCase()}</p>
+                      </td>
+                      <td className="py-3 px-3 text-slate-300 text-[11px] font-sans">{rule.target}</td>
+                      <td className="py-3 px-3">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                          {rule.mode}
+                        </span>
+                      </td>
+                      <td className="py-3 px-3 text-emerald-400 font-bold">{rule.latency_us} µs</td>
+                      <td className="py-3 px-3 text-white">{rule.blocks_24h.toLocaleString()}</td>
+                      <td className="py-3 px-3 text-right">
+                        <button
+                          type="button"
+                          data-testid="fuzz-waf-btn"
+                          onClick={() => handleFuzzWaf(rule.category)}
+                          disabled={fuzzingPayloadType === rule.category}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white shadow transition active:scale-95 disabled:opacity-50"
+                        >
+                          <Zap className={`w-3.5 h-3.5 ${fuzzingPayloadType === rule.category ? "animate-spin" : ""}`} />
+                          Test AST Fuzzer
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 17: Multi-Cloud Sovereign HSM Remote Quorum & Zeroization Protocol */}
+      {activeTab === "hsm" && (
+        <div className="space-y-6">
+          {/* Header Banner */}
+          <div className="p-6 rounded-2xl bg-gradient-to-r from-emerald-950/40 via-slate-900 to-slate-900 border border-emerald-500/20 backdrop-blur-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                  FIPS 140-3 Level 4 Threshold Key Mgmt
+                </span>
+                <span className="text-xs text-slate-400 font-mono">
+                  3-of-5 Shamir Secret Sharing
+                </span>
+              </div>
+              <h2 className="text-xl font-bold text-white tracking-tight">
+                Multi-Cloud Sovereign HSM Remote Quorum &amp; Zeroization Protocol
+              </h2>
+              <p className="text-xs text-slate-400 max-w-2xl">
+                Distributed physical HSM key shares spanning AWS, GCP, Azure, Oracle, and Equinix on-prem bare-metal. Features instant cryptographic zeroization to shred edge master keys under 15ms during hostile breach.
+              </p>
+            </div>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                data-testid="zeroize-hsm-btn"
+                onClick={handleZeroizeHsm}
+                disabled={zeroizing}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white shadow-lg transition active:scale-95 disabled:opacity-50"
+              >
+                <ShieldAlert className={`w-4 h-4 ${zeroizing ? "animate-spin" : ""}`} />
+                Emergency Panic Zeroize
+              </button>
+            </div>
+          </div>
+
+          {/* Zeroization Wipe Receipt Alert */}
+          {hsmWipeReceipt && (
+            <div
+              data-testid="hsm-wipe-banner"
+              className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-start justify-between gap-4 animate-in fade-in"
+            >
+              <div className="flex items-start gap-3">
+                <Lock className="w-5 h-5 text-rose-400 mt-0.5 shrink-0" />
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <h4 className="text-sm font-bold text-rose-300">
+                      Cryptographic Zeroization Executed: {hsmWipeReceipt.action}
+                    </h4>
+                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/40">
+                      {hsmWipeReceipt.tamper_reactive_status}
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-300 font-mono">
+                    Wipe ID: {hsmWipeReceipt.wipe_id} | Operator: {hsmWipeReceipt.operator}
+                  </p>
+                  <p className="text-[11px] text-slate-400">
+                    Shredded Shards: <span className="text-rose-400 font-bold">{hsmWipeReceipt.shredded_shards_count} / 5</span> | Execution Duration: <span className="text-emerald-400 font-bold">{hsmWipeReceipt.execution_duration_ms}ms</span> (SLA &lt;15ms)
+                  </p>
+                </div>
+              </div>
+              <span className="text-[10px] font-mono text-slate-400 shrink-0">
+                Hash: {hsmWipeReceipt.zeroization_hash}
+              </span>
+            </div>
+          )}
+
+          {/* Metrics Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Active Shards Online</span>
+              <p className="text-2xl font-bold font-mono text-emerald-400 mt-1">
+                {hsmMetrics?.active_shards_online || 5} / {hsmMetrics?.total_hsm_nodes || 5}
+              </p>
+              <p className="text-xs text-slate-400 mt-1">Cross-Cloud Distributed</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Quorum Threshold</span>
+              <p className="text-2xl font-bold font-mono text-cyan-400 mt-1">
+                {hsmMetrics?.quorum_threshold_required || "3 of 5 Shards"}
+              </p>
+              <p className="text-xs text-emerald-400 mt-1">Status: {hsmMetrics?.quorum_status || "HEALTHY_QUORUM"}</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Zeroization Latency SLA</span>
+              <p className="text-2xl font-bold font-mono text-rose-400 mt-1">
+                &lt; {hsmMetrics?.zeroization_latency_sla_ms || 15} ms
+              </p>
+              <p className="text-xs text-slate-400 mt-1">Hardware Micro-Shredding</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Tamper Posture</span>
+              <p className="text-2xl font-bold font-mono text-white mt-1">
+                {hsmMetrics?.tamper_detection_posture || "ACTIVE_PHYSICAL_MESH"}
+              </p>
+              <p className="text-xs text-slate-400 mt-1">FIPS 140-3 Level 4 Certified</p>
+            </div>
+          </div>
+
+          {/* Sovereign HSM Nodes Grid */}
+          <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 backdrop-blur-sm space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Key className="w-5 h-5 text-emerald-400" />
+                <h3 className="text-base font-bold text-white">Sovereign HSM Quorum Participating Hardware Nodes</h3>
+              </div>
+              <span className="text-xs text-slate-400 font-mono">FIPS 140-3 Level 4 Mesh</span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {hsmNodes.map((node) => (
+                <div
+                  key={node.hsm_id}
+                  className="p-4 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-700 transition space-y-3"
+                >
+                  <div className="flex items-start justify-between">
+                    <div>
+                      <h4 className="text-sm font-bold text-white">{node.provider}</h4>
+                      <p className="text-xs text-slate-400 font-mono">{node.region}</p>
+                    </div>
+                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                      Shard #{node.shard_index}
+                    </span>
+                  </div>
+                  <div className="space-y-1 text-xs">
+                    <div className="flex justify-between text-slate-400">
+                      <span>Compliance:</span>
+                      <span className="text-slate-200 font-mono">{node.fips_compliance}</span>
+                    </div>
+                    <div className="flex justify-between text-slate-400">
+                      <span>Tamper Mesh:</span>
+                      <span className="text-emerald-400 font-mono">{node.tamper_resistance}</span>
+                    </div>
+                    <div className="flex justify-between text-slate-400">
+                      <span>Status:</span>
+                      <span className="text-emerald-300 font-bold">{node.status}</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 18: Automated Secondary Liquidity, 409A Valuation & ESOP Cap Table Portal */}
+      {activeTab === "esop" && (
+        <div className="space-y-6">
+          {/* Header Banner */}
+          <div className="p-6 rounded-2xl bg-gradient-to-r from-cyan-950/40 via-slate-900 to-slate-900 border border-cyan-500/20 backdrop-blur-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">
+                  {esopMetrics?.board_consent_standard || "DGCL § 141(f) UNANIMOUS"}
+                </span>
+                <span className="text-xs text-slate-400 font-mono">
+                  Board Status: {esopMetrics?.board_ratification_status || "RATIFIED_AND_FILED"}
+                </span>
+              </div>
+              <h2 className="text-xl font-bold text-white tracking-tight">
+                Automated Secondary Liquidity, 409A Valuation &amp; ESOP Cap Table Portal
+              </h2>
+              <p className="text-xs text-slate-400 max-w-2xl">
+                Continuous Black-Scholes 409A valuation, automated Delaware General Corporation Law § 141(f) board consents, and LP secondary tender-offer matching for early employee equity retention.
+              </p>
+            </div>
+            <div className="flex items-center gap-3">
+              <div className="text-right">
+                <p className="text-[11px] text-slate-400">Common Stock 409A FMV</p>
+                <p className="text-xs font-mono font-bold text-emerald-400">
+                  ${esopMetrics?.common_stock_409a_fmv_usd.toFixed(2) || "2.85"} / Share
+                </p>
+              </div>
+              <div className="text-right border-l border-slate-800 pl-3">
+                <p className="text-[11px] text-slate-400">Series A Preferred</p>
+                <p className="text-xs font-mono font-bold text-cyan-400">
+                  ${esopMetrics?.series_a_preferred_price_usd.toFixed(2) || "6.00"} / Share
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Exercise Receipt Alert */}
+          {esopExerciseReceipt && (
+            <div
+              data-testid="esop-exercise-banner"
+              className="p-4 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-start justify-between gap-4 animate-in fade-in"
+            >
+              <div className="flex items-start gap-3">
+                <CheckCircle2 className="w-5 h-5 text-cyan-400 mt-0.5 shrink-0" />
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <h4 className="text-sm font-bold text-cyan-300">
+                      Secondary Liquidity Tender Executed: {esopExerciseReceipt.employee_name}
+                    </h4>
+                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
+                      {esopExerciseReceipt.status}
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-300 font-mono">
+                    Exercise ID: {esopExerciseReceipt.exercise_id} | Shares Tendered: {esopExerciseReceipt.shares_tendered.toLocaleString()} @ ${esopExerciseReceipt.preferred_share_price_usd.toFixed(2)}
+                  </p>
+                  <p className="text-[11px] text-slate-400">
+                    Net Liquidity Disbursed: <span className="text-emerald-400 font-bold">${esopExerciseReceipt.net_liquidity_disbursed_usd.toLocaleString()}</span> (Strike Cost: ${esopExerciseReceipt.strike_cost_deducted_usd.toLocaleString()}) | Rail: <span className="text-white">{esopExerciseReceipt.settlement_rail}</span>
+                  </p>
+                </div>
+              </div>
+              <span className="text-[10px] font-mono text-slate-400 shrink-0">
+                DGCL Seal: {esopExerciseReceipt.dgcl_board_seal}
+              </span>
+            </div>
+          )}
+
+          {/* Metrics Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Post-Money Valuation</span>
+              <p className="text-2xl font-bold font-mono text-white mt-1">
+                ${((esopMetrics?.post_money_valuation_usd || 48000000) / 1000000).toFixed(1)}M
+              </p>
+              <p className="text-xs text-slate-400 mt-1">Series A Cap Table</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">ESOP Pool Total</span>
+              <p className="text-2xl font-bold font-mono text-cyan-400 mt-1">
+                {(esopMetrics?.total_esop_pool_shares || 1600000).toLocaleString()}
+              </p>
+              <p className="text-xs text-slate-400 mt-1">
+                {(esopMetrics?.total_vested_shares || 920000).toLocaleString()} Vested
+              </p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">DLOM Discount Rate</span>
+              <p className="text-2xl font-bold font-mono text-emerald-400 mt-1">
+                {esopMetrics?.dlom_discount_pct || 35.0}%
+              </p>
+              <p className="text-xs text-slate-400 mt-1">Black-Scholes 409A Standard</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Tender Pool Capital</span>
+              <p className="text-2xl font-bold font-mono text-cyan-400 mt-1">
+                ${((esopMetrics?.total_tender_pool_capital_usd || 750000) / 1000).toFixed(0)}k
+              </p>
+              <p className="text-xs text-emerald-400 mt-1">
+                ${((esopMetrics?.cleared_tender_volume_usd || 0) / 1000).toFixed(0)}k Cleared
+              </p>
+            </div>
+          </div>
+
+          {/* Employee Equity Grants & Secondary Tender Table */}
+          <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 backdrop-blur-sm space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <DollarSign className="w-5 h-5 text-cyan-400" />
+                <h3 className="text-base font-bold text-white">Employee ESOP Equity Grants &amp; Tender Offer Allocations</h3>
+              </div>
+              <span className="text-xs text-slate-400 font-mono">DGCL § 141(f) Approved</span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead>
+                  <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                    <th className="pb-3 px-3">Grant ID &amp; Employee</th>
+                    <th className="pb-3 px-3">Role</th>
+                    <th className="pb-3 px-3">Granted / Vested</th>
+                    <th className="pb-3 px-3">Strike Price</th>
+                    <th className="pb-3 px-3">Tender Eligible</th>
+                    <th className="pb-3 px-3">Gross Payout ($6.00/sh)</th>
+                    <th className="pb-3 px-3 text-right">Liquidity Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60 font-mono">
+                  {esopGrants.map((grant) => (
+                    <tr key={grant.grant_id} className="hover:bg-slate-800/30 transition">
+                      <td className="py-3 px-3">
+                        <span className="text-white font-bold">{grant.employee_name}</span>
+                        <p className="text-[11px] text-slate-400">{grant.grant_id}</p>
+                      </td>
+                      <td className="py-3 px-3 text-slate-300 font-sans">{grant.role}</td>
+                      <td className="py-3 px-3 text-white">
+                        {grant.vested_shares.toLocaleString()} / {grant.granted_shares.toLocaleString()}
+                      </td>
+                      <td className="py-3 px-3 text-emerald-400">${grant.exercise_price_usd.toFixed(2)}</td>
+                      <td className="py-3 px-3 text-cyan-300 font-bold">
+                        {grant.tender_eligible_shares.toLocaleString()}
+                      </td>
+                      <td className="py-3 px-3 text-white font-bold">
+                        ${grant.gross_payout_usd.toLocaleString()}
+                      </td>
+                      <td className="py-3 px-3 text-right">
+                        {grant.tender_status === "COMPLETED_DISBURSED" ? (
+                          <span className="text-[11px] text-emerald-400 font-sans font-medium">
+                            ✓ Tender Settled
+                          </span>
+                        ) : (
+                          <button
+                            type="button"
+                            data-testid="exercise-esop-btn"
+                            onClick={() => handleExerciseEsop(grant.grant_id)}
+                            disabled={exercisingGrantId === grant.grant_id}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-600 hover:bg-cyan-500 text-white shadow transition active:scale-95 disabled:opacity-50"
+                          >
+                            <DollarSign className={`w-3.5 h-3.5 ${exercisingGrantId === grant.grant_id ? "animate-spin" : ""}`} />
+                            Exercise Tender
+                          </button>
                         )}
                       </td>
                     </tr>

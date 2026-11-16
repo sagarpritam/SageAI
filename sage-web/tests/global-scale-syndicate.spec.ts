@@ -608,6 +608,77 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     expect(blackholeData.receipt.bgp_community_injected).toBe('65535:666');
   });
 
+  test('GET /api/security/edge-waf and POST /fuzz verifies AST defense engine', async ({
+    request,
+  }) => {
+    const rulesRes = await request.get('/api/security/edge-waf/rules');
+    expect(rulesRes.status()).toBe(200);
+    const rules = await rulesRes.json();
+    expect(rules.length).toBe(5);
+
+    const metRes = await request.get('/api/security/edge-waf/metrics');
+    expect(metRes.status()).toBe(200);
+    const metrics = await metRes.json();
+    expect(metrics.ast_grammar_accuracy_pct).toBe(99.98);
+    expect(metrics.active_rules_count).toBe(5);
+
+    const fuzzRes = await request.post('/api/security/edge-waf/fuzz', {
+      data: { payload_type: 'sqli' },
+    });
+    expect(fuzzRes.status()).toBe(200);
+    const fuzzData = await fuzzRes.json();
+    expect(fuzzData.status).toBe('SUCCESS');
+    expect(fuzzData.receipt.decision).toBe('BLOCKED_AT_EDGE_XDP');
+  });
+
+  test('GET /api/security/sovereign-hsm and POST /zeroize verifies multi-cloud HSM quorum', async ({
+    request,
+  }) => {
+    const nodesRes = await request.get('/api/security/sovereign-hsm/nodes');
+    expect(nodesRes.status()).toBe(200);
+    const nodes = await nodesRes.json();
+    expect(nodes.length).toBe(5);
+
+    const metRes = await request.get('/api/security/sovereign-hsm/metrics');
+    expect(metRes.status()).toBe(200);
+    const metrics = await metRes.json();
+    expect(metrics.quorum_threshold_required).toBe('3 of 5 (m-of-n Shamir)');
+    expect(metrics.active_shards_online).toBe(5);
+
+    const zeroizeRes = await request.post('/api/security/sovereign-hsm/zeroize', {
+      data: { operator: 'CISO-E2E-TEST' },
+    });
+    expect(zeroizeRes.status()).toBe(200);
+    const zeroizeData = await zeroizeRes.json();
+    expect(zeroizeData.status).toBe('SUCCESS');
+    expect(zeroizeData.receipt.action).toBe('CRYPTOGRAPHIC_KEY_ZEROIZATION');
+    expect(zeroizeData.receipt.shredded_shards_count).toBe(5);
+  });
+
+  test('GET /api/finance/esop-liquidity and POST /exercise verifies 409A and secondary tender', async ({
+    request,
+  }) => {
+    const grantsRes = await request.get('/api/finance/esop-liquidity/grants');
+    expect(grantsRes.status()).toBe(200);
+    const grants = await grantsRes.json();
+    expect(grants.length).toBe(5);
+
+    const metRes = await request.get('/api/finance/esop-liquidity/metrics');
+    expect(metRes.status()).toBe(200);
+    const metrics = await metRes.json();
+    expect(metrics.common_stock_409a_fmv_usd).toBe(2.85);
+    expect(metrics.series_a_preferred_price_usd).toBe(6.0);
+    expect(metrics.board_consent_standard).toContain('141(f)');
+
+    const exerciseRes = await request.post('/api/finance/esop-liquidity/exercise', {
+      data: { grant_id: 'ESOP-001' },
+    });
+    expect(exerciseRes.status()).toBe(200);
+    const exerciseData = await exerciseRes.json();
+    expect(exerciseData.status).toBe('SUCCESS');
+    expect(exerciseData.receipt.status).toBe('SECONDARY_LIQUIDITY_DISBURSED');
+  });
+
   test('Dashboard loads Global Scale Syndicate tab and verifies all 5 interactive workflows', async ({
     browser,
   }) => {
@@ -904,6 +975,48 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     await blackholeBtn.click();
     await expect(page.locator('[data-testid="rpki-mitigation-banner"]')).toBeVisible({ timeout: 10000 });
     await expect(page.locator('text=HIJACK_CONTAINED_SUCCESSFULLY').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 16: Edge AI WAF & AST Defense
+    const wafTab = page.locator('[data-testid="waf-tab"]');
+    await expect(wafTab).toBeVisible();
+    await wafTab.click();
+
+    await expect(page.locator('text=In-Line Edge AI WAF & Zero-Day AST Defense Engine')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Active Edge AST Grammars & Inspection Rules')).toBeVisible({ timeout: 10000 });
+
+    const fuzzWafBtn = page.locator('[data-testid="fuzz-waf-btn"]').first();
+    await expect(fuzzWafBtn).toBeVisible({ timeout: 10000 });
+    await fuzzWafBtn.click();
+    await expect(page.locator('[data-testid="waf-fuzz-banner"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Edge AI AST Fuzzer Intercepted:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 17: Sovereign HSM Remote Quorum
+    const hsmTab = page.locator('[data-testid="hsm-tab"]');
+    await expect(hsmTab).toBeVisible();
+    await hsmTab.click();
+
+    await expect(page.locator('text=Multi-Cloud Sovereign HSM Remote Quorum & Zeroization Protocol')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Sovereign HSM Quorum Participating Hardware Nodes')).toBeVisible({ timeout: 10000 });
+
+    const zeroizeBtn = page.locator('[data-testid="zeroize-hsm-btn"]');
+    await expect(zeroizeBtn).toBeVisible({ timeout: 10000 });
+    await zeroizeBtn.click();
+    await expect(page.locator('[data-testid="hsm-wipe-banner"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Cryptographic Zeroization Executed:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 18: ESOP Liquidity & 409A Portal
+    const esopTab = page.locator('[data-testid="esop-tab"]');
+    await expect(esopTab).toBeVisible();
+    await esopTab.click();
+
+    await expect(page.locator('text=Automated Secondary Liquidity, 409A Valuation & ESOP Cap Table Portal')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Employee ESOP Equity Grants & Tender Offer Allocations')).toBeVisible({ timeout: 10000 });
+
+    const exerciseEsopBtn = page.locator('[data-testid="exercise-esop-btn"]').first();
+    await expect(exerciseEsopBtn).toBeVisible({ timeout: 10000 });
+    await exerciseEsopBtn.click();
+    await expect(page.locator('[data-testid="esop-exercise-banner"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Secondary Liquidity Tender Executed:').first()).toBeVisible({ timeout: 10000 });
 
     await context.close();
   });
