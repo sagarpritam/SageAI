@@ -562,6 +562,29 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     expect(cert.auditor.opinion).toBe('UNQUALIFIED_CLEAN_OPINION');
   });
 
+  test('GET /api/security/pqc-lattice and POST /rotate verifies autonomous post-quantum lattice exchange', async ({
+    request,
+  }) => {
+    const popsRes = await request.get('/api/security/pqc-lattice/pops');
+    expect(popsRes.status()).toBe(200);
+    const pops = await popsRes.json();
+    expect(pops.length).toBe(5);
+
+    const metRes = await request.get('/api/security/pqc-lattice/metrics');
+    expect(metRes.status()).toBe(200);
+    const metrics = await metRes.json();
+    expect(metrics.quantum_safe_traffic_pct).toBe(100.0);
+    expect(metrics.total_pqc_pops).toBe(5);
+
+    const rotateRes = await request.post('/api/security/pqc-lattice/rotate', {
+      data: { pop_id: 'POP-US-EAST' },
+    });
+    expect(rotateRes.status()).toBe(200);
+    const rotateData = await rotateRes.json();
+    expect(rotateData.status).toBe('SUCCESS');
+    expect(rotateData.receipt.encapsulation_token).toContain('ENCAP-MLKEM-');
+  });
+
   test('Dashboard loads Global Scale Syndicate tab and verifies all 5 interactive workflows', async ({
     browser,
   }) => {
@@ -830,6 +853,20 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     await issueAttestBtn.click();
     await expect(page.locator('[data-testid="soc2-attestation-banner"]')).toBeVisible({ timeout: 10000 });
     await expect(page.locator('text=UNQUALIFIED_CLEAN_OPINION').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 14: Post-Quantum Lattice Key Exchange
+    const pqcTab = page.locator('[data-testid="pqc-tab"]');
+    await expect(pqcTab).toBeVisible();
+    await pqcTab.click();
+
+    await expect(page.locator('text=Autonomous Post-Quantum Lattice Key Exchange')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Active PQC Tunnels')).toBeVisible();
+
+    const rotateKeyBtn = page.locator('[data-testid="rotate-pqc-key-btn"]').first();
+    await expect(rotateKeyBtn).toBeVisible({ timeout: 10000 });
+    await rotateKeyBtn.click();
+    await expect(page.locator('[data-testid="pqc-rotation-banner"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=HNDL_EXFILTRATION_PREVENTED').first()).toBeVisible({ timeout: 10000 });
 
     await context.close();
   });
