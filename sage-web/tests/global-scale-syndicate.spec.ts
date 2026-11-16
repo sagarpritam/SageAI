@@ -360,6 +360,99 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     expect(allData.results.length).toBe(4);
   });
 
+  test('GET /api/soc/escalation and POST /trigger /report handles automated incident response', async ({
+    request,
+  }) => {
+    const incRes = await request.get('/api/soc/escalation/incidents');
+    expect(incRes.status()).toBe(200);
+    const incidents = await incRes.json();
+    expect(incidents.length).toBeGreaterThanOrEqual(2);
+
+    const metRes = await request.get('/api/soc/escalation/metrics');
+    expect(metRes.status()).toBe(200);
+    const metrics = await metRes.json();
+    expect(metrics.sla_compliance_pct).toBe(100.0);
+
+    const trigRes = await request.post('/api/soc/escalation/trigger', {
+      data: {
+        title: 'Edge POP-US-EAST Adaptive Kerberoasting Surge Contained',
+        severity: 'CRITICAL',
+        target_asset: 'POP-US-EAST (Ashburn / IAD)',
+        threat_actor: 'APT-FIN8',
+        mitre_techniques: ['T1110.003', 'T1558.003'],
+        containment_latency_ms: 8.4,
+      },
+    });
+    expect(trigRes.status()).toBe(200);
+    const trigData = await trigRes.json();
+    expect(trigData.incident_id).toContain('INC-2026-');
+    expect(trigData.slack_broadcast.delivered).toBe(true);
+
+    const repRes = await request.get(`/api/soc/escalation/report/${trigData.incident_id}`);
+    expect(repRes.status()).toBe(200);
+    const repData = await repRes.json();
+    expect(repData.compliance_standard).toContain('NIST SP 800-61 Rev. 2');
+    expect(repData.markdown_report).toBeDefined();
+  });
+
+  test('GET /api/simulation/traffic-generator and POST /start /stop manages Anycast stress generator', async ({
+    request,
+  }) => {
+    const profRes = await request.get('/api/simulation/traffic-generator/profiles');
+    expect(profRes.status()).toBe(200);
+    const profiles = await profRes.json();
+    expect(profiles.length).toBeGreaterThanOrEqual(4);
+
+    const telemRes = await request.get('/api/simulation/traffic-generator/telemetry');
+    expect(telemRes.status()).toBe(200);
+    const telem = await telemRes.json();
+    expect(telem.pops.length).toBe(5);
+    expect(telem.sla_status).toBe('WITHIN_SLA');
+
+    const startRes = await request.post('/api/simulation/traffic-generator/start', {
+      data: {
+        profile_id: 'SYN_FLOOD_VOLUMETRIC',
+        target_rps: 250000,
+        duration_sec: 30,
+      },
+    });
+    expect(startRes.status()).toBe(200);
+    const startData = await startRes.json();
+    expect(startData.status).toBe('RUNNING');
+
+    const stopRes = await request.post('/api/simulation/traffic-generator/stop', {
+      data: {},
+    });
+    expect(stopRes.status()).toBe(200);
+    const stopData = await stopRes.json();
+    expect(stopData.status).toBe('COMPLETED');
+    expect(stopData.sla_preserved).toBe(true);
+    expect(stopData.merkle_record_hash).toBeDefined();
+  });
+
+  test('GET /api/finance/investor-data-room and POST /generate-dossier seals LP audit room', async ({
+    request,
+  }) => {
+    const sumRes = await request.get('/api/finance/investor-data-room/summary');
+    expect(sumRes.status()).toBe(200);
+    const summary = await sumRes.json();
+    expect(summary.total_cleared_usd).toBe(6000000.0);
+    expect(summary.cap_table_locked).toBe(true);
+
+    const certRes = await request.get('/api/finance/investor-data-room/certificates');
+    expect(certRes.status()).toBe(200);
+    const certs = await certRes.json();
+    expect(certs.length).toBe(5);
+
+    const dossRes = await request.post('/api/finance/investor-data-room/generate-dossier', {
+      data: {},
+    });
+    expect(dossRes.status()).toBe(200);
+    const dossier = await dossRes.json();
+    expect(dossier.merkle_root_seal).toBeDefined();
+    expect(dossier.compliance_guarantees.cap_table_immutability).toBe('CRYPTOGRAPHICALLY LOCKED');
+  });
+
   test('Dashboard loads Global Scale Syndicate tab and verifies all 5 interactive workflows', async ({
     browser,
   }) => {
@@ -535,6 +628,48 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     const launchAllBtn = page.locator('[data-testid="launch-all-redteam-btn"]');
     await expect(launchAllBtn).toBeVisible({ timeout: 10000 });
     await launchAllBtn.click();
+
+    // Switch to Tab 7: Autonomous SOC Escalations & IR
+    const socTab = page.locator('[data-testid="soc-tab"]');
+    await expect(socTab).toBeVisible();
+    await socTab.click();
+
+    await expect(page.locator('text=Total SOC Incidents')).toBeVisible({ timeout: 10000 });
+    const triggerSocBtn = page.locator('[data-testid="trigger-soc-incident-btn"]');
+    await expect(triggerSocBtn).toBeVisible();
+    await triggerSocBtn.click();
+    await expect(page.locator('text=SOC SEV-1 Escalation Dispatched:')).toBeVisible({ timeout: 10000 });
+
+    const viewIrReportBtn = page.locator('[data-testid="view-ir-report-btn"]').first();
+    await expect(viewIrReportBtn).toBeVisible();
+    await viewIrReportBtn.click();
+    await expect(page.locator('text=NIST SP 800-61 Rev. 2 & ISO/IEC 27035:2023').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 8: Anycast Synthetic Stress (250k RPS)
+    const trafficTab = page.locator('[data-testid="traffic-tab"]');
+    await expect(trafficTab).toBeVisible();
+    await trafficTab.click();
+
+    await expect(page.locator('text=Cluster Throughput')).toBeVisible({ timeout: 10000 });
+    const startStressBtn = page.locator('[data-testid="start-stress-test-btn"]');
+    await expect(startStressBtn).toBeVisible();
+    await startStressBtn.click();
+
+    const stopStressBtn = page.locator('[data-testid="stop-stress-test-btn"]');
+    await expect(stopStressBtn).toBeVisible();
+    await stopStressBtn.click();
+    await expect(page.locator('text=Stress Test Completed:')).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 9: Institutional LP Data Room
+    const dataroomTab = page.locator('[data-testid="dataroom-tab"]');
+    await expect(dataroomTab).toBeVisible();
+    await dataroomTab.click();
+
+    await expect(page.locator('text=Round Capital Cleared')).toBeVisible({ timeout: 10000 });
+    const generateDossierBtn = page.locator('[data-testid="generate-lp-dossier-btn"]');
+    await expect(generateDossierBtn).toBeVisible();
+    await generateDossierBtn.click();
+    await expect(page.locator('text=SEALED & VERIFIED')).toBeVisible({ timeout: 10000 });
 
     await context.close();
   });

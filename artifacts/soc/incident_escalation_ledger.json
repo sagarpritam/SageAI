@@ -1,0 +1,343 @@
+[
+  {
+    "incident_id": "INC-2026-9490",
+    "title": "POP-EU-WEST TLS Replay Intercepted",
+    "severity": "CRITICAL",
+    "status": "CONTAINED",
+    "target_asset": "POP-EU-WEST (Frankfurt)",
+    "threat_actor": "APT-41",
+    "mitre_techniques": [
+      "T1563.002"
+    ],
+    "containment_latency_ms": 10.4,
+    "ebpf_rule_applied": "TLS_REPLAY_CLAMP_V2",
+    "slack_broadcast": {
+      "channel": "#soc-critical",
+      "ts": "1794864720.003",
+      "delivered": true,
+      "broadcast_summary": "[CRITICAL] Incident INC-2026-9490 dispatched: POP-EU-WEST TLS Replay Intercepted on POP-EU-WEST (Frankfurt) contained in 10.4ms"
+    },
+    "pagerduty_escalation": {
+      "incident_key": "PD-INC-2026-9490",
+      "status": "triggered",
+      "urgency": "high",
+      "assignee": "Autonomous SOC Incident Commander (AI + On-Call CISO)"
+    },
+    "nist_ir_category": "NIST SP 800-61 Rev. 2 / Computer Security Incident Handling",
+    "compliance_tags": [
+      "SOC2-CC7.3",
+      "ISO27001-A.16.1",
+      "PCI-DSS-Req12"
+    ],
+    "created_at": 1794864720.0793023,
+    "resolved_at": 1794864720.0897024,
+    "merkle_record_hash": "fe47e8241a5e9833b2c7c1a830cc7ac68050db612af3bdaaca24c42c2be4dc69"
+  },
+  {
+    "incident_id": "INC-2026-9489",
+    "title": "POP-APAC-SOUTH DNS Reflection Storm Filtered",
+    "severity": "CRITICAL",
+    "status": "CONTAINED",
+    "target_asset": "POP-APAC-SOUTH (Singapore / SIN)",
+    "threat_actor": "Lazarus Group",
+    "mitre_techniques": [
+      "T1498.002"
+    ],
+    "containment_latency_ms": 9.1,
+    "ebpf_rule_applied": "XDP_DNS_FILTER_V3",
+    "slack_broadcast": {
+      "channel": "#soc-critical",
+      "ts": "1794864720.003",
+      "delivered": true,
+      "broadcast_summary": "[CRITICAL] Incident INC-2026-9489 dispatched: POP-APAC-SOUTH DNS Reflection Storm Filtered on POP-APAC-SOUTH (Singapore / SIN) contained in 9.1ms"
+    },
+    "pagerduty_escalation": {
+      "incident_key": "PD-INC-2026-9489",
+      "status": "triggered",
+      "urgency": "high",
+      "assignee": "Autonomous SOC Incident Commander (AI + On-Call CISO)"
+    },
+    "nist_ir_category": "NIST SP 800-61 Rev. 2 / Computer Security Incident Handling",
+    "compliance_tags": [
+      "SOC2-CC7.3",
+      "ISO27001-A.16.1",
+      "PCI-DSS-Req12"
+    ],
+    "created_at": 1794864720.057264,
+    "resolved_at": 1794864720.066364,
+    "merkle_record_hash": "41666bc2aac0f03973951e98d98b755437a7ead200bb6df3def55f732d0d212f"
+  },
+  {
+    "incident_id": "INC-2026-9488",
+    "title": "POP-EU-WEST TLS Replay Intercepted",
+    "severity": "CRITICAL",
+    "status": "CONTAINED",
+    "target_asset": "POP-EU-WEST (Frankfurt)",
+    "threat_actor": "APT-41",
+    "mitre_techniques": [
+      "T1563.002"
+    ],
+    "containment_latency_ms": 10.4,
+    "ebpf_rule_applied": "TLS_REPLAY_CLAMP_V2",
+    "slack_broadcast": {
+      "channel": "#soc-critical",
+      "ts": "1794864605.003",
+      "delivered": true,
+      "broadcast_summary": "[CRITICAL] Incident INC-2026-9488 dispatched: POP-EU-WEST TLS Replay Intercepted on POP-EU-WEST (Frankfurt) contained in 10.4ms"
+    },
+    "pagerduty_escalation": {
+      "incident_key": "PD-INC-2026-9488",
+      "status": "triggered",
+      "urgency": "high",
+      "assignee": "Autonomous SOC Incident Commander (AI + On-Call CISO)"
+    },
+    "nist_ir_category": "NIST SP 800-61 Rev. 2 / Computer Security Incident Handling",
+    "compliance_tags": [
+      "SOC2-CC7.3",
+      "ISO27001-A.16.1",
+      "PCI-DSS-Req12"
+    ],
+    "created_at": 1794864605.3939536,
+    "resolved_at": 1794864605.4043536,
+    "merkle_record_hash": "67de07309cb781962b03d7e153e479ad04c2317e01b6a994b8158dd28ddb344e"
+  },
+  {
+    "incident_id": "INC-2026-9487",
+    "title": "POP-APAC-SOUTH DNS Reflection Storm Filtered",
+    "severity": "CRITICAL",
+    "status": "CONTAINED",
+    "target_asset": "POP-APAC-SOUTH (Singapore / SIN)",
+    "threat_actor": "Lazarus Group",
+    "mitre_techniques": [
+      "T1498.002"
+    ],
+    "containment_latency_ms": 9.1,
+    "ebpf_rule_applied": "XDP_DNS_FILTER_V3",
+    "slack_broadcast": {
+      "channel": "#soc-critical",
+      "ts": "1794864605.003",
+      "delivered": true,
+      "broadcast_summary": "[CRITICAL] Incident INC-2026-9487 dispatched: POP-APAC-SOUTH DNS Reflection Storm Filtered on POP-APAC-SOUTH (Singapore / SIN) contained in 9.1ms"
+    },
+    "pagerduty_escalation": {
+      "incident_key": "PD-INC-2026-9487",
+      "status": "triggered",
+      "urgency": "high",
+      "assignee": "Autonomous SOC Incident Commander (AI + On-Call CISO)"
+    },
+    "nist_ir_category": "NIST SP 800-61 Rev. 2 / Computer Security Incident Handling",
+    "compliance_tags": [
+      "SOC2-CC7.3",
+      "ISO27001-A.16.1",
+      "PCI-DSS-Req12"
+    ],
+    "created_at": 1794864605.3666914,
+    "resolved_at": 1794864605.3757913,
+    "merkle_record_hash": "b024fa7a7929dd21c739896434539fca78b17cfc9f17ce826bbc34951009296a"
+  },
+  {
+    "incident_id": "INC-2026-9486",
+    "title": "POP-EU-WEST TLS Replay Intercepted",
+    "severity": "CRITICAL",
+    "status": "CONTAINED",
+    "target_asset": "POP-EU-WEST (Frankfurt)",
+    "threat_actor": "APT-41",
+    "mitre_techniques": [
+      "T1563.002"
+    ],
+    "containment_latency_ms": 10.4,
+    "ebpf_rule_applied": "TLS_REPLAY_CLAMP_V2",
+    "slack_broadcast": {
+      "channel": "#soc-critical",
+      "ts": "1794864259.003",
+      "delivered": true,
+      "broadcast_summary": "[CRITICAL] Incident INC-2026-9486 dispatched: POP-EU-WEST TLS Replay Intercepted on POP-EU-WEST (Frankfurt) contained in 10.4ms"
+    },
+    "pagerduty_escalation": {
+      "incident_key": "PD-INC-2026-9486",
+      "status": "triggered",
+      "urgency": "high",
+      "assignee": "Autonomous SOC Incident Commander (AI + On-Call CISO)"
+    },
+    "nist_ir_category": "NIST SP 800-61 Rev. 2 / Computer Security Incident Handling",
+    "compliance_tags": [
+      "SOC2-CC7.3",
+      "ISO27001-A.16.1",
+      "PCI-DSS-Req12"
+    ],
+    "created_at": 1794864259.2344542,
+    "resolved_at": 1794864259.2448542,
+    "merkle_record_hash": "08cff8d2a5da01cde8099690d52db1bf85f18481b2e0a531868977beb1fde282"
+  },
+  {
+    "incident_id": "INC-2026-9485",
+    "title": "POP-APAC-SOUTH DNS Reflection Storm Filtered",
+    "severity": "CRITICAL",
+    "status": "CONTAINED",
+    "target_asset": "POP-APAC-SOUTH (Singapore / SIN)",
+    "threat_actor": "Lazarus Group",
+    "mitre_techniques": [
+      "T1498.002"
+    ],
+    "containment_latency_ms": 9.1,
+    "ebpf_rule_applied": "XDP_DNS_FILTER_V3",
+    "slack_broadcast": {
+      "channel": "#soc-critical",
+      "ts": "1794864259.003",
+      "delivered": true,
+      "broadcast_summary": "[CRITICAL] Incident INC-2026-9485 dispatched: POP-APAC-SOUTH DNS Reflection Storm Filtered on POP-APAC-SOUTH (Singapore / SIN) contained in 9.1ms"
+    },
+    "pagerduty_escalation": {
+      "incident_key": "PD-INC-2026-9485",
+      "status": "triggered",
+      "urgency": "high",
+      "assignee": "Autonomous SOC Incident Commander (AI + On-Call CISO)"
+    },
+    "nist_ir_category": "NIST SP 800-61 Rev. 2 / Computer Security Incident Handling",
+    "compliance_tags": [
+      "SOC2-CC7.3",
+      "ISO27001-A.16.1",
+      "PCI-DSS-Req12"
+    ],
+    "created_at": 1794864259.216038,
+    "resolved_at": 1794864259.225138,
+    "merkle_record_hash": "b3d574ab689350ffdf6acc4355c69f4c505de30f653a388cc54e06e8b22f26e7"
+  },
+  {
+    "incident_id": "INC-2026-9484",
+    "title": "POP-EU-WEST TLS Replay Intercepted",
+    "severity": "CRITICAL",
+    "status": "CONTAINED",
+    "target_asset": "POP-EU-WEST (Frankfurt)",
+    "threat_actor": "APT-41",
+    "mitre_techniques": [
+      "T1563.002"
+    ],
+    "containment_latency_ms": 10.4,
+    "ebpf_rule_applied": "TLS_REPLAY_CLAMP_V2",
+    "slack_broadcast": {
+      "channel": "#soc-critical",
+      "ts": "1794864251.003",
+      "delivered": true,
+      "broadcast_summary": "[CRITICAL] Incident INC-2026-9484 dispatched: POP-EU-WEST TLS Replay Intercepted on POP-EU-WEST (Frankfurt) contained in 10.4ms"
+    },
+    "pagerduty_escalation": {
+      "incident_key": "PD-INC-2026-9484",
+      "status": "triggered",
+      "urgency": "high",
+      "assignee": "Autonomous SOC Incident Commander (AI + On-Call CISO)"
+    },
+    "nist_ir_category": "NIST SP 800-61 Rev. 2 / Computer Security Incident Handling",
+    "compliance_tags": [
+      "SOC2-CC7.3",
+      "ISO27001-A.16.1",
+      "PCI-DSS-Req12"
+    ],
+    "created_at": 1794864251.5335662,
+    "resolved_at": 1794864251.5439663,
+    "merkle_record_hash": "a121595e80b0427a14ce26cdf84b4288be1308ec3a454aff56f9fff018d83089"
+  },
+  {
+    "incident_id": "INC-2026-9483",
+    "title": "POP-APAC-SOUTH DNS Reflection Storm Filtered",
+    "severity": "CRITICAL",
+    "status": "CONTAINED",
+    "target_asset": "POP-APAC-SOUTH (Singapore / SIN)",
+    "threat_actor": "Lazarus Group",
+    "mitre_techniques": [
+      "T1498.002"
+    ],
+    "containment_latency_ms": 9.1,
+    "ebpf_rule_applied": "XDP_DNS_FILTER_V3",
+    "slack_broadcast": {
+      "channel": "#soc-critical",
+      "ts": "1794864251.003",
+      "delivered": true,
+      "broadcast_summary": "[CRITICAL] Incident INC-2026-9483 dispatched: POP-APAC-SOUTH DNS Reflection Storm Filtered on POP-APAC-SOUTH (Singapore / SIN) contained in 9.1ms"
+    },
+    "pagerduty_escalation": {
+      "incident_key": "PD-INC-2026-9483",
+      "status": "triggered",
+      "urgency": "high",
+      "assignee": "Autonomous SOC Incident Commander (AI + On-Call CISO)"
+    },
+    "nist_ir_category": "NIST SP 800-61 Rev. 2 / Computer Security Incident Handling",
+    "compliance_tags": [
+      "SOC2-CC7.3",
+      "ISO27001-A.16.1",
+      "PCI-DSS-Req12"
+    ],
+    "created_at": 1794864251.5190053,
+    "resolved_at": 1794864251.5281053,
+    "merkle_record_hash": "be14c2a47d0b698da98f992d9705852f8e8533b41d4c0cb5c3b98f10f1f3ded6"
+  },
+  {
+    "incident_id": "INC-2026-9481",
+    "title": "POP-US-EAST Credential Stuffing & Kerberoasting Breach Contained",
+    "severity": "CRITICAL",
+    "status": "CONTAINED",
+    "target_asset": "POP-US-EAST (Ashburn / IAD)",
+    "threat_actor": "APT-FIN8",
+    "mitre_techniques": [
+      "T1110.003",
+      "T1558.003"
+    ],
+    "containment_latency_ms": 8.4,
+    "ebpf_rule_applied": "XDP_DROP_RATE_CLAMP_V8",
+    "slack_broadcast": {
+      "channel": "#soc-critical",
+      "ts": "1763321480.001",
+      "delivered": true,
+      "broadcast_summary": "SEV-1 ALERT: Edge POP-US-EAST contained Kerberoasting burst under 8.4ms SLA."
+    },
+    "pagerduty_escalation": {
+      "incident_key": "PD-INC-9481",
+      "status": "acknowledged",
+      "urgency": "high",
+      "assignee": "Primary On-Call CISO / SecEng Lead"
+    },
+    "nist_ir_category": "NIST SP 800-61 Rev. 2 / Category 3 - Unauthorized Access",
+    "compliance_tags": [
+      "SOC2-CC7.3",
+      "ISO27001-A.16.1",
+      "PCI-DSS-Req12"
+    ],
+    "created_at": 1794849851.0512738,
+    "resolved_at": 1794849861.0512743,
+    "merkle_record_hash": "955c1e091ab77897cfb678cdb1235a24d0d6a07c1109be94aae8eb31842444fa"
+  },
+  {
+    "incident_id": "INC-2026-9482",
+    "title": "POP-EU-WEST TLS Session Ticket Hijacking Intercepted",
+    "severity": "HIGH",
+    "status": "CONTAINED",
+    "target_asset": "POP-EU-WEST (Frankfurt / FRA)",
+    "threat_actor": "APT-41",
+    "mitre_techniques": [
+      "T1563.002",
+      "T1539"
+    ],
+    "containment_latency_ms": 11.2,
+    "ebpf_rule_applied": "TLS_TICKET_REVOKE_ASYNC_V4",
+    "slack_broadcast": {
+      "channel": "#soc-alerts",
+      "ts": "1763322100.002",
+      "delivered": true,
+      "broadcast_summary": "SEV-2 ALERT: POP-EU-WEST revoked hijacked TLS session ticket in 11.2ms."
+    },
+    "pagerduty_escalation": {
+      "incident_key": "PD-INC-9482",
+      "status": "resolved",
+      "urgency": "high",
+      "assignee": "DevOps Incident Lead"
+    },
+    "nist_ir_category": "NIST SP 800-61 Rev. 2 / Category 2 - Malicious Code & Session Hijack",
+    "compliance_tags": [
+      "SOC2-CC7.2",
+      "ISO27001-A.12.6"
+    ],
+    "created_at": 1794857051.05129,
+    "resolved_at": 1794857063.05129,
+    "merkle_record_hash": "0c667c7b4103d93a5baf4f089b9d175a4ad995f65817c7131599803aef2e7d5b"
+  }
+]

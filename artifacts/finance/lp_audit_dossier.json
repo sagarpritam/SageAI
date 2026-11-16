@@ -1,0 +1,103 @@
+{
+  "dossier_id": "DOSSIER-LP-AUDIT-1794864720",
+  "title": "Institutional LP Comprehensive Due Diligence & Technical Audit Dossier",
+  "generated_at": 1794864720.0990067,
+  "merkle_root_seal": "f7aa576a6f3e8e753c7e18113b4821c1c40965a9515cfcba6024e2db199f87bc",
+  "corporate_entity": "SageAI, Inc. (Delaware C-Corp)",
+  "round_summary": {
+    "room_id": "ROOM-SERIES-A-LP-2026",
+    "room_name": "SageAI Institutional LP Due Diligence & Audit Portal",
+    "access_tier": "INSTITUTIONAL_LP_READONLY",
+    "round_name": "SageAI Series A Equity Financing",
+    "target_raise_usd": 6000000.0,
+    "total_cleared_usd": 6000000.0,
+    "pre_money_valuation_usd": 42000000.0,
+    "post_money_valuation_usd": 48000000.0,
+    "total_shares_issued": 1428571,
+    "cap_table_locked": true,
+    "lead_investor": "Apex Sovereign Ventures ($3,000,000.00)",
+    "syndicate_members": [
+      {
+        "name": "Apex Sovereign Ventures",
+        "allocation_usd": 3000000.0,
+        "status": "WIRED_AND_SEALED"
+      },
+      {
+        "name": "CyberSentinel Growth Fund",
+        "allocation_usd": 1500000.0,
+        "status": "WIRED_AND_SEALED"
+      },
+      {
+        "name": "Horizon Frontier Capital",
+        "allocation_usd": 1000000.0,
+        "status": "WIRED_AND_SEALED"
+      },
+      {
+        "name": "Vanguard Autonomous Syndicate",
+        "allocation_usd": 500000.0,
+        "status": "WIRED_AND_SEALED"
+      }
+    ],
+    "audit_posture": "FULLY_VERIFIED",
+    "last_verified_at": 1794864720.099006
+  },
+  "audit_certificates": [
+    {
+      "cert_id": "CERT-DR-2026-SLA",
+      "title": "Multi-Region Anycast Disaster Failover SLA Certificate",
+      "domain": "Infrastructure & Reliability",
+      "issuer": "SageAI Autonomous SRE Fleet",
+      "standard": "Sub-45ms Convergence SLA (Observed: 38.4ms, 0% Data Loss)",
+      "audit_hash": "77a17e9afa7320cc5eba020eb1bd005285f66f984f1ede8554b8c408e4dea4b2",
+      "status": "VERIFIED_PASS"
+    },
+    {
+      "cert_id": "CERT-SETTLE-SERIES-A",
+      "title": "FedWire Settlement & Cap Table Immutable Ledger Seal",
+      "domain": "Finance & Corporate Governance",
+      "issuer": "Chief Financial Officer & Silicon Valley Bank Custody",
+      "standard": "Delaware General Corporation Law \u00a7 224 Immutable Stock Ledger",
+      "audit_hash": "ed7d73f8e740a1ec2306a76662452d8c4fc985b8812648ed3872a107fa53b936",
+      "status": "VERIFIED_PASS"
+    },
+    {
+      "cert_id": "CERT-REDTEAM-EDGE-POP",
+      "title": "Autonomous Red Team POP Hardening & Penetration Battery",
+      "domain": "Cybersecurity & Edge Defense",
+      "issuer": "Autonomous CISO Adversary Simulation Office",
+      "standard": "MITRE ATT&CK Enterprise (99.4% Resilience, Sub-15ms Containment)",
+      "audit_hash": "69ce2371b6f2542fb65b3626f64e652b0e44e48a3c8c4a3cb3783d5f57882f1f",
+      "status": "VERIFIED_PASS"
+    },
+    {
+      "cert_id": "CERT-SOC-IR-NIST",
+      "title": "Autonomous SOC Incident Response & PagerDuty Escalation Dossier",
+      "domain": "SecOps & Incident Handling",
+      "issuer": "Autonomous SOC Level 3 Commander",
+      "standard": "NIST SP 800-61 Rev. 2 & ISO/IEC 27035:2023",
+      "audit_hash": "c3292ea37d86514450a77aa27fddc955832e74473c298838d42ff887ab7f33a1",
+      "status": "VERIFIED_PASS"
+    },
+    {
+      "cert_id": "CERT-STIX-TAXII-FEED",
+      "title": "STIX 2.1 & TAXII Global Threat Intelligence Dissemination",
+      "domain": "Threat Intelligence & ISAC Sharing",
+      "issuer": "Global CTI Panopticon Intelligence Hub",
+      "standard": "OASIS CTI TC STIX 2.1 Specification",
+      "audit_hash": "f064b524649b46a4649319d4bb1ef9c8af2dcda80953fe0fe616514ceba3bfa8",
+      "status": "VERIFIED_PASS"
+    }
+  ],
+  "compliance_guarantees": {
+    "disaster_recovery_rto": "< 45ms",
+    "edge_containment_sla": "< 15ms",
+    "fund_settlement_status": "100% WIRED ($6,000,000.00)",
+    "soc2_type2_readiness": "100% EVIDENCE MAPPED",
+    "cap_table_immutability": "CRYPTOGRAPHICALLY LOCKED"
+  },
+  "custody_signatories": {
+    "chief_executive_officer": "SageAI Autonomous Executive Suite",
+    "chief_information_security_officer": "Autonomous CISO Orchestrator",
+    "lead_investor_signatory": "Apex Sovereign Ventures GP"
+  }
+}

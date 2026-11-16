@@ -247,6 +247,9 @@ from app.routers import (
     disaster_simulation_routes,
     series_a_settlement_routes,
     stix_taxii_routes,
+    soc_incident_escalation_routes,
+    synthetic_traffic_routes,
+    investor_data_room_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -417,6 +420,9 @@ app.include_router(intelligence_hub_routes.router, prefix="/intel")
 app.include_router(asm_routes.router)
 app.include_router(redteam_routes.router)
 app.include_router(redteam_pop_campaign_routes.router)
+app.include_router(soc_incident_escalation_routes.router)
+app.include_router(synthetic_traffic_routes.router)
+app.include_router(investor_data_room_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)
