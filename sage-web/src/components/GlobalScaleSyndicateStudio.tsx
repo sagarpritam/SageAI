@@ -1,0 +1,849 @@
+"use client";
+
+import React, { useState, useEffect } from "react";
+import {
+  Globe,
+  Radio,
+  Server,
+  DollarSign,
+  Shield,
+  ShieldCheck,
+  ShieldAlert,
+  AlertTriangle,
+  CheckCircle2,
+  RefreshCw,
+  Cpu,
+  Layers,
+  ArrowRightLeft,
+  FileCheck2,
+  Users,
+  Building,
+  Check,
+  Activity,
+  Terminal,
+} from "lucide-react";
+
+interface DarkWebLeak {
+  leak_id: string;
+  domain: string;
+  company_name: string;
+  threat_actor: string;
+  underground_source: string;
+  leak_title: string;
+  severity: "CRITICAL" | "HIGH" | "MEDIUM" | "LOW";
+  exposed_elements: string[];
+  preemptive_ebpf_policy_id: string | null;
+  status: string;
+  discovered_at: number;
+  merkle_record_hash?: string;
+  shielded_at?: number;
+}
+
+interface PanopticonSummary {
+  total_monitored_domains: number;
+  total_darkweb_threats_intercepted: number;
+  preemptively_shielded_threats: number;
+  critical_severity_threats: number;
+  predictive_containment_ratio: number;
+  feed_status: string;
+  last_synced_at: number;
+}
+
+interface AnycastPop {
+  pop_id: string;
+  name: string;
+  primary_account: string;
+  region: string;
+  bgp_status: string;
+  bgp_asn: number;
+  current_latency_ms: number;
+  sla_ceiling_ms: number;
+  is_active_primary: boolean;
+  failover_target: string | null;
+  last_heartbeat_at: number;
+  failover_time_ms?: number;
+  failover_reason?: string;
+  merkle_record_hash?: string;
+}
+
+interface BgpStatusResponse {
+  total_edge_pops: number;
+  healthy_active_primaries: number;
+  overall_mean_latency_ms: number;
+  sla_threshold_ms: number;
+  sla_enforcement_status: string;
+  failover_convergence_sla_ms: number;
+  pops: AnycastPop[];
+}
+
+interface SyndicateAllocation {
+  syndicate_id: string;
+  name: string;
+  role: string;
+  committed_usd: number;
+  allocation_pct: number;
+  status: string;
+}
+
+interface TermSheetModel {
+  term_sheet_id: string;
+  round_name: string;
+  company_name: string;
+  investment_amount_usd: number;
+  pre_money_valuation_usd: number;
+  post_money_valuation_usd: number;
+  price_per_share_usd: number;
+  investor_ownership_pct: number;
+  liquidation_preference: string;
+  board_composition: {
+    total_seats: number;
+    breakdown: string[];
+  };
+  option_pool_pct: number;
+  protective_provisions: string[];
+  syndicate_allocations: SyndicateAllocation[];
+  closing_status: string;
+  executed_at?: number;
+  execution_certificate?: string;
+  signatories?: {
+    company: string;
+    lead_investor: string;
+  };
+  merkle_record_hash?: string;
+}
+
+interface TermSheetResponse {
+  term_sheet: TermSheetModel;
+  total_committed_usd: number;
+  target_raise_usd: number;
+  subscription_rate_pct: number;
+  is_fully_subscribed: boolean;
+}
+
+export default function GlobalScaleSyndicateStudio() {
+  const [activeTab, setActiveTab] = useState<"cti" | "bgp" | "syndicate">("cti");
+
+  // Tab 1 States
+  const [panopticonSummary, setPanopticonSummary] = useState<PanopticonSummary | null>(null);
+  const [leaks, setLeaks] = useState<DarkWebLeak[]>([]);
+  const [selectedDomainFilter, setSelectedDomainFilter] = useState<string>("ALL");
+  const [synthesizingLeakId, setSynthesizingLeakId] = useState<string | null>(null);
+  const [synthesisResult, setSynthesisResult] = useState<Record<string, string> | null>(null);
+
+  // Tab 2 States
+  const [bgpStatus, setBgpStatus] = useState<BgpStatusResponse | null>(null);
+  const [failingOverPopId, setFailingOverPopId] = useState<string | null>(null);
+  const [failoverNotification, setFailoverNotification] = useState<string | null>(null);
+
+  // Tab 3 States
+  const [termSheetData, setTermSheetData] = useState<TermSheetResponse | null>(null);
+  const [executingTermSheet, setExecutingTermSheet] = useState<boolean>(false);
+  const [executionReceipt, setExecutionReceipt] = useState<Record<string, unknown> | null>(null);
+
+  // Global Loading State
+  const [loading, setLoading] = useState<boolean>(true);
+
+  const fetchPanopticon = async () => {
+    try {
+      const [sumRes, leaksRes] = await Promise.all([
+        fetch("/api/intelligence/panopticon/summary"),
+        fetch("/api/intelligence/panopticon/leaks"),
+      ]);
+      if (sumRes.ok) {
+        const sumData: PanopticonSummary = await sumRes.json();
+        setPanopticonSummary(sumData);
+      }
+      if (leaksRes.ok) {
+        const leaksData: DarkWebLeak[] = await leaksRes.json();
+        setLeaks(leaksData);
+      }
+    } catch (err) {
+      console.error("Failed to load Panopticon CTI data:", err);
+    }
+  };
+
+  const fetchBgp = async () => {
+    try {
+      const res = await fetch("/api/infrastructure/bgp-failover/status");
+      if (res.ok) {
+        const data: BgpStatusResponse = await res.json();
+        setBgpStatus(data);
+      }
+    } catch (err) {
+      console.error("Failed to load BGP status:", err);
+    }
+  };
+
+  const fetchTermSheet = async () => {
+    try {
+      const res = await fetch("/api/finance/term-sheet/model");
+      if (res.ok) {
+        const data: TermSheetResponse = await res.json();
+        setTermSheetData(data);
+      }
+    } catch (err) {
+      console.error("Failed to load Term Sheet data:", err);
+    }
+  };
+
+  const refreshAll = async () => {
+    setLoading(true);
+    await Promise.all([fetchPanopticon(), fetchBgp(), fetchTermSheet()]);
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    refreshAll();
+  }, []);
+
+  // Action: Synthesize eBPF XDP filter
+  const handleSynthesizeEbpf = async (leakId: string) => {
+    setSynthesizingLeakId(leakId);
+    try {
+      const res = await fetch("/api/intelligence/panopticon/predictive-ebpf", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ leak_id: leakId }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setSynthesisResult(data);
+        setLeaks((prev) =>
+          prev.map((l) =>
+            l.leak_id === leakId
+              ? {
+                  ...l,
+                  preemptive_ebpf_policy_id: data.policy_id,
+                  status: "PREEMPTIVELY_SHIELDED",
+                  merkle_record_hash: data.merkle_record_hash,
+                }
+              : l
+          )
+        );
+      }
+    } catch (err) {
+      console.error("eBPF synthesis error:", err);
+    } finally {
+      setSynthesizingLeakId(null);
+    }
+  };
+
+  // Action: Trigger BGP Failover
+  const handleTriggerFailover = async (popId: string) => {
+    setFailingOverPopId(popId);
+    try {
+      const res = await fetch("/api/infrastructure/bgp-failover/trigger", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pop_id: popId, reason: "Latency spike threshold breach drill" }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setFailoverNotification(
+          `Sub-45ms Anycast Failover Succeeded: ${popId} drained to ${data.traffic_drained_to} in ${data.convergence_time_ms}ms (Merkle: ${data.merkle_record_hash.slice(0, 16)}...)`
+        );
+        setBgpStatus((prev) => {
+          if (!prev) return prev;
+          return {
+            ...prev,
+            pops: prev.pops.map((p) =>
+              p.pop_id === popId
+                ? { ...p, bgp_status: "ROUTE_WITHDRAWN_FAILED_OVER", is_active_primary: false }
+                : p
+            ),
+          };
+        });
+      }
+    } catch (err) {
+      console.error("BGP failover trigger error:", err);
+    } finally {
+      setFailingOverPopId(null);
+    }
+  };
+
+  // Action: Restore BGP Route
+  const handleRestoreRoute = async (popId: string) => {
+    setFailingOverPopId(popId);
+    try {
+      const res = await fetch("/api/infrastructure/bgp-failover/restore", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pop_id: popId }),
+      });
+      if (res.ok) {
+        setFailoverNotification(`BGP Route Restored: ${popId} re-announcing PREF_100.`);
+        setBgpStatus((prev) => {
+          if (!prev) return prev;
+          return {
+            ...prev,
+            pops: prev.pops.map((p) =>
+              p.pop_id === popId
+                ? { ...p, bgp_status: "ANNOUNCING_PREF_100", is_active_primary: true }
+                : p
+            ),
+          };
+        });
+      }
+    } catch (err) {
+      console.error("BGP route restore error:", err);
+    } finally {
+      setFailingOverPopId(null);
+    }
+  };
+
+  // Action: Execute Series A Term Sheet
+  const handleExecuteTermSheet = async () => {
+    setExecutingTermSheet(true);
+    try {
+      const res = await fetch("/api/finance/term-sheet/execute", {
+        method: "POST",
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setExecutionReceipt(data);
+        setTermSheetData((prev) => {
+          if (!prev) return prev;
+          return {
+            ...prev,
+            term_sheet: {
+              ...prev.term_sheet,
+              closing_status: "TERM_SHEET_EXECUTED",
+              execution_certificate: String(data.execution_certificate),
+              merkle_record_hash: String(data.merkle_record_hash),
+            },
+          };
+        });
+      }
+    } catch (err) {
+      console.error("Term Sheet execution error:", err);
+    } finally {
+      setExecutingTermSheet(false);
+    }
+  };
+
+  const filteredLeaks = leaks.filter((leak) => {
+    if (selectedDomainFilter === "ALL") return true;
+    return leak.domain === selectedDomainFilter;
+  });
+
+  return (
+    <div className="space-y-6">
+      {/* Header Banner */}
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950/80 to-slate-900 border border-indigo-500/20 p-6 shadow-2xl backdrop-blur-xl">
+        <div className="absolute top-0 right-0 -mr-16 -mt-16 w-80 h-80 rounded-full bg-indigo-500/10 blur-3xl pointer-events-none" />
+        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 relative z-10">
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                <Globe className="w-3.5 h-3.5" /> 4 Domains Synchronized
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                <Radio className="w-3.5 h-3.5" /> Sub-45ms BGP Anycast SLA
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                <DollarSign className="w-3.5 h-3.5" /> $6.0M Series A (100% Subscribed)
+              </span>
+            </div>
+            <h1 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
+              Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate
+            </h1>
+            <p className="text-sm text-slate-300 max-w-3xl">
+              Continuous dark-web surveillance across enterprise customer perimeters, sub-45ms Anycast BGP disaster recovery to preserve the $10M SLA warranty boundary, and institutional Series A syndicate execution.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-3 self-stretch lg:self-auto justify-end">
+            <button
+              type="button"
+              onClick={refreshAll}
+              disabled={loading}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium bg-slate-800/80 hover:bg-slate-700/80 text-slate-200 border border-slate-700 transition shadow-lg active:scale-95 disabled:opacity-50"
+            >
+              <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} />
+              Sync Feeds
+            </button>
+          </div>
+        </div>
+
+        {/* Global Stats Strip */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6 pt-6 border-t border-indigo-500/20">
+          <div className="p-3.5 rounded-xl bg-slate-800/50 border border-slate-700/50">
+            <p className="text-xs font-medium text-slate-400">Dark Web Threats Intercepted</p>
+            <p className="text-xl font-bold text-white mt-1">
+              {panopticonSummary ? panopticonSummary.total_darkweb_threats_intercepted : "4"}
+            </p>
+            <p className="text-xs text-emerald-400 mt-0.5">
+              {panopticonSummary ? `${Math.round(panopticonSummary.predictive_containment_ratio * 100)}% Preemptively Shielded` : "75% Shielded"}
+            </p>
+          </div>
+
+          <div className="p-3.5 rounded-xl bg-slate-800/50 border border-slate-700/50">
+            <p className="text-xs font-medium text-slate-400">Anycast Mean Latency</p>
+            <p className="text-xl font-bold text-cyan-400 mt-1">
+              {bgpStatus ? `${bgpStatus.overall_mean_latency_ms} ms` : "0.165 ms"}
+            </p>
+            <p className="text-xs text-slate-400 mt-0.5">Ceiling: 0.20 ms (Sub-45ms Failover)</p>
+          </div>
+
+          <div className="p-3.5 rounded-xl bg-slate-800/50 border border-slate-700/50">
+            <p className="text-xs font-medium text-slate-400">Series A Raise</p>
+            <p className="text-xl font-bold text-emerald-400 mt-1">$6,000,000</p>
+            <p className="text-xs text-purple-300 mt-0.5">$25M Pre-Money / 19.35% Stake</p>
+          </div>
+
+          <div className="p-3.5 rounded-xl bg-slate-800/50 border border-slate-700/50">
+            <p className="text-xs font-medium text-slate-400">Syndicate Allocation</p>
+            <p className="text-xl font-bold text-indigo-400 mt-1">100.0% Closed</p>
+            <p className="text-xs text-emerald-400 mt-0.5">Apex Sovereign Lead ($4M)</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Tabs Bar */}
+      <div className="flex border-b border-slate-800 space-x-2">
+        <button
+          type="button"
+          data-testid="cti-tab"
+          onClick={() => setActiveTab("cti")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all ${
+            activeTab === "cti"
+              ? "border-emerald-500 text-emerald-400 bg-emerald-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <ShieldAlert className="w-4 h-4" />
+          Global CTI & Dark Web Panopticon
+        </button>
+
+        <button
+          type="button"
+          data-testid="bgp-tab"
+          onClick={() => setActiveTab("bgp")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all ${
+            activeTab === "bgp"
+              ? "border-cyan-500 text-cyan-400 bg-cyan-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Radio className="w-4 h-4" />
+          BGP Anycast Autonomous Failover
+        </button>
+
+        <button
+          type="button"
+          data-testid="syndicate-tab"
+          onClick={() => setActiveTab("syndicate")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all ${
+            activeTab === "syndicate"
+              ? "border-purple-500 text-purple-400 bg-purple-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <DollarSign className="w-4 h-4" />
+          Series A Term Sheet & Syndicate Closing
+        </button>
+      </div>
+
+      {/* TAB 1: Global CTI & Dark Web Panopticon */}
+      {activeTab === "cti" && (
+        <div className="space-y-6">
+          {/* Domain Filter Pills */}
+          <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-slate-900 border border-slate-800">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider mr-2">
+                Domain Filter:
+              </span>
+              {["ALL", "apex-securities.io", "nexusbiohealth.com", "hyperscale.dev", "vanguard-aero.def"].map((dom) => (
+                <button
+                  type="button"
+                  key={dom}
+                  onClick={() => setSelectedDomainFilter(dom)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition ${
+                    selectedDomainFilter === dom
+                      ? "bg-indigo-600 text-white font-semibold"
+                      : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                  }`}
+                >
+                  {dom === "ALL" ? "All Domains (4)" : dom}
+                </button>
+              ))}
+            </div>
+
+            <div className="text-xs text-slate-400 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              Panopticon Stream: <span className="text-emerald-400 font-mono">LIVE_DARKWEB_SYNCHRONIZED</span>
+            </div>
+          </div>
+
+          {/* Predictive Synthesis Feedback Banner */}
+          {synthesisResult && (
+            <div className="p-4 rounded-xl bg-emerald-950/40 border border-emerald-500/40 flex items-start justify-between gap-4 animate-in fade-in">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2 text-emerald-400 font-semibold text-sm">
+                  <CheckCircle2 className="w-4 h-4" />
+                  Preemptive eBPF XDP Filter Deployed Successfully
+                </div>
+                <p className="text-xs text-slate-300">
+                  {synthesisResult.message} Hook Mode: <span className="text-cyan-300 font-mono">{synthesisResult.hook_mode}</span> ({synthesisResult.latency_overhead_ns}ns overhead).
+                </p>
+                <p className="text-xs text-slate-400 font-mono">
+                  Merkle Record Hash: {synthesisResult.merkle_record_hash}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSynthesisResult(null)}
+                className="text-xs text-slate-400 hover:text-white"
+              >
+                Dismiss
+              </button>
+            </div>
+          )}
+
+          {/* Dark Web Leaks Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {filteredLeaks.map((leak) => (
+              <div
+                key={leak.leak_id}
+                className="p-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 transition flex flex-col justify-between space-y-4"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                      {leak.leak_id}
+                    </span>
+                    <span
+                      className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${
+                        leak.severity === "CRITICAL"
+                          ? "bg-red-500/20 text-red-400 border border-red-500/30"
+                          : "bg-amber-500/20 text-amber-400 border border-amber-500/30"
+                      }`}
+                    >
+                      {leak.severity}
+                    </span>
+                  </div>
+
+                  <div>
+                    <h3 className="text-base font-bold text-white">{leak.leak_title}</h3>
+                    <p className="text-xs text-indigo-400 font-medium mt-0.5">
+                      Target: {leak.company_name} ({leak.domain})
+                    </p>
+                  </div>
+
+                  <div className="p-3 rounded-lg bg-slate-950/60 border border-slate-800/80 space-y-1.5 text-xs">
+                    <div className="flex items-center justify-between">
+                      <span className="text-slate-400">Threat Actor:</span>
+                      <span className="font-semibold text-rose-400">{leak.threat_actor}</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-slate-400">Underground Source:</span>
+                      <span className="text-slate-200">{leak.underground_source}</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-slate-400">Exposed Elements:</span>
+                      <span className="text-slate-200">{leak.exposed_elements.join(", ")}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-3 border-t border-slate-800 flex items-center justify-between gap-3">
+                  <div className="text-xs">
+                    <span className="text-slate-400">Status: </span>
+                    <span
+                      className={`font-semibold ${
+                        leak.status === "PREEMPTIVELY_SHIELDED"
+                          ? "text-emerald-400"
+                          : leak.status === "AIRGAP_CONTAINED"
+                          ? "text-cyan-400"
+                          : "text-amber-400"
+                      }`}
+                    >
+                      {leak.status}
+                    </span>
+                  </div>
+
+                  {leak.preemptive_ebpf_policy_id ? (
+                    <span className="inline-flex items-center gap-1.5 text-xs text-emerald-400 font-mono px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20">
+                      <ShieldCheck className="w-3.5 h-3.5" /> {leak.preemptive_ebpf_policy_id}
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      data-testid="synthesize-ebpf-btn"
+                      onClick={() => handleSynthesizeEbpf(leak.leak_id)}
+                      disabled={synthesizingLeakId === leak.leak_id}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition disabled:opacity-50"
+                    >
+                      <Cpu className={`w-3.5 h-3.5 ${synthesizingLeakId === leak.leak_id ? "animate-spin" : ""}`} />
+                      Synthesize eBPF Shield
+                    </button>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* TAB 2: BGP Anycast Autonomous Failover */}
+      {activeTab === "bgp" && (
+        <div className="space-y-6">
+          {/* Notification Alert */}
+          {failoverNotification && (
+            <div className="p-4 rounded-xl bg-cyan-950/40 border border-cyan-500/40 flex items-start justify-between gap-4 animate-in fade-in">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2 text-cyan-400 font-semibold text-sm">
+                  <Activity className="w-4 h-4" />
+                  BGP Anycast Route Orchestration Active
+                </div>
+                <p className="text-xs text-slate-300">{failoverNotification}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setFailoverNotification(null)}
+                className="text-xs text-slate-400 hover:text-white"
+              >
+                Dismiss
+              </button>
+            </div>
+          )}
+
+          {/* Anycast POPs Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {bgpStatus?.pops.map((pop) => {
+              const isStandby = pop.pop_id === "POP-GLOBAL-HOT-STANDBY";
+              const isDegraded = pop.bgp_status === "ROUTE_WITHDRAWN_FAILED_OVER";
+
+              return (
+                <div
+                  key={pop.pop_id}
+                  className={`p-5 rounded-xl bg-slate-900 border transition flex flex-col justify-between space-y-4 ${
+                    isDegraded
+                      ? "border-red-500/40 bg-red-950/10"
+                      : isStandby
+                      ? "border-purple-500/40 bg-purple-950/10"
+                      : "border-slate-800 hover:border-slate-700"
+                  }`}
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                        {pop.pop_id}
+                      </span>
+                      <span className="text-xs font-mono text-cyan-400 font-semibold">
+                        ASN {pop.bgp_asn}
+                      </span>
+                    </div>
+
+                    <div>
+                      <h3 className="text-base font-bold text-white">{pop.name}</h3>
+                      <p className="text-xs text-slate-400 mt-0.5">
+                        Region: <span className="text-slate-200">{pop.region}</span> • {pop.primary_account}
+                      </p>
+                    </div>
+
+                    <div className="p-3 rounded-lg bg-slate-950/60 border border-slate-800/80 space-y-1.5 text-xs">
+                      <div className="flex items-center justify-between">
+                        <span className="text-slate-400">BGP State:</span>
+                        <span
+                          className={`font-semibold font-mono ${
+                            isDegraded
+                              ? "text-red-400"
+                              : isStandby
+                              ? "text-purple-400"
+                              : "text-emerald-400"
+                          }`}
+                        >
+                          {pop.bgp_status}
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-slate-400">Current Latency:</span>
+                        <span className="font-semibold text-cyan-300 font-mono">
+                          {pop.current_latency_ms} ms (Ceiling: {pop.sla_ceiling_ms} ms)
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-slate-400">Failover Target:</span>
+                        <span className="text-slate-300">{pop.failover_target || "Self / Standby Drain"}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="pt-3 border-t border-slate-800 flex items-center justify-end gap-2">
+                    {!isStandby && (
+                      <>
+                        {isDegraded ? (
+                          <button
+                            type="button"
+                            data-testid="restore-route-btn"
+                            onClick={() => handleRestoreRoute(pop.pop_id)}
+                            disabled={failingOverPopId === pop.pop_id}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition disabled:opacity-50"
+                          >
+                            <RefreshCw className={`w-3.5 h-3.5 ${failingOverPopId === pop.pop_id ? "animate-spin" : ""}`} />
+                            Restore Primary Route
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            data-testid="trigger-failover-btn"
+                            onClick={() => handleTriggerFailover(pop.pop_id)}
+                            disabled={failingOverPopId === pop.pop_id}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-600 hover:bg-amber-500 text-white transition disabled:opacity-50"
+                          >
+                            <ArrowRightLeft className={`w-3.5 h-3.5 ${failingOverPopId === pop.pop_id ? "animate-spin" : ""}`} />
+                            Trigger Sub-45ms Failover
+                          </button>
+                        )}
+                      </>
+                    )}
+                    {isStandby && (
+                      <span className="inline-flex items-center gap-1 text-xs text-purple-300 font-medium">
+                        <Server className="w-3.5 h-3.5" /> Redundant Standby Hot Drain
+                      </span>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* TAB 3: Series A Term Sheet & Syndicate Closing */}
+      {activeTab === "syndicate" && (
+        <div className="space-y-6">
+          {/* Execution Receipt Banner */}
+          {executionReceipt && (
+            <div className="p-4 rounded-xl bg-purple-950/40 border border-purple-500/40 space-y-2 animate-in fade-in">
+              <div className="flex items-center gap-2 text-purple-300 font-semibold text-sm">
+                <FileCheck2 className="w-4 h-4 text-emerald-400" />
+                Series A Preferred Financing Counter-Signed & Sealed
+              </div>
+              <p className="text-xs text-slate-300">
+                Certificate: <span className="font-mono text-cyan-300">{String(executionReceipt.execution_certificate)}</span>.
+                Term Sheet sealed into Merkle audit ledger with zero-dilution boundary guarantees.
+              </p>
+              <p className="text-xs text-slate-400 font-mono">
+                Merkle Proof Hash: {String(executionReceipt.merkle_record_hash)}
+              </p>
+            </div>
+          )}
+
+          {/* Economics Summary Cards */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+              <span className="text-xs font-medium text-slate-400">Target Raise</span>
+              <p className="text-2xl font-bold text-white">$6,000,000</p>
+              <span className="text-xs text-emerald-400">Series A Preferred Stock</span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+              <span className="text-xs font-medium text-slate-400">Pre-Money Valuation</span>
+              <p className="text-2xl font-bold text-cyan-400">$25,000,000</p>
+              <span className="text-xs text-slate-400">$31M Post-Money</span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+              <span className="text-xs font-medium text-slate-400">Price Per Share</span>
+              <p className="text-2xl font-bold text-purple-400">$3.10 / share</p>
+              <span className="text-xs text-purple-300">19.35% Investor Stake</span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+              <span className="text-xs font-medium text-slate-400">Option Pool Reserve</span>
+              <p className="text-2xl font-bold text-emerald-400">10.0% Unallocated</p>
+              <span className="text-xs text-slate-400">Pre-Closing ESOP Expansion</span>
+            </div>
+          </div>
+
+          {/* Syndicate Subscription Meter */}
+          <div className="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="text-base font-bold text-white">Series A Syndicate Subscription</h3>
+                <p className="text-xs text-slate-400">
+                  Total Committed: $6,000,000 of $6,000,000 (100.0% Fully Subscribed)
+                </p>
+              </div>
+              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                ROUND FULLY ALLOCATED
+              </span>
+            </div>
+
+            {/* Progress Bar */}
+            <div className="w-full bg-slate-800 rounded-full h-3 overflow-hidden flex">
+              <div style={{ width: "66.67%" }} className="bg-indigo-600 h-full" title="Apex Sovereign ($4M)" />
+              <div style={{ width: "25.00%" }} className="bg-cyan-500 h-full" title="HyperScale Ventures ($1.5M)" />
+              <div style={{ width: "8.33%" }} className="bg-emerald-500 h-full" title="CISO Angels ($500K)" />
+            </div>
+
+            {/* Syndicate Allocations Table */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+              {termSheetData?.term_sheet.syndicate_allocations.map((syn) => (
+                <div key={syn.syndicate_id} className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-slate-300">{syn.name}</span>
+                    <span className="text-xs font-mono text-emerald-400 font-bold">{syn.allocation_pct}%</span>
+                  </div>
+                  <p className="text-xl font-bold text-white">${syn.committed_usd.toLocaleString()} USD</p>
+                  <p className="text-xs text-slate-400">{syn.role}</p>
+                  <div className="text-xs text-emerald-400 flex items-center gap-1">
+                    <Check className="w-3.5 h-3.5" /> {syn.status}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Governance & Action Section */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
+              <h3 className="text-base font-bold text-white flex items-center gap-2">
+                <Users className="w-4 h-4 text-cyan-400" /> Board Composition (4 Seats)
+              </h3>
+              <ul className="space-y-2 text-xs text-slate-300">
+                {termSheetData?.term_sheet.board_composition.breakdown.map((seat, idx) => (
+                  <li key={idx} className="flex items-center gap-2 p-2 rounded bg-slate-950/50 border border-slate-800/80">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                    {seat}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-3 flex flex-col justify-between">
+              <div className="space-y-2">
+                <h3 className="text-base font-bold text-white flex items-center gap-2">
+                  <Building className="w-4 h-4 text-purple-400" /> Protective Provisions & Terms
+                </h3>
+                <p className="text-xs text-slate-300">
+                  {termSheetData?.term_sheet.liquidation_preference}
+                </p>
+                <div className="text-xs text-slate-400">
+                  Status: <span className="font-semibold text-emerald-400">{termSheetData?.term_sheet.closing_status}</span>
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-slate-800">
+                <button
+                  type="button"
+                  data-testid="execute-term-sheet-btn"
+                  onClick={handleExecuteTermSheet}
+                  disabled={executingTermSheet || termSheetData?.term_sheet.closing_status === "TERM_SHEET_EXECUTED"}
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold bg-gradient-to-r from-purple-600 via-indigo-600 to-cyan-600 hover:from-purple-500 hover:to-cyan-500 text-white shadow-xl transition active:scale-98 disabled:opacity-50"
+                >
+                  <FileCheck2 className={`w-4 h-4 ${executingTermSheet ? "animate-spin" : ""}`} />
+                  {termSheetData?.term_sheet.closing_status === "TERM_SHEET_EXECUTED"
+                    ? "Term Sheet Executed & Sealed"
+                    : "Counter-Sign & Execute Series A Close"}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,210 @@
+import { test, expect, type BrowserContext, type Page } from '@playwright/test';
+
+const MOCK_E2E_JWT =
+  'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJvcGVyYXRvckBzYWdlYWkuY29tIiwiZW1haWwiOiJvcGVyYXRvckBzYWdlYWkuY29tIiwib3JnIjoib3JnLWUyZSJ9.mock_sig';
+
+async function mockAuthenticatedSession(context: BrowserContext, page: Page) {
+  await context.addCookies([
+    {
+      name: 'sageai_jwt',
+      value: MOCK_E2E_JWT,
+      domain: 'localhost',
+      path: '/',
+      httpOnly: true,
+      secure: false,
+      sameSite: 'Lax',
+    },
+  ]);
+  await page.addInitScript(() => {
+    window.localStorage.setItem('sageai_onboarding_done', 'true');
+  });
+}
+
+test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate Suite', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+      window.localStorage.setItem('sageai_onboarding_done', 'true');
+    });
+  });
+
+  test('GET /api/intelligence/panopticon/summary returns 4 domains and streaming status', async ({
+    request,
+  }) => {
+    const res = await request.get('/api/intelligence/panopticon/summary');
+    expect(res.status()).toBe(200);
+
+    const data = await res.json();
+    expect(data.total_monitored_domains).toBe(4);
+    expect(data.total_darkweb_threats_intercepted).toBeGreaterThanOrEqual(4);
+    expect(data.feed_status).toBe('REAL_TIME_STREAMING_ONLINE');
+  });
+
+  test('GET /api/intelligence/panopticon/leaks lists leaks with domain filter', async ({
+    request,
+  }) => {
+    const res = await request.get('/api/intelligence/panopticon/leaks');
+    expect(res.status()).toBe(200);
+
+    const leaks = await res.json();
+    expect(leaks.length).toBeGreaterThanOrEqual(4);
+
+    const apexRes = await request.get('/api/intelligence/panopticon/leaks?domain=apex-securities.io');
+    expect(apexRes.status()).toBe(200);
+    const apexLeaks = await apexRes.json();
+    expect(apexLeaks.length).toBe(1);
+    expect(apexLeaks[0].threat_actor).toBe('APT-FIN8');
+  });
+
+  test('POST /api/intelligence/panopticon/predictive-ebpf compiles zero-copy XDP filter', async ({
+    request,
+  }) => {
+    const res = await request.post('/api/intelligence/panopticon/predictive-ebpf', {
+      data: { leak_id: 'LEAK-NEXUS-4412' },
+    });
+    expect(res.status()).toBe(200);
+
+    const data = await res.json();
+    expect(data.status).toBe('PREEMPTIVELY_SHIELDED');
+    expect(data.hook_mode).toBe('XDP_INGRESS_ZERO_COPY');
+    expect(data.latency_overhead_ns).toBeLessThanOrEqual(40);
+    expect(data.merkle_record_hash).toBeDefined();
+  });
+
+  test('GET /api/infrastructure/bgp-failover/status reports sub-0.20ms SLA and 5 POPs', async ({
+    request,
+  }) => {
+    const res = await request.get('/api/infrastructure/bgp-failover/status');
+    expect(res.status()).toBe(200);
+
+    const data = await res.json();
+    expect(data.total_edge_pops).toBe(5);
+    expect(data.healthy_active_primaries).toBeGreaterThanOrEqual(3);
+    expect(data.overall_mean_latency_ms).toBeLessThanOrEqual(0.20);
+    expect(data.failover_convergence_sla_ms).toBe(45);
+  });
+
+  test('POST /api/infrastructure/bgp-failover/trigger & restore executes sub-45ms swing', async ({
+    request,
+  }) => {
+    const trigRes = await request.post('/api/infrastructure/bgp-failover/trigger', {
+      data: { pop_id: 'POP-US-EAST', reason: 'E2E automated drill' },
+    });
+    expect(trigRes.status()).toBe(200);
+    const trigData = await trigRes.json();
+    expect(trigData.status).toBe('FAILOVER_CONVERGED');
+    expect(trigData.convergence_time_ms).toBeLessThanOrEqual(45);
+    expect(trigData.traffic_drained_to).toBe('POP-GLOBAL-HOT-STANDBY');
+
+    const restRes = await request.post('/api/infrastructure/bgp-failover/restore', {
+      data: { pop_id: 'POP-US-EAST' },
+    });
+    expect(restRes.status()).toBe(200);
+    const restData = await restRes.json();
+    expect(restData.status).toBe('ROUTE_RESTORED');
+    expect(restData.bgp_status).toBe('ANNOUNCING_PREF_100');
+  });
+
+  test('GET /api/finance/term-sheet/model returns $6M round and syndicate allocation', async ({
+    request,
+  }) => {
+    const res = await request.get('/api/finance/term-sheet/model');
+    expect(res.status()).toBe(200);
+
+    const data = await res.json();
+    expect(data.target_raise_usd).toBe(6000000);
+    expect(data.total_committed_usd).toBe(6000000);
+    expect(data.subscription_rate_pct).toBe(100.0);
+    expect(data.is_fully_subscribed).toBe(true);
+    expect(data.term_sheet.investor_ownership_pct).toBe(19.35);
+    expect(data.term_sheet.syndicate_allocations.length).toBe(3);
+  });
+
+  test('POST /api/finance/term-sheet/execute counter-signs and seals contract', async ({
+    request,
+  }) => {
+    const res = await request.post('/api/finance/term-sheet/execute');
+    expect(res.status()).toBe(200);
+
+    const data = await res.json();
+    expect(data.closing_status).toBe('TERM_SHEET_EXECUTED');
+    expect(data.execution_certificate).toBe('CERT-SERIES-A-CLOSE-2026');
+    expect(data.merkle_record_hash).toBeDefined();
+    expect(data.contract_receipt_path).toBeDefined();
+  });
+
+  test('Dashboard loads Global Scale Syndicate tab and verifies all 3 interactive workflows', async ({
+    browser,
+  }) => {
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    await mockAuthenticatedSession(context, page);
+
+    await page.goto('/dashboard');
+    await page.waitForLoadState('networkidle');
+
+    // Click Global CTI & Series A Syndicate tab
+    const tab = page.locator('button:has-text("Global CTI & Series A Syndicate")');
+    await expect(tab).toBeVisible({ timeout: 10000 });
+    await tab.click();
+
+    // Verify main header
+    await expect(
+      page.locator('h1:has-text("Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate")')
+    ).toBeVisible({ timeout: 10000 });
+
+    // Verify Tab 1: CTI & Dark Web Panopticon
+    await expect(page.locator('[data-testid="cti-tab"]')).toBeVisible();
+    await expect(page.locator('text=Panopticon Stream:')).toBeVisible();
+
+    // Check if an eBPF synthesize button is present; if so, click it
+    const synthBtn = page.locator('[data-testid="synthesize-ebpf-btn"]').first();
+    if (await synthBtn.isVisible()) {
+      await synthBtn.click();
+      await expect(
+        page.locator('text=Preemptive eBPF XDP Filter Deployed Successfully')
+      ).toBeVisible({ timeout: 10000 });
+    }
+
+    // Switch to Tab 2: BGP Anycast Failover
+    const bgpTab = page.locator('[data-testid="bgp-tab"]');
+    await expect(bgpTab).toBeVisible();
+    await bgpTab.click();
+
+    // Trigger Failover on primary POP
+    const failoverBtn = page.locator('[data-testid="trigger-failover-btn"]').first();
+    await expect(failoverBtn).toBeVisible({ timeout: 10000 });
+    await failoverBtn.click();
+
+    await expect(
+      page.locator('text=BGP Anycast Route Orchestration Active')
+    ).toBeVisible({ timeout: 10000 });
+
+    // Restore Primary Route
+    const restoreBtn = page.locator('[data-testid="restore-route-btn"]').first();
+    await expect(restoreBtn).toBeVisible({ timeout: 10000 });
+    await restoreBtn.click();
+
+    // Switch to Tab 3: Series A Term Sheet & Syndicate Closing
+    const syndicateTab = page.locator('[data-testid="syndicate-tab"]');
+    await expect(syndicateTab).toBeVisible();
+    await syndicateTab.click();
+
+    // Verify economics & syndicate
+    await expect(page.locator('text=$6,000,000').first()).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=$25,000,000').first()).toBeVisible();
+    await expect(page.locator('text=Apex Sovereign Ventures')).toBeVisible();
+    await expect(page.locator('text=HyperScale Cloud Ventures')).toBeVisible();
+    await expect(page.locator('text=Enterprise CISO Angel Syndicate')).toBeVisible();
+
+    // Counter-Sign Term Sheet
+    const executeBtn = page.locator('[data-testid="execute-term-sheet-btn"]');
+    await expect(executeBtn).toBeVisible();
+    await executeBtn.click();
+
+    await expect(
+      page.locator('text=Series A Preferred Financing Counter-Signed & Sealed')
+    ).toBeVisible({ timeout: 10000 });
+
+    await context.close();
+  });
+});

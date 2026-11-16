@@ -52,6 +52,7 @@ from app.routers import (
     billing_routes,
     bgg_category_o_routes,
     board_dossier_routes,
+    bgp_failover_routes,
     fibonacci_anyon_braiding_routes,
     binary_deobfuscator_routes,
     bloch_schwinger_routes,
@@ -125,6 +126,7 @@ from app.routers import (
     fukaya_floer_routes,
     gdpr_routes,
     geomagnetic_shield_routes,
+    global_panopticon_routes,
     geometric_langlands_routes,
     geometric_satake_routes,
     gravitational_seismic_routes,
@@ -238,6 +240,7 @@ from app.routers import (
     syk_chaos_routes,
     tachyon_horizon_routes,
     telecom_5g_routes,
+    term_sheet_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -392,6 +395,9 @@ app.include_router(pilot_deployment_routes.router)
 app.include_router(sensor_mesh_routes.router)
 app.include_router(tenant_portal_routes.router)
 app.include_router(series_a_routes.router)
+app.include_router(global_panopticon_routes.router)
+app.include_router(bgp_failover_routes.router)
+app.include_router(term_sheet_routes.router)
 app.include_router(autofix_routes.router)
 app.include_router(asset_routes.router)
 app.include_router(agent_routes.router)

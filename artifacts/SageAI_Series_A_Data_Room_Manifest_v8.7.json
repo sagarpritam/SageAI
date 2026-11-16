@@ -1,7 +1,7 @@
 {
   "dossier_id": "DOSSIER-SERIES-A-2026-v8.7",
   "title": "SageAI Security Inc. \u2014 Series A Institutional Investment Memorandum",
-  "compiled_at": "2026-11-16T17:09:46.798024+00:00",
+  "compiled_at": "2026-11-16T18:44:50.232476+00:00",
   "pdf_output": "C:\\Users\\pc\\.gemini\\antigravity\\worktrees\\SageAI\\startup_project_team_roles\\artifacts\\SageAI_Series_A_Due_Diligence_Dossier_v8.7.pdf",
   "financial_model": {
     "round_metadata": {
@@ -85,6 +85,6 @@
       "cryptographic_merkle_ledger": "INTEGRITY_VERIFIED_SHA256"
     }
   },
-  "merkle_record_hash": "985d9e155d7453a78a422cce0f3dab0f62fcecfefbf8a259799563222aa41acb",
+  "merkle_record_hash": "78bf21ab5974095f6a9dc3c94f33b817dc65daac5e5ed31edc35fcdcae89ae9e",
   "pdf_size_bytes": 3661
 }
