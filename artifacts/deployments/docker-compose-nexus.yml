@@ -1,0 +1,18 @@
+version: '3.8'
+services:
+  sageai-sensor:
+    image: registry.sageai.io/sensor-mesh:v8.7
+    container_name: sageai-sensor-nexus
+    restart: always
+    environment:
+      - LICENSE_TOKEN=CERT-EXEC-5ABB5EE1
+      - COMPLIANCE_MODE=HIPAA_GxP
+      - KMS_KEY_RING=KMS-NEXUS-BIO-4412
+      - AUDIT_FORWARD_TLS=true
+    volumes:
+      - /sys/kernel/debug:/sys/kernel/debug:ro
+      - /etc/sageai:/etc/sageai:rw
+    network_mode: host
+    cap_add:
+      - NET_ADMIN
+      - BPF

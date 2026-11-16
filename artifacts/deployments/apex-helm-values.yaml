@@ -1,0 +1,16 @@
+# SageAI Enterprise Agent - Apex Global Securities Pilot
+agent:
+  licenseToken: "CERT-EXEC-07F54648"
+  enclaveRegion: "us-east-financial-zone-1"
+  ebpf:
+    enabled: true
+    hookMode: "XDP_INGRESS_ZERO_COPY"
+    maxLatencyOverheadNs: 50
+  kms:
+    keyRingId: "KMS-APEX-SEC-9921"
+    postQuantumTls: "FIPS_203_ML_KEM_768"
+  resources:
+    limits:
+      cpu: "2000m"
+      memory: "4Gi"
+  priorityClassName: "system-node-critical"

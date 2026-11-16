@@ -89,6 +89,7 @@ from app.routers import (
     cspm_routes,
     cti_routes,
     d3fend_routes,
+    d3fend_alignment_routes,
     dark_energy_routes,
     darkweb_radar_routes,
     dbrane_tadpole_routes,
@@ -188,6 +189,7 @@ from app.routers import (
     p_adic_holography_routes,
     password_routes,
     payment_routes,
+    pilot_deployment_routes,
     perverse_sheaf_routes,
     photonic_quantum_routes,
     polariton_supergrid_routes,
@@ -234,6 +236,7 @@ from app.routers import (
     syk_chaos_routes,
     tachyon_horizon_routes,
     telecom_5g_routes,
+    tenant_isolation_routes,
     telemetry_routes,
     teleparallel_gravity_routes,
     threat_hunting_routes,
@@ -380,6 +383,9 @@ app.include_router(enterprise_war_drill_routes.router)
 app.include_router(soc_playbook_routes.router)
 app.include_router(ebpf_policy_routes.router)
 app.include_router(soc2_evidence_routes.router)
+app.include_router(tenant_isolation_routes.router)
+app.include_router(d3fend_alignment_routes.router)
+app.include_router(pilot_deployment_routes.router)
 app.include_router(autofix_routes.router)
 app.include_router(asset_routes.router)
 app.include_router(agent_routes.router)

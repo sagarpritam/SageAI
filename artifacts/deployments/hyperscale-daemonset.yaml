@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: sageai-sensor-hyperscale
+  namespace: sageai-system
+spec:
+  selector:
+    matchLabels:
+      app: sageai-sensor
+  template:
+    metadata:
+      labels:
+        app: sageai-sensor
+    spec:
+      hostNetwork: true
+      containers:
+      - name: sensor
+        image: registry.sageai.io/sensor-daemon:v8.7
+        securityContext:
+          privileged: true
+        env:
+        - name: SAGEAI_CLUSTER_ID
+          value: "hyperscale-dev-01"
+        - name: SAGEAI_TOKEN
+          value: "CERT-EXEC-FD5B216E"

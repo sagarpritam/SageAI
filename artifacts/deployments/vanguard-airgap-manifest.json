@@ -1,0 +1,8 @@
+{
+  "package_id": "SAGEAI-VANGUARD-AIRGAP-v8.7",
+  "license_token": "CERT-EXEC-17F2BA50",
+  "fips_compliance": "FIPS_140_3_LEVEL_4",
+  "egress_policy": "ZERO_OUTBOUND_EGRESS_AIRGAP",
+  "tarball_sha256": "4b7f8e32901a8cd230491823091283091823091823091823091823091823abcd",
+  "isolated_kms_ring": "KMS-VANGUARD-DEF-0114"
+}
