@@ -82,5 +82,61 @@
     "rotation_status": "KEY_ROTATED_SUCCESSFULLY",
     "hndl_resistance_status": "HNDL_EXFILTRATION_PREVENTED",
     "timestamp": 1794867187.136207
+  },
+  {
+    "rotation_id": "PQC-ROT-POP-US-EAST-1794867450",
+    "pop_id": "POP-US-EAST",
+    "pop_name": "US East (Ashburn - IAD)",
+    "kem_algorithm": "ML-KEM-1024 (FIPS 203)",
+    "dsa_algorithm": "ML-DSA-87 / Dilithium-5 (FIPS 204)",
+    "hybrid_cipher_suite": "X25519Kyber768Draft00 + ML-KEM-1024 Dual Hybrid",
+    "new_public_key_fingerprint": "c7353d8c6947b96d5396f6a06eb01c75892c9a4a7ab94c8b2161a96d4d3fac96",
+    "encapsulation_token": "ENCAP-MLKEM-8cdf41f06fcf3773",
+    "ntt_transform_latency_us": 11.94,
+    "rotation_status": "KEY_ROTATED_SUCCESSFULLY",
+    "hndl_resistance_status": "HNDL_EXFILTRATION_PREVENTED",
+    "timestamp": 1794867450.2421105
+  },
+  {
+    "rotation_id": "PQC-ROT-POP-EU-WEST-1794867450",
+    "pop_id": "POP-EU-WEST",
+    "pop_name": "EU West (Frankfurt - FRA)",
+    "kem_algorithm": "ML-KEM-1024 (FIPS 203)",
+    "dsa_algorithm": "ML-DSA-87 / Dilithium-5 (FIPS 204)",
+    "hybrid_cipher_suite": "Kyber-1024 + ECDH-P384 Hybrid",
+    "new_public_key_fingerprint": "af9aa30ded8f882bbb1169dc60ef18bd20c16c07a7b6229286447a4064e6176f",
+    "encapsulation_token": "ENCAP-MLKEM-4f248bc792abe7bb",
+    "ntt_transform_latency_us": 11.96,
+    "rotation_status": "KEY_ROTATED_SUCCESSFULLY",
+    "hndl_resistance_status": "HNDL_EXFILTRATION_PREVENTED",
+    "timestamp": 1794867450.2604556
+  },
+  {
+    "rotation_id": "PQC-ROT-POP-US-EAST-1794867522",
+    "pop_id": "POP-US-EAST",
+    "pop_name": "US East (Ashburn - IAD)",
+    "kem_algorithm": "ML-KEM-1024 (FIPS 203)",
+    "dsa_algorithm": "ML-DSA-87 / Dilithium-5 (FIPS 204)",
+    "hybrid_cipher_suite": "X25519Kyber768Draft00 + ML-KEM-1024 Dual Hybrid",
+    "new_public_key_fingerprint": "ffa83b7a90dda89042564f7a5825fd44624a5401250c73de13510966684114fb",
+    "encapsulation_token": "ENCAP-MLKEM-946b6d7bf52ace8f",
+    "ntt_transform_latency_us": 10.82,
+    "rotation_status": "KEY_ROTATED_SUCCESSFULLY",
+    "hndl_resistance_status": "HNDL_EXFILTRATION_PREVENTED",
+    "timestamp": 1794867522.622456
+  },
+  {
+    "rotation_id": "PQC-ROT-POP-EU-WEST-1794867522",
+    "pop_id": "POP-EU-WEST",
+    "pop_name": "EU West (Frankfurt - FRA)",
+    "kem_algorithm": "ML-KEM-1024 (FIPS 203)",
+    "dsa_algorithm": "ML-DSA-87 / Dilithium-5 (FIPS 204)",
+    "hybrid_cipher_suite": "Kyber-1024 + ECDH-P384 Hybrid",
+    "new_public_key_fingerprint": "a95ce551ebf287ccdc3c7bfee79984f469b6300afcd972e9e1d9ca0e78af39d6",
+    "encapsulation_token": "ENCAP-MLKEM-9bea1a696bc65200",
+    "ntt_transform_latency_us": 10.83,
+    "rotation_status": "KEY_ROTATED_SUCCESSFULLY",
+    "hndl_resistance_status": "HNDL_EXFILTRATION_PREVENTED",
+    "timestamp": 1794867522.6337817
   }
 ]

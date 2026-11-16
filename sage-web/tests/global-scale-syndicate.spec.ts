@@ -585,6 +585,29 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     expect(rotateData.receipt.encapsulation_token).toContain('ENCAP-MLKEM-');
   });
 
+  test('GET /api/infrastructure/rpki-roa and POST /blackhole verifies BGP route hijack guard', async ({
+    request,
+  }) => {
+    const annRes = await request.get('/api/infrastructure/rpki-roa/announcements');
+    expect(annRes.status()).toBe(200);
+    const announcements = await annRes.json();
+    expect(announcements.length).toBe(6);
+
+    const metRes = await request.get('/api/infrastructure/rpki-roa/metrics');
+    expect(metRes.status()).toBe(200);
+    const metrics = await metRes.json();
+    expect(metrics.bgp_spoof_drop_rate_pct).toBe(100.0);
+    expect(metrics.total_prefixes_monitored).toBe(6);
+
+    const blackholeRes = await request.post('/api/infrastructure/rpki-roa/blackhole', {
+      data: { announcement_id: 'ROA-ANN-ROGUE-01' },
+    });
+    expect(blackholeRes.status()).toBe(200);
+    const blackholeData = await blackholeRes.json();
+    expect(blackholeData.status).toBe('SUCCESS');
+    expect(blackholeData.receipt.bgp_community_injected).toBe('65535:666');
+  });
+
   test('Dashboard loads Global Scale Syndicate tab and verifies all 5 interactive workflows', async ({
     browser,
   }) => {
@@ -867,6 +890,20 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     await rotateKeyBtn.click();
     await expect(page.locator('[data-testid="pqc-rotation-banner"]')).toBeVisible({ timeout: 10000 });
     await expect(page.locator('text=HNDL_EXFILTRATION_PREVENTED').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 15: RPKI ROA BGP Hijack Guard
+    const rpkiTab = page.locator('[data-testid="rpki-tab"]');
+    await expect(rpkiTab).toBeVisible();
+    await rpkiTab.click();
+
+    await expect(page.locator('text=Global Edge RPKI ROA BGP Route Hijack Guard')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Monitored Prefixes')).toBeVisible();
+
+    const blackholeBtn = page.locator('[data-testid="blackhole-hijack-btn"]').first();
+    await expect(blackholeBtn).toBeVisible({ timeout: 10000 });
+    await blackholeBtn.click();
+    await expect(page.locator('[data-testid="rpki-mitigation-banner"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=HIJACK_CONTAINED_SUCCESSFULLY').first()).toBeVisible({ timeout: 10000 });
 
     await context.close();
   });

@@ -1,7 +1,7 @@
 {
-  "dossier_id": "DOSSIER-LP-AUDIT-1794867187",
+  "dossier_id": "DOSSIER-LP-AUDIT-1794867522",
   "title": "Institutional LP Comprehensive Due Diligence & Technical Audit Dossier",
-  "generated_at": 1794867187.2528746,
+  "generated_at": 1794867522.7873867,
   "merkle_root_seal": "f7aa576a6f3e8e753c7e18113b4821c1c40965a9515cfcba6024e2db199f87bc",
   "corporate_entity": "SageAI, Inc. (Delaware C-Corp)",
   "round_summary": {
@@ -39,7 +39,7 @@
       }
     ],
     "audit_posture": "FULLY_VERIFIED",
-    "last_verified_at": 1794867187.2528737
+    "last_verified_at": 1794867522.787386
   },
   "audit_certificates": [
     {

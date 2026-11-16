@@ -1,5 +1,73 @@
 [
   {
+    "incident_id": "INC-2026-9500",
+    "title": "POP-EU-WEST TLS Replay Intercepted",
+    "severity": "CRITICAL",
+    "status": "CONTAINED",
+    "target_asset": "POP-EU-WEST (Frankfurt)",
+    "threat_actor": "APT-41",
+    "mitre_techniques": [
+      "T1563.002"
+    ],
+    "containment_latency_ms": 10.4,
+    "ebpf_rule_applied": "TLS_REPLAY_CLAMP_V2",
+    "slack_broadcast": {
+      "channel": "#soc-critical",
+      "ts": "1794867522.003",
+      "delivered": true,
+      "broadcast_summary": "[CRITICAL] Incident INC-2026-9500 dispatched: POP-EU-WEST TLS Replay Intercepted on POP-EU-WEST (Frankfurt) contained in 10.4ms"
+    },
+    "pagerduty_escalation": {
+      "incident_key": "PD-INC-2026-9500",
+      "status": "triggered",
+      "urgency": "high",
+      "assignee": "Autonomous SOC Incident Commander (AI + On-Call CISO)"
+    },
+    "nist_ir_category": "NIST SP 800-61 Rev. 2 / Computer Security Incident Handling",
+    "compliance_tags": [
+      "SOC2-CC7.3",
+      "ISO27001-A.16.1",
+      "PCI-DSS-Req12"
+    ],
+    "created_at": 1794867522.7671788,
+    "resolved_at": 1794867522.7775788,
+    "merkle_record_hash": "005b268506d51a4618f24e11369b42c3d30e4efb83baff3786eedeef43f2f78b"
+  },
+  {
+    "incident_id": "INC-2026-9499",
+    "title": "POP-APAC-SOUTH DNS Reflection Storm Filtered",
+    "severity": "CRITICAL",
+    "status": "CONTAINED",
+    "target_asset": "POP-APAC-SOUTH (Singapore / SIN)",
+    "threat_actor": "Lazarus Group",
+    "mitre_techniques": [
+      "T1498.002"
+    ],
+    "containment_latency_ms": 9.1,
+    "ebpf_rule_applied": "XDP_DNS_FILTER_V3",
+    "slack_broadcast": {
+      "channel": "#soc-critical",
+      "ts": "1794867522.003",
+      "delivered": true,
+      "broadcast_summary": "[CRITICAL] Incident INC-2026-9499 dispatched: POP-APAC-SOUTH DNS Reflection Storm Filtered on POP-APAC-SOUTH (Singapore / SIN) contained in 9.1ms"
+    },
+    "pagerduty_escalation": {
+      "incident_key": "PD-INC-2026-9499",
+      "status": "triggered",
+      "urgency": "high",
+      "assignee": "Autonomous SOC Incident Commander (AI + On-Call CISO)"
+    },
+    "nist_ir_category": "NIST SP 800-61 Rev. 2 / Computer Security Incident Handling",
+    "compliance_tags": [
+      "SOC2-CC7.3",
+      "ISO27001-A.16.1",
+      "PCI-DSS-Req12"
+    ],
+    "created_at": 1794867522.7409968,
+    "resolved_at": 1794867522.7500968,
+    "merkle_record_hash": "2bdc7830ddd94d7fb4e0cc7aee160f6befacc0b2ab8e5b951cebf5a47299d43a"
+  },
+  {
     "incident_id": "INC-2026-9498",
     "title": "POP-EU-WEST TLS Replay Intercepted",
     "severity": "CRITICAL",

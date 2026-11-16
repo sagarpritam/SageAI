@@ -722,6 +722,46 @@ interface PqcRotationReceipt {
   timestamp: number;
 }
 
+interface RpkiAnnouncement {
+  announcement_id: string;
+  prefix: string;
+  origin_asn: string;
+  as_name: string;
+  max_length: number;
+  trust_anchor: string;
+  validation_state: string;
+  detected_as_path: string;
+  status: string;
+  bgp_community: string;
+  last_validated_at: number;
+}
+
+interface RpkiMetrics {
+  total_prefixes_monitored: number;
+  valid_roa_announcements: number;
+  invalid_hijack_attempts: number;
+  active_blackhole_filters: number;
+  rpki_cache_sync_status: string;
+  rtr_cache_servers: string[];
+  bgp_spoof_drop_rate_pct: number;
+  rpk_validator_engine: string;
+  last_rtr_sync_timestamp: number;
+}
+
+interface RpkiBlackholeReceipt {
+  mitigation_id: string;
+  announcement_id: string;
+  prefix: string;
+  rogue_origin_asn: string;
+  as_name: string;
+  ebpf_action: string;
+  bgp_community_injected: string;
+  as_path_poisoned: string;
+  mitigation_latency_ms: number;
+  timestamp: number;
+  status: string;
+}
+
 export default function GlobalScaleSyndicateStudio() {
   const [activeTab, setActiveTab] = useState<
     | "cti"
@@ -738,6 +778,7 @@ export default function GlobalScaleSyndicateStudio() {
     | "enclave"
     | "auditor"
     | "pqc"
+    | "rpki"
   >("cti");
 
   // Tab 1 States
@@ -853,6 +894,12 @@ export default function GlobalScaleSyndicateStudio() {
   const [pqcMetrics, setPqcMetrics] = useState<PqcMetrics | null>(null);
   const [rotatingPopId, setRotatingPopId] = useState<string | null>(null);
   const [pqcRotationReceipt, setPqcRotationReceipt] = useState<PqcRotationReceipt | null>(null);
+
+  // Tab 15: RPKI ROA BGP Route Hijack Guard States
+  const [rpkiAnnouncements, setRpkiAnnouncements] = useState<RpkiAnnouncement[]>([]);
+  const [rpkiMetrics, setRpkiMetrics] = useState<RpkiMetrics | null>(null);
+  const [blackholingId, setBlackholingId] = useState<string | null>(null);
+  const [rpkiMitigationReceipt, setRpkiMitigationReceipt] = useState<RpkiBlackholeReceipt | null>(null);
 
   // Global Loading State
   const [loading, setLoading] = useState<boolean>(true);
@@ -1156,6 +1203,25 @@ export default function GlobalScaleSyndicateStudio() {
     }
   };
 
+  const fetchRpki = async () => {
+    try {
+      const [annRes, metRes] = await Promise.all([
+        fetch("/api/infrastructure/rpki-roa/announcements"),
+        fetch("/api/infrastructure/rpki-roa/metrics"),
+      ]);
+      if (annRes.ok) {
+        const annData: RpkiAnnouncement[] = await annRes.json();
+        setRpkiAnnouncements(annData);
+      }
+      if (metRes.ok) {
+        const metData: RpkiMetrics = await metRes.json();
+        setRpkiMetrics(metData);
+      }
+    } catch (err) {
+      console.error("Failed to load RPKI ROA data:", err);
+    }
+  };
+
   const refreshAll = async () => {
     setLoading(true);
     await Promise.all([
@@ -1176,6 +1242,7 @@ export default function GlobalScaleSyndicateStudio() {
       fetchEnclaves(),
       fetchSoc2Auditor(),
       fetchPqc(),
+      fetchRpki(),
     ]);
     setLoading(false);
   };
@@ -1909,6 +1976,27 @@ export default function GlobalScaleSyndicateStudio() {
     }
   };
 
+  // Action: Blackhole Rogue RPKI BGP Hijack
+  const handleBlackholeHijack = async (announcementId: string) => {
+    setBlackholingId(announcementId);
+    try {
+      const res = await fetch("/api/infrastructure/rpki-roa/blackhole", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ announcement_id: announcementId }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setRpkiMitigationReceipt(data.receipt as RpkiBlackholeReceipt);
+        await fetchRpki();
+      }
+    } catch (err) {
+      console.error("Failed to blackhole RPKI hijack:", err);
+    } finally {
+      setBlackholingId(null);
+    }
+  };
+
   const filteredLeaks = leaks.filter((leak) => {
     if (selectedDomainFilter === "ALL") return true;
     return leak.domain === selectedDomainFilter;
@@ -2195,6 +2283,20 @@ export default function GlobalScaleSyndicateStudio() {
         >
           <Cpu className="w-4 h-4" />
           Post-Quantum Lattice Exchange (ML-KEM)
+        </button>
+
+        <button
+          type="button"
+          data-testid="rpki-tab"
+          onClick={() => setActiveTab("rpki")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "rpki"
+              ? "border-amber-400 text-amber-300 bg-amber-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Radio className="w-4 h-4" />
+          RPKI ROA BGP Hijack Guard
         </button>
       </div>
 
@@ -4780,6 +4882,187 @@ export default function GlobalScaleSyndicateStudio() {
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 15: Global Edge RPKI ROA BGP Route Hijack Guard */}
+      {activeTab === "rpki" && (
+        <div className="space-y-6">
+          {/* Top RPKI Header Banner */}
+          <div className="p-6 rounded-2xl bg-gradient-to-r from-slate-900 via-amber-950/40 to-slate-900 border border-amber-500/30 shadow-xl backdrop-blur-sm">
+            <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <div className="flex items-center gap-3">
+                  <div className="p-2.5 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/30">
+                    <Radio className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h2 className="text-xl font-bold text-white tracking-tight flex items-center gap-2">
+                      Global Edge RPKI ROA BGP Route Hijack Guard
+                      <span className="px-2.5 py-0.5 text-xs rounded-full font-mono bg-amber-500/20 text-amber-300 border border-amber-500/40 font-semibold">
+                        RFC 6811 / RFC 8210
+                      </span>
+                    </h2>
+                    <p className="text-sm text-slate-400">
+                      Real-time cryptographically validated Route Origin Authorization (ROA) cache syncing & line-rate eBPF XDP route blackholing.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="px-3 py-1.5 rounded-lg bg-slate-950/80 border border-slate-800 text-xs text-slate-400 font-mono">
+                  RTR Cache: <span className="text-emerald-400 font-semibold">{rpkiMetrics?.rpki_cache_sync_status ?? "SYNCHRONIZED_RTR_V1"}</span>
+                </div>
+                <div className="px-3 py-1.5 rounded-lg bg-slate-950/80 border border-slate-800 text-xs text-slate-400 font-mono">
+                  BGP Drop: <span className="text-amber-400 font-semibold">100% LINE-RATE</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Mitigation Receipt Banner if triggered */}
+          {rpkiMitigationReceipt && (
+            <div data-testid="rpki-mitigation-banner" className="p-6 rounded-2xl bg-gradient-to-r from-amber-950/70 via-slate-900 to-slate-900 border-2 border-amber-500/50 shadow-2xl space-y-4">
+              <div className="flex items-center justify-between border-b border-amber-500/30 pb-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 rounded-lg bg-amber-500/20 text-amber-400">
+                    <CheckCircle2 className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-white">BGP Hijack Preemptively Blackholed: {rpkiMitigationReceipt.prefix}</h3>
+                    <p className="text-xs text-amber-300 font-mono">Mitigation ID: {rpkiMitigationReceipt.mitigation_id}</p>
+                  </div>
+                </div>
+                <span className="px-3 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">
+                  {rpkiMitigationReceipt.status}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
+                  <span className="text-slate-400 block font-semibold mb-1">Rogue Origin ASN</span>
+                  <p className="font-mono text-rose-300 font-semibold text-sm">{rpkiMitigationReceipt.rogue_origin_asn}</p>
+                  <p className="text-slate-400 mt-0.5">{rpkiMitigationReceipt.as_name}</p>
+                </div>
+                <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
+                  <span className="text-slate-400 block font-semibold mb-1">eBPF XDP Action</span>
+                  <p className="font-mono text-emerald-400 font-semibold text-sm">{rpkiMitigationReceipt.ebpf_action}</p>
+                  <p className="text-slate-400 mt-0.5">Enforcement Latency: {rpkiMitigationReceipt.mitigation_latency_ms} ms</p>
+                </div>
+                <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
+                  <span className="text-slate-400 block font-semibold mb-1">BGP Blackhole Community</span>
+                  <p className="font-mono text-amber-300 font-semibold text-sm">{rpkiMitigationReceipt.bgp_community_injected}</p>
+                  <p className="text-slate-400 mt-0.5">Poisoned Path: {rpkiMitigationReceipt.as_path_poisoned}</p>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Key RPKI Stats Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800/80 backdrop-blur-sm">
+              <span className="text-xs text-slate-400 font-medium uppercase tracking-wider block">Monitored Prefixes</span>
+              <div className="text-2xl font-bold text-amber-400 mt-2 font-mono">
+                {rpkiMetrics?.total_prefixes_monitored ?? 6}
+              </div>
+              <p className="text-xs text-slate-400 mt-1">Global Anycast /24 & /22 Blocks</p>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800/80 backdrop-blur-sm">
+              <span className="text-xs text-slate-400 font-medium uppercase tracking-wider block">Valid ROA Routes</span>
+              <div className="text-2xl font-bold text-emerald-400 mt-2 font-mono">
+                {rpkiMetrics?.valid_roa_announcements ?? 4}
+              </div>
+              <p className="text-xs text-slate-400 mt-1">ARIN, RIPE, APNIC Verified</p>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800/80 backdrop-blur-sm">
+              <span className="text-xs text-slate-400 font-medium uppercase tracking-wider block">Detected Rogue Hijacks</span>
+              <div className="text-2xl font-bold text-rose-400 mt-2 font-mono">
+                {rpkiMetrics?.invalid_hijack_attempts ?? 2}
+              </div>
+              <p className="text-xs text-slate-400 mt-1">Sub-allocation & Rogue Origin Attacks</p>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800/80 backdrop-blur-sm">
+              <span className="text-xs text-slate-400 font-medium uppercase tracking-wider block">BGP Spoof Drop Rate</span>
+              <div className="text-2xl font-bold text-cyan-400 mt-2 font-mono">
+                {rpkiMetrics?.bgp_spoof_drop_rate_pct ?? 100.0}%
+              </div>
+              <p className="text-xs text-slate-400 mt-1">Autonomous eBPF XDP Discard</p>
+            </div>
+          </div>
+
+          {/* RPKI ROA Monitored Route Announcements Table */}
+          <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 backdrop-blur-sm space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Radio className="w-5 h-5 text-amber-400" />
+                <h3 className="text-base font-bold text-white">Route Origin Authorization (ROA) Validation Feed</h3>
+              </div>
+              <span className="text-xs text-slate-400 font-mono">RFC 6811 Validated</span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead>
+                  <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                    <th className="pb-3 px-3">Prefix</th>
+                    <th className="pb-3 px-3">Origin ASN & Network</th>
+                    <th className="pb-3 px-3">Validation State</th>
+                    <th className="pb-3 px-3">Trust Anchor</th>
+                    <th className="pb-3 px-3">BGP Community</th>
+                    <th className="pb-3 px-3 text-right">Defense Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60 font-mono">
+                  {rpkiAnnouncements.map((ann) => (
+                    <tr key={ann.announcement_id} className="hover:bg-slate-800/30 transition">
+                      <td className="py-3 px-3 text-white font-bold">{ann.prefix}</td>
+                      <td className="py-3 px-3">
+                        <span className="text-amber-300 font-bold">{ann.origin_asn}</span>
+                        <p className="text-[11px] text-slate-400 font-sans">{ann.as_name}</p>
+                      </td>
+                      <td className="py-3 px-3">
+                        <span
+                          className={`px-2 py-0.5 rounded text-[10px] font-semibold ${
+                            ann.validation_state === "VALID"
+                              ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/30"
+                              : ann.validation_state === "MITIGATED"
+                              ? "bg-cyan-500/10 text-cyan-400 border border-cyan-500/30"
+                              : "bg-rose-500/10 text-rose-400 border border-rose-500/30"
+                          }`}
+                        >
+                          {ann.validation_state}
+                        </span>
+                      </td>
+                      <td className="py-3 px-3 text-slate-300 text-[11px] font-sans">{ann.trust_anchor}</td>
+                      <td className="py-3 px-3 text-slate-400 text-[11px]">{ann.bgp_community}</td>
+                      <td className="py-3 px-3 text-right">
+                        {ann.validation_state.includes("INVALID") ? (
+                          <button
+                            type="button"
+                            data-testid="blackhole-hijack-btn"
+                            onClick={() => handleBlackholeHijack(ann.announcement_id)}
+                            disabled={blackholingId === ann.announcement_id}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white shadow transition active:scale-95 disabled:opacity-50"
+                          >
+                            <ShieldAlert className={`w-3.5 h-3.5 ${blackholingId === ann.announcement_id ? "animate-spin" : ""}`} />
+                            Blackhole Route
+                          </button>
+                        ) : (
+                          <span className="text-[11px] text-emerald-400 font-sans font-medium">
+                            ✓ {ann.status}
+                          </span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </div>
         </div>

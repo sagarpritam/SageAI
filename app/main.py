@@ -255,6 +255,7 @@ from app.routers import (
     hardware_enclave_routes,
     soc2_auditor_room_routes,
     post_quantum_lattice_routes,
+    rpki_roa_guard_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -433,6 +434,7 @@ app.include_router(quarterly_investor_report_routes.router)
 app.include_router(hardware_enclave_routes.router)
 app.include_router(soc2_auditor_room_routes.router)
 app.include_router(post_quantum_lattice_routes.router)
+app.include_router(rpki_roa_guard_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)
