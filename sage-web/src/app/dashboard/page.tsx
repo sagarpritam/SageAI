@@ -297,6 +297,7 @@ import SocPlaybookStudio from "@/components/SocPlaybookStudio";
 import BoardDossierStudio from "@/components/BoardDossierStudio";
 import EbpfPolicyAndSoc2Studio from "@/components/EbpfPolicyAndSoc2Studio";
 import EnterprisePlatformSuiteStudio from "@/components/EnterprisePlatformSuiteStudio";
+import SeriesAScaleStudio from "@/components/SeriesAScaleStudio";
 import {
   PLATFORM_CAPABILITIES_COUNT,
   PLATFORM_VERSION,
@@ -305,6 +306,7 @@ import {
 
 const tabs = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
+  { id: "series-a-scale", label: "Series A Scale & Sensor Mesh", icon: TrendingUp },
   { id: "enterprise-platform-suite", label: "Enterprise Pilot & D3FEND Suite", icon: ShieldCheck },
   { id: "ebpf-soc2-studio", label: "eBPF Policy & SOC 2 Bundle", icon: Cpu },
   { id: "board-dossier", label: "Board Security Dossier", icon: FileText },
@@ -747,6 +749,7 @@ export default function DashboardPage() {
         {/* Tab Content */}
         <div className="min-h-[500px]">
           {activeTab === "overview" && <DashboardOverview />}
+          {activeTab === "series-a-scale" && <SeriesAScaleStudio />}
           {activeTab === "enterprise-platform-suite" && <EnterprisePlatformSuiteStudio />}
           {activeTab === "ebpf-soc2-studio" && <EbpfPolicyAndSoc2Studio />}
           {activeTab === "board-dossier" && <BoardDossierStudio />}

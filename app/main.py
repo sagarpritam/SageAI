@@ -217,6 +217,8 @@ from app.routers import (
     schedule_routes,
     schwinger_vacuum_routes,
     sdn_shield_routes,
+    sensor_mesh_routes,
+    series_a_routes,
     simulation_routes,
     singularity_containment_routes,
     soc_playbook_routes,
@@ -237,6 +239,7 @@ from app.routers import (
     tachyon_horizon_routes,
     telecom_5g_routes,
     tenant_isolation_routes,
+    tenant_portal_routes,
     telemetry_routes,
     teleparallel_gravity_routes,
     threat_hunting_routes,
@@ -386,6 +389,9 @@ app.include_router(soc2_evidence_routes.router)
 app.include_router(tenant_isolation_routes.router)
 app.include_router(d3fend_alignment_routes.router)
 app.include_router(pilot_deployment_routes.router)
+app.include_router(sensor_mesh_routes.router)
+app.include_router(tenant_portal_routes.router)
+app.include_router(series_a_routes.router)
 app.include_router(autofix_routes.router)
 app.include_router(asset_routes.router)
 app.include_router(agent_routes.router)
