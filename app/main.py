@@ -51,6 +51,7 @@ from app.routers import (
     berry_curvature_routes,
     billing_routes,
     bgg_category_o_routes,
+    board_dossier_routes,
     fibonacci_anyon_braiding_routes,
     binary_deobfuscator_routes,
     bloch_schwinger_routes,
@@ -364,6 +365,7 @@ app.include_router(org_routes.router)
 app.include_router(apikey_routes.router)
 app.include_router(webhook_routes.router)
 app.include_router(billing_routes.router)
+app.include_router(board_dossier_routes.router)
 app.include_router(schedule_routes.router)
 app.include_router(mfa_routes.router)
 app.include_router(password_routes.router)

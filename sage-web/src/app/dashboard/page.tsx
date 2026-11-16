@@ -12,6 +12,7 @@ import {
   Radar,
   ShieldAlert,
   FileCheck,
+  FileText,
   HeartPulse,
   Rss,
   Globe,
@@ -293,6 +294,7 @@ import MultiCloudClusterStudio from "@/components/MultiCloudClusterStudio";
 import RevOpsPipelineStudio from "@/components/RevOpsPipelineStudio";
 import RedBlueWarDrillStudio from "@/components/RedBlueWarDrillStudio";
 import SocPlaybookStudio from "@/components/SocPlaybookStudio";
+import BoardDossierStudio from "@/components/BoardDossierStudio";
 import {
   PLATFORM_CAPABILITIES_COUNT,
   PLATFORM_VERSION,
@@ -301,6 +303,7 @@ import {
 
 const tabs = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
+  { id: "board-dossier", label: "Board Security Dossier", icon: FileText },
   { id: "soc-playbooks", label: "SOC Playbooks & eBPF", icon: ShieldAlert },
   { id: "war-drill-arena", label: "Red vs Blue War Drill", icon: Swords },
   { id: "revops-pipeline", label: "Enterprise RevOps Pipeline", icon: TrendingUp },
@@ -740,6 +743,7 @@ export default function DashboardPage() {
         {/* Tab Content */}
         <div className="min-h-[500px]">
           {activeTab === "overview" && <DashboardOverview />}
+          {activeTab === "board-dossier" && <BoardDossierStudio />}
           {activeTab === "soc-playbooks" && <SocPlaybookStudio />}
           {activeTab === "war-drill-arena" && <RedBlueWarDrillStudio />}
           {activeTab === "multicloud-cluster-ops" && <MultiCloudClusterStudio />}

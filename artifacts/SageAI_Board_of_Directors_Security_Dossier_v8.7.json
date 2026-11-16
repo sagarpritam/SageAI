@@ -1,0 +1,67 @@
+{
+  "dossier_id": "DOSSIER-BOARD-2026-Q4-v8.7",
+  "title": "SageAI Enterprise Board of Directors Security Dossier",
+  "generated_at": "2026-11-16T16:22:22.934231+00:00",
+  "platform_version": "v8.7.0",
+  "classification": "BOARD_RESTRICTED_AND_AUDIT_CERTIFIED",
+  "executive_kpis": {
+    "total_recognized_arr_usd": 840000,
+    "enterprise_pilot_count": 4,
+    "conversion_rate_pct": 100.0,
+    "mean_waf_clamp_latency_ms": 0.165,
+    "waf_clamp_sla_ceiling_ms": 0.2,
+    "waf_clamp_sla_passed": true,
+    "ast_autofix_compilation_success_rate_pct": 100.0,
+    "mean_ast_autofix_duration_ms": 41.3,
+    "overall_containment_ratio": 1.0,
+    "human_downtime_seconds": 0.0,
+    "cyber_indemnity_coverage_per_enterprise_usd": 10000000,
+    "ebpf_packet_drop_rate_pps": 14820
+  },
+  "enterprise_accounts": [
+    {
+      "domain": "apex-securities.io",
+      "company_name": "Apex Global Securities",
+      "ciso": "Marcus Vance",
+      "arr_usd": 240000,
+      "contract_id": "CERT-EXEC-07F54648",
+      "threat_actor": "APT-FIN8",
+      "waf_clamp_ms": 0.167
+    },
+    {
+      "domain": "nexusbiohealth.com",
+      "company_name": "Nexus BioHealth Global",
+      "ciso": "Dr. Sarah Lin",
+      "arr_usd": 180000,
+      "contract_id": "CERT-EXEC-5ABB5EE1",
+      "threat_actor": "APT-41",
+      "waf_clamp_ms": 0.162
+    },
+    {
+      "domain": "hyperscale.dev",
+      "company_name": "HyperScale Cloud Systems",
+      "ciso": "Alex Chen",
+      "arr_usd": 200000,
+      "contract_id": "CERT-EXEC-FD5B216E",
+      "threat_actor": "Lazarus Group",
+      "waf_clamp_ms": 0.172
+    },
+    {
+      "domain": "vanguard-aero.def",
+      "company_name": "Vanguard Aerospace & Defense Systems",
+      "ciso": "Elena Rostova",
+      "arr_usd": 220000,
+      "contract_id": "CERT-EXEC-17F2BA50",
+      "threat_actor": "APT-28",
+      "waf_clamp_ms": 0.16
+    }
+  ],
+  "compliance_certifications": [
+    "SOC 2 Type II",
+    "ISO/IEC 27001:2022",
+    "FedRAMP High (NIST 800-53 Rev 5)",
+    "NIST FIPS 203 (ML-KEM-768)",
+    "NIST FIPS 204 (Dilithium3)"
+  ],
+  "merkle_root_hash": "fb6d2c73ae04732d8c8c54bb0e765d8e57a2b6f688f3520bb514cdfe9c645f36"
+}
