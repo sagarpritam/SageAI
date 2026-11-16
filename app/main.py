@@ -104,6 +104,7 @@ from app.routers import (
     dspm_routes,
     easm_routes,
     ebpf_routes,
+    ebpf_policy_routes,
     email_report_routes,
     enclave_attestation_routes,
     enclave_routes,
@@ -217,6 +218,7 @@ from app.routers import (
     simulation_routes,
     singularity_containment_routes,
     soc_playbook_routes,
+    soc2_evidence_routes,
     skyrmion_instanton_routes,
     solar_sail_laser_routes,
     space_ground_qkd_routes,
@@ -376,6 +378,8 @@ app.include_router(integration_routes.router)
 app.include_router(infrastructure_routes.router)
 app.include_router(enterprise_war_drill_routes.router)
 app.include_router(soc_playbook_routes.router)
+app.include_router(ebpf_policy_routes.router)
+app.include_router(soc2_evidence_routes.router)
 app.include_router(autofix_routes.router)
 app.include_router(asset_routes.router)
 app.include_router(agent_routes.router)

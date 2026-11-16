@@ -1,0 +1,37 @@
+{
+  "manifest_id": "SOC2-MANIFEST-2026-v8.7-1794846786",
+  "report_title": "SageAI Enterprise SOC 2 Type II Continuous Audit Bundle",
+  "platform_version": "v8.7.0",
+  "timestamp": 1794846786.185657,
+  "export_classification": "AUDITOR_CONFIDENTIAL_TYPE_II",
+  "readiness_score_pct": 100.0,
+  "controls_coverage": {
+    "CC6_Logical_Access": "100% (3/3 Controls Verified)",
+    "CC7_System_Operations": "100% (2/2 Controls Verified)",
+    "CC8_Change_Management": "100% (1/1 Controls Verified)"
+  },
+  "enterprise_evidence": {
+    "active_enterprise_contracts": 5,
+    "total_reconciled_arr_usd": 840000,
+    "cryptographic_merkle_blocks": 4,
+    "merkle_chain_status": "CRYPTOGRAPHICALLY_VERIFIED",
+    "autonomous_war_drill_status": "EXECUTIVE_DRILL_COMPLETED",
+    "mean_waf_clamp_ms": 0.165,
+    "ast_patch_success_rate_pct": 100.0
+  },
+  "packaged_files": [
+    "manifest.json",
+    "trust_services_criteria_cc6_cc7_cc8.json",
+    "merkle_audit_ledger.json",
+    "war_drill_telemetry.json",
+    "board_dossier.json",
+    "contracts/Enterprise_SLA_Contracts_Index.json",
+    "contracts/SLA_Apex_Global_Securities.json",
+    "contracts/SLA_HyperScale_Cloud_Systems.json",
+    "contracts/SLA_Nexus_BioHealth_Global.json",
+    "contracts/SLA_Vanguard_Aerospace_and_Defense_Systems.json"
+  ],
+  "bundle_sha256": "0f13d41e24e5ee58977b20c12caaf7d6f8c85efa02fe212b8de4cc5814edc264",
+  "bundle_size_bytes": 13714,
+  "zip_path": "C:\\Users\\pc\\.gemini\\antigravity\\worktrees\\SageAI\\startup_project_team_roles\\artifacts\\SageAI_SOC2_Type_II_Audit_Package_v8.7.zip"
+}

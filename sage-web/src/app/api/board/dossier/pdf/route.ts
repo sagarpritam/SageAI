@@ -33,8 +33,8 @@ export async function GET() {
   ];
 
   for (const candidate of localCandidates) {
-    if (fs.existsSync(candidate)) {
-      const fileBytes = fs.readFileSync(candidate);
+    if (fs.existsSync(/*turbopackIgnore: true*/ candidate)) {
+      const fileBytes = fs.readFileSync(/*turbopackIgnore: true*/ candidate);
       return new NextResponse(fileBytes, {
         status: 200,
         headers: {

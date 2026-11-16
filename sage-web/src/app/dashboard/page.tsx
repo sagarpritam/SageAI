@@ -295,6 +295,7 @@ import RevOpsPipelineStudio from "@/components/RevOpsPipelineStudio";
 import RedBlueWarDrillStudio from "@/components/RedBlueWarDrillStudio";
 import SocPlaybookStudio from "@/components/SocPlaybookStudio";
 import BoardDossierStudio from "@/components/BoardDossierStudio";
+import EbpfPolicyAndSoc2Studio from "@/components/EbpfPolicyAndSoc2Studio";
 import {
   PLATFORM_CAPABILITIES_COUNT,
   PLATFORM_VERSION,
@@ -303,6 +304,7 @@ import {
 
 const tabs = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
+  { id: "ebpf-soc2-studio", label: "eBPF Policy & SOC 2 Bundle", icon: Cpu },
   { id: "board-dossier", label: "Board Security Dossier", icon: FileText },
   { id: "soc-playbooks", label: "SOC Playbooks & eBPF", icon: ShieldAlert },
   { id: "war-drill-arena", label: "Red vs Blue War Drill", icon: Swords },
@@ -743,6 +745,7 @@ export default function DashboardPage() {
         {/* Tab Content */}
         <div className="min-h-[500px]">
           {activeTab === "overview" && <DashboardOverview />}
+          {activeTab === "ebpf-soc2-studio" && <EbpfPolicyAndSoc2Studio />}
           {activeTab === "board-dossier" && <BoardDossierStudio />}
           {activeTab === "soc-playbooks" && <SocPlaybookStudio />}
           {activeTab === "war-drill-arena" && <RedBlueWarDrillStudio />}
