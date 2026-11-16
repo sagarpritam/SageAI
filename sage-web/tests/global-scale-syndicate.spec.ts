@@ -327,6 +327,39 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     expect(bcast.merkle_record_hash).toBeDefined();
   });
 
+  test('GET /api/simulation/redteam-pop/scenarios and POST /launch /launch-all executes drills', async ({
+    request,
+  }) => {
+    const scenRes = await request.get('/api/simulation/redteam-pop/scenarios');
+    expect(scenRes.status()).toBe(200);
+    const scenData = await scenRes.json();
+    expect(scenData.total).toBe(4);
+    expect(scenData.scenarios.length).toBe(4);
+
+    const metRes = await request.get('/api/simulation/redteam-pop/metrics');
+    expect(metRes.status()).toBe(200);
+    const metData = await metRes.json();
+    expect(metData.containment_sla_ms).toBe(15.0);
+    expect(metData.overall_resilience_score_pct).toBeGreaterThan(99.0);
+
+    const launchRes = await request.post('/api/simulation/redteam-pop/launch', {
+      data: { scenario_id: 'SCENARIO-STUFFING-01' },
+    });
+    expect(launchRes.status()).toBe(200);
+    const launchData = await launchRes.json();
+    expect(launchData.status).toBe('CONTAINED_AND_SEVERED');
+    expect(launchData.containment_latency_ms).toBeLessThanOrEqual(15.0);
+    expect(launchData.merkle_record_hash).toBeDefined();
+
+    const allRes = await request.post('/api/simulation/redteam-pop/launch-all', {
+      data: {},
+    });
+    expect(allRes.status()).toBe(200);
+    const allData = await allRes.json();
+    expect(allData.campaign_status).toBe('ALL_CAMPAIGNS_SIMULATED_AND_CONTAINED');
+    expect(allData.results.length).toBe(4);
+  });
+
   test('Dashboard loads Global Scale Syndicate tab and verifies all 5 interactive workflows', async ({
     browser,
   }) => {
@@ -479,6 +512,29 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     await expect(
       page.locator('text=Series A Preferred Financing Counter-Signed & Sealed')
     ).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 6: Autonomous Red Team POP Drills
+    const redteamTab = page.locator('[data-testid="redteam-tab"]');
+    await expect(redteamTab).toBeVisible();
+    await redteamTab.click();
+
+    // Verify Tab 6 elements
+    await expect(page.locator('text=Autonomous Edge POP Penetration Scenarios')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Resilience Score')).toBeVisible();
+
+    // Launch single scenario drill
+    const launchScenarioBtn = page.locator('[data-testid="launch-redteam-scenario-btn"]').first();
+    await expect(launchScenarioBtn).toBeVisible({ timeout: 10000 });
+    await launchScenarioBtn.click();
+
+    await expect(
+      page.locator('text=Red Team Attack Vector Contained & Severed via Autonomous eBPF XDP')
+    ).toBeVisible({ timeout: 10000 });
+
+    // Launch all scenarios
+    const launchAllBtn = page.locator('[data-testid="launch-all-redteam-btn"]');
+    await expect(launchAllBtn).toBeVisible({ timeout: 10000 });
+    await launchAllBtn.click();
 
     await context.close();
   });

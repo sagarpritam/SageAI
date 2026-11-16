@@ -210,6 +210,7 @@ from app.routers import (
     ransomware_routes,
     redteam_cluster_routes,
     redteam_routes,
+    redteam_pop_campaign_routes,
     regulatory_commander_routes,
     report_routes,
     revops_outreach_routes,
@@ -415,6 +416,7 @@ app.include_router(intelligence_hub_routes.router, prefix="/intelligence")
 app.include_router(intelligence_hub_routes.router, prefix="/intel")
 app.include_router(asm_routes.router)
 app.include_router(redteam_routes.router)
+app.include_router(redteam_pop_campaign_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)

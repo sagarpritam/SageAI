@@ -1,8 +1,8 @@
 {
   "settlement_id": "SETTLE-SERIES-A-2026-v8.7",
   "round": "Series A Preferred Stock Financing",
-  "locked_at": 1794861506.6465688,
-  "merkle_root_seal": "fdfe3fae89dd5c316ff2086f459c55fdde74f1a057504ae3d50a891621dfa5cd",
+  "locked_at": 1794863611.7500913,
+  "merkle_root_seal": "e6fb38a8c834d008b449a6008227ab8c2c8d51248c79996a590915d1eada962d",
   "authorized_signatory": "Sarah Chen, Chief Financial Officer & RevOps",
   "valuation": {
     "pre_money_usd": 25000000.0,
@@ -26,7 +26,7 @@
       "tokenized_certificate_id": "CERT-APEX-SR-A-001",
       "certificate_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "board_representative": "Marcus Vance, Managing Partner (Board Director Seat 1)",
-      "settled_at": 1794861506.6442566
+      "settled_at": 1794863611.7480612
     },
     {
       "investor_id": "INV-HYPER-02",
@@ -42,7 +42,7 @@
       "tokenized_certificate_id": "CERT-HYPER-SR-A-002",
       "certificate_hash": "2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae",
       "board_representative": "Elena Rostova, General Partner (Board Observer)",
-      "settled_at": 1794861506.6442573
+      "settled_at": 1794863611.7480617
     },
     {
       "investor_id": "INV-CISO-03",
@@ -58,7 +58,7 @@
       "tokenized_certificate_id": "CERT-CISO-SR-A-003",
       "certificate_hash": "fcde2b2edba56bf408601fb721fe9b5c338d10ee429ea04fae5511b68fbf8fb9",
       "board_representative": "Devin Thorne, CISO Council Chair (Advisory Seat)",
-      "settled_at": 1794861506.6442575
+      "settled_at": 1794863611.7480617
     }
   ],
   "legal_counsel": "Cooley LLP / Wilson Sonsini Goodrich & Rosati",
