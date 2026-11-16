@@ -215,6 +215,7 @@ from app.routers import (
     sdn_shield_routes,
     simulation_routes,
     singularity_containment_routes,
+    soc_playbook_routes,
     skyrmion_instanton_routes,
     solar_sail_laser_routes,
     space_ground_qkd_routes,
@@ -372,6 +373,7 @@ app.include_router(ai_command_routes.router)
 app.include_router(integration_routes.router)
 app.include_router(infrastructure_routes.router)
 app.include_router(enterprise_war_drill_routes.router)
+app.include_router(soc_playbook_routes.router)
 app.include_router(autofix_routes.router)
 app.include_router(asset_routes.router)
 app.include_router(agent_routes.router)
