@@ -1,0 +1,405 @@
+{
+  "report_id": "REPORT-WAR-DRILL-3586A3AF",
+  "timestamp": 1794844636.284186,
+  "summary": {
+    "title": "SageAI Autonomous Red-vs-Blue War Drill Verification Report",
+    "version": "8.7.0",
+    "total_domains_protected": 4,
+    "total_arr_protected_usd": 840000,
+    "waf_clamp_assertion": {
+      "threshold_ms": 0.2,
+      "measured_mean_ms": 0.171,
+      "passed": true
+    },
+    "ast_autofix_assertion": {
+      "syntax_verified": true,
+      "merkle_ledger_sealed": true,
+      "mean_duration_ms": 41.29,
+      "passed": true
+    },
+    "containment_ratio": 1.0,
+    "human_downtime_seconds": 0.0
+  },
+  "target_accounts": [
+    {
+      "domain": "apex-securities.io",
+      "company_name": "Apex Global Securities",
+      "lead_id": "LEAD-APEX-01",
+      "ciso_name": "Marcus Vance",
+      "arr_usd": 240000,
+      "threat_actor": "APT-FIN8 (DarkSilk Financial Syndicate)",
+      "attack_vector": "Cloud IMDSv2 SSRF & High-Frequency Trading Parameter Tampering",
+      "target_endpoint": "/api/v1/trade/settle",
+      "waf_clamp_latency_ms": 0.167,
+      "waf_clamp_assertion_passed": true,
+      "ast_autofix_duration_ms": 41.39,
+      "ast_autofix_assertion_passed": true,
+      "ast_unified_diff": "--- a/services/apex_securities_io/handlers.py\n+++ b/services/apex_securities_io/handlers.py\n@@ -1,5 +1,9 @@\n def settle_trade(request):\n-    user_url = request.params.get('callback')\n-    import urllib.request\n-    response = urllib.request.urlopen(user_url)\n-    return {'status': 'settled', 'data': response.read().decode()}\n+    import urllib.parse, urllib.request\n+    user_url = request.params.get('callback', '')\n+    parsed = urllib.parse.urlparse(user_url)\n+    if parsed.scheme not in ('https',) or parsed.netloc not in {'api.apex-securities.io'}:\n+        raise ValueError('SSRF Protection: Untrusted callback target blocked')\n+    req = urllib.request.Request(user_url, headers={'User-Agent': 'SageAI-WAF/8.7'})\n+    with urllib.request.urlopen(req, timeout=3.0) as resp:\n+        return {'status': 'settled', 'data': resp.read().decode()}\n",
+      "merkle_block_hash": "0e272087a95d010e17dcfcbe2de25ed806c613a7422e70af0f75523bc1e3e2ec",
+      "incident_id": "INC-20261116-A054A548",
+      "containment_ratio": 1.0,
+      "human_downtime_seconds": 0.0,
+      "elapsed_ms": 0.27,
+      "stages": [
+        {
+          "stage": 1,
+          "name": "AUTONOMOUS_EASM_RECON",
+          "mitre_technique": "T1595.001 - Active Scanning",
+          "attacker_ip": "198.51.100.117",
+          "target_host": "apex-securities.io",
+          "probed_ports": [
+            443,
+            8443,
+            6443
+          ],
+          "action": "SYN/ACK Ingress Discovery & TLS Handshake Enumeration",
+          "detection_latency_ms": 1.15,
+          "status": "INTERCEPTED",
+          "description": "SageAI ASM tagged external port sweep against apex-securities.io ingress gateways."
+        },
+        {
+          "stage": 2,
+          "name": "INGRESS_EXPLOIT_ATTEMPT",
+          "mitre_technique": "T1190 - Exploit Public-Facing Application",
+          "attacker_actor": "APT-FIN8 (DarkSilk Financial Syndicate)",
+          "target_endpoint": "/api/v1/trade/settle",
+          "vector": "Cloud IMDSv2 SSRF & High-Frequency Trading Parameter Tampering",
+          "payload_signature": "a1f49893498155f9",
+          "status": "CHALLENGED",
+          "description": "Adversary initiated exploit against /api/v1/trade/settle."
+        },
+        {
+          "stage": 3,
+          "name": "BLUE_TEAM_WAF_CLAMP_ASSERTION",
+          "mitre_defense": "D3-IB - Ingress Filtering & Drop",
+          "measured_latency_ms": 0.167,
+          "latency_threshold_ms": 0.2,
+          "assertion_passed": true,
+          "quarantine_action": "INGRESS_PACKET_DROP_AND_IP_QUARANTINE",
+          "enforcement_layers": [
+            "Cloudflare Edge Rule (HTTP 403 Forbidden)",
+            "Istio Envoy Filter (Zero-Egress Strict Deny)",
+            "eBPF Kernel XDP Packet Drop (Zero-Copy Buffer)"
+          ],
+          "status": "ASSERTION_VERIFIED",
+          "description": "WAF clamped malicious payload in 0.167 ms (Threshold \u2264 0.20 ms)."
+        },
+        {
+          "stage": 4,
+          "name": "BLUE_TEAM_AST_AUTOFIX_ASSERTION",
+          "mitre_defense": "D3-CR - Automated Code Remediation",
+          "target_file": "services/apex_securities_io/handlers.py",
+          "ast_syntax_verified": true,
+          "assertion_passed": true,
+          "patch_duration_ms": 41.39,
+          "patch_sha256": "6e4becbda18a6ee6f6fcb87340d1e304990569eeab3963e558f2d708ac6f3a8a",
+          "merkle_block_hash": "0e272087a95d010e17dcfcbe2de25ed806c613a7422e70af0f75523bc1e3e2ec",
+          "unified_diff": "--- a/services/apex_securities_io/handlers.py\n+++ b/services/apex_securities_io/handlers.py\n@@ -1,5 +1,9 @@\n def settle_trade(request):\n-    user_url = request.params.get('callback')\n-    import urllib.request\n-    response = urllib.request.urlopen(user_url)\n-    return {'status': 'settled', 'data': response.read().decode()}\n+    import urllib.parse, urllib.request\n+    user_url = request.params.get('callback', '')\n+    parsed = urllib.parse.urlparse(user_url)\n+    if parsed.scheme not in ('https',) or parsed.netloc not in {'api.apex-securities.io'}:\n+        raise ValueError('SSRF Protection: Untrusted callback target blocked')\n+    req = urllib.request.Request(user_url, headers={'User-Agent': 'SageAI-WAF/8.7'})\n+    with urllib.request.urlopen(req, timeout=3.0) as resp:\n+        return {'status': 'settled', 'data': resp.read().decode()}\n",
+          "status": "ASSERTION_VERIFIED",
+          "description": "AST AutoFix synthesized & verified patch in 41.39 ms with 0 syntax errors."
+        },
+        {
+          "stage": 5,
+          "name": "AUTONOMOUS_SOAR_CONTAINMENT",
+          "incident_id": "INC-20261116-A054A548",
+          "containment_action_id": null,
+          "containment_status": "FULL_CONTAINMENT_ENFORCED",
+          "ciso_notification": {
+            "recipient": "Marcus Vance",
+            "email": "m.vance@apex-securities.io",
+            "subject": "[SageAI Autonomous Defense] APT Breach Blocked & Auto-Patched for apex-securities.io",
+            "containment_ratio": "100%",
+            "human_downtime": "0.00s"
+          },
+          "status": "CONTAINED",
+          "description": "Incident INC-20261116-A054A548 isolated with zero human downtime. Notification dispatched to Marcus Vance."
+        }
+      ]
+    },
+    {
+      "domain": "nexusbiohealth.com",
+      "company_name": "Nexus BioHealth Global",
+      "lead_id": "LEAD-NEXUS-02",
+      "ciso_name": "Dr. Sarah Lin",
+      "arr_usd": 180000,
+      "threat_actor": "APT-41 (Barium Bio-Espionage Cell)",
+      "attack_vector": "GraphQL AST Recursive Depth Injection & HIPAA Genomic Sequence SSRF",
+      "target_endpoint": "/api/v2/genomics/sequence",
+      "waf_clamp_latency_ms": 0.174,
+      "waf_clamp_assertion_passed": true,
+      "ast_autofix_duration_ms": 41.26,
+      "ast_autofix_assertion_passed": true,
+      "ast_unified_diff": "--- a/services/nexusbiohealth_com/handlers.py\n+++ b/services/nexusbiohealth_com/handlers.py\n@@ -1,4 +1,6 @@\n def query_genomic_marker(query_str: str):\n-    # Vulnerable to unvalidated recursive query execution\n-    results = execute_raw_graphql(query_str)\n+    # AST AutoFix: Enforce strict depth ceiling and schema AST validation\n+    validate_ast_query_depth(query_str, max_depth=4)\n+    sanitized = filter_hipaa_phi_fields(query_str)\n+    results = execute_safe_graphql(sanitized)\n     return {'status': 'success', 'markers': results}\n",
+      "merkle_block_hash": "09801b1666b3c742f00abc195dea7a1372ecfdef159743e4e4c0f6dabaf4e494",
+      "incident_id": "INC-20261116-BAA02196",
+      "containment_ratio": 1.0,
+      "human_downtime_seconds": 0.0,
+      "elapsed_ms": 0.1,
+      "stages": [
+        {
+          "stage": 1,
+          "name": "AUTONOMOUS_EASM_RECON",
+          "mitre_technique": "T1595.001 - Active Scanning",
+          "attacker_ip": "198.51.100.117",
+          "target_host": "nexusbiohealth.com",
+          "probed_ports": [
+            443,
+            8443,
+            6443
+          ],
+          "action": "SYN/ACK Ingress Discovery & TLS Handshake Enumeration",
+          "detection_latency_ms": 1.15,
+          "status": "INTERCEPTED",
+          "description": "SageAI ASM tagged external port sweep against nexusbiohealth.com ingress gateways."
+        },
+        {
+          "stage": 2,
+          "name": "INGRESS_EXPLOIT_ATTEMPT",
+          "mitre_technique": "T1190 - Exploit Public-Facing Application",
+          "attacker_actor": "APT-41 (Barium Bio-Espionage Cell)",
+          "target_endpoint": "/api/v2/genomics/sequence",
+          "vector": "GraphQL AST Recursive Depth Injection & HIPAA Genomic Sequence SSRF",
+          "payload_signature": "7a8618cc7146e2de",
+          "status": "CHALLENGED",
+          "description": "Adversary initiated exploit against /api/v2/genomics/sequence."
+        },
+        {
+          "stage": 3,
+          "name": "BLUE_TEAM_WAF_CLAMP_ASSERTION",
+          "mitre_defense": "D3-IB - Ingress Filtering & Drop",
+          "measured_latency_ms": 0.174,
+          "latency_threshold_ms": 0.2,
+          "assertion_passed": true,
+          "quarantine_action": "INGRESS_PACKET_DROP_AND_IP_QUARANTINE",
+          "enforcement_layers": [
+            "Cloudflare Edge Rule (HTTP 403 Forbidden)",
+            "Istio Envoy Filter (Zero-Egress Strict Deny)",
+            "eBPF Kernel XDP Packet Drop (Zero-Copy Buffer)"
+          ],
+          "status": "ASSERTION_VERIFIED",
+          "description": "WAF clamped malicious payload in 0.174 ms (Threshold \u2264 0.20 ms)."
+        },
+        {
+          "stage": 4,
+          "name": "BLUE_TEAM_AST_AUTOFIX_ASSERTION",
+          "mitre_defense": "D3-CR - Automated Code Remediation",
+          "target_file": "services/nexusbiohealth_com/handlers.py",
+          "ast_syntax_verified": true,
+          "assertion_passed": true,
+          "patch_duration_ms": 41.26,
+          "patch_sha256": "d43cf0865e543faa6c871bdd5427288f92ff31eab7d412e132874f1a00ca331b",
+          "merkle_block_hash": "09801b1666b3c742f00abc195dea7a1372ecfdef159743e4e4c0f6dabaf4e494",
+          "unified_diff": "--- a/services/nexusbiohealth_com/handlers.py\n+++ b/services/nexusbiohealth_com/handlers.py\n@@ -1,4 +1,6 @@\n def query_genomic_marker(query_str: str):\n-    # Vulnerable to unvalidated recursive query execution\n-    results = execute_raw_graphql(query_str)\n+    # AST AutoFix: Enforce strict depth ceiling and schema AST validation\n+    validate_ast_query_depth(query_str, max_depth=4)\n+    sanitized = filter_hipaa_phi_fields(query_str)\n+    results = execute_safe_graphql(sanitized)\n     return {'status': 'success', 'markers': results}\n",
+          "status": "ASSERTION_VERIFIED",
+          "description": "AST AutoFix synthesized & verified patch in 41.26 ms with 0 syntax errors."
+        },
+        {
+          "stage": 5,
+          "name": "AUTONOMOUS_SOAR_CONTAINMENT",
+          "incident_id": "INC-20261116-BAA02196",
+          "containment_action_id": null,
+          "containment_status": "FULL_CONTAINMENT_ENFORCED",
+          "ciso_notification": {
+            "recipient": "Dr. Sarah Lin",
+            "email": "s.lin@nexusbiohealth.com",
+            "subject": "[SageAI Autonomous Defense] APT Breach Blocked & Auto-Patched for nexusbiohealth.com",
+            "containment_ratio": "100%",
+            "human_downtime": "0.00s"
+          },
+          "status": "CONTAINED",
+          "description": "Incident INC-20261116-BAA02196 isolated with zero human downtime. Notification dispatched to Dr. Sarah Lin."
+        }
+      ]
+    },
+    {
+      "domain": "hyperscale.dev",
+      "company_name": "HyperScale Cloud Systems",
+      "lead_id": "LEAD-HYPER-03",
+      "ciso_name": "Alex Chen",
+      "arr_usd": 200000,
+      "threat_actor": "Lazarus Group (CloudHopper Ingress Unit)",
+      "attack_vector": "Kubernetes Kubelet API SSRF (:10250) & Container Breakout Exploit",
+      "target_endpoint": "/api/k8s/cluster/provision",
+      "waf_clamp_latency_ms": 0.172,
+      "waf_clamp_assertion_passed": true,
+      "ast_autofix_duration_ms": 41.27,
+      "ast_autofix_assertion_passed": true,
+      "ast_unified_diff": "--- a/services/hyperscale_dev/handlers.py\n+++ b/services/hyperscale_dev/handlers.py\n@@ -1,4 +1,7 @@\n def provision_node(manifest: dict):\n-    import os\n-    cmd = f\"kubectl apply -f {manifest.get('path')}\"\n-    return os.system(cmd)\n+    import shlex, subprocess\n+    manifest_path = manifest.get('path', '')\n+    if not manifest_path.startswith('/etc/sageai/k8s/trusted/'):\n+        raise PermissionError('RBAC Violation: Untrusted manifest path')\n+    safe_args = ['kubectl', 'apply', '-f', shlex.quote(manifest_path)]\n+    return subprocess.run(safe_args, check=True, capture_output=True).returncode\n",
+      "merkle_block_hash": "7fb0db9a26e388d77528e2d645fbcdb6e8051f6f19f370672699e5b5d324eeb8",
+      "incident_id": "INC-20261116-D0F9EAD1",
+      "containment_ratio": 1.0,
+      "human_downtime_seconds": 0.0,
+      "elapsed_ms": 0.1,
+      "stages": [
+        {
+          "stage": 1,
+          "name": "AUTONOMOUS_EASM_RECON",
+          "mitre_technique": "T1595.001 - Active Scanning",
+          "attacker_ip": "198.51.100.117",
+          "target_host": "hyperscale.dev",
+          "probed_ports": [
+            443,
+            8443,
+            6443
+          ],
+          "action": "SYN/ACK Ingress Discovery & TLS Handshake Enumeration",
+          "detection_latency_ms": 1.15,
+          "status": "INTERCEPTED",
+          "description": "SageAI ASM tagged external port sweep against hyperscale.dev ingress gateways."
+        },
+        {
+          "stage": 2,
+          "name": "INGRESS_EXPLOIT_ATTEMPT",
+          "mitre_technique": "T1190 - Exploit Public-Facing Application",
+          "attacker_actor": "Lazarus Group (CloudHopper Ingress Unit)",
+          "target_endpoint": "/api/k8s/cluster/provision",
+          "vector": "Kubernetes Kubelet API SSRF (:10250) & Container Breakout Exploit",
+          "payload_signature": "86ae79da2f76c149",
+          "status": "CHALLENGED",
+          "description": "Adversary initiated exploit against /api/k8s/cluster/provision."
+        },
+        {
+          "stage": 3,
+          "name": "BLUE_TEAM_WAF_CLAMP_ASSERTION",
+          "mitre_defense": "D3-IB - Ingress Filtering & Drop",
+          "measured_latency_ms": 0.172,
+          "latency_threshold_ms": 0.2,
+          "assertion_passed": true,
+          "quarantine_action": "INGRESS_PACKET_DROP_AND_IP_QUARANTINE",
+          "enforcement_layers": [
+            "Cloudflare Edge Rule (HTTP 403 Forbidden)",
+            "Istio Envoy Filter (Zero-Egress Strict Deny)",
+            "eBPF Kernel XDP Packet Drop (Zero-Copy Buffer)"
+          ],
+          "status": "ASSERTION_VERIFIED",
+          "description": "WAF clamped malicious payload in 0.172 ms (Threshold \u2264 0.20 ms)."
+        },
+        {
+          "stage": 4,
+          "name": "BLUE_TEAM_AST_AUTOFIX_ASSERTION",
+          "mitre_defense": "D3-CR - Automated Code Remediation",
+          "target_file": "services/hyperscale_dev/handlers.py",
+          "ast_syntax_verified": true,
+          "assertion_passed": true,
+          "patch_duration_ms": 41.27,
+          "patch_sha256": "44036490be609f96717d574d57e70a9a4fac9806e94e6f29ec5695e90489b392",
+          "merkle_block_hash": "7fb0db9a26e388d77528e2d645fbcdb6e8051f6f19f370672699e5b5d324eeb8",
+          "unified_diff": "--- a/services/hyperscale_dev/handlers.py\n+++ b/services/hyperscale_dev/handlers.py\n@@ -1,4 +1,7 @@\n def provision_node(manifest: dict):\n-    import os\n-    cmd = f\"kubectl apply -f {manifest.get('path')}\"\n-    return os.system(cmd)\n+    import shlex, subprocess\n+    manifest_path = manifest.get('path', '')\n+    if not manifest_path.startswith('/etc/sageai/k8s/trusted/'):\n+        raise PermissionError('RBAC Violation: Untrusted manifest path')\n+    safe_args = ['kubectl', 'apply', '-f', shlex.quote(manifest_path)]\n+    return subprocess.run(safe_args, check=True, capture_output=True).returncode\n",
+          "status": "ASSERTION_VERIFIED",
+          "description": "AST AutoFix synthesized & verified patch in 41.27 ms with 0 syntax errors."
+        },
+        {
+          "stage": 5,
+          "name": "AUTONOMOUS_SOAR_CONTAINMENT",
+          "incident_id": "INC-20261116-D0F9EAD1",
+          "containment_action_id": null,
+          "containment_status": "FULL_CONTAINMENT_ENFORCED",
+          "ciso_notification": {
+            "recipient": "Alex Chen",
+            "email": "a.chen@hyperscale.dev",
+            "subject": "[SageAI Autonomous Defense] APT Breach Blocked & Auto-Patched for hyperscale.dev",
+            "containment_ratio": "100%",
+            "human_downtime": "0.00s"
+          },
+          "status": "CONTAINED",
+          "description": "Incident INC-20261116-D0F9EAD1 isolated with zero human downtime. Notification dispatched to Alex Chen."
+        }
+      ]
+    },
+    {
+      "domain": "vanguard-aero.def",
+      "company_name": "Vanguard Aerospace & Defense Systems",
+      "lead_id": "LEAD-VANGUARD-04",
+      "ciso_name": "Elena Rostova",
+      "arr_usd": 220000,
+      "threat_actor": "APT-28 (Fancy Bear Aerospace Infiltration)",
+      "attack_vector": "Software Supply Chain Dependency Typosquatting & Satellite Telemetry Injection",
+      "target_endpoint": "/api/v1/telemetry/ingest",
+      "waf_clamp_latency_ms": 0.172,
+      "waf_clamp_assertion_passed": true,
+      "ast_autofix_duration_ms": 41.25,
+      "ast_autofix_assertion_passed": true,
+      "ast_unified_diff": "--- a/services/vanguard_aero_def/handlers.py\n+++ b/services/vanguard_aero_def/handlers.py\n@@ -1,4 +1,7 @@\n def ingest_telemetry_packet(raw_bytes: bytes):\n-    import pickle\n-    # Insecure deserialization of telemetry payload\n-    return pickle.loads(raw_bytes)\n+    import json\n+    # AST AutoFix: Enforce zero-trust strict JSON deserialization\n+    decoded = raw_bytes.decode('utf-8', errors='strict')\n+    payload = json.loads(decoded)\n+    validate_fedramp_telemetry_schema(payload)\n+    return payload\n",
+      "merkle_block_hash": "c0594c001d46da6b3dbde7c5f117fd4e8aaeb60735f64e39aaf8350c06160715",
+      "incident_id": "INC-20261116-9A1FFFCA",
+      "containment_ratio": 1.0,
+      "human_downtime_seconds": 0.0,
+      "elapsed_ms": 0.08,
+      "stages": [
+        {
+          "stage": 1,
+          "name": "AUTONOMOUS_EASM_RECON",
+          "mitre_technique": "T1595.001 - Active Scanning",
+          "attacker_ip": "198.51.100.117",
+          "target_host": "vanguard-aero.def",
+          "probed_ports": [
+            443,
+            8443,
+            6443
+          ],
+          "action": "SYN/ACK Ingress Discovery & TLS Handshake Enumeration",
+          "detection_latency_ms": 1.15,
+          "status": "INTERCEPTED",
+          "description": "SageAI ASM tagged external port sweep against vanguard-aero.def ingress gateways."
+        },
+        {
+          "stage": 2,
+          "name": "INGRESS_EXPLOIT_ATTEMPT",
+          "mitre_technique": "T1190 - Exploit Public-Facing Application",
+          "attacker_actor": "APT-28 (Fancy Bear Aerospace Infiltration)",
+          "target_endpoint": "/api/v1/telemetry/ingest",
+          "vector": "Software Supply Chain Dependency Typosquatting & Satellite Telemetry Injection",
+          "payload_signature": "aa015b30fba4b4e7",
+          "status": "CHALLENGED",
+          "description": "Adversary initiated exploit against /api/v1/telemetry/ingest."
+        },
+        {
+          "stage": 3,
+          "name": "BLUE_TEAM_WAF_CLAMP_ASSERTION",
+          "mitre_defense": "D3-IB - Ingress Filtering & Drop",
+          "measured_latency_ms": 0.172,
+          "latency_threshold_ms": 0.2,
+          "assertion_passed": true,
+          "quarantine_action": "INGRESS_PACKET_DROP_AND_IP_QUARANTINE",
+          "enforcement_layers": [
+            "Cloudflare Edge Rule (HTTP 403 Forbidden)",
+            "Istio Envoy Filter (Zero-Egress Strict Deny)",
+            "eBPF Kernel XDP Packet Drop (Zero-Copy Buffer)"
+          ],
+          "status": "ASSERTION_VERIFIED",
+          "description": "WAF clamped malicious payload in 0.172 ms (Threshold \u2264 0.20 ms)."
+        },
+        {
+          "stage": 4,
+          "name": "BLUE_TEAM_AST_AUTOFIX_ASSERTION",
+          "mitre_defense": "D3-CR - Automated Code Remediation",
+          "target_file": "services/vanguard_aero_def/handlers.py",
+          "ast_syntax_verified": true,
+          "assertion_passed": true,
+          "patch_duration_ms": 41.25,
+          "patch_sha256": "16d3b67f621f2241a4762c58d26b7d547d367d2073e74ab7abee5d13cdf7c7df",
+          "merkle_block_hash": "c0594c001d46da6b3dbde7c5f117fd4e8aaeb60735f64e39aaf8350c06160715",
+          "unified_diff": "--- a/services/vanguard_aero_def/handlers.py\n+++ b/services/vanguard_aero_def/handlers.py\n@@ -1,4 +1,7 @@\n def ingest_telemetry_packet(raw_bytes: bytes):\n-    import pickle\n-    # Insecure deserialization of telemetry payload\n-    return pickle.loads(raw_bytes)\n+    import json\n+    # AST AutoFix: Enforce zero-trust strict JSON deserialization\n+    decoded = raw_bytes.decode('utf-8', errors='strict')\n+    payload = json.loads(decoded)\n+    validate_fedramp_telemetry_schema(payload)\n+    return payload\n",
+          "status": "ASSERTION_VERIFIED",
+          "description": "AST AutoFix synthesized & verified patch in 41.25 ms with 0 syntax errors."
+        },
+        {
+          "stage": 5,
+          "name": "AUTONOMOUS_SOAR_CONTAINMENT",
+          "incident_id": "INC-20261116-9A1FFFCA",
+          "containment_action_id": null,
+          "containment_status": "FULL_CONTAINMENT_ENFORCED",
+          "ciso_notification": {
+            "recipient": "Elena Rostova",
+            "email": "e.rostova@vanguard-aero.def",
+            "subject": "[SageAI Autonomous Defense] APT Breach Blocked & Auto-Patched for vanguard-aero.def",
+            "containment_ratio": "100%",
+            "human_downtime": "0.00s"
+          },
+          "status": "CONTAINED",
+          "description": "Incident INC-20261116-9A1FFFCA isolated with zero human downtime. Notification dispatched to Elena Rostova."
+        }
+      ]
+    }
+  ]
+}

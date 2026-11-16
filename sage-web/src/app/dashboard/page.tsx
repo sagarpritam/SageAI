@@ -291,6 +291,7 @@ import CryogenicFluxQubitStudio from "@/components/CryogenicFluxQubitStudio";
 import MajoranaZeroModePowerStudio from "@/components/MajoranaZeroModePowerStudio";
 import MultiCloudClusterStudio from "@/components/MultiCloudClusterStudio";
 import RevOpsPipelineStudio from "@/components/RevOpsPipelineStudio";
+import RedBlueWarDrillStudio from "@/components/RedBlueWarDrillStudio";
 import {
   PLATFORM_CAPABILITIES_COUNT,
   PLATFORM_VERSION,
@@ -299,6 +300,7 @@ import {
 
 const tabs = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
+  { id: "war-drill-arena", label: "Red vs Blue War Drill", icon: Swords },
   { id: "revops-pipeline", label: "Enterprise RevOps Pipeline", icon: TrendingUp },
   { id: "multicloud-cluster-ops", label: "Multi-Cloud Cluster Ops", icon: Server },
   { id: "fibonacci-anyon-braiding", label: "Fibonacci Anyon (Cap 161)", icon: Cpu },
@@ -736,6 +738,7 @@ export default function DashboardPage() {
         {/* Tab Content */}
         <div className="min-h-[500px]">
           {activeTab === "overview" && <DashboardOverview />}
+          {activeTab === "war-drill-arena" && <RedBlueWarDrillStudio />}
           {activeTab === "multicloud-cluster-ops" && <MultiCloudClusterStudio />}
           {activeTab === "revops-pipeline" && <RevOpsPipelineStudio />}
           {activeTab === "fibonacci-anyon-braiding" && <FibonacciAnyonBraidingStudio />}
