@@ -20,6 +20,7 @@ from app.middleware.audit import AuditLogMiddleware
 from app.middleware.security import SecurityHeadersMiddleware
 from app.routers import (
     adversary_routes,
+    adversary_link_graph_routes,
     agent_routes,
     ai_chat_routes,
     ai_command_routes,
@@ -398,6 +399,7 @@ app.include_router(tenant_portal_routes.router)
 app.include_router(series_a_routes.router)
 app.include_router(global_panopticon_routes.router)
 app.include_router(darkweb_sinkhole_routes.router)
+app.include_router(adversary_link_graph_routes.router)
 app.include_router(bgp_failover_routes.router)
 app.include_router(term_sheet_routes.router)
 app.include_router(autofix_routes.router)

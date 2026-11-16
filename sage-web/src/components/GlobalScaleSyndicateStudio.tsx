@@ -25,6 +25,8 @@ import {
   Target,
   Skull,
   Eye,
+  Network,
+  Share2,
 } from "lucide-react";
 
 interface DarkWebLeak {
@@ -103,6 +105,48 @@ interface DeMaskedActor {
   de_masked_status: string;
 }
 
+interface GraphNode {
+  id: string;
+  label: string;
+  type: string;
+  severity: string;
+  category: string;
+  country: string;
+  status: string;
+}
+
+interface GraphEdge {
+  id: string;
+  source: string;
+  target: string;
+  relation: string;
+  status: string;
+  latency_ns: number;
+  sever_reason?: string;
+  merkle_record_hash?: string;
+}
+
+interface GraphTopology {
+  total_nodes: number;
+  total_edges: number;
+  active_links: number;
+  severed_links: number;
+  nodes: GraphNode[];
+  edges: GraphEdge[];
+  last_synced_at: number;
+}
+
+interface GraphMetrics {
+  total_entities: number;
+  total_relationships: number;
+  severed_c2_vectors: number;
+  graph_density: number;
+  threat_clustering_coefficient: number;
+  mean_attack_path_depth: number;
+  ebpf_shield_coverage_pct: number;
+  maltego_transform_status: string;
+}
+
 interface AnycastPop {
   pop_id: string;
   name: string;
@@ -175,7 +219,7 @@ interface TermSheetResponse {
 }
 
 export default function GlobalScaleSyndicateStudio() {
-  const [activeTab, setActiveTab] = useState<"cti" | "sinkhole" | "bgp" | "syndicate">("cti");
+  const [activeTab, setActiveTab] = useState<"cti" | "sinkhole" | "graph" | "bgp" | "syndicate">("cti");
 
   // Tab 1 States
   const [panopticonSummary, setPanopticonSummary] = useState<PanopticonSummary | null>(null);
@@ -194,12 +238,19 @@ export default function GlobalScaleSyndicateStudio() {
   const [deployingBait, setDeployingBait] = useState<boolean>(false);
   const [deployedBaitResult, setDeployedBaitResult] = useState<Record<string, unknown> | null>(null);
 
-  // Tab 3: BGP States
+  // Tab 3: Link Graph States
+  const [graphTopology, setGraphTopology] = useState<GraphTopology | null>(null);
+  const [graphMetrics, setGraphMetrics] = useState<GraphMetrics | null>(null);
+  const [selectedGraphActor, setSelectedGraphActor] = useState<string>("ALL");
+  const [severingEdgeId, setSeveringEdgeId] = useState<string | null>(null);
+  const [severResult, setSeverResult] = useState<Record<string, unknown> | null>(null);
+
+  // Tab 4: BGP States
   const [bgpStatus, setBgpStatus] = useState<BgpStatusResponse | null>(null);
   const [failingOverPopId, setFailingOverPopId] = useState<string | null>(null);
   const [failoverNotification, setFailoverNotification] = useState<string | null>(null);
 
-  // Tab 4: Term Sheet States
+  // Tab 5: Term Sheet States
   const [termSheetData, setTermSheetData] = useState<TermSheetResponse | null>(null);
   const [executingTermSheet, setExecutingTermSheet] = useState<boolean>(false);
   const [executionReceipt, setExecutionReceipt] = useState<Record<string, unknown> | null>(null);
@@ -250,6 +301,26 @@ export default function GlobalScaleSyndicateStudio() {
     }
   };
 
+  const fetchGraph = async (actorFilter = "ALL") => {
+    try {
+      const query = actorFilter !== "ALL" ? `?actor=${encodeURIComponent(actorFilter)}` : "";
+      const [topoRes, metRes] = await Promise.all([
+        fetch(`/api/intelligence/link-graph/topology${query}`),
+        fetch("/api/intelligence/link-graph/metrics"),
+      ]);
+      if (topoRes.ok) {
+        const topoData: GraphTopology = await topoRes.json();
+        setGraphTopology(topoData);
+      }
+      if (metRes.ok) {
+        const metData: GraphMetrics = await metRes.json();
+        setGraphMetrics(metData);
+      }
+    } catch (err) {
+      console.error("Failed to load Link Graph data:", err);
+    }
+  };
+
   const fetchBgp = async () => {
     try {
       const res = await fetch("/api/infrastructure/bgp-failover/status");
@@ -276,7 +347,7 @@ export default function GlobalScaleSyndicateStudio() {
 
   const refreshAll = async () => {
     setLoading(true);
-    await Promise.all([fetchPanopticon(), fetchSinkhole(), fetchBgp(), fetchTermSheet()]);
+    await Promise.all([fetchPanopticon(), fetchSinkhole(), fetchGraph(selectedGraphActor), fetchBgp(), fetchTermSheet()]);
     setLoading(false);
   };
 
@@ -369,6 +440,68 @@ export default function GlobalScaleSyndicateStudio() {
       console.error("Deploy canary bait error:", err);
     } finally {
       setDeployingBait(false);
+    }
+  };
+
+  // Action: Sever Link Graph Edge via eBPF
+  const handleSeverEdge = async (edgeId: string) => {
+    setSeveringEdgeId(edgeId);
+    try {
+      const res = await fetch("/api/intelligence/link-graph/sever-edge", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ edge_id: edgeId }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setSeverResult(data);
+        setGraphTopology((prev) => {
+          if (!prev) return prev;
+          return {
+            ...prev,
+            severed_links: prev.severed_links + 1,
+            active_links: Math.max(0, prev.active_links - 1),
+            edges: prev.edges.map((e) =>
+              e.id === edgeId
+                ? { ...e, status: "SEVERED_EBPF_CLAMPED", merkle_record_hash: data.merkle_record_hash }
+                : e
+            ),
+          };
+        });
+      }
+    } catch (err) {
+      console.error("Sever edge error:", err);
+    } finally {
+      setSeveringEdgeId(null);
+    }
+  };
+
+  // Action: Restore Link Graph Edge
+  const handleRestoreEdge = async (edgeId: string) => {
+    setSeveringEdgeId(edgeId);
+    try {
+      const res = await fetch("/api/intelligence/link-graph/restore-edge", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ edge_id: edgeId }),
+      });
+      if (res.ok) {
+        setGraphTopology((prev) => {
+          if (!prev) return prev;
+          return {
+            ...prev,
+            severed_links: Math.max(0, prev.severed_links - 1),
+            active_links: prev.active_links + 1,
+            edges: prev.edges.map((e) =>
+              e.id === edgeId ? { ...e, status: "ACTIVE_LINK" } : e
+            ),
+          };
+        });
+      }
+    } catch (err) {
+      console.error("Restore edge error:", err);
+    } finally {
+      setSeveringEdgeId(null);
     }
   };
 
@@ -489,8 +622,8 @@ export default function GlobalScaleSyndicateStudio() {
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30">
                 <Crosshair className="w-3.5 h-3.5" /> 4 Honeynet Feeds Armed
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30">
-                <Radio className="w-3.5 h-3.5" /> Sub-45ms Anycast SLA
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                <Network className="w-3.5 h-3.5" /> Maltego Link Graph Active
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/30">
                 <DollarSign className="w-3.5 h-3.5" /> $6.0M Series A (100% Subscribed)
@@ -500,7 +633,7 @@ export default function GlobalScaleSyndicateStudio() {
               Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate
             </h1>
             <p className="text-sm text-slate-300 max-w-3xl">
-              Continuous dark-web surveillance across enterprise customer perimeters, proactive canary bait sinkholes de-masking adversary APTs, sub-45ms Anycast BGP disaster recovery preserving the $10M SLA warranty, and institutional Series A syndicate execution.
+              Continuous dark-web surveillance across enterprise customer perimeters, proactive canary bait sinkholes de-masking adversary APTs, continuous Maltego link graph visualizer, sub-45ms Anycast BGP disaster recovery, and institutional Series A syndicate execution.
             </p>
           </div>
 
@@ -530,18 +663,18 @@ export default function GlobalScaleSyndicateStudio() {
           </div>
 
           <div className="p-3.5 rounded-xl bg-slate-800/50 border border-slate-700/50">
-            <p className="text-xs font-medium text-slate-400">De-Masked APT Actors</p>
-            <p className="text-xl font-bold text-rose-400 mt-1">
-              {sinkholeSummary ? `${sinkholeSummary.de_masked_apt_actors} APT Groups` : "4 APT Groups"}
+            <p className="text-xs font-medium text-slate-400">Graph Clustering Coefficient</p>
+            <p className="text-xl font-bold text-cyan-400 mt-1">
+              {graphMetrics ? graphMetrics.threat_clustering_coefficient : "0.842"}
             </p>
             <p className="text-xs text-slate-400 mt-0.5">
-              {sinkholeSummary ? `${sinkholeSummary.total_adversary_probes_intercepted} Intercepted Probes` : "19 Intercepts"}
+              {graphTopology ? `${graphTopology.total_nodes} Nodes • ${graphTopology.total_edges} Edges` : "20 Nodes • 16 Edges"}
             </p>
           </div>
 
           <div className="p-3.5 rounded-xl bg-slate-800/50 border border-slate-700/50">
             <p className="text-xs font-medium text-slate-400">Anycast Mean Latency</p>
-            <p className="text-xl font-bold text-cyan-400 mt-1">
+            <p className="text-xl font-bold text-indigo-400 mt-1">
               {bgpStatus ? `${bgpStatus.overall_mean_latency_ms} ms` : "0.165 ms"}
             </p>
             <p className="text-xs text-slate-400 mt-0.5">Ceiling: 0.20 ms (Sub-45ms Failover)</p>
@@ -587,11 +720,25 @@ export default function GlobalScaleSyndicateStudio() {
 
         <button
           type="button"
+          data-testid="graph-tab"
+          onClick={() => setActiveTab("graph")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "graph"
+              ? "border-cyan-500 text-cyan-400 bg-cyan-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Network className="w-4 h-4" />
+          Maltego Adversary Link Graph
+        </button>
+
+        <button
+          type="button"
           data-testid="bgp-tab"
           onClick={() => setActiveTab("bgp")}
           className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
             activeTab === "bgp"
-              ? "border-cyan-500 text-cyan-400 bg-cyan-500/5"
+              ? "border-blue-500 text-blue-400 bg-blue-500/5"
               : "border-transparent text-slate-400 hover:text-slate-200"
           }`}
         >
@@ -958,7 +1105,197 @@ export default function GlobalScaleSyndicateStudio() {
         </div>
       )}
 
-      {/* TAB 3: BGP Anycast Autonomous Failover */}
+      {/* TAB 3: Maltego Adversary Link Graph */}
+      {activeTab === "graph" && (
+        <div className="space-y-6">
+          {/* Edge Sever Alert Banner */}
+          {severResult && (
+            <div className="p-4 rounded-xl bg-cyan-950/40 border border-cyan-500/40 flex items-start justify-between gap-4 animate-in fade-in">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2 text-cyan-400 font-semibold text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                  Adversary Relationship Edge Severed via eBPF XDP Clamp
+                </div>
+                <p className="text-xs text-slate-300">
+                  {String(severResult.message)}
+                </p>
+                <p className="text-xs text-slate-400 font-mono">
+                  Merkle Record Hash: {String(severResult.merkle_record_hash)}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSeverResult(null)}
+                className="text-xs text-slate-400 hover:text-white"
+              >
+                Dismiss
+              </button>
+            </div>
+          )}
+
+          {/* Graph Controls & Filters */}
+          <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-slate-900 border border-slate-800">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider mr-2">
+                Filter Threat Subgraph:
+              </span>
+              {["ALL", "APT-FIN8", "APT-41", "Lazarus Group", "APT-28"].map((actor) => (
+                <button
+                  type="button"
+                  key={actor}
+                  onClick={() => {
+                    setSelectedGraphActor(actor);
+                    fetchGraph(actor);
+                  }}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition ${
+                    selectedGraphActor === actor
+                      ? "bg-cyan-600 text-white font-semibold"
+                      : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                  }`}
+                >
+                  {actor === "ALL" ? "All Entities (20)" : actor}
+                </button>
+              ))}
+            </div>
+
+            <div className="text-xs text-slate-400 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+              Graph Engine: <span className="text-cyan-400 font-mono">STREAMING_TOPOLOGY_ONLINE</span>
+            </div>
+          </div>
+
+          {/* Graph Metrics Ribbon */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+              <span className="text-xs font-medium text-slate-400">Total Entities</span>
+              <p className="text-xl font-bold text-white">{graphTopology?.total_nodes || 20}</p>
+              <span className="text-xs text-cyan-400">Actors, C2s, Baits & Shields</span>
+            </div>
+            <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+              <span className="text-xs font-medium text-slate-400">Total Relationships</span>
+              <p className="text-xl font-bold text-indigo-400">{graphTopology?.total_edges || 16}</p>
+              <span className="text-xs text-slate-400">Attack Paths & Defense Hooks</span>
+            </div>
+            <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+              <span className="text-xs font-medium text-slate-400">Active Links</span>
+              <p className="text-xl font-bold text-emerald-400">{graphTopology?.active_links || 16}</p>
+              <span className="text-xs text-slate-400">{graphTopology?.severed_links || 0} Severed via eBPF</span>
+            </div>
+            <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+              <span className="text-xs font-medium text-slate-400">eBPF Shield Coverage</span>
+              <p className="text-xl font-bold text-emerald-400">100.0%</p>
+              <span className="text-xs text-purple-300">Zero-Copy Ingress Clamps</span>
+            </div>
+          </div>
+
+          {/* Entities Grid */}
+          <div className="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-4">
+            <h3 className="text-base font-bold text-white flex items-center gap-2">
+              <Share2 className="w-4 h-4 text-cyan-400" /> Entity Knowledge Graph Nodes
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {graphTopology?.nodes.map((node) => {
+                let badgeClass = "bg-slate-800 text-slate-300 border-slate-700";
+                if (node.type === "THREAT_ACTOR") badgeClass = "bg-rose-500/20 text-rose-300 border-rose-500/30";
+                if (node.type === "C2_INFRASTRUCTURE") badgeClass = "bg-red-500/20 text-red-300 border-red-500/30";
+                if (node.type === "CANARY_BAIT") badgeClass = "bg-amber-500/20 text-amber-300 border-amber-500/30";
+                if (node.type === "ENTERPRISE_DOMAIN") badgeClass = "bg-indigo-500/20 text-indigo-300 border-indigo-500/30";
+                if (node.type === "EBPF_SHIELD") badgeClass = "bg-emerald-500/20 text-emerald-300 border-emerald-500/30";
+
+                return (
+                  <div key={node.id} className="p-3 rounded-lg bg-slate-950/70 border border-slate-800/80 space-y-1 text-xs">
+                    <div className="flex items-center justify-between">
+                      <span className={`px-2 py-0.5 rounded font-mono font-semibold border ${badgeClass}`}>
+                        {node.type}
+                      </span>
+                      <span className="text-slate-400 font-mono text-[10px]">{node.country}</span>
+                    </div>
+                    <p className="text-sm font-bold text-white font-mono truncate">{node.label}</p>
+                    <p className="text-slate-400 truncate">{node.category}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Relationships & Dynamic Edge Severing Table */}
+          <div className="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="text-base font-bold text-white flex items-center gap-2">
+                  <Network className="w-4 h-4 text-cyan-400" /> Active Attack & Defense Relationship Vectors
+                </h3>
+                <p className="text-xs text-slate-400">
+                  Selectively sever adversary C2 links or trigger zero-copy kernel XDP drops
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              {graphTopology?.edges.map((edge) => {
+                const isSevered = edge.status === "SEVERED_EBPF_CLAMPED";
+                const sourceNode = graphTopology.nodes.find((n) => n.id === edge.source);
+                const targetNode = graphTopology.nodes.find((n) => n.id === edge.target);
+
+                return (
+                  <div
+                    key={edge.id}
+                    className={`p-3.5 rounded-xl border flex flex-col md:flex-row items-start md:items-center justify-between gap-3 text-xs transition ${
+                      isSevered
+                        ? "bg-red-950/10 border-red-500/40 text-red-300"
+                        : "bg-slate-950/60 border-slate-800 hover:border-slate-700 text-slate-300"
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-mono text-slate-400">{edge.id}</span>
+                      <span className="font-bold text-white font-mono">{sourceNode?.label || edge.source}</span>
+                      <span className="px-2 py-0.5 rounded bg-slate-800 text-cyan-300 font-mono">
+                        {edge.relation}
+                      </span>
+                      <span className="font-bold text-white font-mono">{targetNode?.label || edge.target}</span>
+                      <span className="text-slate-400 font-mono">({edge.latency_ns}ns)</span>
+                    </div>
+
+                    <div className="flex items-center gap-3 self-end md:self-auto">
+                      <span
+                        className={`font-semibold font-mono ${
+                          isSevered ? "text-red-400" : "text-emerald-400"
+                        }`}
+                      >
+                        {edge.status}
+                      </span>
+
+                      {isSevered ? (
+                        <button
+                          type="button"
+                          data-testid="restore-graph-edge-btn"
+                          onClick={() => handleRestoreEdge(edge.id)}
+                          disabled={severingEdgeId === edge.id}
+                          className="px-3 py-1.5 rounded-lg font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition active:scale-95 disabled:opacity-50"
+                        >
+                          Restore Edge
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          data-testid="sever-graph-edge-btn"
+                          onClick={() => handleSeverEdge(edge.id)}
+                          disabled={severingEdgeId === edge.id}
+                          className="px-3 py-1.5 rounded-lg font-semibold bg-red-600 hover:bg-red-500 text-white transition active:scale-95 disabled:opacity-50"
+                        >
+                          Sever Edge via eBPF
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 4: BGP Anycast Autonomous Failover */}
       {activeTab === "bgp" && (
         <div className="space-y-6">
           {/* Notification Alert */}
@@ -1084,7 +1421,7 @@ export default function GlobalScaleSyndicateStudio() {
         </div>
       )}
 
-      {/* TAB 4: Series A Term Sheet & Syndicate Closing */}
+      {/* TAB 5: Series A Term Sheet & Syndicate Closing */}
       {activeTab === "syndicate" && (
         <div className="space-y-6">
           {/* Execution Receipt Banner */}

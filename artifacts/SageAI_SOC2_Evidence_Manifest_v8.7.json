@@ -1,8 +1,8 @@
 {
-  "manifest_id": "SOC2-MANIFEST-2026-v8.7-1794858730",
+  "manifest_id": "SOC2-MANIFEST-2026-v8.7-1794859522",
   "report_title": "SageAI Enterprise SOC 2 Type II Continuous Audit Bundle",
   "platform_version": "v8.7.0",
-  "timestamp": 1794858730.293452,
+  "timestamp": 1794859522.7358725,
   "export_classification": "AUDITOR_CONFIDENTIAL_TYPE_II",
   "readiness_score_pct": 100.0,
   "controls_coverage": {
@@ -13,7 +13,7 @@
   "enterprise_evidence": {
     "active_enterprise_contracts": 6,
     "total_reconciled_arr_usd": 840000,
-    "cryptographic_merkle_blocks": 30,
+    "cryptographic_merkle_blocks": 34,
     "merkle_chain_status": "CRYPTOGRAPHICALLY_VERIFIED",
     "autonomous_war_drill_status": "EXECUTIVE_DRILL_COMPLETED",
     "mean_waf_clamp_ms": 0.165,
@@ -32,7 +32,7 @@
     "contracts/SLA_Nexus_BioHealth_Global.json",
     "contracts/SLA_Vanguard_Aerospace_and_Defense_Systems.json"
   ],
-  "bundle_sha256": "0b17a212fe3e3774884676f4378b8698bc993b100b981ae18c99fd4d6073d9ca",
-  "bundle_size_bytes": 18547,
+  "bundle_sha256": "9b9ea3d3ef679113315a0823946ec753c6ca0a0cdf49d3b0e3528d98c1e91554",
+  "bundle_size_bytes": 18974,
   "zip_path": "C:\\Users\\pc\\.gemini\\antigravity\\worktrees\\SageAI\\startup_project_team_roles\\artifacts\\SageAI_SOC2_Type_II_Audit_Package_v8.7.zip"
 }

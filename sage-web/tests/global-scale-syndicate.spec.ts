@@ -141,6 +141,42 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     expect(actorIds).toContain('APT-28');
   });
 
+  test('GET /api/intelligence/link-graph/topology and metrics returns knowledge graph', async ({
+    request,
+  }) => {
+    const topoRes = await request.get('/api/intelligence/link-graph/topology');
+    expect(topoRes.status()).toBe(200);
+    const topo = await topoRes.json();
+    expect(topo.total_nodes).toBe(20);
+    expect(topo.total_edges).toBe(16);
+
+    const metRes = await request.get('/api/intelligence/link-graph/metrics');
+    expect(metRes.status()).toBe(200);
+    const metrics = await metRes.json();
+    expect(metrics.total_entities).toBe(20);
+    expect(metrics.ebpf_shield_coverage_pct).toBe(100.0);
+    expect(metrics.threat_clustering_coefficient).toBeGreaterThan(0.8);
+  });
+
+  test('POST /api/intelligence/link-graph/sever-edge and restore-edge manages graph link', async ({
+    request,
+  }) => {
+    const severRes = await request.post('/api/intelligence/link-graph/sever-edge', {
+      data: { edge_id: 'edge-fin8-c2', reason: 'Playwright test clamp' },
+    });
+    expect(severRes.status()).toBe(200);
+    const severData = await severRes.json();
+    expect(severData.status).toBe('SEVERED_EBPF_CLAMPED');
+    expect(severData.merkle_record_hash).toBeDefined();
+
+    const restRes = await request.post('/api/intelligence/link-graph/restore-edge', {
+      data: { edge_id: 'edge-fin8-c2' },
+    });
+    expect(restRes.status()).toBe(200);
+    const restData = await restRes.json();
+    expect(restData.status).toBe('ACTIVE_LINK');
+  });
+
   test('GET /api/infrastructure/bgp-failover/status reports sub-0.20ms SLA and 5 POPs', async ({
     request,
   }) => {
@@ -203,7 +239,7 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     expect(data.contract_receipt_path).toBeDefined();
   });
 
-  test('Dashboard loads Global Scale Syndicate tab and verifies all 4 interactive workflows', async ({
+  test('Dashboard loads Global Scale Syndicate tab and verifies all 5 interactive workflows', async ({
     browser,
   }) => {
     const context = await browser.newContext();
@@ -258,7 +294,29 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
       page.locator('text=Adversary De-Masked:')
     ).toBeVisible({ timeout: 10000 });
 
-    // Switch to Tab 3: BGP Anycast Failover
+    // Switch to Tab 3: Maltego Adversary Link Graph
+    const graphTab = page.locator('[data-testid="graph-tab"]');
+    await expect(graphTab).toBeVisible();
+    await graphTab.click();
+
+    await expect(page.locator('text=Entity Knowledge Graph Nodes')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Active Attack & Defense Relationship Vectors')).toBeVisible();
+
+    // Sever Edge via eBPF
+    const severBtn = page.locator('[data-testid="sever-graph-edge-btn"]').first();
+    await expect(severBtn).toBeVisible({ timeout: 10000 });
+    await severBtn.click();
+
+    await expect(
+      page.locator('text=Adversary Relationship Edge Severed via eBPF XDP Clamp')
+    ).toBeVisible({ timeout: 10000 });
+
+    // Restore Edge
+    const restoreEdgeBtn = page.locator('[data-testid="restore-graph-edge-btn"]').first();
+    await expect(restoreEdgeBtn).toBeVisible({ timeout: 10000 });
+    await restoreEdgeBtn.click();
+
+    // Switch to Tab 4: BGP Anycast Failover
     const bgpTab = page.locator('[data-testid="bgp-tab"]');
     await expect(bgpTab).toBeVisible();
     await bgpTab.click();
@@ -277,7 +335,7 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     await expect(restoreBtn).toBeVisible({ timeout: 10000 });
     await restoreBtn.click();
 
-    // Switch to Tab 4: Series A Term Sheet & Syndicate Closing
+    // Switch to Tab 5: Series A Term Sheet & Syndicate Closing
     const syndicateTab = page.locator('[data-testid="syndicate-tab"]');
     await expect(syndicateTab).toBeVisible();
     await syndicateTab.click();
