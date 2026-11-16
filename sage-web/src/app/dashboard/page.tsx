@@ -3,6 +3,7 @@
 import { useState } from "react";
 import {
   LayoutDashboard,
+  TrendingUp,
   Clock,
   Activity,
   GitBranch,
@@ -289,6 +290,7 @@ import BggCategoryOStudio from "@/components/BggCategoryOStudio";
 import CryogenicFluxQubitStudio from "@/components/CryogenicFluxQubitStudio";
 import MajoranaZeroModePowerStudio from "@/components/MajoranaZeroModePowerStudio";
 import MultiCloudClusterStudio from "@/components/MultiCloudClusterStudio";
+import RevOpsPipelineStudio from "@/components/RevOpsPipelineStudio";
 import {
   PLATFORM_CAPABILITIES_COUNT,
   PLATFORM_VERSION,
@@ -297,6 +299,7 @@ import {
 
 const tabs = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
+  { id: "revops-pipeline", label: "Enterprise RevOps Pipeline", icon: TrendingUp },
   { id: "multicloud-cluster-ops", label: "Multi-Cloud Cluster Ops", icon: Server },
   { id: "fibonacci-anyon-braiding", label: "Fibonacci Anyon (Cap 161)", icon: Cpu },
   { id: "bgg-category-o-shield", label: "BGG Category O (Cap 162)", icon: Layers },
@@ -734,6 +737,7 @@ export default function DashboardPage() {
         <div className="min-h-[500px]">
           {activeTab === "overview" && <DashboardOverview />}
           {activeTab === "multicloud-cluster-ops" && <MultiCloudClusterStudio />}
+          {activeTab === "revops-pipeline" && <RevOpsPipelineStudio />}
           {activeTab === "fibonacci-anyon-braiding" && <FibonacciAnyonBraidingStudio />}
           {activeTab === "bgg-category-o-shield" && <BggCategoryOStudio />}
           {activeTab === "cryogenic-flux-qubit" && <CryogenicFluxQubitStudio />}
