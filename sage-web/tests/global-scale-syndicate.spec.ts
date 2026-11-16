@@ -530,6 +530,38 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     expect(attestData.receipt.pcr0_verified).toBeDefined();
   });
 
+  test('GET /api/compliance/soc2-auditor and POST /issue-attestation verifies real-time auditor observation room', async ({
+    request,
+  }) => {
+    const sumRes = await request.get('/api/compliance/soc2-auditor/summary');
+    expect(sumRes.status()).toBe(200);
+    const summary = await sumRes.json();
+    expect(summary.room_id).toBe('ROOM-SOC2-AICPA-LIVE-2026');
+    expect(summary.overall_compliance_score_pct).toBeGreaterThan(99.0);
+
+    const ctrlRes = await request.get('/api/compliance/soc2-auditor/controls');
+    expect(ctrlRes.status()).toBe(200);
+    const controls = await ctrlRes.json();
+    expect(controls.length).toBe(8);
+
+    const evRes = await request.get('/api/compliance/soc2-auditor/evidence-stream');
+    expect(evRes.status()).toBe(200);
+    const evidence = await evRes.json();
+    expect(evidence.length).toBeGreaterThan(0);
+
+    const attestRes = await request.post('/api/compliance/soc2-auditor/issue-attestation', {
+      data: {
+        auditor_name: 'Sarah Jenkins, CPA',
+        firm_name: 'Grant Thornton & Schellman LLP',
+        notes: 'Full verification passed across all AICPA TSC controls.'
+      },
+    });
+    expect(attestRes.status()).toBe(200);
+    const cert = await attestRes.json();
+    expect(cert.attestation_id).toContain('SOC2-TYPE2-ATT');
+    expect(cert.auditor.opinion).toBe('UNQUALIFIED_CLEAN_OPINION');
+  });
+
   test('Dashboard loads Global Scale Syndicate tab and verifies all 5 interactive workflows', async ({
     browser,
   }) => {
@@ -784,6 +816,20 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     await expect(attestBtn).toBeVisible();
     await attestBtn.click();
     await expect(page.locator('text=Attestation Quote Verified:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 13: SOC 2 Type II Auditor Observation Room
+    const auditorTab = page.locator('[data-testid="auditor-tab"]');
+    await expect(auditorTab).toBeVisible();
+    await auditorTab.click();
+
+    await expect(page.locator('text=AICPA SOC 2 Type II Real-Time Auditor Observation Room')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Compliance Posture')).toBeVisible();
+
+    const issueAttestBtn = page.locator('[data-testid="issue-soc2-attestation-btn"]');
+    await expect(issueAttestBtn).toBeVisible({ timeout: 10000 });
+    await issueAttestBtn.click();
+    await expect(page.locator('[data-testid="soc2-attestation-banner"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=UNQUALIFIED_CLEAN_OPINION').first()).toBeVisible({ timeout: 10000 });
 
     await context.close();
   });

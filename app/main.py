@@ -253,6 +253,7 @@ from app.routers import (
     bgp_geo_diverter_routes,
     quarterly_investor_report_routes,
     hardware_enclave_routes,
+    soc2_auditor_room_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -429,6 +430,7 @@ app.include_router(investor_data_room_routes.router)
 app.include_router(bgp_geo_diverter_routes.router)
 app.include_router(quarterly_investor_report_routes.router)
 app.include_router(hardware_enclave_routes.router)
+app.include_router(soc2_auditor_room_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)

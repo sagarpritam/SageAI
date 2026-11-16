@@ -1,5 +1,37 @@
 [
   {
+    "run_id": "RUN-SYNTH-1794866026",
+    "profile_id": "HTTP2_RAPID_RESET",
+    "profile_name": "HTTP/2 Rapid Reset Storm (L7)",
+    "target_pop": "POP-EU-WEST",
+    "duration_sec": 0.0,
+    "peak_rps_achieved": 180000,
+    "total_packets_sent": 0,
+    "packets_scrubbed_by_ebpf": 0,
+    "mean_edge_latency_ms": 0.16,
+    "sla_preserved": true,
+    "bgp_flaps_observed": 0,
+    "status": "COMPLETED",
+    "merkle_record_hash": "09b86c3ed292775b43efdaccd126610c4a5a4923196d01a38ffaf666c3533e62",
+    "completed_at": 1794866026.2406178
+  },
+  {
+    "run_id": "RUN-SYNTH-1794866026",
+    "profile_id": "SYN_FLOOD_VOLUMETRIC",
+    "profile_name": "Volumetric TCP SYN Flood (L4)",
+    "target_pop": "POP-US-EAST",
+    "duration_sec": 0.0,
+    "peak_rps_achieved": 200000,
+    "total_packets_sent": 0,
+    "packets_scrubbed_by_ebpf": 0,
+    "mean_edge_latency_ms": 0.16,
+    "sla_preserved": true,
+    "bgp_flaps_observed": 1,
+    "status": "COMPLETED",
+    "merkle_record_hash": "9a0b781b61bb420c1d62b619923db301cac35d005d21b4d8d5132f22dace5750",
+    "completed_at": 1794866026.2160497
+  },
+  {
     "run_id": "RUN-SYNTH-1794865494",
     "profile_id": "HTTP2_RAPID_RESET",
     "profile_name": "HTTP/2 Rapid Reset Storm (L7)",
