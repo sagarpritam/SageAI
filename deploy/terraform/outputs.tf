@@ -18,3 +18,18 @@ output "helm_release_status" {
   value       = helm_release.sageai.status
 }
 
+output "eks_cluster_name" {
+  description = "Secondary AWS EKS redundant cluster name"
+  value       = aws_eks_cluster.redundant.name
+}
+
+output "eks_cluster_endpoint" {
+  description = "AWS EKS Control plane endpoint"
+  value       = aws_eks_cluster.redundant.endpoint
+}
+
+output "eks_cluster_arn" {
+  description = "AWS EKS Cluster ARN"
+  value       = aws_eks_cluster.redundant.arn
+}
+

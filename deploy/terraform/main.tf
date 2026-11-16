@@ -118,6 +118,112 @@ resource "google_container_node_pool" "primary_nodes" {
 }
 
 # -----------------------------------------------------------------------------
+# AMAZON WEB SERVICES (SECONDARY TIER: EKS REDUNDANT CLUSTER)
+# -----------------------------------------------------------------------------
+provider "aws" {
+  region = var.aws_region
+}
+
+resource "aws_vpc" "sageai_aws_vpc" {
+  cidr_block           = "10.40.0.0/16"
+  enable_dns_hostnames = true
+  enable_dns_support   = true
+
+  tags = {
+    Name        = "sageai-${var.environment}-aws-vpc"
+    Environment = var.environment
+  }
+}
+
+resource "aws_subnet" "eks_subnet_a" {
+  vpc_id            = aws_vpc.sageai_aws_vpc.id
+  cidr_block        = "10.40.1.0/24"
+  availability_zone = "${var.aws_region}a"
+
+  tags = {
+    Name                                        = "sageai-eks-subnet-a"
+    "kubernetes.io/cluster/sageai-${var.environment}-eks" = "shared"
+  }
+}
+
+resource "aws_subnet" "eks_subnet_b" {
+  vpc_id            = aws_vpc.sageai_aws_vpc.id
+  cidr_block        = "10.40.2.0/24"
+  availability_zone = "${var.aws_region}b"
+
+  tags = {
+    Name                                        = "sageai-eks-subnet-b"
+    "kubernetes.io/cluster/sageai-${var.environment}-eks" = "shared"
+  }
+}
+
+resource "aws_iam_role" "eks_cluster_role" {
+  name = "sageai-${var.environment}-eks-cluster-role"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action    = "sts:AssumeRole"
+        Effect    = "Allow"
+        Principal = { Service = "eks.amazonaws.com" }
+      }
+    ]
+  })
+}
+
+resource "aws_iam_role" "eks_node_role" {
+  name = "sageai-${var.environment}-eks-node-role"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action    = "sts:AssumeRole"
+        Effect    = "Allow"
+        Principal = { Service = "ec2.amazonaws.com" }
+      }
+    ]
+  })
+}
+
+resource "aws_eks_cluster" "redundant" {
+  name     = "sageai-${var.environment}-eks"
+  role_arn = aws_iam_role.eks_cluster_role.arn
+
+  vpc_config {
+    subnet_ids              = [aws_subnet.eks_subnet_a.id, aws_subnet.eks_subnet_b.id]
+    endpoint_private_access = true
+    endpoint_public_access  = true
+  }
+
+  tags = {
+    Environment = var.environment
+    Compliance  = "FedRAMP-High"
+  }
+}
+
+resource "aws_eks_node_group" "workers" {
+  cluster_name    = aws_eks_cluster.redundant.name
+  node_group_name = "sageai-worker-nodes"
+  node_role_arn   = aws_iam_role.eks_node_role.arn
+  subnet_ids      = [aws_subnet.eks_subnet_a.id, aws_subnet.eks_subnet_b.id]
+
+  scaling_config {
+    desired_size = 2
+    max_size     = 6
+    min_size     = 2
+  }
+
+  instance_types = ["m6i.xlarge"]
+
+  tags = {
+    Environment = var.environment
+    Workload    = "sageai-sovereign-ai"
+  }
+}
+
+# -----------------------------------------------------------------------------
 # HELM RELEASE: SAGEAI ENTERPRISE PLATFORM
 # -----------------------------------------------------------------------------
 provider "helm" {

@@ -137,6 +137,7 @@ from app.routers import (
     industrial_scada_routes,
     infinity_cobordism_routes,
     inflaton_reheating_routes,
+    infrastructure_routes,
     integration_routes,
     intelligence_hub_routes,
     intergrid_failover_routes,
@@ -368,6 +369,7 @@ app.include_router(ws_routes.router)
 app.include_router(ai_chat_routes.router)
 app.include_router(ai_command_routes.router)
 app.include_router(integration_routes.router)
+app.include_router(infrastructure_routes.router)
 app.include_router(autofix_routes.router)
 app.include_router(asset_routes.router)
 app.include_router(agent_routes.router)

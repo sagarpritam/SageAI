@@ -1,0 +1,120 @@
+# Staging Environment Override Values for SageAI Kubernetes Helm Chart
+# Optimized for cost efficiency, rapid test cycles, and continuous integration
+
+global:
+  environment: staging
+  domain: staging.sageai.internal
+  multiRegion:
+    primary: us-central1
+    secondary: us-east-1
+  pqcCipherSuites:
+    - Kyber768
+    - BikeL3
+
+backend:
+  replicaCount: 1
+  image:
+    repository: gcr.io/sageai-staging/sovereign-backend
+    tag: v8.7.0-staging
+    pullPolicy: Always
+  containerPort: 8000
+  service:
+    type: ClusterIP
+    port: 8000
+  resources:
+    limits:
+      cpu: "1000m"
+      memory: "2Gi"
+    requests:
+      cpu: "250m"
+      memory: "512Mi"
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    runAsGroup: 10001
+    readOnlyRootFilesystem: true
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+        - ALL
+  probes:
+    liveness:
+      path: /health
+      initialDelaySeconds: 10
+      periodSeconds: 10
+      timeoutSeconds: 3
+      failureThreshold: 3
+    readiness:
+      path: /health
+      initialDelaySeconds: 5
+      periodSeconds: 5
+      timeoutSeconds: 2
+      failureThreshold: 2
+  env:
+    ENVIRONMENT: "staging"
+    LOG_LEVEL: "DEBUG"
+    ZERO_EGRESS_ENFORCED: "true"
+    PQC_STRICT_MODE: "true"
+    MOCK_CLOUD_SERVICES: "true"
+
+frontend:
+  replicaCount: 1
+  image:
+    repository: gcr.io/sageai-staging/sovereign-frontend
+    tag: v8.7.0-staging
+    pullPolicy: Always
+  containerPort: 3000
+  service:
+    type: ClusterIP
+    port: 3000
+  resources:
+    limits:
+      cpu: "1000m"
+      memory: "1Gi"
+    requests:
+      cpu: "200m"
+      memory: "256Mi"
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    runAsGroup: 10001
+    readOnlyRootFilesystem: true
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+        - ALL
+  probes:
+    liveness:
+      path: /
+      initialDelaySeconds: 10
+      periodSeconds: 15
+    readiness:
+      path: /
+      initialDelaySeconds: 5
+      periodSeconds: 5
+
+istio:
+  enabled: true
+  gateway:
+    name: sageai-staging-gateway
+    hosts:
+      - "staging.sageai.internal"
+      - "staging.sageai.dev"
+    tls:
+      mode: MUTUAL
+      pqcCurve: Kyber768
+  mtls:
+    mode: STRICT
+
+networkPolicy:
+  enabled: true
+  zeroEgress: true
+  allowedEgressCIDRs:
+    - 10.10.0.0/20
+    - 10.40.0.0/16
+
+keda:
+  enabled: true
+  minReplicaCount: 1
+  maxReplicaCount: 4
+  cooldownPeriod: 60

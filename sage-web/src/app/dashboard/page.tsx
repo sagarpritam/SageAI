@@ -26,6 +26,7 @@ import {
   Lock,
   Cpu,
   Terminal,
+  Server,
   Cloud,
   Package,
   Search,
@@ -287,6 +288,7 @@ import FibonacciAnyonBraidingStudio from "@/components/FibonacciAnyonBraidingStu
 import BggCategoryOStudio from "@/components/BggCategoryOStudio";
 import CryogenicFluxQubitStudio from "@/components/CryogenicFluxQubitStudio";
 import MajoranaZeroModePowerStudio from "@/components/MajoranaZeroModePowerStudio";
+import MultiCloudClusterStudio from "@/components/MultiCloudClusterStudio";
 import {
   PLATFORM_CAPABILITIES_COUNT,
   PLATFORM_VERSION,
@@ -295,6 +297,7 @@ import {
 
 const tabs = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
+  { id: "multicloud-cluster-ops", label: "Multi-Cloud Cluster Ops", icon: Server },
   { id: "fibonacci-anyon-braiding", label: "Fibonacci Anyon (Cap 161)", icon: Cpu },
   { id: "bgg-category-o-shield", label: "BGG Category O (Cap 162)", icon: Layers },
   { id: "cryogenic-flux-qubit", label: "Cryogenic Qubit (Cap 163)", icon: ShieldCheck },
@@ -730,6 +733,7 @@ export default function DashboardPage() {
         {/* Tab Content */}
         <div className="min-h-[500px]">
           {activeTab === "overview" && <DashboardOverview />}
+          {activeTab === "multicloud-cluster-ops" && <MultiCloudClusterStudio />}
           {activeTab === "fibonacci-anyon-braiding" && <FibonacciAnyonBraidingStudio />}
           {activeTab === "bgg-category-o-shield" && <BggCategoryOStudio />}
           {activeTab === "cryogenic-flux-qubit" && <CryogenicFluxQubitStudio />}
