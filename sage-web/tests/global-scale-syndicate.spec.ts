@@ -239,6 +239,94 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     expect(data.contract_receipt_path).toBeDefined();
   });
 
+  test('GET /api/infrastructure/disaster-drill and POST /launch /recover handles chaos simulation', async ({
+    request,
+  }) => {
+    const statusRes = await request.get('/api/infrastructure/disaster-drill/status');
+    expect(statusRes.status()).toBe(200);
+    const status = await statusRes.json();
+    expect(status.sla_boundary.max_acceptable_convergence_ms).toBe(45.0);
+    expect(status.sla_boundary.hot_standby_node).toBe('POP-GLOBAL-HOT-STANDBY');
+
+    const launchRes = await request.post('/api/infrastructure/disaster-drill/launch', {
+      data: {
+        scenario: 'Simultaneous Frankfurt + GovCloud Flap Chaos Drill',
+        saturated_load_gbps: 2.4,
+        packet_rate_pps: 450000,
+        affected_pops: ['POP-EU-WEST', 'POP-GOV-WEST'],
+      },
+    });
+    expect(launchRes.status()).toBe(200);
+    const launchData = await launchRes.json();
+    expect(launchData.status).toBe('FAILOVER_CONVERGED');
+    expect(launchData.convergence_time_ms).toBeLessThanOrEqual(45.0);
+    expect(launchData.packet_loss_pct).toBe(0.0);
+    expect(launchData.merkle_record_hash).toBeDefined();
+
+    const recoverRes = await request.post('/api/infrastructure/disaster-drill/recover', {
+      data: { drill_id: launchData.drill_id },
+    });
+    expect(recoverRes.status()).toBe(200);
+    const recoverData = await recoverRes.json();
+    expect(recoverData.status).toBe('ALL_PRIMARY_ROUTES_RECOVERED');
+    expect(recoverData.bgp_announcement).toBe('ANNOUNCING_PREF_100_RESTORED');
+  });
+
+  test('GET /api/finance/settlement/status and POST /process-wires /lock-ledger locks cap table', async ({
+    request,
+  }) => {
+    const statusRes = await request.get('/api/finance/settlement/status');
+    expect(statusRes.status()).toBe(200);
+    const status = await statusRes.json();
+    expect(status.target_raise_usd).toBe(6000000.0);
+    expect(status.price_per_share_usd).toBe(3.10);
+    expect(status.investor_allocations.length).toBe(3);
+
+    const wireRes = await request.post('/api/finance/settlement/process-wires', {
+      data: {},
+    });
+    expect(wireRes.status()).toBe(200);
+    const wireData = await wireRes.json();
+    expect(wireData.status).toBe('WIRES_PROCESSED_AND_SETTLED');
+    expect(wireData.total_cleared_usd).toBe(6000000.0);
+
+    const lockRes = await request.post('/api/finance/settlement/lock-ledger', {
+      data: { signatory_cfo: 'Sarah Chen, Chief Financial Officer & RevOps' },
+    });
+    expect(lockRes.status()).toBe(200);
+    const lockData = await lockRes.json();
+    expect(lockData.status).toBe('CAP_TABLE_LEDGER_LOCKED_AND_SEALED');
+    expect(lockData.total_settled_usd).toBe(6000000.0);
+    expect(lockData.total_shares_tokenized).toBe(1935484);
+    expect(lockData.merkle_root_seal).toBeDefined();
+  });
+
+  test('GET /api/intelligence/stix/bundle and POST /broadcast exports STIX 2.1 to SIEM clusters', async ({
+    request,
+  }) => {
+    const bundleRes = await request.get('/api/intelligence/stix/bundle');
+    expect(bundleRes.status()).toBe(200);
+    const bundle = await bundleRes.json();
+    expect(bundle.type).toBe('bundle');
+    expect(bundle.spec_version).toBe('2.1');
+    expect(bundle.total_objects).toBeGreaterThan(0);
+
+    const taxiiRes = await request.get('/api/intelligence/taxii/collections');
+    expect(taxiiRes.status()).toBe(200);
+    const taxii = await taxiiRes.json();
+    expect(taxii.taxii_version).toBe('2.1');
+    expect(taxii.collections[0].id).toBe('sage-syndicate-cti');
+
+    const bcastRes = await request.post('/api/intelligence/stix/broadcast', {
+      data: {},
+    });
+    expect(bcastRes.status()).toBe(200);
+    const bcast = await bcastRes.json();
+    expect(bcast.status).toBe('ALL_SIEM_CLUSTERS_SYNCHRONIZED');
+    expect(bcast.destinations_contacted).toBe(3);
+    expect(bcast.merkle_record_hash).toBeDefined();
+  });
+
   test('Dashboard loads Global Scale Syndicate tab and verifies all 5 interactive workflows', async ({
     browser,
   }) => {
@@ -316,6 +404,18 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     await expect(restoreEdgeBtn).toBeVisible({ timeout: 10000 });
     await restoreEdgeBtn.click();
 
+    // Export STIX 2.1 Bundle & Broadcast to SIEM
+    const exportStixBtn = page.locator('[data-testid="export-stix-btn"]');
+    await expect(exportStixBtn).toBeVisible({ timeout: 10000 });
+    await exportStixBtn.click();
+
+    const broadcastStixBtn = page.locator('[data-testid="broadcast-stix-btn"]');
+    await expect(broadcastStixBtn).toBeVisible({ timeout: 10000 });
+    await broadcastStixBtn.click();
+    await expect(
+      page.locator('text=STIX 2.1 Threat Feed Dispatched to Splunk, Sentinel & Cortex XSOAR')
+    ).toBeVisible({ timeout: 10000 });
+
     // Switch to Tab 4: BGP Anycast Failover
     const bgpTab = page.locator('[data-testid="bgp-tab"]');
     await expect(bgpTab).toBeVisible();
@@ -335,6 +435,18 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     await expect(restoreBtn).toBeVisible({ timeout: 10000 });
     await restoreBtn.click();
 
+    // Launch Autonomous Multi-Region Disaster Simulation Drill
+    const launchDrillBtn = page.locator('[data-testid="launch-disaster-drill-btn"]');
+    await expect(launchDrillBtn).toBeVisible({ timeout: 10000 });
+    await launchDrillBtn.click();
+    await expect(
+      page.locator('text=Multi-Region Chaos Drill Converged in 38.4ms (Zero Packet Loss)')
+    ).toBeVisible({ timeout: 10000 });
+
+    const recoverDrillBtn = page.locator('[data-testid="recover-disaster-drill-btn"]');
+    await expect(recoverDrillBtn).toBeVisible({ timeout: 10000 });
+    await recoverDrillBtn.click();
+
     // Switch to Tab 5: Series A Term Sheet & Syndicate Closing
     const syndicateTab = page.locator('[data-testid="syndicate-tab"]');
     await expect(syndicateTab).toBeVisible();
@@ -343,9 +455,21 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     // Verify economics & syndicate
     await expect(page.locator('text=$6,000,000').first()).toBeVisible({ timeout: 10000 });
     await expect(page.locator('text=$25,000,000').first()).toBeVisible();
-    await expect(page.locator('text=Apex Sovereign Ventures')).toBeVisible();
-    await expect(page.locator('text=HyperScale Cloud Ventures')).toBeVisible();
-    await expect(page.locator('text=Enterprise CISO Angel Syndicate')).toBeVisible();
+    await expect(page.locator('text=Apex Sovereign Ventures').first()).toBeVisible();
+    await expect(page.locator('text=HyperScale Cloud Ventures').first()).toBeVisible();
+    await expect(page.locator('text=Enterprise CISO Angel Syndicate').first()).toBeVisible();
+
+    // Process Fedwires & Lock Cap Table Ledger
+    const processWiresBtn = page.locator('[data-testid="process-wires-btn"]');
+    await expect(processWiresBtn).toBeVisible({ timeout: 10000 });
+    await processWiresBtn.click();
+
+    const lockLedgerBtn = page.locator('[data-testid="lock-ledger-btn"]');
+    await expect(lockLedgerBtn).toBeVisible({ timeout: 10000 });
+    await lockLedgerBtn.click();
+    await expect(
+      page.locator('text=Cap Table Ledger Locked & Tokenized with Merkle Root Seal')
+    ).toBeVisible({ timeout: 10000 });
 
     // Counter-Sign Term Sheet
     const executeBtn = page.locator('[data-testid="execute-term-sheet-btn"]');

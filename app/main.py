@@ -243,6 +243,9 @@ from app.routers import (
     tachyon_horizon_routes,
     telecom_5g_routes,
     term_sheet_routes,
+    disaster_simulation_routes,
+    series_a_settlement_routes,
+    stix_taxii_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -402,6 +405,9 @@ app.include_router(darkweb_sinkhole_routes.router)
 app.include_router(adversary_link_graph_routes.router)
 app.include_router(bgp_failover_routes.router)
 app.include_router(term_sheet_routes.router)
+app.include_router(disaster_simulation_routes.router)
+app.include_router(series_a_settlement_routes.router)
+app.include_router(stix_taxii_routes.router)
 app.include_router(autofix_routes.router)
 app.include_router(asset_routes.router)
 app.include_router(agent_routes.router)
