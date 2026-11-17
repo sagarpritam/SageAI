@@ -1,0 +1,141 @@
+{
+  "workloads": [
+    {
+      "pod_id": "pod-auth-api-7b89f",
+      "namespace": "identity-mesh",
+      "service_account": "auth-service-sa",
+      "spiffe_id": "spiffe://sageai.io/ns/identity-mesh/sa/auth-service-sa",
+      "cgroup_v2_id": "cg-28491",
+      "wireguard_peer": "wg-peer-useast-01",
+      "policy_state": "ENFORCING_ALLOW_EGRESS",
+      "packets_scanned": 849200,
+      "drops_24h": 142,
+      "status": "HEALTHY_ATTESTED"
+    },
+    {
+      "pod_id": "pod-payment-gateway-9c41a",
+      "namespace": "pci-vault",
+      "service_account": "payment-broker-sa",
+      "spiffe_id": "spiffe://sageai.io/ns/pci-vault/sa/payment-broker-sa",
+      "cgroup_v2_id": "cg-99120",
+      "wireguard_peer": "wg-peer-useast-02",
+      "policy_state": "ENFORCING_STRICT_ISOLATION",
+      "packets_scanned": 1284500,
+      "drops_24h": 38,
+      "status": "HEALTHY_ATTESTED"
+    },
+    {
+      "pod_id": "pod-scanner-worker-4d22e",
+      "namespace": "security-core",
+      "service_account": "scanner-worker-sa",
+      "spiffe_id": "spiffe://sageai.io/ns/security-core/sa/scanner-worker-sa",
+      "cgroup_v2_id": "cg-31405",
+      "wireguard_peer": "wg-peer-uscent-01",
+      "policy_state": "ENFORCING_ALLOW_EGRESS",
+      "packets_scanned": 2109400,
+      "drops_24h": 412,
+      "status": "HEALTHY_ATTESTED"
+    },
+    {
+      "pod_id": "pod-adversary-canary-6f11c",
+      "namespace": "honeynet-quarantine",
+      "service_account": "canary-bait-sa",
+      "spiffe_id": "spiffe://sageai.io/ns/honeynet-quarantine/sa/canary-bait-sa",
+      "cgroup_v2_id": "cg-77812",
+      "wireguard_peer": "wg-peer-eucentral-01",
+      "policy_state": "QUARANTINED_EBPF_REJECT_ALL",
+      "packets_scanned": 94200,
+      "drops_24h": 1890,
+      "status": "ISOLATED_QUARANTINE"
+    },
+    {
+      "pod_id": "pod-ai-inference-8e99b",
+      "namespace": "ml-engine",
+      "service_account": "tensor-worker-sa",
+      "spiffe_id": "spiffe://sageai.io/ns/ml-engine/sa/tensor-worker-sa",
+      "cgroup_v2_id": "cg-54129",
+      "wireguard_peer": "wg-peer-asiaeast-01",
+      "policy_state": "ENFORCING_ALLOW_EGRESS",
+      "packets_scanned": 3950000,
+      "drops_24h": 64,
+      "status": "HEALTHY_ATTESTED"
+    }
+  ],
+  "metrics": {
+    "total_workload_pods": 5,
+    "active_ebpf_cgroup_programs": 15,
+    "spiffe_attestation_rate_pct": 100.0,
+    "wireguard_mtls_links": 5,
+    "packet_inspection_overhead_ns": 14.8,
+    "lateral_movement_attempts_blocked_24h": 2551,
+    "mesh_status": "ACTIVE_KERNEL_ENFORCING",
+    "last_synced_at": 1794928279
+  },
+  "isolation_history": [
+    {
+      "isolation_id": "ISO-EBPF-279558",
+      "pod_id": "pod-adversary-canary-6f11c",
+      "namespace": "honeynet-quarantine",
+      "cgroup_v2_id": "cg-77812",
+      "action": "KERNEL_CGROUP_REJECT_ALL_ENFORCED",
+      "ebpf_filter": "XDP_DROP_ALL_LATERAL",
+      "reason": "LATERAL_SCAN_DETECTED",
+      "merkle_seal": "2383bec52ceb1884850eac66eb72ca24daac742104220baa2b98d3dfe2f9c25a",
+      "containment_latency_us": 42.5,
+      "timestamp": 1794928279,
+      "status": "POD_QUARANTINED_SUCCESSFULLY"
+    },
+    {
+      "isolation_id": "ISO-EBPF-260596",
+      "pod_id": "pod-adversary-canary-6f11c",
+      "namespace": "honeynet-quarantine",
+      "cgroup_v2_id": "cg-77812",
+      "action": "KERNEL_CGROUP_REJECT_ALL_ENFORCED",
+      "ebpf_filter": "XDP_DROP_ALL_LATERAL",
+      "reason": "LATERAL_SCAN_DETECTED",
+      "merkle_seal": "516ddc3e0d1d9ce6cb9fd430294d1b6ab778f80dbf7411e8ddd41000303dde20",
+      "containment_latency_us": 42.5,
+      "timestamp": 1794928260,
+      "status": "POD_QUARANTINED_SUCCESSFULLY"
+    },
+    {
+      "isolation_id": "ISO-EBPF-124895",
+      "pod_id": "pod-adversary-canary-6f11c",
+      "namespace": "honeynet-quarantine",
+      "cgroup_v2_id": "cg-77812",
+      "action": "KERNEL_CGROUP_REJECT_ALL_ENFORCED",
+      "ebpf_filter": "XDP_DROP_ALL_LATERAL",
+      "reason": "LATERAL_SCAN_DETECTED",
+      "merkle_seal": "89564a65611e3f6fb50119e010381da6cbb1005273b2353418ae9e7b1b4df9ea",
+      "containment_latency_us": 42.5,
+      "timestamp": 1794928124,
+      "status": "POD_QUARANTINED_SUCCESSFULLY"
+    },
+    {
+      "isolation_id": "ISO-EBPF-660469",
+      "pod_id": "pod-adversary-canary-6f11c",
+      "namespace": "honeynet-quarantine",
+      "cgroup_v2_id": "cg-77812",
+      "action": "KERNEL_CGROUP_REJECT_ALL_ENFORCED",
+      "ebpf_filter": "XDP_DROP_ALL_LATERAL",
+      "reason": "LATERAL_SCAN_DETECTED",
+      "merkle_seal": "ffc14699e9e13fd05d09ba59a7f1e2eb667c8d05fbc4c5c915c823a31b271fd5",
+      "containment_latency_us": 42.5,
+      "timestamp": 1794927660,
+      "status": "POD_QUARANTINED_SUCCESSFULLY"
+    },
+    {
+      "isolation_id": "ISO-EBPF-652421",
+      "pod_id": "pod-adversary-canary-6f11c",
+      "namespace": "honeynet-quarantine",
+      "cgroup_v2_id": "cg-77812",
+      "action": "KERNEL_CGROUP_REJECT_ALL_ENFORCED",
+      "ebpf_filter": "XDP_DROP_ALL_LATERAL",
+      "reason": "LATERAL_SCAN_DETECTED",
+      "merkle_seal": "df65159571fd25490d2b53824bb130fb28dfb5c46eedcf13c1ebe1bcefab4df8",
+      "containment_latency_us": 42.5,
+      "timestamp": 1794927652,
+      "status": "POD_QUARANTINED_SUCCESSFULLY"
+    }
+  ]
+}

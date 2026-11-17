@@ -679,6 +679,79 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     expect(exerciseData.receipt.status).toBe('SECONDARY_LIQUIDITY_DISBURSED');
   });
 
+  test('GET /api/security/ebpf-mesh and POST /isolate verifies microsegmentation mesh', async ({
+    request,
+  }) => {
+    const workloadsRes = await request.get('/api/security/ebpf-mesh/workloads');
+    expect(workloadsRes.status()).toBe(200);
+    const workloads = await workloadsRes.json();
+    expect(workloads.length).toBe(5);
+
+    const metRes = await request.get('/api/security/ebpf-mesh/metrics');
+    expect(metRes.status()).toBe(200);
+    const metrics = await metRes.json();
+    expect(metrics.total_workload_pods).toBe(5);
+    expect(metrics.spiffe_attestation_rate_pct).toBe(100.0);
+
+    const isolateRes = await request.post('/api/security/ebpf-mesh/isolate', {
+      data: { pod_id: 'pod-adversary-canary-6f11c', reason: 'E2E_LATERAL_PROBE' },
+    });
+    expect(isolateRes.status()).toBe(200);
+    const isolateData = await isolateRes.json();
+    expect(isolateData.status).toBe('SUCCESS');
+    expect(isolateData.receipt.status).toBe('POD_QUARANTINED_SUCCESSFULLY');
+    expect(isolateData.receipt.action).toBe('KERNEL_CGROUP_REJECT_ALL_ENFORCED');
+  });
+
+  test('GET /api/infrastructure/db-quorum and POST /evacuate verifies multi-cloud Raft quorum', async ({
+    request,
+  }) => {
+    const nodesRes = await request.get('/api/infrastructure/db-quorum/nodes');
+    expect(nodesRes.status()).toBe(200);
+    const nodes = await nodesRes.json();
+    expect(nodes.length).toBe(5);
+
+    const metRes = await request.get('/api/infrastructure/db-quorum/metrics');
+    expect(metRes.status()).toBe(200);
+    const metrics = await metRes.json();
+    expect(metrics.rpo_seconds).toBe(0.0);
+    expect(metrics.rto_failover_sla_ms).toBe(12.0);
+
+    const evacRes = await request.post('/api/infrastructure/db-quorum/evacuate', {
+      data: { region: 'us-east-1', reason: 'E2E_CHAOS_TEST' },
+    });
+    expect(evacRes.status()).toBe(200);
+    const evacData = await evacRes.json();
+    expect(evacData.status).toBe('SUCCESS');
+    expect(evacData.receipt.status).toBe('CHAOS_FAILOVER_ACCOMPLISHED');
+    expect(evacData.receipt.promoted_leader).toBe('db-node-gcp-uscent1');
+  });
+
+  test('GET /api/finance/series-b-s1 and POST /generate-prospectus verifies Series B & SEC S-1', async ({
+    request,
+  }) => {
+    const ovRes = await request.get('/api/finance/series-b-s1/overview');
+    expect(ovRes.status()).toBe(200);
+    const overview = await ovRes.json();
+    expect(overview.current_arr_usd).toBe(14800000);
+    expect(overview.net_revenue_retention_pct).toBe(142.0);
+
+    const trRes = await request.get('/api/finance/series-b-s1/treasury');
+    expect(trRes.status()).toBe(200);
+    const treasury = await trRes.json();
+    expect(treasury.total_reserves_usd_equivalent).toBe(14200000);
+    expect(treasury.accounts.length).toBe(4);
+
+    const s1Res = await request.post('/api/finance/series-b-s1/generate-prospectus', {
+      data: { filing_entity: 'SageAI, Inc.' },
+    });
+    expect(s1Res.status()).toBe(200);
+    const s1Data = await s1Res.json();
+    expect(s1Data.status).toBe('SUCCESS');
+    expect(s1Data.receipt.status).toBe('REGISTRATION_DRAFT_SEALED');
+    expect(s1Data.receipt.sections_compiled).toBe(5);
+  });
+
   test('Dashboard loads Global Scale Syndicate tab and verifies all 5 interactive workflows', async ({
     browser,
   }) => {
@@ -1017,6 +1090,48 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     await exerciseEsopBtn.click();
     await expect(page.locator('[data-testid="esop-exercise-banner"]')).toBeVisible({ timeout: 10000 });
     await expect(page.locator('text=Secondary Liquidity Tender Executed:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 19: eBPF Microsegmentation Mesh
+    const meshTab = page.locator('[data-testid="mesh-tab"]');
+    await expect(meshTab).toBeVisible();
+    await meshTab.click();
+
+    await expect(page.locator('text=Autonomous Kernel eBPF Zero-Trust Microsegmentation & WireGuard mTLS Mesh')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Kubernetes Pod Workloads & Zero-Trust SVID Attestation')).toBeVisible({ timeout: 10000 });
+
+    const isolatePodBtn = page.locator('[data-testid="isolate-pod-btn"]').first();
+    await expect(isolatePodBtn).toBeVisible({ timeout: 10000 });
+    await isolatePodBtn.click();
+    await expect(page.locator('[data-testid="ebpf-isolation-banner"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Workload Quarantined:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 20: Global DB Shard Quorum & Chaos
+    const quorumTab = page.locator('[data-testid="quorum-tab"]');
+    await expect(quorumTab).toBeVisible();
+    await quorumTab.click();
+
+    await expect(page.locator('text=Sub-Millisecond Global DB Cross-Region Shard Quorum & Chaos Evacuation Engine')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Multi-Cloud Raft Consensus Database Shard Nodes')).toBeVisible({ timeout: 10000 });
+
+    const evacRegionBtn = page.locator('[data-testid="evacuate-region-btn"]');
+    await expect(evacRegionBtn).toBeVisible({ timeout: 10000 });
+    await evacRegionBtn.click();
+    await expect(page.locator('[data-testid="db-evacuation-banner"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Raft Chaos Failover Accomplished:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 21: Series B & SEC S-1 Treasury
+    const s1Tab = page.locator('[data-testid="s1-tab"]');
+    await expect(s1Tab).toBeVisible();
+    await s1Tab.click();
+
+    await expect(page.locator('text=Series B Growth Engine, SEC Form S-1 Draft Generator & FX Treasury Portal')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Multi-Currency Global Treasury Reserves & FX Derivative Posture')).toBeVisible({ timeout: 10000 });
+
+    const generateS1Btn = page.locator('[data-testid="generate-s1-btn"]');
+    await expect(generateS1Btn).toBeVisible({ timeout: 10000 });
+    await generateS1Btn.click();
+    await expect(page.locator('[data-testid="s1-prospectus-banner"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=SEC Form S-1 Registration Statement Compiled:').first()).toBeVisible({ timeout: 10000 });
 
     await context.close();
   });

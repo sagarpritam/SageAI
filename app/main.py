@@ -259,6 +259,9 @@ from app.routers import (
     edge_ai_waf_routes,
     sovereign_hsm_routes,
     esop_liquidity_routes,
+    ebpf_microsegmentation_routes,
+    global_db_shard_routes,
+    series_b_s1_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -441,6 +444,9 @@ app.include_router(rpki_roa_guard_routes.router)
 app.include_router(edge_ai_waf_routes.router)
 app.include_router(sovereign_hsm_routes.router)
 app.include_router(esop_liquidity_routes.router)
+app.include_router(ebpf_microsegmentation_routes.router)
+app.include_router(global_db_shard_routes.router)
+app.include_router(series_b_s1_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)

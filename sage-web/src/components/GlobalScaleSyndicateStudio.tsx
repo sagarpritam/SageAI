@@ -873,6 +873,131 @@ interface EsopExerciseReceipt {
   timestamp: number;
 }
 
+interface EbpfWorkload {
+  pod_id: string;
+  namespace: string;
+  service_account: string;
+  spiffe_id: string;
+  cgroup_v2_id: string;
+  wireguard_peer: string;
+  policy_state: string;
+  packets_scanned: number;
+  drops_24h: number;
+  status: string;
+}
+
+interface EbpfMeshMetrics {
+  total_workload_pods: number;
+  active_ebpf_cgroup_programs: number;
+  spiffe_attestation_rate_pct: number;
+  wireguard_mtls_links: number;
+  packet_inspection_overhead_ns: number;
+  lateral_movement_attempts_blocked_24h: number;
+  mesh_status: string;
+  last_synced_at: number;
+}
+
+interface EbpfIsolationReceipt {
+  isolation_id: string;
+  pod_id: string;
+  namespace: string;
+  cgroup_v2_id: string;
+  action: string;
+  ebpf_filter: string;
+  reason: string;
+  merkle_seal: string;
+  containment_latency_us: number;
+  timestamp: number;
+  status: string;
+}
+
+interface DbQuorumNode {
+  node_id: string;
+  provider: string;
+  region: string;
+  shard_id: string;
+  raft_role: string;
+  replication_lag_ms: number;
+  storage_engine: string;
+  status: string;
+}
+
+interface DbQuorumMetrics {
+  total_db_nodes: number;
+  raft_term: number;
+  current_leader_id: string;
+  raft_quorum_status: string;
+  rpo_seconds: number;
+  rto_failover_sla_ms: number;
+  committed_wal_index: number;
+  immutable_worm_sync_status: string;
+  last_synced_at: number;
+}
+
+interface DbEvacuationReceipt {
+  evacuation_id: string;
+  evacuated_region: string;
+  demoted_node: string;
+  promoted_leader: string;
+  promoted_provider: string;
+  new_raft_term: number;
+  wal_commit_index: number;
+  failover_duration_ms: number;
+  rto_sla_ceiling_ms: number;
+  worm_merkle_seal: string;
+  reason: string;
+  timestamp: number;
+  status: string;
+}
+
+interface SeriesBOverview {
+  current_arr_usd: number;
+  net_revenue_retention_pct: number;
+  gross_margin_pct: number;
+  rule_of_40_score: number;
+  cac_payback_months: number;
+  series_b_target_raise_usd: number;
+  series_b_pre_money_valuation_usd: number;
+  series_b_post_money_valuation_usd: number;
+  lead_investor_terms: string;
+  runway_months: number;
+  last_updated: number;
+}
+
+interface SeriesBTreasuryAccount {
+  account_id: string;
+  currency: string;
+  balance: number;
+  balance_usd: number;
+  custody_bank: string;
+  instrument: string;
+  yield_apy_pct: number;
+}
+
+interface SeriesBTreasury {
+  total_reserves_usd_equivalent: number;
+  fx_hedging_posture: string;
+  accounts: SeriesBTreasuryAccount[];
+}
+
+interface SeriesBS1Receipt {
+  prospectus_id: string;
+  filing_entity: string;
+  sec_form: string;
+  regulatory_framework: string;
+  arr_audited_usd: number;
+  shares_registered_offering: string;
+  edgar_submission_seal: string;
+  sections_compiled: number;
+  sections: Array<{
+    item_code: string;
+    title: string;
+    summary: string;
+  }>;
+  timestamp: number;
+  status: string;
+}
+
 export default function GlobalScaleSyndicateStudio() {
   const [activeTab, setActiveTab] = useState<
     | "cti"
@@ -893,6 +1018,9 @@ export default function GlobalScaleSyndicateStudio() {
     | "waf"
     | "hsm"
     | "esop"
+    | "mesh"
+    | "quorum"
+    | "s1"
   >("cti");
 
   // Tab 1 States
@@ -1032,6 +1160,24 @@ export default function GlobalScaleSyndicateStudio() {
   const [esopMetrics, setEsopMetrics] = useState<EsopMetrics | null>(null);
   const [exercisingGrantId, setExercisingGrantId] = useState<string | null>(null);
   const [esopExerciseReceipt, setEsopExerciseReceipt] = useState<EsopExerciseReceipt | null>(null);
+
+  // Tab 19: eBPF Zero-Trust Microsegmentation States
+  const [ebpfWorkloads, setEbpfWorkloads] = useState<EbpfWorkload[]>([]);
+  const [ebpfMetrics, setEbpfMetrics] = useState<EbpfMeshMetrics | null>(null);
+  const [isolatingPodId, setIsolatingPodId] = useState<string | null>(null);
+  const [ebpfIsolationReceipt, setEbpfIsolationReceipt] = useState<EbpfIsolationReceipt | null>(null);
+
+  // Tab 20: Global DB Shard Quorum & Chaos Evacuation States
+  const [dbNodes, setDbNodes] = useState<DbQuorumNode[]>([]);
+  const [dbMetrics, setDbMetrics] = useState<DbQuorumMetrics | null>(null);
+  const [evacuatingRegion, setEvacuatingRegion] = useState<boolean>(false);
+  const [dbEvacuationReceipt, setDbEvacuationReceipt] = useState<DbEvacuationReceipt | null>(null);
+
+  // Tab 21: Series B Expansion & SEC S-1 Treasury States
+  const [seriesBOverview, setSeriesBOverview] = useState<SeriesBOverview | null>(null);
+  const [seriesBTreasury, setSeriesBTreasury] = useState<SeriesBTreasury | null>(null);
+  const [generatingProspectus, setGeneratingProspectus] = useState<boolean>(false);
+  const [seriesBS1Receipt, setSeriesBS1Receipt] = useState<SeriesBS1Receipt | null>(null);
 
   // Global Loading State
   const [loading, setLoading] = useState<boolean>(true);
@@ -1411,6 +1557,63 @@ export default function GlobalScaleSyndicateStudio() {
     }
   };
 
+  const fetchMesh = async () => {
+    try {
+      const [workloadsRes, metRes] = await Promise.all([
+        fetch("/api/security/ebpf-mesh/workloads"),
+        fetch("/api/security/ebpf-mesh/metrics"),
+      ]);
+      if (workloadsRes.ok) {
+        const workloadsData: EbpfWorkload[] = await workloadsRes.json();
+        setEbpfWorkloads(workloadsData);
+      }
+      if (metRes.ok) {
+        const metData: EbpfMeshMetrics = await metRes.json();
+        setEbpfMetrics(metData);
+      }
+    } catch (err) {
+      console.error("Failed to load eBPF mesh data:", err);
+    }
+  };
+
+  const fetchQuorum = async () => {
+    try {
+      const [nodesRes, metRes] = await Promise.all([
+        fetch("/api/infrastructure/db-quorum/nodes"),
+        fetch("/api/infrastructure/db-quorum/metrics"),
+      ]);
+      if (nodesRes.ok) {
+        const nodesData: DbQuorumNode[] = await nodesRes.json();
+        setDbNodes(nodesData);
+      }
+      if (metRes.ok) {
+        const metData: DbQuorumMetrics = await metRes.json();
+        setDbMetrics(metData);
+      }
+    } catch (err) {
+      console.error("Failed to load DB quorum data:", err);
+    }
+  };
+
+  const fetchSeriesB = async () => {
+    try {
+      const [ovRes, trRes] = await Promise.all([
+        fetch("/api/finance/series-b-s1/overview"),
+        fetch("/api/finance/series-b-s1/treasury"),
+      ]);
+      if (ovRes.ok) {
+        const ovData: SeriesBOverview = await ovRes.json();
+        setSeriesBOverview(ovData);
+      }
+      if (trRes.ok) {
+        const trData: SeriesBTreasury = await trRes.json();
+        setSeriesBTreasury(trData);
+      }
+    } catch (err) {
+      console.error("Failed to load Series B & S-1 data:", err);
+    }
+  };
+
   const refreshAll = async () => {
     setLoading(true);
     await Promise.all([
@@ -1435,6 +1638,9 @@ export default function GlobalScaleSyndicateStudio() {
       fetchWaf(),
       fetchHsm(),
       fetchEsop(),
+      fetchMesh(),
+      fetchQuorum(),
+      fetchSeriesB(),
     ]);
     setLoading(false);
   };
@@ -2252,6 +2458,69 @@ export default function GlobalScaleSyndicateStudio() {
     }
   };
 
+  // Action: Isolate Compromised Pod via Kernel eBPF
+  const handleIsolatePod = async (podId: string) => {
+    setIsolatingPodId(podId);
+    try {
+      const res = await fetch("/api/security/ebpf-mesh/isolate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pod_id: podId, reason: "LATERAL_MOVEMENT_SUSPECTED" }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setEbpfIsolationReceipt(data.receipt as EbpfIsolationReceipt);
+        await fetchMesh();
+      }
+    } catch (err) {
+      console.error("Failed to isolate pod via eBPF:", err);
+    } finally {
+      setIsolatingPodId(null);
+    }
+  };
+
+  // Action: Evacuate Cloud Region DB Quorum
+  const handleEvacuateRegion = async () => {
+    setEvacuatingRegion(true);
+    try {
+      const res = await fetch("/api/infrastructure/db-quorum/evacuate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ region: "us-east-1", reason: "AWS_AZ_BROWNOUT_DETECTED" }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setDbEvacuationReceipt(data.receipt as DbEvacuationReceipt);
+        await fetchQuorum();
+      }
+    } catch (err) {
+      console.error("Failed to evacuate DB quorum region:", err);
+    } finally {
+      setEvacuatingRegion(false);
+    }
+  };
+
+  // Action: Generate SEC Form S-1 Registration Statement
+  const handleGenerateProspectus = async () => {
+    setGeneratingProspectus(true);
+    try {
+      const res = await fetch("/api/finance/series-b-s1/generate-prospectus", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ filing_entity: "SageAI, Inc." }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setSeriesBS1Receipt(data.receipt as SeriesBS1Receipt);
+        await fetchSeriesB();
+      }
+    } catch (err) {
+      console.error("Failed to generate SEC S-1 prospectus:", err);
+    } finally {
+      setGeneratingProspectus(false);
+    }
+  };
+
   const filteredLeaks = leaks.filter((leak) => {
     if (selectedDomainFilter === "ALL") return true;
     return leak.domain === selectedDomainFilter;
@@ -2594,6 +2863,48 @@ export default function GlobalScaleSyndicateStudio() {
         >
           <DollarSign className="w-4 h-4" />
           ESOP Liquidity &amp; 409A Portal
+        </button>
+
+        <button
+          type="button"
+          data-testid="mesh-tab"
+          onClick={() => setActiveTab("mesh")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "mesh"
+              ? "border-teal-400 text-teal-300 bg-teal-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Network className="w-4 h-4" />
+          eBPF Microsegmentation Mesh
+        </button>
+
+        <button
+          type="button"
+          data-testid="quorum-tab"
+          onClick={() => setActiveTab("quorum")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "quorum"
+              ? "border-amber-400 text-amber-300 bg-amber-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Server className="w-4 h-4" />
+          Global DB Shard Quorum &amp; Chaos
+        </button>
+
+        <button
+          type="button"
+          data-testid="s1-tab"
+          onClick={() => setActiveTab("s1")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "s1"
+              ? "border-indigo-400 text-indigo-300 bg-indigo-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <FileText className="w-4 h-4" />
+          Series B &amp; SEC S-1 Treasury
         </button>
       </div>
 
@@ -5831,6 +6142,482 @@ export default function GlobalScaleSyndicateStudio() {
                             Exercise Tender
                           </button>
                         )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 19: Autonomous Kernel eBPF Zero-Trust Microsegmentation & WireGuard mTLS Mesh */}
+      {activeTab === "mesh" && (
+        <div className="space-y-6">
+          {/* Header Banner */}
+          <div className="p-6 rounded-2xl bg-gradient-to-r from-teal-950/40 via-slate-900 to-slate-900 border border-teal-500/20 backdrop-blur-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-teal-500/10 text-teal-400 border border-teal-500/30">
+                  Kernel cgroup v2 eBPF Packet Intercept
+                </span>
+                <span className="text-xs text-slate-400 font-mono">
+                  Overhead: &lt; 15ns Latency
+                </span>
+              </div>
+              <h2 className="text-xl font-bold text-white tracking-tight">
+                Autonomous Kernel eBPF Zero-Trust Microsegmentation &amp; WireGuard mTLS Mesh
+              </h2>
+              <p className="text-xs text-slate-400 max-w-2xl">
+                Kernel-level pod isolation preventing lateral movement across multi-tenant Kubernetes namespaces with hardware-backed SPIFFE/SPIRE workload attestation and line-rate WireGuard ChaCha20-Poly1305 mTLS tunneling.
+              </p>
+            </div>
+            <div className="flex items-center gap-3">
+              <div className="text-right">
+                <p className="text-[11px] text-slate-400">Mesh Status</p>
+                <p className="text-xs font-mono font-bold text-teal-400">
+                  {ebpfMetrics?.mesh_status || "ACTIVE_KERNEL_ENFORCING"}
+                </p>
+              </div>
+              <div className="text-right border-l border-slate-800 pl-3">
+                <p className="text-[11px] text-slate-400">SVID Attestation</p>
+                <p className="text-xs font-mono font-bold text-emerald-400">
+                  {ebpfMetrics?.spiffe_attestation_rate_pct || 100}%
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Pod Isolation Receipt Alert */}
+          {ebpfIsolationReceipt && (
+            <div
+              data-testid="ebpf-isolation-banner"
+              className="p-4 rounded-xl bg-teal-500/10 border border-teal-500/30 flex items-start justify-between gap-4 animate-in fade-in"
+            >
+              <div className="flex items-start gap-3">
+                <ShieldAlert className="w-5 h-5 text-teal-400 mt-0.5 shrink-0" />
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <h4 className="text-sm font-bold text-teal-300">
+                      Workload Quarantined: {ebpfIsolationReceipt.pod_id}
+                    </h4>
+                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-teal-500/20 text-teal-300 border border-teal-500/40">
+                      {ebpfIsolationReceipt.action}
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-300 font-mono">
+                    Filter: {ebpfIsolationReceipt.ebpf_filter} | Cgroup: {ebpfIsolationReceipt.cgroup_v2_id} | Namespace: {ebpfIsolationReceipt.namespace}
+                  </p>
+                  <p className="text-[11px] text-slate-400">
+                    Reason: <span className="text-rose-400 font-bold">{ebpfIsolationReceipt.reason}</span> | Containment Latency: <span className="text-emerald-400 font-bold">{ebpfIsolationReceipt.containment_latency_us}µs</span>
+                  </p>
+                </div>
+              </div>
+              <span className="text-[10px] font-mono text-slate-400 shrink-0">
+                Seal: {ebpfIsolationReceipt.merkle_seal.slice(0, 16)}...
+              </span>
+            </div>
+          )}
+
+          {/* Metrics Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Monitored Pods</span>
+              <p className="text-2xl font-bold font-mono text-white mt-1">
+                {ebpfMetrics?.total_workload_pods || 5} Workloads
+              </p>
+              <p className="text-xs text-teal-400 mt-1">{ebpfMetrics?.active_ebpf_cgroup_programs || 15} eBPF Programs</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Packet Overhead</span>
+              <p className="text-2xl font-bold font-mono text-emerald-400 mt-1">
+                {ebpfMetrics?.packet_inspection_overhead_ns || 14.8} ns
+              </p>
+              <p className="text-xs text-slate-400 mt-1">Zero-Latency Kernel Hook</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Lateral Moves Blocked</span>
+              <p className="text-2xl font-bold font-mono text-rose-400 mt-1">
+                {(ebpfMetrics?.lateral_movement_attempts_blocked_24h || 2546).toLocaleString()}
+              </p>
+              <p className="text-xs text-slate-400 mt-1">24h Autonomous Drop All</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">WireGuard mTLS Links</span>
+              <p className="text-2xl font-bold font-mono text-cyan-400 mt-1">
+                {ebpfMetrics?.wireguard_mtls_links || 5} Active Peers
+              </p>
+              <p className="text-xs text-slate-400 mt-1">ChaCha20-Poly1305 Line-Rate</p>
+            </div>
+          </div>
+
+          {/* Workload Pods Table */}
+          <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 backdrop-blur-sm space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Network className="w-5 h-5 text-teal-400" />
+                <h3 className="text-base font-bold text-white">Kubernetes Pod Workloads &amp; Zero-Trust SVID Attestation</h3>
+              </div>
+              <span className="text-xs text-slate-400 font-mono">cgroup v2 Bound</span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead>
+                  <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                    <th className="pb-3 px-3">Pod ID &amp; Namespace</th>
+                    <th className="pb-3 px-3">SPIFFE Workload SVID</th>
+                    <th className="pb-3 px-3">cgroup v2 &amp; WireGuard Peer</th>
+                    <th className="pb-3 px-3">Policy State</th>
+                    <th className="pb-3 px-3">Packets / Drops</th>
+                    <th className="pb-3 px-3 text-right">Quarantine Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60 font-mono">
+                  {ebpfWorkloads.map((pod) => (
+                    <tr key={pod.pod_id} className="hover:bg-slate-800/30 transition">
+                      <td className="py-3 px-3">
+                        <span className="text-white font-bold">{pod.pod_id}</span>
+                        <p className="text-[11px] text-slate-400">{pod.namespace}</p>
+                      </td>
+                      <td className="py-3 px-3 text-teal-300 font-sans text-[11px]">{pod.spiffe_id}</td>
+                      <td className="py-3 px-3">
+                        <span className="text-slate-300">{pod.cgroup_v2_id}</span>
+                        <p className="text-[11px] text-slate-500">{pod.wireguard_peer}</p>
+                      </td>
+                      <td className="py-3 px-3">
+                        <span
+                          className={`px-2 py-0.5 rounded text-[10px] font-semibold ${
+                            pod.status === "ISOLATED_QUARANTINE"
+                              ? "bg-rose-500/10 text-rose-400 border border-rose-500/30"
+                              : pod.status === "SUSPICIOUS_ANOMALY"
+                              ? "bg-amber-500/10 text-amber-400 border border-amber-500/30"
+                              : "bg-emerald-500/10 text-emerald-400 border border-emerald-500/30"
+                          }`}
+                        >
+                          {pod.policy_state}
+                        </span>
+                      </td>
+                      <td className="py-3 px-3 text-slate-400">
+                        {pod.packets_scanned.toLocaleString()} / <span className="text-rose-400">{pod.drops_24h}</span>
+                      </td>
+                      <td className="py-3 px-3 text-right">
+                        {pod.status === "ISOLATED_QUARANTINE" ? (
+                          <span className="text-[11px] text-rose-400 font-sans font-medium">
+                            ✓ In Kernel Quarantine
+                          </span>
+                        ) : (
+                          <button
+                            type="button"
+                            data-testid="isolate-pod-btn"
+                            onClick={() => handleIsolatePod(pod.pod_id)}
+                            disabled={isolatingPodId === pod.pod_id}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-600 hover:bg-teal-500 text-white shadow transition active:scale-95 disabled:opacity-50"
+                          >
+                            <ShieldAlert className={`w-3.5 h-3.5 ${isolatingPodId === pod.pod_id ? "animate-spin" : ""}`} />
+                            Quarantine Pod
+                          </button>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 20: Sub-Millisecond Global DB Cross-Region Shard Quorum & Chaos Evacuation Engine */}
+      {activeTab === "quorum" && (
+        <div className="space-y-6">
+          {/* Header Banner */}
+          <div className="p-6 rounded-2xl bg-gradient-to-r from-amber-950/40 via-slate-900 to-slate-900 border border-amber-500/20 backdrop-blur-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-amber-500/10 text-amber-400 border border-amber-500/30">
+                  Multi-Cloud Raft Consensus Engine
+                </span>
+                <span className="text-xs text-slate-400 font-mono">
+                  SLA: RPO=0 | RTO &lt; 12ms
+                </span>
+              </div>
+              <h2 className="text-xl font-bold text-white tracking-tight">
+                Sub-Millisecond Global DB Cross-Region Shard Quorum &amp; Chaos Evacuation Engine
+              </h2>
+              <p className="text-xs text-slate-400 max-w-2xl">
+                Distributed database quorum bridging AWS Aurora Global, Google Cloud Spanner, and Azure Cosmos DB with zero write data loss and automated brownout evacuation to immutable WORM storage.
+              </p>
+            </div>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                data-testid="evacuate-region-btn"
+                onClick={handleEvacuateRegion}
+                disabled={evacuatingRegion}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-500 text-white shadow-lg transition active:scale-95 disabled:opacity-50"
+              >
+                <Server className={`w-4 h-4 ${evacuatingRegion ? "animate-spin" : ""}`} />
+                Simulate Region Evacuation
+              </button>
+            </div>
+          </div>
+
+          {/* Evacuation Receipt Alert */}
+          {dbEvacuationReceipt && (
+            <div
+              data-testid="db-evacuation-banner"
+              className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-start justify-between gap-4 animate-in fade-in"
+            >
+              <div className="flex items-start gap-3">
+                <Server className="w-5 h-5 text-amber-400 mt-0.5 shrink-0" />
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <h4 className="text-sm font-bold text-amber-300">
+                      Raft Chaos Failover Accomplished: {dbEvacuationReceipt.promoted_leader}
+                    </h4>
+                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                      Term #{dbEvacuationReceipt.new_raft_term}
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-300 font-mono">
+                    Evacuated: {dbEvacuationReceipt.evacuated_region} | New Leader: {dbEvacuationReceipt.promoted_provider} | WAL Index: #{dbEvacuationReceipt.wal_commit_index}
+                  </p>
+                  <p className="text-[11px] text-slate-400">
+                    Failover Duration: <span className="text-emerald-400 font-bold">{dbEvacuationReceipt.failover_duration_ms}ms</span> (SLA &lt;12ms) | WORM Seal: <span className="text-white font-mono">{dbEvacuationReceipt.worm_merkle_seal.slice(0, 16)}...</span>
+                  </p>
+                </div>
+              </div>
+              <span className="text-[10px] font-mono text-slate-400 shrink-0">
+                ID: {dbEvacuationReceipt.evacuation_id}
+              </span>
+            </div>
+          )}
+
+          {/* Metrics Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Total Shard Nodes</span>
+              <p className="text-2xl font-bold font-mono text-white mt-1">
+                {dbMetrics?.total_db_nodes || 5} Shards
+              </p>
+              <p className="text-xs text-amber-400 mt-1">Cross-Cloud Distributed</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Raft Quorum State</span>
+              <p className="text-2xl font-bold font-mono text-emerald-400 mt-1">
+                {dbMetrics?.raft_quorum_status || "HEALTHY_3_OF_5"}
+              </p>
+              <p className="text-xs text-slate-400 mt-1">Term #{dbMetrics?.raft_term || 42}</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Failover SLA / RTO</span>
+              <p className="text-2xl font-bold font-mono text-cyan-400 mt-1">
+                &lt; {dbMetrics?.rto_failover_sla_ms || 12.0} ms
+              </p>
+              <p className="text-xs text-emerald-400 mt-1">RPO: {dbMetrics?.rpo_seconds || 0.0}s (Zero Loss)</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Immutable WORM Sync</span>
+              <p className="text-2xl font-bold font-mono text-white mt-1">
+                WAL #{dbMetrics?.committed_wal_index.toLocaleString() || "948,102"}
+              </p>
+              <p className="text-xs text-slate-400 mt-1">{dbMetrics?.immutable_worm_sync_status || "CONTINUOUS_REPLICATED"}</p>
+            </div>
+          </div>
+
+          {/* Shard Nodes Grid */}
+          <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 backdrop-blur-sm space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Server className="w-5 h-5 text-amber-400" />
+                <h3 className="text-base font-bold text-white">Multi-Cloud Raft Consensus Database Shard Nodes</h3>
+              </div>
+              <span className="text-xs text-slate-400 font-mono">Cross-Region Synchronized</span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {dbNodes.map((node) => (
+                <div
+                  key={node.node_id}
+                  className="p-4 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-700 transition space-y-3"
+                >
+                  <div className="flex items-start justify-between">
+                    <div>
+                      <h4 className="text-sm font-bold text-white">{node.provider}</h4>
+                      <p className="text-xs text-slate-400 font-mono">{node.region}</p>
+                    </div>
+                    <span
+                      className={`px-2 py-0.5 rounded text-[10px] font-mono font-semibold ${
+                        node.raft_role === "LEADER"
+                          ? "bg-amber-500/20 text-amber-300 border border-amber-500/40"
+                          : "bg-slate-800 text-slate-300 border border-slate-700"
+                      }`}
+                    >
+                      {node.raft_role}
+                    </span>
+                  </div>
+                  <div className="space-y-1 text-xs">
+                    <div className="flex justify-between text-slate-400">
+                      <span>Shard ID:</span>
+                      <span className="text-slate-200 font-mono">{node.shard_id}</span>
+                    </div>
+                    <div className="flex justify-between text-slate-400">
+                      <span>Engine:</span>
+                      <span className="text-slate-300 font-mono">{node.storage_engine}</span>
+                    </div>
+                    <div className="flex justify-between text-slate-400">
+                      <span>Lag:</span>
+                      <span className="text-emerald-400 font-bold">{node.replication_lag_ms} ms</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 21: Series B Growth Engine, SEC Form S-1 Draft Generator & FX Treasury Portal */}
+      {activeTab === "s1" && (
+        <div className="space-y-6">
+          {/* Header Banner */}
+          <div className="p-6 rounded-2xl bg-gradient-to-r from-indigo-950/40 via-slate-900 to-slate-900 border border-indigo-500/20 backdrop-blur-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-indigo-500/10 text-indigo-400 border border-indigo-500/30">
+                  SEC Regulation S-K Registration
+                </span>
+                <span className="text-xs text-slate-400 font-mono">
+                  Valuation: $120M Post-Money
+                </span>
+              </div>
+              <h2 className="text-xl font-bold text-white tracking-tight">
+                Series B Growth Engine, SEC Form S-1 Draft Generator &amp; FX Treasury Portal
+              </h2>
+              <p className="text-xs text-slate-400 max-w-2xl">
+                Institutional Series B growth modeling ($25M round @ $120M valuation, 142% NRR, 58% Rule of 40), multi-currency global FX treasury reserves, and automated SEC Form S-1 prospectus compilation.
+              </p>
+            </div>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                data-testid="generate-s1-btn"
+                onClick={handleGenerateProspectus}
+                disabled={generatingProspectus}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg transition active:scale-95 disabled:opacity-50"
+              >
+                <FileText className={`w-4 h-4 ${generatingProspectus ? "animate-spin" : ""}`} />
+                Compile SEC Form S-1
+              </button>
+            </div>
+          </div>
+
+          {/* S-1 Prospectus Receipt Alert */}
+          {seriesBS1Receipt && (
+            <div
+              data-testid="s1-prospectus-banner"
+              className="p-4 rounded-xl bg-indigo-500/10 border border-indigo-500/30 flex items-start justify-between gap-4 animate-in fade-in"
+            >
+              <div className="flex items-start gap-3">
+                <FileText className="w-5 h-5 text-indigo-400 mt-0.5 shrink-0" />
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <h4 className="text-sm font-bold text-indigo-300">
+                      SEC Form S-1 Registration Statement Compiled: {seriesBS1Receipt.filing_entity}
+                    </h4>
+                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40">
+                      {seriesBS1Receipt.status}
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-300 font-mono">
+                    ID: {seriesBS1Receipt.prospectus_id} | Framework: {seriesBS1Receipt.regulatory_framework} | Audited ARR: ${((seriesBS1Receipt.arr_audited_usd || 14800000) / 1000000).toFixed(1)}M
+                  </p>
+                  <p className="text-[11px] text-slate-400">
+                    EDGAR Submission Seal: <span className="text-emerald-400 font-mono font-bold">{seriesBS1Receipt.edgar_submission_seal}</span> | Sections Compiled: <span className="text-white font-bold">{seriesBS1Receipt.sections_compiled} Regulatory Items</span>
+                  </p>
+                </div>
+              </div>
+              <span className="text-[10px] font-mono text-slate-400 shrink-0">
+                {seriesBS1Receipt.shares_registered_offering}
+              </span>
+            </div>
+          )}
+
+          {/* Metrics Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Current ARR &amp; NRR</span>
+              <p className="text-2xl font-bold font-mono text-emerald-400 mt-1">
+                ${((seriesBOverview?.current_arr_usd || 14800000) / 1000000).toFixed(1)}M ARR
+              </p>
+              <p className="text-xs text-slate-400 mt-1">NRR: {seriesBOverview?.net_revenue_retention_pct || 142.0}%</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Series B Post-Money</span>
+              <p className="text-2xl font-bold font-mono text-white mt-1">
+                ${((seriesBOverview?.series_b_post_money_valuation_usd || 120000000) / 1000000).toFixed(0)}M
+              </p>
+              <p className="text-xs text-indigo-400 mt-1">${((seriesBOverview?.series_b_target_raise_usd || 25000000) / 1000000).toFixed(0)}M Target Raise</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Rule of 40 / Payback</span>
+              <p className="text-2xl font-bold font-mono text-cyan-400 mt-1">
+                {seriesBOverview?.rule_of_40_score || 58.0}%
+              </p>
+              <p className="text-xs text-slate-400 mt-1">CAC Payback: {seriesBOverview?.cac_payback_months || 7.2} mo</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Global Treasury Reserves</span>
+              <p className="text-2xl font-bold font-mono text-emerald-400 mt-1">
+                ${((seriesBTreasury?.total_reserves_usd_equivalent || 14200000) / 1000000).toFixed(1)}M
+              </p>
+              <p className="text-xs text-slate-400 mt-1">{seriesBTreasury?.fx_hedging_posture || "AUTONOMOUS_DERIVATIVE_COLLAR_ACTIVE"}</p>
+            </div>
+          </div>
+
+          {/* Treasury Accounts Table */}
+          <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 backdrop-blur-sm space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <DollarSign className="w-5 h-5 text-indigo-400" />
+                <h3 className="text-base font-bold text-white">Multi-Currency Global Treasury Reserves &amp; FX Derivative Posture</h3>
+              </div>
+              <span className="text-xs text-slate-400 font-mono">Automated FX Collar Hedged</span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead>
+                  <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                    <th className="pb-3 px-3">Account ID &amp; Currency</th>
+                    <th className="pb-3 px-3">Custody Institution</th>
+                    <th className="pb-3 px-3">Native Balance</th>
+                    <th className="pb-3 px-3">USD Equivalent</th>
+                    <th className="pb-3 px-3">Financial Instrument</th>
+                    <th className="pb-3 px-3 text-right">Yield APY</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60 font-mono">
+                  {seriesBTreasury?.accounts.map((acc) => (
+                    <tr key={acc.account_id} className="hover:bg-slate-800/30 transition">
+                      <td className="py-3 px-3">
+                        <span className="text-white font-bold">{acc.currency}</span>
+                        <p className="text-[11px] text-slate-400">{acc.account_id}</p>
+                      </td>
+                      <td className="py-3 px-3 text-slate-300 font-sans">{acc.custody_bank}</td>
+                      <td className="py-3 px-3 text-white font-bold">
+                        {acc.balance.toLocaleString()} {acc.currency}
+                      </td>
+                      <td className="py-3 px-3 text-emerald-400 font-bold">
+                        ${acc.balance_usd.toLocaleString()}
+                      </td>
+                      <td className="py-3 px-3 text-slate-300 font-sans text-[11px]">
+                        {acc.instrument}
+                      </td>
+                      <td className="py-3 px-3 text-right text-cyan-300 font-bold">
+                        {acc.yield_apy_pct.toFixed(2)}%
                       </td>
                     </tr>
                   ))}
