@@ -1665,6 +1665,113 @@ interface SyntheticIpoReceipt {
   status: string;
 }
 
+interface ConfidentialAiPosture {
+  enclave_id: string;
+  status: string;
+  gpu_architecture: string;
+  total_confidential_gpus: number;
+  hardware_attestation_standard: string;
+  enclave_integrity_score_pct: number;
+  mpc_secret_sharing_scheme: string;
+  zero_plaintext_leakage_verified: boolean;
+  memory_encryption_cipher: string;
+  last_attestation_timestamp: string;
+}
+
+interface ConfidentialAiCluster {
+  cluster_id: string;
+  region: string;
+  gpu_count: number;
+  model_hosted: string;
+  attestation_status: string;
+  pci_encryption_state: string;
+  mpc_participants_online: number;
+  last_health_check: string;
+}
+
+interface ConfidentialAiReceipt {
+  success: boolean;
+  receipt_id: string;
+  cluster_id: string;
+  spdm_cert_chain_hash: string;
+  attestation_verdict: string;
+  timestamp: string;
+  status: string;
+}
+
+interface OrbitalDatacenterTelemetry {
+  constellation_id: string;
+  status: string;
+  orbit_type: string;
+  inclination_deg: number;
+  total_satellite_nodes: number;
+  orbital_compute_capacity_pflops: number;
+  solar_power_efficiency_pct: number;
+  cooling_sink: string;
+  optical_isl_latency_ms: number;
+  carbon_footprint_g_co2_per_kwh: number;
+  debris_avoidance_status: string;
+}
+
+interface OrbitalDatacenterNode {
+  node_id: string;
+  name: string;
+  altitude_km: number;
+  solar_power_generation_kw: number;
+  active_gpus: number;
+  inference_throughput_tps: number;
+  laser_crosslinks_online: number;
+  status: string;
+  last_telemetry: string;
+}
+
+interface OrbitalDatacenterReceipt {
+  success: boolean;
+  job_id: string;
+  target_node: string;
+  workload: string;
+  tokens_processed: number;
+  latency_downlink_ms: number;
+  timestamp: string;
+  status: string;
+}
+
+interface SovereignFxPoolSummary {
+  pool_id: string;
+  name: string;
+  status: string;
+  total_facility_size_usd: number;
+  active_capital_deployed_usd: number;
+  annualized_carry_yield_pct: number;
+  fx_delta_exposure_bps: number;
+  forward_hedge_ratio_pct: number;
+  central_bank_repo_facilities: number;
+  daily_carry_income_usd: number;
+  last_rebalance_timestamp: string;
+}
+
+interface SovereignFxPosition {
+  position_id: string;
+  currency_pair: string;
+  notional_usd: number;
+  base_rate_spread_bps: number;
+  forward_hedge_status: string;
+  annualized_yield_pct: number;
+  settlement_venue: string;
+  status: string;
+}
+
+interface SovereignFxReceipt {
+  success: boolean;
+  receipt_id: string;
+  rebalance_action: string;
+  notional_rolled_usd: number;
+  net_fx_delta: string;
+  cls_seal: string;
+  timestamp: string;
+  status: string;
+}
+
 export default function GlobalScaleSyndicateStudio() {
   const [activeTab, setActiveTab] = useState<
     | "cti"
@@ -1706,6 +1813,9 @@ export default function GlobalScaleSyndicateStudio() {
     | "zk_govcloud"
     | "space_quantum_link"
     | "synthetic_ipo_auction"
+    | "confidential_ai"
+    | "orbital_datacenter"
+    | "sovereign_fx_carry"
   >("cti");
 
   // Tab 1 States
@@ -1971,6 +2081,24 @@ export default function GlobalScaleSyndicateStudio() {
   const [ipoBids, setIpoBids] = useState<SyntheticIpoBid[]>([]);
   const [clearingIpo, setClearingIpo] = useState<boolean>(false);
   const [ipoReceipt, setIpoReceipt] = useState<SyntheticIpoReceipt | null>(null);
+
+  // Tab 40: NVIDIA H100 Confidential AI Enclave & Sovereign MPC Guard States
+  const [confidentialAiPosture, setConfidentialAiPosture] = useState<ConfidentialAiPosture | null>(null);
+  const [confidentialClusters, setConfidentialClusters] = useState<ConfidentialAiCluster[]>([]);
+  const [attestingAiEnclave, setAttestingAiEnclave] = useState<boolean>(false);
+  const [confidentialAiReceipt, setConfidentialAiReceipt] = useState<ConfidentialAiReceipt | null>(null);
+
+  // Tab 41: Sun-Synchronous Polar Orbit Datacenter Mesh States
+  const [orbitalTelemetry, setOrbitalTelemetry] = useState<OrbitalDatacenterTelemetry | null>(null);
+  const [orbitalNodes, setOrbitalNodes] = useState<OrbitalDatacenterNode[]>([]);
+  const [dispatchingOrbitalJob, setDispatchingOrbitalJob] = useState<boolean>(false);
+  const [orbitalReceipt, setOrbitalReceipt] = useState<OrbitalDatacenterReceipt | null>(null);
+
+  // Tab 42: Sovereign Wealth FX Arbitrage & Carry Syndicate States
+  const [sovereignFxSummary, setSovereignFxSummary] = useState<SovereignFxPoolSummary | null>(null);
+  const [sovereignFxPositions, setSovereignFxPositions] = useState<SovereignFxPosition[]>([]);
+  const [rebalancingFx, setRebalancingFx] = useState<boolean>(false);
+  const [sovereignFxReceipt, setSovereignFxReceipt] = useState<SovereignFxReceipt | null>(null);
 
   // Global Loading State
   const [loading, setLoading] = useState<boolean>(true);
@@ -2749,6 +2877,63 @@ export default function GlobalScaleSyndicateStudio() {
     }
   };
 
+  const fetchConfidentialAi = async () => {
+    try {
+      const [posRes, clsRes] = await Promise.all([
+        fetch("/api/security/confidential-ai/posture"),
+        fetch("/api/security/confidential-ai/clusters"),
+      ]);
+      if (posRes.ok) {
+        const data: ConfidentialAiPosture = await posRes.json();
+        setConfidentialAiPosture(data);
+      }
+      if (clsRes.ok) {
+        const data: ConfidentialAiCluster[] = await clsRes.json();
+        setConfidentialClusters(data);
+      }
+    } catch (err) {
+      console.error("Failed to load Confidential AI Enclave data:", err);
+    }
+  };
+
+  const fetchOrbitalDatacenter = async () => {
+    try {
+      const [telRes, nodRes] = await Promise.all([
+        fetch("/api/infrastructure/orbital-datacenter/telemetry"),
+        fetch("/api/infrastructure/orbital-datacenter/nodes"),
+      ]);
+      if (telRes.ok) {
+        const data: OrbitalDatacenterTelemetry = await telRes.json();
+        setOrbitalTelemetry(data);
+      }
+      if (nodRes.ok) {
+        const data: OrbitalDatacenterNode[] = await nodRes.json();
+        setOrbitalNodes(data);
+      }
+    } catch (err) {
+      console.error("Failed to load Orbital Datacenter data:", err);
+    }
+  };
+
+  const fetchSovereignFx = async () => {
+    try {
+      const [sumRes, posRes] = await Promise.all([
+        fetch("/api/finance/sovereign-fx/summary"),
+        fetch("/api/finance/sovereign-fx/positions"),
+      ]);
+      if (sumRes.ok) {
+        const data: SovereignFxPoolSummary = await sumRes.json();
+        setSovereignFxSummary(data);
+      }
+      if (posRes.ok) {
+        const data: SovereignFxPosition[] = await posRes.json();
+        setSovereignFxPositions(data);
+      }
+    } catch (err) {
+      console.error("Failed to load Sovereign FX Carry data:", err);
+    }
+  };
+
   const refreshAll = async () => {
     setLoading(true);
     await Promise.all([
@@ -2794,6 +2979,9 @@ export default function GlobalScaleSyndicateStudio() {
       fetchZkGovCloud(),
       fetchSpaceQuantumLink(),
       fetchSyntheticIpo(),
+      fetchConfidentialAi(),
+      fetchOrbitalDatacenter(),
+      fetchSovereignFx(),
     ]);
     setLoading(false);
   };
@@ -4074,6 +4262,69 @@ export default function GlobalScaleSyndicateStudio() {
     }
   };
 
+  // Action: Attest NVIDIA H100 Confidential AI Enclave
+  const handleAttestConfidentialEnclave = async (clusterId: string = "cc-cluster-us-east-h100") => {
+    setAttestingAiEnclave(true);
+    try {
+      const res = await fetch("/api/security/confidential-ai/attest-enclave", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ cluster_id: clusterId }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setConfidentialAiReceipt(data as ConfidentialAiReceipt);
+        await fetchConfidentialAi();
+      }
+    } catch (err) {
+      console.error("Failed to attest confidential AI enclave:", err);
+    } finally {
+      setAttestingAiEnclave(false);
+    }
+  };
+
+  // Action: Dispatch Orbital Micro-Datacenter Inference Job
+  const handleDispatchOrbitalJob = async (nodeId: string = "sat-compute-sspo-01") => {
+    setDispatchingOrbitalJob(true);
+    try {
+      const res = await fetch("/api/infrastructure/orbital-datacenter/dispatch-job", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ node_id: nodeId, workload: "Real-Time Hyperspectral Earth Observation Inference" }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setOrbitalReceipt(data as OrbitalDatacenterReceipt);
+        await fetchOrbitalDatacenter();
+      }
+    } catch (err) {
+      console.error("Failed to dispatch orbital inference job:", err);
+    } finally {
+      setDispatchingOrbitalJob(false);
+    }
+  };
+
+  // Action: Rebalance Sovereign FX Carry Syndicate Pool
+  const handleRebalanceFxCarry = async (positionId: string = "pos-carry-usd-jpy") => {
+    setRebalancingFx(true);
+    try {
+      const res = await fetch("/api/finance/sovereign-fx/rebalance-pool", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ position_id: positionId }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setSovereignFxReceipt(data as SovereignFxReceipt);
+        await fetchSovereignFx();
+      }
+    } catch (err) {
+      console.error("Failed to rebalance sovereign FX carry pool:", err);
+    } finally {
+      setRebalancingFx(false);
+    }
+  };
+
   const filteredLeaks = leaks.filter((leak) => {
     if (selectedDomainFilter === "ALL") return true;
     return leak.domain === selectedDomainFilter;
@@ -4710,6 +4961,48 @@ export default function GlobalScaleSyndicateStudio() {
         >
           <TrendingUp className="w-4 h-4" />
           Synthetic IPO Dutch Auction
+        </button>
+
+        <button
+          type="button"
+          data-testid="confidential-ai-tab"
+          onClick={() => setActiveTab("confidential_ai")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "confidential_ai"
+              ? "border-emerald-400 text-emerald-300 bg-emerald-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Cpu className="w-4 h-4" />
+          NVIDIA H100 Confidential AI Enclave
+        </button>
+
+        <button
+          type="button"
+          data-testid="orbital-datacenter-tab"
+          onClick={() => setActiveTab("orbital_datacenter")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "orbital_datacenter"
+              ? "border-cyan-400 text-cyan-300 bg-cyan-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Radio className="w-4 h-4" />
+          Sun-Synchronous Orbital Datacenter
+        </button>
+
+        <button
+          type="button"
+          data-testid="sovereign-fx-tab"
+          onClick={() => setActiveTab("sovereign_fx_carry")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "sovereign_fx_carry"
+              ? "border-amber-400 text-amber-300 bg-amber-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <DollarSign className="w-4 h-4" />
+          Sovereign Wealth FX Carry Syndicate
         </button>
       </div>
 
@@ -11277,45 +11570,490 @@ export default function GlobalScaleSyndicateStudio() {
         </div>
       )}
 
-      {/* TAB 37: FedRAMP High ZK GovCloud Attestation Gateway */}
-      {activeTab === "zk_govcloud" && (
+      {/* TAB 40: NVIDIA H100 Confidential AI Enclave & Sovereign MPC Guard */}
+      {activeTab === "confidential_ai" && (
         <div className="space-y-6">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-slate-900/80 via-blue-950/40 to-slate-900/80 border border-blue-500/20 backdrop-blur-xl">
+          {/* Header Action Banner */}
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-emerald-950/40 via-slate-900 to-slate-950 border border-emerald-800/40 shadow-xl">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30 uppercase tracking-wider">
-                  FedRAMP High &amp; DoD IL 5/6 Continuous ConMon
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                  Hardware AP-TEE &amp; Shamir (t, n) MPC
                 </span>
-                <span className="text-xs text-slate-400 font-mono">
-                  Gateway: {govcloudPosture?.gateway_id || "zk-govcloud-gateway-01"}
+                <span className="flex items-center gap-1 text-[11px] text-slate-400">
+                  <Lock className="w-3 h-3 text-emerald-400" />
+                  PCIe Gen5 Memory AES-256-XTS
                 </span>
               </div>
-              <h2 className="text-xl font-black text-white tracking-tight flex items-center gap-2">
-                <ShieldCheck className="w-5 h-5 text-blue-400" />
-                FedRAMP High Continuous ConMon &amp; Zero-Knowledge 3PAO Attestation Gateway
+              <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                <Cpu className="w-5 h-5 text-emerald-400" />
+                NVIDIA H100/H200 Confidential AI Enclave &amp; Sovereign MPC Guard
               </h2>
               <p className="text-xs text-slate-400 max-w-2xl">
-                Automated recursive Plonk/Groth16 SNARK validity generation proving 325 NIST SP 800-53 Rev. 5 controls without exposing confidential payloads or network topologies to 3PAO auditors.
+                Hardware-isolated GPU execution enclaves safeguarding proprietary weights and private inferences. Cryptographically verified against side-channel memory snooping and host OS compromise.
               </p>
             </div>
 
             <button
               type="button"
-              data-testid="generate-zk-proof-btn"
-              onClick={() => handleGenerateZkProof()}
-              disabled={generatingProof}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-400 hover:to-indigo-500 text-white shadow-lg shadow-blue-500/25 transition disabled:opacity-50 whitespace-nowrap"
+              data-testid="attest-enclave-btn"
+              onClick={() => handleAttestConfidentialEnclave()}
+              disabled={attestingAiEnclave}
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white shadow-lg shadow-emerald-500/25 transition disabled:opacity-50 whitespace-nowrap"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${generatingProof ? "animate-spin" : ""}`} />
-              {generatingProof ? "Synthesizing SNARK..." : "Generate ConMon ZK-SNARK Proof"}
+              <RefreshCw className={`w-3.5 h-3.5 ${attestingAiEnclave ? "animate-spin" : ""}`} />
+              {attestingAiEnclave ? "Attesting Enclave..." : "Attest Enclave Hardware & MPC"}
             </button>
           </div>
 
           {/* Receipt Banner */}
-          {govcloudReceipt && (
+          {confidentialAiReceipt && (
             <div
-              data-testid="zk-proof-receipt"
-              className="p-4 rounded-xl bg-blue-950/40 border border-blue-500/30 flex items-start justify-between gap-4"
+              data-testid="enclave-attest-receipt"
+              className="p-4 rounded-xl bg-emerald-950/30 border border-emerald-500/40 flex items-start justify-between gap-4 animate-in fade-in slide-in-from-top-2 duration-300"
             >
-              <div className="flex items-center gap-3">
-... [truncated for diff preview]
+              <div className="flex items-start gap-3">
+                <CheckCircle2 className="w-5 h-5 text-emerald-400 mt-0.5 flex-shrink-0" />
+                <div>
+                  <h4 className="text-sm font-semibold text-white">
+                    Hardware Attestation Receipt: {confidentialAiReceipt.receipt_id}
+                  </h4>
+                  <p className="text-xs text-slate-300 mt-0.5">
+                    Cluster: <span className="font-mono text-emerald-300 font-bold">{confidentialAiReceipt.cluster_id}</span> | Verdict: <span className="text-emerald-400 font-bold">{confidentialAiReceipt.attestation_verdict}</span> | SPDM Cert Chain Hash: <span className="font-mono text-slate-300">{confidentialAiReceipt.spdm_cert_chain_hash}</span>
+                  </p>
+                  <p className="text-[11px] text-slate-400 mt-1">
+                    Zero Plaintext Exposure verified via PCIe AP-TEE hardware cryptographic barrier.
+                  </p>
+                </div>
+              </div>
+              <span className="px-2.5 py-1 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 whitespace-nowrap">
+                {confidentialAiReceipt.status}
+              </span>
+            </div>
+          )}
+
+          {/* Metric Cards Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Cpu className="w-3.5 h-3.5 text-emerald-400" /> Confidential GPUs
+              </span>
+              <p className="text-2xl font-black text-emerald-300 font-mono">
+                {confidentialAiPosture?.total_confidential_gpus ?? 64}
+              </p>
+              <span className="text-[10px] text-slate-400 font-mono">
+                {confidentialAiPosture?.gpu_architecture ?? "NVIDIA Hopper H100 SXM5"}
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" /> Enclave Integrity
+              </span>
+              <p className="text-2xl font-black text-cyan-300 font-mono">
+                {confidentialAiPosture?.enclave_integrity_score_pct ?? 99.98}%
+              </p>
+              <span className="text-[10px] text-slate-400 font-mono">
+                {confidentialAiPosture?.hardware_attestation_standard ?? "DMTF SPDM 1.2"}
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Lock className="w-3.5 h-3.5 text-purple-400" /> MPC Secret Sharing
+              </span>
+              <p className="text-2xl font-black text-purple-300 font-mono">
+                Shamir (t, n)
+              </p>
+              <span className="text-[10px] text-slate-400 font-mono">
+                {confidentialAiPosture?.mpc_secret_sharing_scheme ?? "Threshold Cryptography"}
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Shield className="w-3.5 h-3.5 text-amber-400" /> Plaintext Exposure
+              </span>
+              <p className="text-2xl font-black text-emerald-400 font-mono">
+                0 Tokens
+              </p>
+              <span className="text-[10px] text-emerald-400 font-semibold">
+                {confidentialAiPosture?.memory_encryption_cipher ?? "AES-256-XTS Active"}
+              </span>
+            </div>
+          </div>
+
+          {/* Confidential Clusters Table */}
+          <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <Cpu className="w-4 h-4 text-emerald-400" />
+                Confidential Compute GPU Cluster Enclaves
+              </h3>
+              <span className="text-xs text-slate-400 font-mono">
+                {confidentialClusters.length} Active Enclaves
+              </span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs text-slate-300">
+                <thead>
+                  <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                    <th className="pb-3 px-3">Cluster ID</th>
+                    <th className="pb-3 px-3">Region</th>
+                    <th className="pb-3 px-3">GPU Count</th>
+                    <th className="pb-3 px-3">Hosted Model</th>
+                    <th className="pb-3 px-3">PCIe Encryption</th>
+                    <th className="pb-3 px-3">MPC Quorum</th>
+                    <th className="pb-3 px-3 text-right">Attestation Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60 font-mono">
+                  {confidentialClusters.map((cluster) => (
+                    <tr key={cluster.cluster_id} className="hover:bg-slate-800/30 transition">
+                      <td className="py-3 px-3 text-white font-bold">{cluster.cluster_id}</td>
+                      <td className="py-3 px-3 text-slate-300 font-sans">{cluster.region}</td>
+                      <td className="py-3 px-3 text-emerald-300 font-bold">{cluster.gpu_count}x H100</td>
+                      <td className="py-3 px-3 text-cyan-300 font-bold">{cluster.model_hosted}</td>
+                      <td className="py-3 px-3 text-purple-300">{cluster.pci_encryption_state}</td>
+                      <td className="py-3 px-3 text-slate-200">{cluster.mpc_participants_online} nodes online</td>
+                      <td className="py-3 px-3 text-right">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                          {cluster.attestation_status}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 41: Sun-Synchronous Polar Orbit (SSPO) Micro-Datacenter Satellite Grid */}
+      {activeTab === "orbital_datacenter" && (
+        <div className="space-y-6">
+          {/* Header Action Banner */}
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-cyan-950/40 via-slate-900 to-slate-950 border border-cyan-800/40 shadow-xl">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">
+                  Deep-Space Radiative Cooling &amp; 100% Solar
+                </span>
+                <span className="flex items-center gap-1 text-[11px] text-slate-400">
+                  <Radio className="w-3 h-3 text-cyan-400" />
+                  Sun-Synchronous Polar Orbit (SSPO 650km)
+                </span>
+              </div>
+              <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                <Radio className="w-5 h-5 text-cyan-400" />
+                Sun-Synchronous Polar Orbit (SSPO) Micro-Datacenter Satellite Grid
+              </h2>
+              <p className="text-xs text-slate-400 max-w-2xl">
+                In-orbit autonomous compute clusters leveraging perpetual unattenuated solar radiation and deep-space cooling for radiation-hardened edge inference.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              data-testid="dispatch-orbital-job-btn"
+              onClick={() => handleDispatchOrbitalJob()}
+              disabled={dispatchingOrbitalJob}
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-lg shadow-cyan-500/25 transition disabled:opacity-50 whitespace-nowrap"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${dispatchingOrbitalJob ? "animate-spin" : ""}`} />
+              {dispatchingOrbitalJob ? "Dispatching Job..." : "Dispatch Orbital Inference Job"}
+            </button>
+          </div>
+
+          {/* Receipt Banner */}
+          {orbitalReceipt && (
+            <div
+              data-testid="orbital-job-receipt"
+              className="p-4 rounded-xl bg-cyan-950/30 border border-cyan-500/40 flex items-start justify-between gap-4 animate-in fade-in slide-in-from-top-2 duration-300"
+            >
+              <div className="flex items-start gap-3">
+                <CheckCircle2 className="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0" />
+                <div>
+                  <h4 className="text-sm font-semibold text-white">
+                    Orbital Dispatch Receipt: {orbitalReceipt.job_id}
+                  </h4>
+                  <p className="text-xs text-slate-300 mt-0.5">
+                    Target Satellite: <span className="font-mono text-cyan-300 font-bold">{orbitalReceipt.target_node}</span> | Workload: <span className="text-slate-200 font-bold">{orbitalReceipt.workload}</span> | Tokens Processed: <span className="font-mono text-cyan-400 font-bold">{orbitalReceipt.tokens_processed.toLocaleString()}</span> | Downlink Latency: <span className="font-mono text-emerald-400 font-bold">{orbitalReceipt.latency_downlink_ms} ms</span>
+                  </p>
+                  <p className="text-[11px] text-slate-400 mt-1">
+                    Job executed under zero-carbon radiative equilibrium and downlinked via optical ISL mesh.
+                  </p>
+                </div>
+              </div>
+              <span className="px-2.5 py-1 rounded text-[10px] font-mono font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 whitespace-nowrap">
+                {orbitalReceipt.status}
+              </span>
+            </div>
+          )}
+
+          {/* Metric Cards Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Radio className="w-3.5 h-3.5 text-cyan-400" /> Active Satellites
+              </span>
+              <p className="text-2xl font-black text-cyan-300 font-mono">
+                {orbitalTelemetry?.total_satellite_nodes ?? 16} Nodes
+              </p>
+              <span className="text-[10px] text-slate-400 font-mono">
+                {orbitalTelemetry?.orbit_type ?? "SSPO (98.2° Inclination)"}
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Cpu className="w-3.5 h-3.5 text-blue-400" /> Compute Capacity
+              </span>
+              <p className="text-2xl font-black text-blue-300 font-mono">
+                {orbitalTelemetry?.orbital_compute_capacity_pflops ?? 128} PFLOPS
+              </p>
+              <span className="text-[10px] text-slate-400 font-mono">
+                FP8 Matrix Compute Clustered
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Zap className="w-3.5 h-3.5 text-amber-400" /> Solar Efficiency
+              </span>
+              <p className="text-2xl font-black text-amber-300 font-mono">
+                {orbitalTelemetry?.solar_power_efficiency_pct ?? 100.0}%
+              </p>
+              <span className="text-[10px] text-emerald-400 font-semibold">
+                {orbitalTelemetry?.carbon_footprint_g_co2_per_kwh ?? 0.0} g CO2/kWh Zero-Carbon
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Activity className="w-3.5 h-3.5 text-emerald-400" /> Optical ISL Latency
+              </span>
+              <p className="text-2xl font-black text-emerald-300 font-mono">
+                {orbitalTelemetry?.optical_isl_latency_ms ?? 2.4} ms
+              </p>
+              <span className="text-[10px] text-slate-400 font-mono">
+                {orbitalTelemetry?.cooling_sink ?? "Deep Space Radiative"}
+              </span>
+            </div>
+          </div>
+
+          {/* Orbital Nodes Table */}
+          <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <Radio className="w-4 h-4 text-cyan-400" />
+                Orbital Micro-Datacenter Satellite Nodes
+              </h3>
+              <span className="text-xs text-slate-400 font-mono">
+                {orbitalNodes.length} Satellites in Sun-Synchronous Polar Orbit
+              </span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs text-slate-300">
+                <thead>
+                  <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                    <th className="pb-3 px-3">Node ID</th>
+                    <th className="pb-3 px-3">Satellite Name</th>
+                    <th className="pb-3 px-3">Altitude</th>
+                    <th className="pb-3 px-3">Solar Power</th>
+                    <th className="pb-3 px-3">Active GPUs</th>
+                    <th className="pb-3 px-3">Inference Throughput</th>
+                    <th className="pb-3 px-3">Laser Crosslinks</th>
+                    <th className="pb-3 px-3 text-right">Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60 font-mono">
+                  {orbitalNodes.map((node) => (
+                    <tr key={node.node_id} className="hover:bg-slate-800/30 transition">
+                      <td className="py-3 px-3 text-white font-bold">{node.node_id}</td>
+                      <td className="py-3 px-3 text-slate-200 font-sans text-[11px] font-bold">{node.name}</td>
+                      <td className="py-3 px-3 text-slate-300">{node.altitude_km} km</td>
+                      <td className="py-3 px-3 text-amber-300 font-bold">{node.solar_power_generation_kw} kW</td>
+                      <td className="py-3 px-3 text-cyan-300 font-bold">{node.active_gpus} GPUs</td>
+                      <td className="py-3 px-3 text-emerald-300 font-bold">{node.inference_throughput_tps.toLocaleString()} TPS</td>
+                      <td className="py-3 px-3 text-purple-300">{node.laser_crosslinks_online} links</td>
+                      <td className="py-3 px-3 text-right">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">
+                          {node.status}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 42: Sovereign Wealth FX Carry Arbitrage & Central Bank Repo Syndicate */}
+      {activeTab === "sovereign_fx_carry" && (
+        <div className="space-y-6">
+          {/* Header Action Banner */}
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-amber-950/40 via-slate-900 to-slate-950 border border-amber-800/40 shadow-xl">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-amber-500/20 text-amber-400 border border-amber-500/30">
+                  Algorithmic Sovereign Carry Trade &amp; FX Netting
+                </span>
+                <span className="flex items-center gap-1 text-[11px] text-slate-400">
+                  <DollarSign className="w-3 h-3 text-amber-400" />
+                  Continuous Forward Hedged Yield
+                </span>
+              </div>
+              <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                <DollarSign className="w-5 h-5 text-amber-400" />
+                Sovereign Wealth FX Carry Arbitrage &amp; Central Bank Repo Syndicate
+              </h2>
+              <p className="text-xs text-slate-400 max-w-2xl">
+                Multi-currency algorithmic liquidity engine exploiting central bank interest rate differentials with delta-hedged forward currency swaps and CLS Bank multilateral netting.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              data-testid="rebalance-fx-btn"
+              onClick={() => handleRebalanceFxCarry()}
+              disabled={rebalancingFx}
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white shadow-lg shadow-amber-500/25 transition disabled:opacity-50 whitespace-nowrap"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${rebalancingFx ? "animate-spin" : ""}`} />
+              {rebalancingFx ? "Rebalancing Carry..." : "Rebalance Sovereign FX Carry Pool"}
+            </button>
+          </div>
+
+          {/* Receipt Banner */}
+          {sovereignFxReceipt && (
+            <div
+              data-testid="fx-rebalance-receipt"
+              className="p-4 rounded-xl bg-amber-950/30 border border-amber-500/40 flex items-start justify-between gap-4 animate-in fade-in slide-in-from-top-2 duration-300"
+            >
+              <div className="flex items-start gap-3">
+                <CheckCircle2 className="w-5 h-5 text-amber-400 mt-0.5 flex-shrink-0" />
+                <div>
+                  <h4 className="text-sm font-semibold text-white">
+                    FX Carry Rebalance Receipt: {sovereignFxReceipt.receipt_id}
+                  </h4>
+                  <p className="text-xs text-slate-300 mt-0.5">
+                    Action: <span className="text-amber-300 font-bold">{sovereignFxReceipt.rebalance_action}</span> | Notional Rolled: <span className="font-mono text-emerald-300 font-bold">${(sovereignFxReceipt.notional_rolled_usd / 1e6).toFixed(1)}M USD</span> | FX Delta: <span className="font-mono text-amber-400 font-bold">{sovereignFxReceipt.net_fx_delta}</span> | CLS Seal: <span className="font-mono text-slate-300">{sovereignFxReceipt.cls_seal}</span>
+                  </p>
+                  <p className="text-[11px] text-slate-400 mt-1">
+                    Settled under zero currency delta risk via multilateral payment-versus-payment (PvP).
+                  </p>
+                </div>
+              </div>
+              <span className="px-2.5 py-1 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 whitespace-nowrap">
+                {sovereignFxReceipt.status}
+              </span>
+            </div>
+          )}
+
+          {/* Metric Cards Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Building className="w-3.5 h-3.5 text-amber-400" /> Facility Pool Size
+              </span>
+              <p className="text-2xl font-black text-amber-300 font-mono">
+                ${((sovereignFxSummary?.total_facility_size_usd || 250000000) / 1e6).toFixed(0)}M
+              </p>
+              <span className="text-[10px] text-slate-400 font-mono">
+                ${((sovereignFxSummary?.active_capital_deployed_usd || 185000000) / 1e6).toFixed(1)}M Active Deployed
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <TrendingUp className="w-3.5 h-3.5 text-emerald-400" /> Annual Carry Yield
+              </span>
+              <p className="text-2xl font-black text-emerald-300 font-mono">
+                +{sovereignFxSummary?.annualized_carry_yield_pct ?? 4.85}%
+              </p>
+              <span className="text-[10px] text-slate-400 font-mono">
+                ${((sovereignFxSummary?.daily_carry_income_usd || 24582) / 1000).toFixed(1)}k Daily Carry Cashflow
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" /> FX Delta Exposure
+              </span>
+              <p className="text-2xl font-black text-cyan-300 font-mono">
+                {sovereignFxSummary?.fx_delta_exposure_bps ?? 0} bps
+              </p>
+              <span className="text-[10px] text-cyan-400 font-semibold">
+                {sovereignFxSummary?.forward_hedge_ratio_pct ?? 100.0}% Forward Delta Hedged
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Globe className="w-3.5 h-3.5 text-purple-400" /> Repo Facilities
+              </span>
+              <p className="text-2xl font-black text-purple-300 font-mono">
+                {sovereignFxSummary?.central_bank_repo_facilities ?? 5} Central Banks
+              </p>
+              <span className="text-[10px] text-slate-400 font-mono">
+                CLS Bank Multilateral Netting
+              </span>
+            </div>
+          </div>
+
+          {/* Carry Positions Table */}
+          <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <DollarSign className="w-4 h-4 text-amber-400" />
+                Sovereign Carry Trade Portfolios &amp; Forward Swaps
+              </h3>
+              <span className="text-xs text-slate-400 font-mono">
+                {sovereignFxPositions.length} Cross-Currency Pairs
+              </span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs text-slate-300">
+                <thead>
+                  <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                    <th className="pb-3 px-3">Position ID</th>
+                    <th className="pb-3 px-3">Currency Pair</th>
+                    <th className="pb-3 px-3">Notional (USD)</th>
+                    <th className="pb-3 px-3">Rate Spread</th>
+                    <th className="pb-3 px-3">Hedge Status</th>
+                    <th className="pb-3 px-3">Net Carry Yield</th>
+                    <th className="pb-3 px-3 text-right">Settlement Venue</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60 font-mono">
+                  {sovereignFxPositions.map((pos) => (
+                    <tr key={pos.position_id} className="hover:bg-slate-800/30 transition">
+                      <td className="py-3 px-3 text-white font-bold">{pos.position_id}</td>
+                      <td className="py-3 px-3 text-amber-300 font-sans text-[11px] font-bold">{pos.currency_pair}</td>
+                      <td className="py-3 px-3 text-white">${(pos.notional_usd / 1e6).toFixed(1)}M</td>
+                      <td className="py-3 px-3 text-emerald-300 font-bold">+{pos.base_rate_spread_bps} bps</td>
+                      <td className="py-3 px-3 text-cyan-300 font-bold">{pos.forward_hedge_status}</td>
+                      <td className="py-3 px-3 text-emerald-400 font-bold">+{pos.annualized_yield_pct.toFixed(2)}%</td>
+                      <td className="py-3 px-3 text-right text-slate-300">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-800 text-slate-300 border border-slate-700">
+                          {pos.settlement_venue}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

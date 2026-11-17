@@ -4,10 +4,10 @@
   "min_entropy_bits_per_byte": 7.9998,
   "nist_sp800_90b_compliant": true,
   "entropy_generation_rate_gbps": 12.8,
-  "buffered_entropy_bytes": 1610612736,
-  "last_reseeding_timestamp": "2026-11-17T17:12:15.175943+00:00",
+  "buffered_entropy_bytes": 1744830464,
+  "last_reseeding_timestamp": "2026-11-17T17:31:31.553670+00:00",
   "active_devices": 4,
-  "total_bytes_streamed": 859530330112,
+  "total_bytes_streamed": 859664547840,
   "devices": [
     {
       "device_id": "qrng-hw-us-east-1",
@@ -77,6 +77,14 @@
     }
   ],
   "audit_trail": [
+    {
+      "reseed_id": "RESEED-QRNG-1794936691",
+      "timestamp": "2026-11-17T17:31:31.553670+00:00",
+      "bytes_injected": 134217728,
+      "min_entropy_tested": 7.9998,
+      "source_device": "qrng-hw-us-east-1",
+      "digest_sha256": "87fb768fef0ede0d6e61e1439235cb86368fedbbaac31fbdba1c3f25bf1ed983"
+    },
     {
       "reseed_id": "RESEED-QRNG-1794935535",
       "timestamp": "2026-11-17T17:12:15.175943+00:00",

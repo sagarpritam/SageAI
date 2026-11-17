@@ -1,0 +1,84 @@
+{
+  "pool_id": "fx-carry-sovereign-liquidity-01",
+  "name": "Sage Global Sovereign FX Carry & Central Bank Repo Syndicate",
+  "status": "ARBITRAGE_BALANCED_ACTIVE",
+  "total_facility_size_usd": 250000000.0,
+  "active_capital_deployed_usd": 185000000.0,
+  "annualized_carry_yield_pct": 4.88,
+  "fx_delta_exposure_bps": 0.0,
+  "forward_hedge_ratio_pct": 100.0,
+  "central_bank_repo_facilities": 4,
+  "daily_carry_income_usd": 24580.0,
+  "last_rebalance_timestamp": "2026-11-17T17:31:31.615172+00:00",
+  "positions": [
+    {
+      "position_id": "pos-carry-usd-jpy",
+      "currency_pair": "USD/JPY (Long USD Yield / Short JPY Funding)",
+      "notional_usd": 75000000.0,
+      "base_rate_spread_bps": 465,
+      "forward_hedge_status": "FULLY_COVERED_1M_FWD",
+      "annualized_yield_pct": 5.12,
+      "settlement_venue": "CLS Bank International Multilateral Netting",
+      "status": "ACTIVE_HARVESTING"
+    },
+    {
+      "position_id": "pos-carry-usd-chf",
+      "currency_pair": "USD/CHF (Long USD Yield / Short CHF Funding)",
+      "notional_usd": 45000000.0,
+      "base_rate_spread_bps": 380,
+      "forward_hedge_status": "FULLY_COVERED_3M_FWD",
+      "annualized_yield_pct": 4.45,
+      "settlement_venue": "Swiss National Bank Repo Ingress",
+      "status": "ACTIVE_HARVESTING"
+    },
+    {
+      "position_id": "pos-carry-eur-sgd",
+      "currency_pair": "EUR/SGD (Long SGD Monetary Basis / Short EUR)",
+      "notional_usd": 35000000.0,
+      "base_rate_spread_bps": 290,
+      "forward_hedge_status": "FULLY_COVERED_1M_FWD",
+      "annualized_yield_pct": 4.1,
+      "settlement_venue": "Monetary Authority of Singapore (MAS) MEPS+",
+      "status": "ACTIVE_HARVESTING"
+    },
+    {
+      "position_id": "pos-carry-usd-eur",
+      "currency_pair": "USD/EUR (Cross-Currency Basis Swap Arbitrage)",
+      "notional_usd": 30000000.0,
+      "base_rate_spread_bps": 320,
+      "forward_hedge_status": "FULLY_COVERED_6M_FWD",
+      "annualized_yield_pct": 4.75,
+      "settlement_venue": "Euroclear / Target2 Direct Settlement",
+      "status": "ACTIVE_HARVESTING"
+    }
+  ],
+  "rebalance_receipts": [
+    {
+      "receipt_id": "FX-REBAL-1794936691",
+      "timestamp": "2026-11-17T17:31:31.615172+00:00",
+      "rebalance_action": "Rolled Forward Hedge on USD/JPY (Long USD Yield / Short JPY Funding) (+12 bps yield optimization)",
+      "notional_rolled_usd": 75000000.0,
+      "net_fx_delta": "0.00 USD (Zero Delta)",
+      "cls_settlement_seal": "0xcec1d68bf4be5fb0b780f0f2abd47a12cd78",
+      "status": "REBALANCE_SETTLED_ZERO_DELTA"
+    },
+    {
+      "receipt_id": "FX-REBAL-1794935790",
+      "timestamp": "2026-11-17T17:16:30.336867+00:00",
+      "rebalance_action": "Rolled Forward Hedge on USD/JPY (Long USD Yield / Short JPY Funding) (+12 bps yield optimization)",
+      "notional_rolled_usd": 75000000.0,
+      "net_fx_delta": "0.00 USD (Zero Delta)",
+      "cls_settlement_seal": "0x8f207efa34b39f570c8cb368a0736dc65b90",
+      "status": "REBALANCE_SETTLED_ZERO_DELTA"
+    },
+    {
+      "receipt_id": "FX-REBAL-3109",
+      "timestamp": "2026-11-17T22:36:00Z",
+      "rebalance_action": "Rolled 1-Month USD/JPY Forward Hedge (+15 bps spread gain)",
+      "notional_rolled_usd": 75000000.0,
+      "net_fx_delta": "0.00 USD",
+      "cls_settlement_seal": "0x7a89bc0192e44...38fa",
+      "status": "REBALANCE_SETTLED_ZERO_DELTA"
+    }
+  ]
+}

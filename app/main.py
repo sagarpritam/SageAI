@@ -280,6 +280,9 @@ from app.routers import (
     zk_govcloud_routes,
     space_quantum_link_routes,
     synthetic_ipo_routes,
+    confidential_ai_routes,
+    orbital_datacenter_routes,
+    sovereign_fx_carry_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -483,6 +486,9 @@ app.include_router(secondary_exchange_routes.router)
 app.include_router(zk_govcloud_routes.router)
 app.include_router(space_quantum_link_routes.router)
 app.include_router(synthetic_ipo_routes.router)
+app.include_router(confidential_ai_routes.router)
+app.include_router(orbital_datacenter_routes.router)
+app.include_router(sovereign_fx_carry_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)

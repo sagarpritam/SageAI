@@ -1188,6 +1188,75 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     expect(clrData.status).toBe('CLEARING_FINALIZED_DTCC_LOCKED');
   });
 
+  test('GET /api/security/confidential-ai and POST /attest-enclave verifies Confidential AI Enclave', async ({
+    request,
+  }) => {
+    const posRes = await request.get('/api/security/confidential-ai/posture');
+    expect(posRes.status()).toBe(200);
+    const posture = await posRes.json();
+    expect(posture.total_confidential_gpus).toBeGreaterThan(0);
+    expect(posture.enclave_integrity_score_pct).toBeGreaterThan(99.0);
+
+    const clsRes = await request.get('/api/security/confidential-ai/clusters');
+    expect(clsRes.status()).toBe(200);
+    const clusters = await clsRes.json();
+    expect(clusters.length).toBeGreaterThanOrEqual(3);
+
+    const attRes = await request.post('/api/security/confidential-ai/attest-enclave', {
+      data: { cluster_id: 'cc-cluster-us-east-h100' },
+    });
+    expect(attRes.status()).toBe(200);
+    const attData = await attRes.json();
+    expect(attData.success).toBe(true);
+    expect(attData.attestation_verdict).toBe('GENUINE_NVIDIA_H100_TEE_CONFIDENTIAL');
+  });
+
+  test('GET /api/infrastructure/orbital-datacenter and POST /dispatch-job verifies Orbital Datacenter Mesh', async ({
+    request,
+  }) => {
+    const telRes = await request.get('/api/infrastructure/orbital-datacenter/telemetry');
+    expect(telRes.status()).toBe(200);
+    const telemetry = await telRes.json();
+    expect(telemetry.total_satellite_nodes).toBeGreaterThan(0);
+    expect(telemetry.solar_power_efficiency_pct).toBe(100.0);
+
+    const nodRes = await request.get('/api/infrastructure/orbital-datacenter/nodes');
+    expect(nodRes.status()).toBe(200);
+    const nodes = await nodRes.json();
+    expect(nodes.length).toBeGreaterThanOrEqual(3);
+
+    const jobRes = await request.post('/api/infrastructure/orbital-datacenter/dispatch-job', {
+      data: { node_id: 'sat-compute-sspo-01', workload: 'Real-Time Hyperspectral Earth Observation Inference' },
+    });
+    expect(jobRes.status()).toBe(200);
+    const jobData = await jobRes.json();
+    expect(jobData.success).toBe(true);
+    expect(jobData.status).toBe('ORBITAL_INFERENCE_JOB_COMPLETED');
+  });
+
+  test('GET /api/finance/sovereign-fx and POST /rebalance-pool verifies Sovereign Wealth FX Carry', async ({
+    request,
+  }) => {
+    const sumRes = await request.get('/api/finance/sovereign-fx/summary');
+    expect(sumRes.status()).toBe(200);
+    const summary = await sumRes.json();
+    expect(summary.total_facility_size_usd).toBeGreaterThan(0);
+    expect(summary.fx_delta_exposure_bps).toBe(0);
+
+    const posRes = await request.get('/api/finance/sovereign-fx/positions');
+    expect(posRes.status()).toBe(200);
+    const positions = await posRes.json();
+    expect(positions.length).toBeGreaterThanOrEqual(4);
+
+    const rebRes = await request.post('/api/finance/sovereign-fx/rebalance-pool', {
+      data: { position_id: 'pos-carry-usd-jpy' },
+    });
+    expect(rebRes.status()).toBe(200);
+    const rebData = await rebRes.json();
+    expect(rebData.success).toBe(true);
+    expect(rebData.status).toBe('REBALANCE_SETTLED_ZERO_DELTA');
+  });
+
   test('Dashboard loads Global Scale Syndicate tab and verifies all 5 interactive workflows', async ({
     browser,
   }) => {
@@ -1820,6 +1889,48 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     await clearIpoBtn.click();
     await expect(page.locator('[data-testid="ipo-clear-receipt"]')).toBeVisible({ timeout: 10000 });
     await expect(page.locator('text=Priced at').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 40: NVIDIA H100 Confidential AI Enclave
+    const confidentialAiTab = page.locator('[data-testid="confidential-ai-tab"]');
+    await expect(confidentialAiTab).toBeVisible();
+    await confidentialAiTab.click();
+
+    await expect(page.locator('text=NVIDIA H100/H200 Confidential AI Enclave & Sovereign MPC Guard')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Confidential Compute GPU Cluster Enclaves')).toBeVisible({ timeout: 10000 });
+
+    const attestEnclaveBtn = page.locator('[data-testid="attest-enclave-btn"]');
+    await expect(attestEnclaveBtn).toBeVisible({ timeout: 10000 });
+    await attestEnclaveBtn.click();
+    await expect(page.locator('[data-testid="enclave-attest-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Hardware Attestation Receipt:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 41: Sun-Synchronous Orbital Datacenter
+    const orbitalTab = page.locator('[data-testid="orbital-datacenter-tab"]');
+    await expect(orbitalTab).toBeVisible();
+    await orbitalTab.click();
+
+    await expect(page.locator('text=Sun-Synchronous Polar Orbit (SSPO) Micro-Datacenter Satellite Grid')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Orbital Micro-Datacenter Satellite Nodes')).toBeVisible({ timeout: 10000 });
+
+    const dispatchOrbitalJobBtn = page.locator('[data-testid="dispatch-orbital-job-btn"]');
+    await expect(dispatchOrbitalJobBtn).toBeVisible({ timeout: 10000 });
+    await dispatchOrbitalJobBtn.click();
+    await expect(page.locator('[data-testid="orbital-job-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Orbital Dispatch Receipt:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 42: Sovereign Wealth FX Carry Syndicate
+    const sovereignFxTab = page.locator('[data-testid="sovereign-fx-tab"]');
+    await expect(sovereignFxTab).toBeVisible();
+    await sovereignFxTab.click();
+
+    await expect(page.locator('text=Sovereign Wealth FX Carry Arbitrage & Central Bank Repo Syndicate')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Sovereign Carry Trade Portfolios & Forward Swaps')).toBeVisible({ timeout: 10000 });
+
+    const rebalanceFxBtn = page.locator('[data-testid="rebalance-fx-btn"]');
+    await expect(rebalanceFxBtn).toBeVisible({ timeout: 10000 });
+    await rebalanceFxBtn.click();
+    await expect(page.locator('[data-testid="fx-rebalance-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=FX Carry Rebalance Receipt:').first()).toBeVisible({ timeout: 10000 });
 
     await context.close();
   });

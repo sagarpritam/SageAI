@@ -1,0 +1,88 @@
+{
+  "constellation_id": "orbital-dc-sspo-constellation-01",
+  "status": "ORBITAL_STATION_NOMINAL",
+  "orbit_type": "Sun-Synchronous Polar Orbit (SSPO, 550 km)",
+  "inclination_deg": 97.4,
+  "total_satellite_nodes": 16,
+  "orbital_compute_capacity_pflops": 128.0,
+  "solar_power_efficiency_pct": 100.0,
+  "cooling_sink": "Deep Space Radiative Thermal Panels (-270\u00b0C)",
+  "optical_isl_latency_ms": 2.4,
+  "carbon_footprint_g_co2_per_kwh": 0.0,
+  "debris_avoidance_status": "CLEAR_CONJUNCTION_RISK_ZERO",
+  "nodes": [
+    {
+      "node_id": "sat-compute-sspo-01",
+      "name": "Orbital Apex Node 01",
+      "altitude_km": 550.2,
+      "solar_power_generation_kw": 45.0,
+      "active_gpus": 8,
+      "inference_throughput_tps": 4850,
+      "laser_crosslinks_online": 4,
+      "status": "NOMINAL_COMPUTE_ACTIVE",
+      "last_telemetry": "2026-11-17T17:31:31.606004+00:00"
+    },
+    {
+      "node_id": "sat-compute-sspo-02",
+      "name": "Orbital Apex Node 02",
+      "altitude_km": 549.8,
+      "solar_power_generation_kw": 44.8,
+      "active_gpus": 8,
+      "inference_throughput_tps": 4720,
+      "laser_crosslinks_online": 4,
+      "status": "NOMINAL_COMPUTE_ACTIVE",
+      "last_telemetry": "2026-11-17T22:40:15Z"
+    },
+    {
+      "node_id": "sat-compute-sspo-03",
+      "name": "Orbital Apex Node 03",
+      "altitude_km": 550.5,
+      "solar_power_generation_kw": 45.2,
+      "active_gpus": 8,
+      "inference_throughput_tps": 4910,
+      "laser_crosslinks_online": 4,
+      "status": "NOMINAL_COMPUTE_ACTIVE",
+      "last_telemetry": "2026-11-17T22:40:30Z"
+    },
+    {
+      "node_id": "sat-compute-sspo-04",
+      "name": "Orbital Apex Node 04",
+      "altitude_km": 550.1,
+      "solar_power_generation_kw": 44.5,
+      "active_gpus": 8,
+      "inference_throughput_tps": 4680,
+      "laser_crosslinks_online": 4,
+      "status": "STANDBY_SOLAR_RECHARGING",
+      "last_telemetry": "2026-11-17T22:40:45Z"
+    }
+  ],
+  "job_dispatches": [
+    {
+      "job_id": "ORB-DISPATCH-1794936691",
+      "timestamp": "2026-11-17T17:31:31.606004+00:00",
+      "target_node": "sat-compute-sspo-01",
+      "workload": "Real-Time Earth Observation LLM",
+      "tokens_processed": 1450000,
+      "latency_downlink_ms": 14.2,
+      "status": "COMPLETED_IN_ORBIT"
+    },
+    {
+      "job_id": "ORB-DISPATCH-1794935790",
+      "timestamp": "2026-11-17T17:16:30.334553+00:00",
+      "target_node": "sat-compute-sspo-01",
+      "workload": "Real-Time Earth Observation LLM",
+      "tokens_processed": 1450000,
+      "latency_downlink_ms": 14.2,
+      "status": "COMPLETED_IN_ORBIT"
+    },
+    {
+      "job_id": "ORB-DISPATCH-9912",
+      "timestamp": "2026-11-17T22:35:00Z",
+      "target_node": "sat-compute-sspo-01",
+      "workload": "Real-Time Hyperspectral Earth Observation Inference",
+      "tokens_processed": 1450000,
+      "latency_downlink_ms": 14.2,
+      "status": "COMPLETED_IN_ORBIT"
+    }
+  ]
+}
