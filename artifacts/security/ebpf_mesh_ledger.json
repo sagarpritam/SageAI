@@ -67,11 +67,37 @@
     "spiffe_attestation_rate_pct": 100.0,
     "wireguard_mtls_links": 5,
     "packet_inspection_overhead_ns": 14.8,
-    "lateral_movement_attempts_blocked_24h": 2555,
+    "lateral_movement_attempts_blocked_24h": 2557,
     "mesh_status": "ACTIVE_KERNEL_ENFORCING",
-    "last_synced_at": 1794930097
+    "last_synced_at": 1794931141
   },
   "isolation_history": [
+    {
+      "isolation_id": "ISO-EBPF-141242",
+      "pod_id": "pod-adversary-canary-6f11c",
+      "namespace": "honeynet-quarantine",
+      "cgroup_v2_id": "cg-77812",
+      "action": "KERNEL_CGROUP_REJECT_ALL_ENFORCED",
+      "ebpf_filter": "XDP_DROP_ALL_LATERAL",
+      "reason": "LATERAL_SCAN_DETECTED",
+      "merkle_seal": "271e1705d1b26d438412e9f446dcf77fa2b54c131fd42b049678d75b78b748c7",
+      "containment_latency_us": 42.5,
+      "timestamp": 1794931141,
+      "status": "POD_QUARANTINED_SUCCESSFULLY"
+    },
+    {
+      "isolation_id": "ISO-EBPF-535837",
+      "pod_id": "pod-adversary-canary-6f11c",
+      "namespace": "honeynet-quarantine",
+      "cgroup_v2_id": "cg-77812",
+      "action": "KERNEL_CGROUP_REJECT_ALL_ENFORCED",
+      "ebpf_filter": "XDP_DROP_ALL_LATERAL",
+      "reason": "LATERAL_SCAN_DETECTED",
+      "merkle_seal": "f385c665a99c5cff8d016274711ee4827a8129c328ca647b4bcb7a4d2728e72e",
+      "containment_latency_us": 42.5,
+      "timestamp": 1794930535,
+      "status": "POD_QUARANTINED_SUCCESSFULLY"
+    },
     {
       "isolation_id": "ISO-EBPF-97554",
       "pod_id": "pod-adversary-canary-6f11c",

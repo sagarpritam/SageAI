@@ -1,0 +1,102 @@
+{
+  "telemetry": {
+    "total_clusters": 12,
+    "healthy_clusters": 12,
+    "total_node_capacity": 1420,
+    "global_qps": 842500,
+    "ingress_mean_latency_ms": 12.6,
+    "spillover_active": false,
+    "anycast_vip": "198.51.100.42/24",
+    "fleet_orchestrator": "Kube-Fed v3.2 / Cilium Multi-Cluster Mesh",
+    "last_rebalance_timestamp": "2026-11-17T15:59:01.135251+00:00"
+  },
+  "clusters": [
+    {
+      "cluster_id": "eks-us-east-prod",
+      "cloud_provider": "AWS EKS",
+      "region": "us-east-1 (N. Virginia)",
+      "node_count": 480,
+      "traffic_weight_pct": 35.0,
+      "cpu_utilization_pct": 64.2,
+      "health_status": "HEALTHY",
+      "ingress_latency_ms": 10.9,
+      "cilium_mesh_connected": true
+    },
+    {
+      "cluster_id": "gke-eu-west-prod",
+      "cloud_provider": "GCP GKE",
+      "region": "europe-west1 (Belgium)",
+      "node_count": 360,
+      "traffic_weight_pct": 28.0,
+      "cpu_utilization_pct": 58.7,
+      "health_status": "HEALTHY",
+      "ingress_latency_ms": 12.5,
+      "cilium_mesh_connected": true
+    },
+    {
+      "cluster_id": "aks-ap-southeast-prod",
+      "cloud_provider": "Azure AKS",
+      "region": "ap-southeast-1 (Singapore)",
+      "node_count": 320,
+      "traffic_weight_pct": 22.0,
+      "cpu_utilization_pct": 61.5,
+      "health_status": "HEALTHY",
+      "ingress_latency_ms": 13.8,
+      "cilium_mesh_connected": true
+    },
+    {
+      "cluster_id": "eks-us-west-dr",
+      "cloud_provider": "AWS EKS",
+      "region": "us-west-2 (Oregon)",
+      "node_count": 260,
+      "traffic_weight_pct": 15.0,
+      "cpu_utilization_pct": 42.1,
+      "health_status": "HEALTHY",
+      "ingress_latency_ms": 10.5,
+      "cilium_mesh_connected": true
+    }
+  ],
+  "rebalance_history": [
+    {
+      "receipt_id": "reb-40768cdb",
+      "timestamp": "2026-11-17T15:59:01.135251+00:00",
+      "strategy": "DYNAMIC_LATENCY_COST_BALANCED",
+      "clusters_updated": 4,
+      "traffic_diverted_pct": 5.2,
+      "new_ingress_mean_latency_ms": 12.6,
+      "spillover_active": false,
+      "status": "CONVERGED_SUB_15MS",
+      "audit_trail_signature": "0x7c5405d1645947f0930ec3edcae13551"
+    },
+    {
+      "receipt_id": "reb-abb7d9c7",
+      "timestamp": "2026-11-17T15:48:55.749128+00:00",
+      "strategy": "DYNAMIC_LATENCY_COST_BALANCED",
+      "clusters_updated": 4,
+      "traffic_diverted_pct": 5.2,
+      "new_ingress_mean_latency_ms": 12.6,
+      "spillover_active": false,
+      "status": "CONVERGED_SUB_15MS",
+      "audit_trail_signature": "0xcefaf15eeea54feb8b410386eba2b182"
+    },
+    {
+      "receipt_id": "reb-7f557dab",
+      "timestamp": "2026-11-17T15:46:37.099388+00:00",
+      "strategy": "DYNAMIC_LATENCY_COST_BALANCED",
+      "clusters_updated": 4,
+      "traffic_diverted_pct": 5.2,
+      "new_ingress_mean_latency_ms": 12.6,
+      "spillover_active": false,
+      "status": "CONVERGED_SUB_15MS",
+      "audit_trail_signature": "0xf1541b5f3b6d4117b13527b00e465298"
+    },
+    {
+      "rebalance_id": "reb-901",
+      "timestamp": "2026-11-17T21:13:00Z",
+      "strategy": "DYNAMIC_LATENCY_COST_BALANCED",
+      "clusters_updated": 4,
+      "traffic_diverted_pct": 4.5,
+      "status": "CONVERGED_SUB_15MS"
+    }
+  ]
+}

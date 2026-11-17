@@ -912,6 +912,74 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     expect(disbData.audit_verification_seal).toContain('SEAL-DIV-');
   });
 
+  test('GET /api/security/firmware-rot and POST /attest-node verifies Hardware RoT Sentinel', async ({
+    request,
+  }) => {
+    const metRes = await request.get('/api/security/firmware-rot/metrics');
+    expect(metRes.status()).toBe(200);
+    const metrics = await metRes.json();
+    expect(metrics.total_nodes_monitored).toBeGreaterThanOrEqual(3840);
+    expect(metrics.nist_compliance).toContain('NIST SP 800-193');
+
+    const encRes = await request.get('/api/security/firmware-rot/enclaves');
+    expect(encRes.status()).toBe(200);
+    const enclaves = await encRes.json();
+    expect(enclaves.length).toBeGreaterThanOrEqual(4);
+
+    const attRes = await request.post('/api/security/firmware-rot/attest-node', {
+      data: { node_id: 'node-rot-01' },
+    });
+    expect(attRes.status()).toBe(200);
+    const attData = await attRes.json();
+    expect(attData.pcr_valid).toBe(true);
+    expect(attData.status).toBe('COMPLIANT_NIST_SP_800_193');
+  });
+
+  test('GET /api/infrastructure/k8s-fleet and POST /rebalance verifies Multi-Cloud Fleet Ingress', async ({
+    request,
+  }) => {
+    const telRes = await request.get('/api/infrastructure/k8s-fleet/telemetry');
+    expect(telRes.status()).toBe(200);
+    const telemetry = await telRes.json();
+    expect(telemetry.total_clusters).toBeGreaterThanOrEqual(12);
+    expect(telemetry.ingress_mean_latency_ms).toBeLessThan(20.0);
+
+    const clsRes = await request.get('/api/infrastructure/k8s-fleet/clusters');
+    expect(clsRes.status()).toBe(200);
+    const clusters = await clsRes.json();
+    expect(clusters.length).toBeGreaterThanOrEqual(4);
+
+    const rebRes = await request.post('/api/infrastructure/k8s-fleet/rebalance', {
+      data: { strategy: 'DYNAMIC_LATENCY_COST_BALANCED' },
+    });
+    expect(rebRes.status()).toBe(200);
+    const rebData = await rebRes.json();
+    expect(rebData.status).toBe('CONVERGED_SUB_15MS');
+  });
+
+  test('GET /api/finance/sovereign-bond and POST /issue-tranche verifies Sovereign Bond Syndicate', async ({
+    request,
+  }) => {
+    const portRes = await request.get('/api/finance/sovereign-bond/portfolio');
+    expect(portRes.status()).toBe(200);
+    const portfolio = await portRes.json();
+    expect(portfolio.total_debt_authorized_usd).toBeGreaterThanOrEqual(25000000.0);
+    expect(portfolio.credit_rating).toContain('AAA');
+
+    const trRes = await request.get('/api/finance/sovereign-bond/tranches');
+    expect(trRes.status()).toBe(200);
+    const tranches = await trRes.json();
+    expect(tranches.length).toBeGreaterThanOrEqual(3);
+
+    const issRes = await request.post('/api/finance/sovereign-bond/issue-tranche', {
+      data: { tranche_id: 'tranche-sn-03', amount_usd: 10000000.0 },
+    });
+    expect(issRes.status()).toBe(200);
+    const issData = await issRes.json();
+    expect(issData.status).toBe('SETTLED_FUNDS_CLEARED');
+    expect(issData.covenant_status).toBe('VERIFIED_COMPLIANT');
+  });
+
   test('Dashboard loads Global Scale Syndicate tab and verifies all 5 interactive workflows', async ({
     browser,
   }) => {
@@ -1376,6 +1444,48 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     await disburseDividendBtn.click();
     await expect(page.locator('[data-testid="dividend-receipt"]')).toBeVisible({ timeout: 10000 });
     await expect(page.locator('text=Dividend Disbursed & Cap Table Settled:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 28: Hardware RoT & Firmware Attestation
+    const firmwareTab = page.locator('[data-testid="firmware-attestation-tab"]');
+    await expect(firmwareTab).toBeVisible();
+    await firmwareTab.click();
+
+    await expect(page.locator('text=Autonomous Post-Quantum Firmware Attestation & Hardware Root-of-Trust (RoT) Sentinel')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Hardware Silicon Nodes & Enclave PCR Measurement Ledger')).toBeVisible({ timeout: 10000 });
+
+    const attestNodeBtn = page.locator('[data-testid="attest-node-btn"]');
+    await expect(attestNodeBtn).toBeVisible({ timeout: 10000 });
+    await attestNodeBtn.click();
+    await expect(page.locator('[data-testid="firmware-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Hardware RoT Cryptographic Attestation Verified:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 29: Multi-Cloud K8s Fleet Ingress
+    const k8sFleetTab = page.locator('[data-testid="k8s-fleet-tab"]');
+    await expect(k8sFleetTab).toBeVisible();
+    await k8sFleetTab.click();
+
+    await expect(page.locator('text=Dynamic Multi-Cloud Geo-Distributed Kubernetes Anycast Ingress & Fleet Balancer')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Cross-Cloud Kubernetes Cluster Ingress Matrix')).toBeVisible({ timeout: 10000 });
+
+    const rebalanceFleetBtn = page.locator('[data-testid="rebalance-fleet-btn"]');
+    await expect(rebalanceFleetBtn).toBeVisible({ timeout: 10000 });
+    await rebalanceFleetBtn.click();
+    await expect(page.locator('[data-testid="fleet-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Kubernetes Fleet Ingress Rebalanced:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 30: Sovereign Enterprise Bond Syndicate
+    const bondTab = page.locator('[data-testid="bond-syndicate-tab"]');
+    await expect(bondTab).toBeVisible();
+    await bondTab.click();
+
+    await expect(page.locator('text=Decentralized Sovereign Enterprise Bond Syndicate & Yield Curve Engine')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Sovereign Enterprise Debt Tranches & Syndicate Allocation')).toBeVisible({ timeout: 10000 });
+
+    const issueTrancheBtn = page.locator('[data-testid="issue-tranche-btn"]');
+    await expect(issueTrancheBtn).toBeVisible({ timeout: 10000 });
+    await issueTrancheBtn.click();
+    await expect(page.locator('[data-testid="bond-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Sovereign Bond Tranche Issued & Cleared:').first()).toBeVisible({ timeout: 10000 });
 
     await context.close();
   });

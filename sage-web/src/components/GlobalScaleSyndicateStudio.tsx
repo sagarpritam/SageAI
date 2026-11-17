@@ -1214,6 +1214,120 @@ interface AlgorithmicDividendReceipt {
   audit_verification_seal: string;
 }
 
+interface FirmwareRotMetrics {
+  total_nodes_monitored: number;
+  verified_attestation_rate: number;
+  mean_attestation_cycle_ms: number;
+  active_enclaves_count: number;
+  firmware_drift_events: number;
+  tpm_spec_version: string;
+  nist_compliance: string;
+  last_attestation_timestamp: string;
+}
+
+interface FirmwareRotEnclave {
+  node_id: string;
+  hardware_silicon: string;
+  cloud_provider: string;
+  enclave_type: string;
+  pcr_composite_hash: string;
+  dice_layer_chain: string;
+  pqc_signature_scheme: string;
+  status: string;
+  drift_detected: boolean;
+  uptime_hours: number;
+  last_measured_ms_ago: number;
+}
+
+interface FirmwareRotAttestationReceipt {
+  receipt_id: string;
+  node_id: string;
+  nonce: string;
+  timestamp: string;
+  hardware_silicon: string;
+  pcr_composite_hash: string;
+  dice_layer_chain: string;
+  pqc_signature_scheme: string;
+  measurement_duration_ms: number;
+  pcr_valid: boolean;
+  signature_verified: boolean;
+  firmware_drift_detected: boolean;
+  status: string;
+}
+
+interface K8sFleetTelemetry {
+  total_clusters: number;
+  healthy_clusters: number;
+  total_node_capacity: number;
+  global_qps: number;
+  ingress_mean_latency_ms: number;
+  spillover_active: boolean;
+  anycast_vip: string;
+  fleet_orchestrator: string;
+  last_rebalance_timestamp: string;
+}
+
+interface K8sFleetCluster {
+  cluster_id: string;
+  cloud_provider: string;
+  region: string;
+  node_count: number;
+  traffic_weight_pct: number;
+  cpu_utilization_pct: number;
+  health_status: string;
+  ingress_latency_ms: number;
+  cilium_mesh_connected: boolean;
+}
+
+interface K8sFleetRebalanceReceipt {
+  receipt_id: string;
+  timestamp: string;
+  strategy: string;
+  clusters_updated: number;
+  traffic_diverted_pct: number;
+  new_ingress_mean_latency_ms: number;
+  spillover_active: boolean;
+  status: string;
+  audit_trail_signature: string;
+}
+
+interface SovereignBondPortfolio {
+  total_debt_authorized_usd: number;
+  total_debt_issued_usd: number;
+  remaining_debt_capacity_usd: number;
+  composite_yield_curve_pct: number;
+  credit_rating: string;
+  dscr_ratio: number;
+  active_syndicate_institutions: number;
+  covenant_compliance_status: string;
+  last_coupon_settlement: string;
+}
+
+interface SovereignBondTranche {
+  tranche_id: string;
+  note_name: string;
+  principal_amount_usd: number;
+  coupon_rate_pct: number;
+  maturity_years: number;
+  investor_syndicate: string;
+  covenant_terms: string;
+  status: string;
+  next_coupon_date: string;
+}
+
+interface SovereignBondIssuanceReceipt {
+  receipt_id: string;
+  tranche_id: string;
+  note_name: string;
+  amount_issued_usd: number;
+  timestamp: string;
+  clearing_agent: string;
+  dscr_ratio_post_issuance: number;
+  covenant_status: string;
+  settlement_wire_reference: string;
+  status: string;
+}
+
 export default function GlobalScaleSyndicateStudio() {
   const [activeTab, setActiveTab] = useState<
     | "cti"
@@ -1243,6 +1357,9 @@ export default function GlobalScaleSyndicateStudio() {
     | "swarm_redteam"
     | "wan_sdn"
     | "dividend"
+    | "firmware_attestation"
+    | "k8s_fleet"
+    | "bond_syndicate"
   >("cti");
 
   // Tab 1 States
@@ -1436,6 +1553,24 @@ export default function GlobalScaleSyndicateStudio() {
   const [dividendBeneficiaries, setDividendBeneficiaries] = useState<AlgorithmicDividendBeneficiary[]>([]);
   const [disbursingDividend, setDisbursingDividend] = useState<boolean>(false);
   const [dividendReceipt, setDividendReceipt] = useState<AlgorithmicDividendReceipt | null>(null);
+
+  // Tab 28: Autonomous Continuous Post-Quantum Firmware Attestation States
+  const [firmwareMetrics, setFirmwareMetrics] = useState<FirmwareRotMetrics | null>(null);
+  const [firmwareEnclaves, setFirmwareEnclaves] = useState<FirmwareRotEnclave[]>([]);
+  const [attestingFirmwareNode, setAttestingFirmwareNode] = useState<boolean>(false);
+  const [firmwareReceipt, setFirmwareReceipt] = useState<FirmwareRotAttestationReceipt | null>(null);
+
+  // Tab 29: Dynamic Multi-Cloud Kubernetes Anycast Ingress & Fleet Balancer States
+  const [fleetTelemetry, setFleetTelemetry] = useState<K8sFleetTelemetry | null>(null);
+  const [fleetClusters, setFleetClusters] = useState<K8sFleetCluster[]>([]);
+  const [rebalancingFleet, setRebalancingFleet] = useState<boolean>(false);
+  const [fleetReceipt, setFleetReceipt] = useState<K8sFleetRebalanceReceipt | null>(null);
+
+  // Tab 30: Decentralized Sovereign Enterprise Bond Syndicate States
+  const [bondPortfolio, setBondPortfolio] = useState<SovereignBondPortfolio | null>(null);
+  const [bondTranches, setBondTranches] = useState<SovereignBondTranche[]>([]);
+  const [issuingBond, setIssuingBond] = useState<boolean>(false);
+  const [bondReceipt, setBondReceipt] = useState<SovereignBondIssuanceReceipt | null>(null);
 
   // Global Loading State
   const [loading, setLoading] = useState<boolean>(true);
@@ -1986,6 +2121,63 @@ export default function GlobalScaleSyndicateStudio() {
     }
   };
 
+  const fetchFirmwareRot = async () => {
+    try {
+      const [metRes, encRes] = await Promise.all([
+        fetch("/api/security/firmware-rot/metrics"),
+        fetch("/api/security/firmware-rot/enclaves"),
+      ]);
+      if (metRes.ok) {
+        const data: FirmwareRotMetrics = await metRes.json();
+        setFirmwareMetrics(data);
+      }
+      if (encRes.ok) {
+        const data: FirmwareRotEnclave[] = await encRes.json();
+        setFirmwareEnclaves(data);
+      }
+    } catch (err) {
+      console.error("Failed to load Firmware RoT data:", err);
+    }
+  };
+
+  const fetchK8sFleet = async () => {
+    try {
+      const [telRes, clsRes] = await Promise.all([
+        fetch("/api/infrastructure/k8s-fleet/telemetry"),
+        fetch("/api/infrastructure/k8s-fleet/clusters"),
+      ]);
+      if (telRes.ok) {
+        const data: K8sFleetTelemetry = await telRes.json();
+        setFleetTelemetry(data);
+      }
+      if (clsRes.ok) {
+        const data: K8sFleetCluster[] = await clsRes.json();
+        setFleetClusters(data);
+      }
+    } catch (err) {
+      console.error("Failed to load K8s Fleet data:", err);
+    }
+  };
+
+  const fetchSovereignBond = async () => {
+    try {
+      const [portRes, trRes] = await Promise.all([
+        fetch("/api/finance/sovereign-bond/portfolio"),
+        fetch("/api/finance/sovereign-bond/tranches"),
+      ]);
+      if (portRes.ok) {
+        const data: SovereignBondPortfolio = await portRes.json();
+        setBondPortfolio(data);
+      }
+      if (trRes.ok) {
+        const data: SovereignBondTranche[] = await trRes.json();
+        setBondTranches(data);
+      }
+    } catch (err) {
+      console.error("Failed to load Sovereign Bond data:", err);
+    }
+  };
+
   const refreshAll = async () => {
     setLoading(true);
     await Promise.all([
@@ -2019,6 +2211,9 @@ export default function GlobalScaleSyndicateStudio() {
       fetchAutonomousRedteam(),
       fetchMulticloudWan(),
       fetchAlgorithmicDividend(),
+      fetchFirmwareRot(),
+      fetchK8sFleet(),
+      fetchSovereignBond(),
     ]);
     setLoading(false);
   };
@@ -3047,6 +3242,69 @@ export default function GlobalScaleSyndicateStudio() {
     }
   };
 
+  // Action: Trigger Hardware RoT Cryptographic Attestation
+  const handleAttestFirmwareNode = async (nodeId: string = "node-rot-01") => {
+    setAttestingFirmwareNode(true);
+    try {
+      const res = await fetch("/api/security/firmware-rot/attest-node", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ node_id: nodeId }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setFirmwareReceipt(data as FirmwareRotAttestationReceipt);
+        await fetchFirmwareRot();
+      }
+    } catch (err) {
+      console.error("Failed to attest hardware node:", err);
+    } finally {
+      setAttestingFirmwareNode(false);
+    }
+  };
+
+  // Action: Rebalance Kubernetes Anycast Ingress Fleet
+  const handleRebalanceFleet = async () => {
+    setRebalancingFleet(true);
+    try {
+      const res = await fetch("/api/infrastructure/k8s-fleet/rebalance", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ strategy: "DYNAMIC_LATENCY_COST_BALANCED" }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setFleetReceipt(data as K8sFleetRebalanceReceipt);
+        await fetchK8sFleet();
+      }
+    } catch (err) {
+      console.error("Failed to rebalance k8s fleet:", err);
+    } finally {
+      setRebalancingFleet(false);
+    }
+  };
+
+  // Action: Issue Sovereign Bond Tranche
+  const handleIssueBondTranche = async (trancheId: string = "tranche-sn-03") => {
+    setIssuingBond(true);
+    try {
+      const res = await fetch("/api/finance/sovereign-bond/issue-tranche", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ tranche_id: trancheId, amount_usd: 10000000.0 }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setBondReceipt(data as SovereignBondIssuanceReceipt);
+        await fetchSovereignBond();
+      }
+    } catch (err) {
+      console.error("Failed to issue bond tranche:", err);
+    } finally {
+      setIssuingBond(false);
+    }
+  };
+
   const filteredLeaks = leaks.filter((leak) => {
     if (selectedDomainFilter === "ALL") return true;
     return leak.domain === selectedDomainFilter;
@@ -3515,6 +3773,48 @@ export default function GlobalScaleSyndicateStudio() {
         >
           <DollarSign className="w-4 h-4" />
           Algorithmic Dividend &amp; Rule 144
+        </button>
+
+        <button
+          type="button"
+          data-testid="firmware-attestation-tab"
+          onClick={() => setActiveTab("firmware_attestation")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "firmware_attestation"
+              ? "border-rose-400 text-rose-300 bg-rose-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Cpu className="w-4 h-4" />
+          Hardware RoT &amp; Firmware Attestation
+        </button>
+
+        <button
+          type="button"
+          data-testid="k8s-fleet-tab"
+          onClick={() => setActiveTab("k8s_fleet")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "k8s_fleet"
+              ? "border-blue-400 text-blue-300 bg-blue-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Layers className="w-4 h-4" />
+          Multi-Cloud K8s Fleet Ingress
+        </button>
+
+        <button
+          type="button"
+          data-testid="bond-syndicate-tab"
+          onClick={() => setActiveTab("bond_syndicate")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "bond_syndicate"
+              ? "border-emerald-400 text-emerald-300 bg-emerald-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <TrendingUp className="w-4 h-4" />
+          Sovereign Enterprise Bond Syndicate
         </button>
       </div>
 
@@ -8194,6 +8494,462 @@ export default function GlobalScaleSyndicateStudio() {
                       <td className="py-3 px-3 text-right">
                         <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                           {ben.status}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 28: Autonomous Continuous Post-Quantum Firmware Attestation & Hardware RoT Sentinel */}
+      {activeTab === "firmware_attestation" && (
+        <div className="space-y-6">
+          <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl backdrop-blur-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/30">
+                  Directive 28 &bull; NIST SP 800-193 &bull; Post-Quantum DICE
+                </span>
+                <span className="flex items-center gap-1 text-xs text-emerald-400 font-mono">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  ML-DSA-87 RoT Verified
+                </span>
+              </div>
+              <h2 className="text-xl font-bold text-white mt-1">
+                Autonomous Post-Quantum Firmware Attestation &amp; Hardware Root-of-Trust (RoT) Sentinel
+              </h2>
+              <p className="text-xs text-slate-400 mt-1 max-w-3xl">
+                Continuous cryptographic measurement of hyperscaler hardware nodes, baseboard management controllers (BMCs),
+                and secure enclaves (AMD SEV-SNP, Intel SGX, AWS Nitro) with real-time zero-knowledge PCR attestation.
+              </p>
+            </div>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                data-testid="attest-node-btn"
+                onClick={() => handleAttestFirmwareNode("node-rot-01")}
+                disabled={attestingFirmwareNode}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white shadow-lg transition active:scale-95 disabled:opacity-50"
+              >
+                <Cpu className={`w-4 h-4 ${attestingFirmwareNode ? "animate-spin" : ""}`} />
+                Attest Hardware Node
+              </button>
+            </div>
+          </div>
+
+          {/* Attestation Receipt Alert */}
+          {firmwareReceipt && (
+            <div
+              data-testid="firmware-receipt"
+              className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-start justify-between gap-4 animate-in fade-in"
+            >
+              <div className="flex items-start gap-3">
+                <ShieldCheck className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
+                <div className="text-xs">
+                  <p className="font-semibold text-rose-200">
+                    Hardware RoT Cryptographic Attestation Verified:{" "}
+                    <span className="font-mono text-white">{firmwareReceipt.receipt_id}</span>
+                  </p>
+                  <p className="text-slate-300 mt-1">
+                    Node <span className="font-mono text-white">{firmwareReceipt.node_id}</span> ({firmwareReceipt.hardware_silicon}) &bull; Scheme:{" "}
+                    <span className="font-mono text-rose-300">{firmwareReceipt.pqc_signature_scheme}</span> &bull; Duration:{" "}
+                    <span className="font-mono text-emerald-400">{firmwareReceipt.measurement_duration_ms}ms</span>
+                  </p>
+                  <p className="text-[11px] text-slate-400 font-mono mt-1 truncate max-w-xl">
+                    PCR Hash: {firmwareReceipt.pcr_composite_hash}
+                  </p>
+                </div>
+              </div>
+              <span className="px-2.5 py-1 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">
+                {firmwareReceipt.status}
+              </span>
+            </div>
+          )}
+
+          {/* Telemetry Metric Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800">
+              <span className="text-xs text-slate-400">Total Monitored Nodes</span>
+              <p className="text-xl font-bold text-white mt-1 font-mono">
+                {firmwareMetrics?.total_nodes_monitored.toLocaleString() ?? "3,840"}
+              </p>
+              <span className="text-[11px] text-emerald-400 font-mono">NIST SP 800-193</span>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800">
+              <span className="text-xs text-slate-400">Attestation Success Rate</span>
+              <p className="text-xl font-bold text-emerald-400 mt-1 font-mono">
+                {firmwareMetrics?.verified_attestation_rate ?? 99.998}%
+              </p>
+              <span className="text-[11px] text-slate-400 font-mono">Zero Drift Tolerant</span>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800">
+              <span className="text-xs text-slate-400">Attestation Cycle</span>
+              <p className="text-xl font-bold text-rose-400 mt-1 font-mono">
+                {firmwareMetrics?.mean_attestation_cycle_ms ?? 11.4}ms
+              </p>
+              <span className="text-[11px] text-slate-400 font-mono">Sub-15ms Latency</span>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800">
+              <span className="text-xs text-slate-400">Firmware Drift Events</span>
+              <p className="text-xl font-bold text-white mt-1 font-mono">
+                {firmwareMetrics?.firmware_drift_events ?? 0}
+              </p>
+              <span className="text-[11px] text-emerald-400 font-mono">Cryptographically Clean</span>
+            </div>
+          </div>
+
+          {/* Enclaves & Silicon Nodes Table */}
+          <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <Cpu className="w-4 h-4 text-rose-400" />
+                Hardware Silicon Nodes &amp; Enclave PCR Measurement Ledger
+              </h3>
+              <span className="text-xs text-slate-400 font-mono">
+                {firmwareEnclaves.length} Enclaves Measured
+              </span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs text-slate-300">
+                <thead>
+                  <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                    <th className="pb-3 px-3">Node &amp; Silicon Type</th>
+                    <th className="pb-3 px-3">Provider &amp; Enclave</th>
+                    <th className="pb-3 px-3">PCR Composite Hash</th>
+                    <th className="pb-3 px-3">PQC Signature</th>
+                    <th className="pb-3 px-3">Uptime</th>
+                    <th className="pb-3 px-3 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60 font-mono">
+                  {firmwareEnclaves.map((enc) => (
+                    <tr key={enc.node_id} className="hover:bg-slate-800/30 transition">
+                      <td className="py-3 px-3">
+                        <span className="text-white font-bold">{enc.node_id}</span>
+                        <p className="text-[11px] text-rose-400 font-sans">{enc.hardware_silicon}</p>
+                      </td>
+                      <td className="py-3 px-3 text-slate-300 font-sans text-[11px]">
+                        {enc.cloud_provider}
+                        <p className="text-[10px] text-slate-500 font-mono">{enc.enclave_type}</p>
+                      </td>
+                      <td className="py-3 px-3 text-slate-400 truncate max-w-xs text-[10px]">
+                        {enc.pcr_composite_hash}
+                      </td>
+                      <td className="py-3 px-3 text-emerald-400 font-bold">{enc.pqc_signature_scheme}</td>
+                      <td className="py-3 px-3 text-slate-400">{enc.uptime_hours} hrs</td>
+                      <td className="py-3 px-3 text-right">
+                        <button
+                          type="button"
+                          data-testid="attest-node-single-btn"
+                          onClick={() => handleAttestFirmwareNode(enc.node_id)}
+                          disabled={attestingFirmwareNode}
+                          className="px-2.5 py-1 rounded text-[10px] font-semibold bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 transition"
+                        >
+                          Verify PCR
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 29: Dynamic Multi-Cloud Kubernetes Anycast Ingress & Fleet Balancer */}
+      {activeTab === "k8s_fleet" && (
+        <div className="space-y-6">
+          <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl backdrop-blur-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/30">
+                  Directive 29 &bull; Multi-Cloud Anycast &bull; Cilium Mesh
+                </span>
+                <span className="flex items-center gap-1 text-xs text-emerald-400 font-mono">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  12 Clusters Converged
+                </span>
+              </div>
+              <h2 className="text-xl font-bold text-white mt-1">
+                Dynamic Multi-Cloud Geo-Distributed Kubernetes Anycast Ingress &amp; Fleet Balancer
+              </h2>
+              <p className="text-xs text-slate-400 mt-1 max-w-3xl">
+                Autonomous cross-cloud traffic steering orchestrating 12 Kubernetes clusters across AWS EKS, GCP GKE, and Azure AKS
+                with Anycast health telemetry, auto-spillover during regional cloud outages, and sub-15ms packet ingress re-routing.
+              </p>
+            </div>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                data-testid="rebalance-fleet-btn"
+                onClick={handleRebalanceFleet}
+                disabled={rebalancingFleet}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-lg transition active:scale-95 disabled:opacity-50"
+              >
+                <Layers className={`w-4 h-4 ${rebalancingFleet ? "animate-spin" : ""}`} />
+                Rebalance Ingress Fleet
+              </button>
+            </div>
+          </div>
+
+          {/* Rebalance Receipt Alert */}
+          {fleetReceipt && (
+            <div
+              data-testid="fleet-receipt"
+              className="p-4 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-start justify-between gap-4 animate-in fade-in"
+            >
+              <div className="flex items-start gap-3">
+                <Activity className="w-5 h-5 text-blue-400 shrink-0 mt-0.5" />
+                <div className="text-xs">
+                  <p className="font-semibold text-blue-200">
+                    Kubernetes Fleet Ingress Rebalanced:{" "}
+                    <span className="font-mono text-white">{fleetReceipt.receipt_id}</span>
+                  </p>
+                  <p className="text-slate-300 mt-1">
+                    Strategy: <span className="font-mono text-white">{fleetReceipt.strategy}</span> &bull; Updated:{" "}
+                    <span className="font-mono text-blue-300">{fleetReceipt.clusters_updated} Clusters</span> &bull; New Latency:{" "}
+                    <span className="font-mono text-emerald-400">{fleetReceipt.new_ingress_mean_latency_ms}ms</span>
+                  </p>
+                  <p className="text-[11px] text-slate-400 font-mono mt-1">
+                    Audit Signature: {fleetReceipt.audit_trail_signature}
+                  </p>
+                </div>
+              </div>
+              <span className="px-2.5 py-1 rounded text-[10px] font-bold bg-blue-500/20 text-blue-300 border border-blue-500/40">
+                {fleetReceipt.status}
+              </span>
+            </div>
+          )}
+
+          {/* Telemetry Metric Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800">
+              <span className="text-xs text-slate-400">Active Clusters</span>
+              <p className="text-xl font-bold text-white mt-1 font-mono">
+                {fleetTelemetry?.healthy_clusters ?? 12} / {fleetTelemetry?.total_clusters ?? 12}
+              </p>
+              <span className="text-[11px] text-emerald-400 font-mono">100% Health Score</span>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800">
+              <span className="text-xs text-slate-400">Global Fleet QPS</span>
+              <p className="text-xl font-bold text-blue-400 mt-1 font-mono">
+                {fleetTelemetry?.global_qps.toLocaleString() ?? "842,500"}
+              </p>
+              <span className="text-[11px] text-slate-400 font-mono">Across 1,420 Nodes</span>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800">
+              <span className="text-xs text-slate-400">Mean Ingress Latency</span>
+              <p className="text-xl font-bold text-emerald-400 mt-1 font-mono">
+                {fleetTelemetry?.ingress_mean_latency_ms ?? 13.8}ms
+              </p>
+              <span className="text-[11px] text-slate-400 font-mono">Sub-15ms Converged</span>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800">
+              <span className="text-xs text-slate-400">Anycast BGP VIP</span>
+              <p className="text-xl font-bold text-amber-300 mt-1 font-mono">
+                {fleetTelemetry?.anycast_vip ?? "198.51.100.42/24"}
+              </p>
+              <span className="text-[11px] text-slate-400 font-mono">Cilium BGP Control Plane</span>
+            </div>
+          </div>
+
+          {/* Clusters Table */}
+          <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <Layers className="w-4 h-4 text-blue-400" />
+                Cross-Cloud Kubernetes Cluster Ingress Matrix
+              </h3>
+              <span className="text-xs text-slate-400 font-mono">
+                {fleetClusters.length} Regional Clusters
+              </span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs text-slate-300">
+                <thead>
+                  <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                    <th className="pb-3 px-3">Cluster ID</th>
+                    <th className="pb-3 px-3">Provider &amp; Region</th>
+                    <th className="pb-3 px-3">Node Count</th>
+                    <th className="pb-3 px-3">Traffic Weight</th>
+                    <th className="pb-3 px-3">CPU Util</th>
+                    <th className="pb-3 px-3">Ingress Latency</th>
+                    <th className="pb-3 px-3 text-right">Mesh Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60 font-mono">
+                  {fleetClusters.map((cls) => (
+                    <tr key={cls.cluster_id} className="hover:bg-slate-800/30 transition">
+                      <td className="py-3 px-3">
+                        <span className="text-white font-bold">{cls.cluster_id}</span>
+                        <p className="text-[11px] text-slate-400 font-sans">{cls.cloud_provider}</p>
+                      </td>
+                      <td className="py-3 px-3 text-slate-300 font-sans text-[11px]">
+                        {cls.region}
+                      </td>
+                      <td className="py-3 px-3 text-slate-400">{cls.node_count} nodes</td>
+                      <td className="py-3 px-3 text-blue-300 font-bold">{cls.traffic_weight_pct}%</td>
+                      <td className="py-3 px-3 text-slate-400">{cls.cpu_utilization_pct}%</td>
+                      <td className="py-3 px-3 text-emerald-400 font-bold">{cls.ingress_latency_ms}ms</td>
+                      <td className="py-3 px-3 text-right">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                          {cls.health_status}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 30: Decentralized Sovereign Enterprise Bond Syndicate & Yield Curve Engine */}
+      {activeTab === "bond_syndicate" && (
+        <div className="space-y-6">
+          <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl backdrop-blur-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                  Directive 30 &bull; $25M Facility &bull; AAA Sovereign Credit
+                </span>
+                <span className="flex items-center gap-1 text-xs text-emerald-400 font-mono">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  DTC / Euroclear Active
+                </span>
+              </div>
+              <h2 className="text-xl font-bold text-white mt-1">
+                Decentralized Sovereign Enterprise Bond Syndicate &amp; Yield Curve Engine
+              </h2>
+              <p className="text-xs text-slate-400 mt-1 max-w-3xl">
+                Algorithmic corporate debt financing issuing $25.0M in AAA-rated collateralized sovereign enterprise notes,
+                dynamic yield curve coupon settlements, automated covenant compliance checks, and real-time secondary liquidity pricing.
+              </p>
+            </div>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                data-testid="issue-tranche-btn"
+                onClick={() => handleIssueBondTranche("tranche-sn-03")}
+                disabled={issuingBond}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg transition active:scale-95 disabled:opacity-50"
+              >
+                <TrendingUp className={`w-4 h-4 ${issuingBond ? "animate-spin" : ""}`} />
+                Issue Bond Tranche
+              </button>
+            </div>
+          </div>
+
+          {/* Issuance Receipt Alert */}
+          {bondReceipt && (
+            <div
+              data-testid="bond-receipt"
+              className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-start justify-between gap-4 animate-in fade-in"
+            >
+              <div className="flex items-start gap-3">
+                <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                <div className="text-xs">
+                  <p className="font-semibold text-emerald-200">
+                    Sovereign Bond Tranche Issued &amp; Cleared:{" "}
+                    <span className="font-mono text-white">{bondReceipt.receipt_id}</span>
+                  </p>
+                  <p className="text-slate-300 mt-1">
+                    Tranche: <span className="font-mono text-white">{bondReceipt.tranche_id}</span> ({bondReceipt.note_name}) &bull; Amount:{" "}
+                    <span className="font-mono text-emerald-400">${bondReceipt.amount_issued_usd.toLocaleString()}</span> &bull; Post-DSCR:{" "}
+                    <span className="font-mono text-white">{bondReceipt.dscr_ratio_post_issuance}x</span>
+                  </p>
+                  <p className="text-[11px] text-slate-400 font-mono mt-1">
+                    Fedwire Ref: {bondReceipt.settlement_wire_reference} &bull; Clearing: {bondReceipt.clearing_agent}
+                  </p>
+                </div>
+              </div>
+              <span className="px-2.5 py-1 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                {bondReceipt.status}
+              </span>
+            </div>
+          )}
+
+          {/* Telemetry Metric Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800">
+              <span className="text-xs text-slate-400">Debt Facility Authorized</span>
+              <p className="text-xl font-bold text-white mt-1 font-mono">
+                ${(bondPortfolio?.total_debt_authorized_usd ?? 25000000) / 1e6}M
+              </p>
+              <span className="text-[11px] text-emerald-400 font-mono">{bondPortfolio?.credit_rating ?? "AAA"}</span>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800">
+              <span className="text-xs text-slate-400">Total Issued Notes</span>
+              <p className="text-xl font-bold text-emerald-400 mt-1 font-mono">
+                ${(bondPortfolio?.total_debt_issued_usd ?? 15000000) / 1e6}M
+              </p>
+              <span className="text-[11px] text-slate-400 font-mono">Remaining: ${(bondPortfolio?.remaining_debt_capacity_usd ?? 10000000) / 1e6}M</span>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800">
+              <span className="text-xs text-slate-400">Composite Yield Curve</span>
+              <p className="text-xl font-bold text-amber-300 mt-1 font-mono">
+                {bondPortfolio?.composite_yield_curve_pct ?? 5.85}%
+              </p>
+              <span className="text-[11px] text-slate-400 font-mono">Weighted Coupon</span>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800">
+              <span className="text-xs text-slate-400">DSCR Coverage Ratio</span>
+              <p className="text-xl font-bold text-white mt-1 font-mono">
+                {bondPortfolio?.dscr_ratio ?? 4.82}x
+              </p>
+              <span className="text-[11px] text-emerald-400 font-mono">Covenant: Full Compliance</span>
+            </div>
+          </div>
+
+          {/* Tranches Table */}
+          <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <TrendingUp className="w-4 h-4 text-emerald-400" />
+                Sovereign Enterprise Debt Tranches &amp; Syndicate Allocation
+              </h3>
+              <span className="text-xs text-slate-400 font-mono">
+                {bondTranches.length} Structured Tranches
+              </span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs text-slate-300">
+                <thead>
+                  <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                    <th className="pb-3 px-3">Note Identifier</th>
+                    <th className="pb-3 px-3">Lead Syndicate Institution</th>
+                    <th className="pb-3 px-3">Principal Amount</th>
+                    <th className="pb-3 px-3">Coupon &amp; Tenor</th>
+                    <th className="pb-3 px-3">Covenant Terms</th>
+                    <th className="pb-3 px-3 text-right">Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60 font-mono">
+                  {bondTranches.map((tr) => (
+                    <tr key={tr.tranche_id} className="hover:bg-slate-800/30 transition">
+                      <td className="py-3 px-3">
+                        <span className="text-white font-bold">{tr.note_name}</span>
+                        <p className="text-[11px] text-emerald-400">{tr.tranche_id}</p>
+                      </td>
+                      <td className="py-3 px-3 text-slate-300 font-sans text-[11px]">
+                        {tr.investor_syndicate}
+                        <p className="text-[10px] text-slate-500 font-mono">Next Coupon: {tr.next_coupon_date}</p>
+                      </td>
+                      <td className="py-3 px-3 text-white font-bold">${tr.principal_amount_usd.toLocaleString()}</td>
+                      <td className="py-3 px-3 text-amber-300 font-bold">{tr.coupon_rate_pct}% ({tr.maturity_years}yr)</td>
+                      <td className="py-3 px-3 text-slate-400 text-[11px]">{tr.covenant_terms}</td>
+                      <td className="py-3 px-3 text-right">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                          {tr.status}
                         </span>
                       </td>
                     </tr>

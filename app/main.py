@@ -268,6 +268,9 @@ from app.routers import (
     autonomous_redteam_routes,
     multicloud_wan_routes,
     algorithmic_dividend_routes,
+    firmware_rot_routes,
+    k8s_fleet_routes,
+    sovereign_bond_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -459,6 +462,9 @@ app.include_router(mna_vdr_routes.router)
 app.include_router(autonomous_redteam_routes.router)
 app.include_router(multicloud_wan_routes.router)
 app.include_router(algorithmic_dividend_routes.router)
+app.include_router(firmware_rot_routes.router)
+app.include_router(k8s_fleet_routes.router)
+app.include_router(sovereign_bond_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)
