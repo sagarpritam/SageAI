@@ -7,7 +7,7 @@
     "leo_mean_latency_ms": 16.4,
     "terrestrial_fiber_bypass_active": true,
     "mesh_encryption": "Post-Quantum ML-KEM-1024 / AES-256-GCM",
-    "last_orbital_switch_timestamp": "2026-11-17T17:02:45.448648+00:00"
+    "last_orbital_switch_timestamp": "2026-11-17T17:12:15.163366+00:00"
   },
   "constellations": [
     {
@@ -42,6 +42,18 @@
     }
   ],
   "switch_history": [
+    {
+      "switch_id": "sat-sw-35a3d2ce",
+      "constellation_id": "starlink-direct-gen2",
+      "operator": "SpaceX Starlink LEO",
+      "timestamp": "2026-11-17T17:12:15.163366+00:00",
+      "reason": "TERRESTRIAL_FIBER_CUT_SIMULATION",
+      "switch_duration_ms": 13.6,
+      "packet_loss_pct": 0.0,
+      "laser_crosslinks_verified": 48,
+      "encryption_seal": "ML-KEM-1024-e8949624f31f452c",
+      "status": "ORBITAL_LINK_CONVERGED"
+    },
     {
       "switch_id": "sat-sw-a9b27591",
       "constellation_id": "starlink-direct-gen2",

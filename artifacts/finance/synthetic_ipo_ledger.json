@@ -1,0 +1,101 @@
+{
+  "venue_id": "venue-synthetic-ipo-dutch-01",
+  "name": "Sage Direct Listing & Dutch Auction Settlement Facility",
+  "status": "AUCTION_FINALIZED_AND_SETTLED",
+  "ticker_symbol": "SAGE",
+  "exchange_target": "NASDAQ Global Select Market",
+  "implied_market_cap_usd": 1200000000.0,
+  "shares_offered_count": 4347826,
+  "clearing_price_usd": 34.5,
+  "total_bids_submitted_count": 86,
+  "total_demand_shares": 10869565,
+  "oversubscription_ratio": 2.5,
+  "greenshoe_overallotment_shares": 652174,
+  "greenshoe_stabilization_active": true,
+  "gross_proceeds_usd": 149999997.0,
+  "last_clearing_timestamp": "2026-11-17T17:12:15.186460+00:00",
+  "order_book": [
+    {
+      "bid_id": "bid-dutch-801",
+      "bidder_name": "Fidelity Blue Chip Growth Syndicate",
+      "shares_requested": 1500000,
+      "bid_price_usd": 36.0,
+      "allocation_shares": 1500000,
+      "allocation_value_usd": 51750000.0,
+      "status": "FULLY_ALLOCATED_AT_CLEARING",
+      "timestamp": "2026-11-17T22:20:00Z"
+    },
+    {
+      "bid_id": "bid-dutch-802",
+      "bidder_name": "T. Rowe Price Enterprise Tech Fund",
+      "shares_requested": 1200000,
+      "bid_price_usd": 35.5,
+      "allocation_shares": 1200000,
+      "allocation_value_usd": 41400000.0,
+      "status": "FULLY_ALLOCATED_AT_CLEARING",
+      "timestamp": "2026-11-17T22:21:00Z"
+    },
+    {
+      "bid_id": "bid-dutch-803",
+      "bidder_name": "GIC Sovereign Wealth Tech Allocation",
+      "shares_requested": 1000000,
+      "bid_price_usd": 34.75,
+      "allocation_shares": 1000000,
+      "allocation_value_usd": 34500000.0,
+      "status": "FULLY_ALLOCATED_AT_CLEARING",
+      "timestamp": "2026-11-17T22:22:00Z"
+    },
+    {
+      "bid_id": "bid-dutch-804",
+      "bidder_name": "BlackRock Institutional Systematic Active",
+      "shares_requested": 800000,
+      "bid_price_usd": 34.5,
+      "allocation_shares": 647826,
+      "allocation_value_usd": 22349997.0,
+      "status": "PRO_RATA_ALLOCATED_AT_CLEARING",
+      "timestamp": "2026-11-17T22:23:00Z"
+    }
+  ],
+  "settlement_receipts": [
+    {
+      "receipt_id": "IPO-SETTLE-1794935535",
+      "timestamp": "2026-11-17T17:12:15.186460+00:00",
+      "clearing_price_usd": 34.5,
+      "total_shares_distributed": 4347826,
+      "gross_capital_raised_usd": 149999997.0,
+      "dtcc_fast_eligible": true,
+      "merkle_distribution_root": "0xed18fa9701a202e88dfe05b7543f4a55da307513",
+      "status": "CLEARING_FINALIZED_DTCC_LOCKED"
+    },
+    {
+      "receipt_id": "IPO-SETTLE-1794935524",
+      "timestamp": "2026-11-17T17:12:04.974876+00:00",
+      "clearing_price_usd": 34.5,
+      "total_shares_distributed": 4347826,
+      "gross_capital_raised_usd": 149999997.0,
+      "dtcc_fast_eligible": true,
+      "merkle_distribution_root": "0x892c86b583e03be3a375dc91e95e00b73917c3b8",
+      "status": "CLEARING_FINALIZED_DTCC_LOCKED"
+    },
+    {
+      "receipt_id": "IPO-SETTLE-1794935204",
+      "timestamp": "2026-11-17T17:06:44.098679+00:00",
+      "clearing_price_usd": 34.5,
+      "total_shares_distributed": 4347826,
+      "gross_capital_raised_usd": 149999997.0,
+      "dtcc_fast_eligible": true,
+      "merkle_distribution_root": "0xe655043f491ccbbd088f8c5306acd8340771f51c",
+      "status": "CLEARING_FINALIZED_DTCC_LOCKED"
+    },
+    {
+      "receipt_id": "IPO-SETTLE-4921",
+      "timestamp": "2026-11-17T22:25:00Z",
+      "clearing_price_usd": 34.5,
+      "total_shares_distributed": 4347826,
+      "gross_capital_raised_usd": 150000000.0,
+      "dtcc_fast_eligible": true,
+      "merkle_distribution_root": "0x3ab881d2f001ca78bb39029a10ef572183c79a9f",
+      "status": "CLEARING_FINALIZED_DTCC_LOCKED"
+    }
+  ]
+}

@@ -1118,6 +1118,76 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     expect(crsData.settlement_status).toBe('INSTANT_SETTLED_MERKLE_LOCKED');
   });
 
+  test('GET /api/security/zk-govcloud and POST /generate-proof verifies FedRAMP ZK GovCloud', async ({
+    request,
+  }) => {
+    const posRes = await request.get('/api/security/zk-govcloud/posture');
+    expect(posRes.status()).toBe(200);
+    const posture = await posRes.json();
+    expect(posture.continuous_attestation_score_pct).toBeGreaterThan(99.0);
+    expect(posture.total_nist_controls_certified).toBeGreaterThanOrEqual(300);
+
+    const ctrlRes = await request.get('/api/security/zk-govcloud/controls');
+    expect(ctrlRes.status()).toBe(200);
+    const controls = await ctrlRes.json();
+    expect(controls.length).toBeGreaterThanOrEqual(4);
+
+    const prfRes = await request.post('/api/security/zk-govcloud/generate-proof', {
+      data: { target_control: 'AC-2' },
+    });
+    expect(prfRes.status()).toBe(200);
+    const prfData = await prfRes.json();
+    expect(prfData.success).toBe(true);
+    expect(prfData.status).toBe('CONMON_ZK_PROOF_GENERATED_AND_VERIFIED');
+  });
+
+  test('GET /api/infrastructure/space-quantum-link and POST /align-laser verifies Space Optical Link', async ({
+    request,
+  }) => {
+    const telRes = await request.get('/api/infrastructure/space-quantum-link/telemetry');
+    expect(telRes.status()).toBe(200);
+    const telemetry = await telRes.json();
+    expect(telemetry.optical_bandwidth_gbps).toBeGreaterThan(1.0);
+    expect(telemetry.mean_quantum_ber_pct).toBeLessThan(1.0);
+
+    const gsRes = await request.get('/api/infrastructure/space-quantum-link/ground-stations');
+    expect(gsRes.status()).toBe(200);
+    const stations = await gsRes.json();
+    expect(stations.length).toBeGreaterThanOrEqual(4);
+
+    const alnRes = await request.post('/api/infrastructure/space-quantum-link/align-laser', {
+      data: { station_id: 'gs-atacama-03', target_satellite: 'Sage-LEO-Quantum-01' },
+    });
+    expect(alnRes.status()).toBe(200);
+    const alnData = await alnRes.json();
+    expect(alnData.success).toBe(true);
+    expect(alnData.status).toBe('OPTICAL_BEAM_CONVERGED_AND_LOCKED');
+  });
+
+  test('GET /api/finance/synthetic-ipo and POST /clear-auction verifies Synthetic IPO Dutch Auction', async ({
+    request,
+  }) => {
+    const mktRes = await request.get('/api/finance/synthetic-ipo/market');
+    expect(mktRes.status()).toBe(200);
+    const market = await mktRes.json();
+    expect(market.ticker_symbol).toBe('SAGE');
+    expect(market.clearing_price_usd).toBeGreaterThan(0);
+
+    const bidRes = await request.get('/api/finance/synthetic-ipo/bids');
+    expect(bidRes.status()).toBe(200);
+    const bids = await bidRes.json();
+    expect(bids.length).toBeGreaterThanOrEqual(4);
+
+    const clrRes = await request.post('/api/finance/synthetic-ipo/clear-auction', {
+      data: { clearing_price: 34.50 },
+    });
+    expect(clrRes.status()).toBe(200);
+    const clrData = await clrRes.json();
+    expect(clrData.success).toBe(true);
+    expect(clrData.shares_distributed).toBeGreaterThan(0);
+    expect(clrData.status).toBe('CLEARING_FINALIZED_DTCC_LOCKED');
+  });
+
   test('Dashboard loads Global Scale Syndicate tab and verifies all 5 interactive workflows', async ({
     browser,
   }) => {
@@ -1708,6 +1778,48 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     await crossBtn.click();
     await expect(page.locator('[data-testid="cross-receipt"]')).toBeVisible({ timeout: 10000 });
     await expect(page.locator('text=Crossed').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 37: FedRAMP ZK GovCloud Gateway
+    const zkGovcloudTab = page.locator('[data-testid="zk-govcloud-tab"]');
+    await expect(zkGovcloudTab).toBeVisible();
+    await zkGovcloudTab.click();
+
+    await expect(page.locator('text=FedRAMP High Continuous ConMon & Zero-Knowledge 3PAO Attestation Gateway')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=FedRAMP High Automated NIST SP 800-53 Control Posture')).toBeVisible({ timeout: 10000 });
+
+    const generateZkProofBtn = page.locator('[data-testid="generate-zk-proof-btn"]');
+    await expect(generateZkProofBtn).toBeVisible({ timeout: 10000 });
+    await generateZkProofBtn.click();
+    await expect(page.locator('[data-testid="zk-proof-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Proved').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 38: Deep-Space Optical Laser Mesh
+    const spaceQuantumTab = page.locator('[data-testid="space-quantum-tab"]');
+    await expect(spaceQuantumTab).toBeVisible();
+    await spaceQuantumTab.click();
+
+    await expect(page.locator('text=Deep-Space Optical Ground Station & Satellite Entanglement QKD Repeater Mesh')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Astronomical Optical Ground Stations & Deep-Space Terminals')).toBeVisible({ timeout: 10000 });
+
+    const alignLaserBtn = page.locator('[data-testid="align-laser-btn"]');
+    await expect(alignLaserBtn).toBeVisible({ timeout: 10000 });
+    await alignLaserBtn.click();
+    await expect(page.locator('[data-testid="laser-align-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=locked to').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 39: Synthetic IPO Dutch Auction
+    const ipoTab = page.locator('[data-testid="synthetic-ipo-tab"]');
+    await expect(ipoTab).toBeVisible();
+    await ipoTab.click();
+
+    await expect(page.locator('text=Synthetic IPO Dutch Auction, Direct Listing & Greenshoe Stabilization Engine')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Institutional Dutch Auction Bids & Syndicate Allocation Ledger')).toBeVisible({ timeout: 10000 });
+
+    const clearIpoBtn = page.locator('[data-testid="clear-ipo-auction-btn"]');
+    await expect(clearIpoBtn).toBeVisible({ timeout: 10000 });
+    await clearIpoBtn.click();
+    await expect(page.locator('[data-testid="ipo-clear-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Priced at').first()).toBeVisible({ timeout: 10000 });
 
     await context.close();
   });

@@ -1,0 +1,92 @@
+{
+  "gateway_id": "zk-govcloud-gateway-01",
+  "status": "ACCREDITED_CONMON_ACTIVE",
+  "fedramp_baseline": "FedRAMP High (NIST SP 800-53 Rev. 5)",
+  "il_classification": "DoD Impact Level 5 / 6 Ready",
+  "continuous_attestation_score_pct": 99.95,
+  "total_nist_controls_certified": 325,
+  "zero_knowledge_verifier_type": "Plonk / Groth16 Recursive SNARK",
+  "open_poam_items_count": 0,
+  "proof_generation_latency_ms": 320,
+  "last_proof_verification_timestamp": "2026-11-17T17:12:15.182371+00:00",
+  "controls": [
+    {
+      "control_id": "AC-2",
+      "name": "Account Management & Automated De-Provisioning",
+      "family": "Access Control",
+      "zk_proof_status": "PROVEN_VALID",
+      "telemetry_stream": "Kubernetes OIDC & AWS IAM Identity Center",
+      "sampling_cadence": "Continuous (Sub-Second)",
+      "last_proven_at": "2026-11-17T22:32:00Z"
+    },
+    {
+      "control_id": "SC-13",
+      "name": "Cryptographic Protection (FIPS 140-3 & Quantum-Resistant)",
+      "family": "System and Communications Protection",
+      "zk_proof_status": "PROVEN_VALID",
+      "telemetry_stream": "Kyber-1024 HSM Enclave Telemetry",
+      "sampling_cadence": "Continuous (Sub-Second)",
+      "last_proven_at": "2026-11-17T22:32:15Z"
+    },
+    {
+      "control_id": "SI-4",
+      "name": "Information System Monitoring & Predictive eBPF Intrusion",
+      "family": "System and Information Integrity",
+      "zk_proof_status": "PROVEN_VALID",
+      "telemetry_stream": "Kernel Ring XDP & Threat Panopticon",
+      "sampling_cadence": "Continuous (Sub-Second)",
+      "last_proven_at": "2026-11-17T22:32:30Z"
+    },
+    {
+      "control_id": "AU-6",
+      "name": "Audit Record Review, Analysis, and Cryptographic Tamper-Proofing",
+      "family": "Audit and Accountability",
+      "zk_proof_status": "PROVEN_VALID",
+      "telemetry_stream": "WORM Merkle Log Attestation Engine",
+      "sampling_cadence": "Continuous (Sub-Second)",
+      "last_proven_at": "2026-11-17T22:32:45Z"
+    }
+  ],
+  "audit_proofs": [
+    {
+      "proof_id": "ZK-CONMON-1794935535",
+      "timestamp": "2026-11-17T17:12:15.182371+00:00",
+      "target_control": "AC-2",
+      "snark_curve": "BN254",
+      "public_input_hash": "0x27c2dde98159307e4a908886e27d91a1",
+      "zk_proof_hex": "0x0ba05d5c43e2865ffde02f769ed0c7aaebdcc223cca818287b6a1f5108c02c4f",
+      "verification_result": "VALID_ZERO_KNOWLEDGE_ATTESTATION",
+      "auditor_notified": "3PAO_GOV_AUTHORIZING_OFFICIAL"
+    },
+    {
+      "proof_id": "ZK-CONMON-1794935524",
+      "timestamp": "2026-11-17T17:12:04.970521+00:00",
+      "target_control": "AC-2",
+      "snark_curve": "BN254",
+      "public_input_hash": "0x948fd6bb6f4a5013ec6ceb3a46397692",
+      "zk_proof_hex": "0x92989cb4ce75cf0549bacb2b6077b1a856ca4372db6960e032c8d3b52ceea936",
+      "verification_result": "VALID_ZERO_KNOWLEDGE_ATTESTATION",
+      "auditor_notified": "3PAO_GOV_AUTHORIZING_OFFICIAL"
+    },
+    {
+      "proof_id": "ZK-CONMON-1794935204",
+      "timestamp": "2026-11-17T17:06:44.094442+00:00",
+      "target_control": "AC-2",
+      "snark_curve": "BN254",
+      "public_input_hash": "0xb3772d607ba0efca43e4cabe3c2d50bb",
+      "zk_proof_hex": "0x2b7fad14a92179fe35555d3faa47a9a17168efe9cf6385d57d5f7679405bc383",
+      "verification_result": "VALID_ZERO_KNOWLEDGE_ATTESTATION",
+      "auditor_notified": "3PAO_GOV_AUTHORIZING_OFFICIAL"
+    },
+    {
+      "proof_id": "ZK-CONMON-9081",
+      "timestamp": "2026-11-17T22:30:00Z",
+      "target_control": "ALL_325_HIGH_CONTROLS",
+      "snark_curve": "BN254",
+      "public_input_hash": "0x4f89b1c2049e81aa7b82f09923184ec9",
+      "zk_proof_hex": "0x38e129fc8821ad...9841ab7",
+      "verification_result": "VALID_ZERO_KNOWLEDGE_ATTESTATION",
+      "auditor_notified": "3PAO_GOV_AUTHORIZING_OFFICIAL"
+    }
+  ]
+}

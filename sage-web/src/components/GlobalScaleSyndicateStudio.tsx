@@ -1555,6 +1555,116 @@ interface SecondaryExchangeReceipt {
   settlement_status: string;
 }
 
+interface ZkGovCloudPosture {
+  gateway_id: string;
+  status: string;
+  fedramp_baseline: string;
+  il_classification: string;
+  continuous_attestation_score_pct: number;
+  total_nist_controls_certified: number;
+  zero_knowledge_verifier_type: string;
+  open_poam_items_count: number;
+  proof_generation_latency_ms: number;
+  last_proof_verification_timestamp: string;
+}
+
+interface ZkGovCloudControl {
+  control_id: string;
+  name: string;
+  family: string;
+  zk_proof_status: string;
+  telemetry_stream: string;
+  sampling_cadence: string;
+  last_proven_at: string;
+}
+
+interface ZkGovCloudReceipt {
+  success: boolean;
+  proof_id: string;
+  target_control: string;
+  public_input_hash: string;
+  zk_proof_hex: string;
+  verification_result: string;
+  timestamp: string;
+  status: string;
+}
+
+interface SpaceQuantumTelemetry {
+  mesh_id: string;
+  status: string;
+  optical_bandwidth_gbps: number;
+  mean_quantum_ber_pct: number;
+  active_optical_transceivers: number;
+  max_link_distance_km: number;
+  pointing_accuracy_microrad: number;
+  entangled_photon_pairs_rate_hz: number;
+  secret_key_rate_kbps: number;
+  atmospheric_scintillation_mitigation: string;
+}
+
+interface SpaceQuantumGroundStation {
+  station_id: string;
+  name: string;
+  location: string;
+  telescope_aperture_m: number;
+  optical_channel_status: string;
+  laser_wavelength_nm: number;
+  qber_pct: number;
+  snr_db: number;
+  last_alignment: string;
+}
+
+interface SpaceQuantumAlignmentReceipt {
+  success: boolean;
+  alignment_id: string;
+  station_id: string;
+  target_satellite: string;
+  qber_pct: number;
+  snr_db: number;
+  timestamp: string;
+  status: string;
+}
+
+interface SyntheticIpoMarketSummary {
+  venue_id: string;
+  name: string;
+  status: string;
+  ticker_symbol: string;
+  exchange_target: string;
+  implied_market_cap_usd: number;
+  shares_offered_count: number;
+  clearing_price_usd: number;
+  total_bids_submitted_count: number;
+  total_demand_shares: number;
+  oversubscription_ratio: number;
+  greenshoe_overallotment_shares: number;
+  greenshoe_stabilization_active: boolean;
+  gross_proceeds_usd: number;
+  last_clearing_timestamp: string;
+}
+
+interface SyntheticIpoBid {
+  bid_id: string;
+  bidder_name: string;
+  shares_requested: number;
+  bid_price_usd: number;
+  allocation_shares: number;
+  allocation_value_usd: number;
+  status: string;
+  timestamp: string;
+}
+
+interface SyntheticIpoReceipt {
+  success: boolean;
+  receipt_id: string;
+  clearing_price_usd: number;
+  shares_distributed: number;
+  gross_capital_raised_usd: number;
+  merkle_root: string;
+  timestamp: string;
+  status: string;
+}
+
 export default function GlobalScaleSyndicateStudio() {
   const [activeTab, setActiveTab] = useState<
     | "cti"
@@ -1593,6 +1703,9 @@ export default function GlobalScaleSyndicateStudio() {
     | "quantum_rng"
     | "datacenter_thermal"
     | "secondary_exchange"
+    | "zk_govcloud"
+    | "space_quantum_link"
+    | "synthetic_ipo_auction"
   >("cti");
 
   // Tab 1 States
@@ -1840,6 +1953,24 @@ export default function GlobalScaleSyndicateStudio() {
   const [exchangeOrders, setExchangeOrders] = useState<SecondaryExchangeOrder[]>([]);
   const [executingCross, setExecutingCross] = useState<boolean>(false);
   const [exchangeReceipt, setExchangeReceipt] = useState<SecondaryExchangeReceipt | null>(null);
+
+  // Tab 37: FedRAMP High ZK GovCloud Attestation Gateway States
+  const [govcloudPosture, setGovcloudPosture] = useState<ZkGovCloudPosture | null>(null);
+  const [govcloudControls, setGovcloudControls] = useState<ZkGovCloudControl[]>([]);
+  const [generatingProof, setGeneratingProof] = useState<boolean>(false);
+  const [govcloudReceipt, setGovcloudReceipt] = useState<ZkGovCloudReceipt | null>(null);
+
+  // Tab 38: Deep-Space Optical Laser Mesh & Entanglement QKD States
+  const [spaceQuantumTelemetry, setSpaceQuantumTelemetry] = useState<SpaceQuantumTelemetry | null>(null);
+  const [spaceGroundStations, setSpaceGroundStations] = useState<SpaceQuantumGroundStation[]>([]);
+  const [aligningLaser, setAligningLaser] = useState<boolean>(false);
+  const [spaceAlignmentReceipt, setSpaceAlignmentReceipt] = useState<SpaceQuantumAlignmentReceipt | null>(null);
+
+  // Tab 39: Synthetic IPO Dutch Auction & Greenshoe Engine States
+  const [ipoMarket, setIpoMarket] = useState<SyntheticIpoMarketSummary | null>(null);
+  const [ipoBids, setIpoBids] = useState<SyntheticIpoBid[]>([]);
+  const [clearingIpo, setClearingIpo] = useState<boolean>(false);
+  const [ipoReceipt, setIpoReceipt] = useState<SyntheticIpoReceipt | null>(null);
 
   // Global Loading State
   const [loading, setLoading] = useState<boolean>(true);
@@ -2561,6 +2692,63 @@ export default function GlobalScaleSyndicateStudio() {
     }
   };
 
+  const fetchZkGovCloud = async () => {
+    try {
+      const [posRes, ctrlRes] = await Promise.all([
+        fetch("/api/security/zk-govcloud/posture"),
+        fetch("/api/security/zk-govcloud/controls"),
+      ]);
+      if (posRes.ok) {
+        const data: ZkGovCloudPosture = await posRes.json();
+        setGovcloudPosture(data);
+      }
+      if (ctrlRes.ok) {
+        const data: ZkGovCloudControl[] = await ctrlRes.json();
+        setGovcloudControls(data);
+      }
+    } catch (err) {
+      console.error("Failed to load ZK GovCloud data:", err);
+    }
+  };
+
+  const fetchSpaceQuantumLink = async () => {
+    try {
+      const [telRes, gsRes] = await Promise.all([
+        fetch("/api/infrastructure/space-quantum-link/telemetry"),
+        fetch("/api/infrastructure/space-quantum-link/ground-stations"),
+      ]);
+      if (telRes.ok) {
+        const data: SpaceQuantumTelemetry = await telRes.json();
+        setSpaceQuantumTelemetry(data);
+      }
+      if (gsRes.ok) {
+        const data: SpaceQuantumGroundStation[] = await gsRes.json();
+        setSpaceGroundStations(data);
+      }
+    } catch (err) {
+      console.error("Failed to load Space Quantum Link data:", err);
+    }
+  };
+
+  const fetchSyntheticIpo = async () => {
+    try {
+      const [mktRes, bidRes] = await Promise.all([
+        fetch("/api/finance/synthetic-ipo/market"),
+        fetch("/api/finance/synthetic-ipo/bids"),
+      ]);
+      if (mktRes.ok) {
+        const data: SyntheticIpoMarketSummary = await mktRes.json();
+        setIpoMarket(data);
+      }
+      if (bidRes.ok) {
+        const data: SyntheticIpoBid[] = await bidRes.json();
+        setIpoBids(data);
+      }
+    } catch (err) {
+      console.error("Failed to load Synthetic IPO data:", err);
+    }
+  };
+
   const refreshAll = async () => {
     setLoading(true);
     await Promise.all([
@@ -2603,6 +2791,9 @@ export default function GlobalScaleSyndicateStudio() {
       fetchQuantumRng(),
       fetchDatacenterThermal(),
       fetchSecondaryExchange(),
+      fetchZkGovCloud(),
+      fetchSpaceQuantumLink(),
+      fetchSyntheticIpo(),
     ]);
     setLoading(false);
   };
@@ -3820,6 +4011,69 @@ export default function GlobalScaleSyndicateStudio() {
     }
   };
 
+  // Action: Generate Continuous ZK GovCloud Attestation Proof
+  const handleGenerateZkProof = async (targetControl: string = "ALL_325_HIGH_CONTROLS") => {
+    setGeneratingProof(true);
+    try {
+      const res = await fetch("/api/security/zk-govcloud/generate-proof", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ target_control: targetControl }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setGovcloudReceipt(data as ZkGovCloudReceipt);
+        await fetchZkGovCloud();
+      }
+    } catch (err) {
+      console.error("Failed to generate ZK GovCloud proof:", err);
+    } finally {
+      setGeneratingProof(false);
+    }
+  };
+
+  // Action: Align Deep-Space Optical Laser & Lock QKD Channel
+  const handleAlignSpaceLaser = async (stationId: string = "gs-atacama-03") => {
+    setAligningLaser(true);
+    try {
+      const res = await fetch("/api/infrastructure/space-quantum-link/align-laser", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ station_id: stationId, target_satellite: "Sage-LEO-Quantum-01" }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setSpaceAlignmentReceipt(data as SpaceQuantumAlignmentReceipt);
+        await fetchSpaceQuantumLink();
+      }
+    } catch (err) {
+      console.error("Failed to align space optical laser:", err);
+    } finally {
+      setAligningLaser(false);
+    }
+  };
+
+  // Action: Clear Synthetic IPO Dutch Auction
+  const handleClearIpoAuction = async (clearingPrice: number = 34.50) => {
+    setClearingIpo(true);
+    try {
+      const res = await fetch("/api/finance/synthetic-ipo/clear-auction", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ clearing_price: clearingPrice }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setIpoReceipt(data as SyntheticIpoReceipt);
+        await fetchSyntheticIpo();
+      }
+    } catch (err) {
+      console.error("Failed to clear synthetic IPO auction:", err);
+    } finally {
+      setClearingIpo(false);
+    }
+  };
+
   const filteredLeaks = leaks.filter((leak) => {
     if (selectedDomainFilter === "ALL") return true;
     return leak.domain === selectedDomainFilter;
@@ -4414,6 +4668,48 @@ export default function GlobalScaleSyndicateStudio() {
         >
           <ArrowRightLeft className="w-4 h-4" />
           Institutional ATS Dark Pool
+        </button>
+
+        <button
+          type="button"
+          data-testid="zk-govcloud-tab"
+          onClick={() => setActiveTab("zk_govcloud")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "zk_govcloud"
+              ? "border-blue-400 text-blue-300 bg-blue-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <ShieldCheck className="w-4 h-4" />
+          FedRAMP ZK GovCloud Gateway
+        </button>
+
+        <button
+          type="button"
+          data-testid="space-quantum-tab"
+          onClick={() => setActiveTab("space_quantum_link")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "space_quantum_link"
+              ? "border-violet-400 text-violet-300 bg-violet-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Radio className="w-4 h-4" />
+          Deep-Space Optical Laser Mesh
+        </button>
+
+        <button
+          type="button"
+          data-testid="synthetic-ipo-tab"
+          onClick={() => setActiveTab("synthetic_ipo_auction")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "synthetic_ipo_auction"
+              ? "border-amber-400 text-amber-300 bg-amber-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <TrendingUp className="w-4 h-4" />
+          Synthetic IPO Dutch Auction
         </button>
       </div>
 
@@ -10518,6 +10814,508 @@ export default function GlobalScaleSyndicateStudio() {
           </div>
         </div>
       )}
-    </div>
-  );
-}
+
+      {/* TAB 37: FedRAMP High ZK GovCloud Attestation Gateway */}
+      {activeTab === "zk_govcloud" && (
+        <div className="space-y-6">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-slate-900/80 via-blue-950/40 to-slate-900/80 border border-blue-500/20 backdrop-blur-xl">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30 uppercase tracking-wider">
+                  FedRAMP High &amp; DoD IL 5/6 Continuous ConMon
+                </span>
+                <span className="text-xs text-slate-400 font-mono">
+                  Gateway: {govcloudPosture?.gateway_id || "zk-govcloud-gateway-01"}
+                </span>
+              </div>
+              <h2 className="text-xl font-black text-white tracking-tight flex items-center gap-2">
+                <ShieldCheck className="w-5 h-5 text-blue-400" />
+                FedRAMP High Continuous ConMon &amp; Zero-Knowledge 3PAO Attestation Gateway
+              </h2>
+              <p className="text-xs text-slate-400 max-w-2xl">
+                Automated recursive Plonk/Groth16 SNARK validity generation proving 325 NIST SP 800-53 Rev. 5 controls without exposing confidential payloads or network topologies to 3PAO auditors.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              data-testid="generate-zk-proof-btn"
+              onClick={() => handleGenerateZkProof()}
+              disabled={generatingProof}
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-400 hover:to-indigo-500 text-white shadow-lg shadow-blue-500/25 transition disabled:opacity-50 whitespace-nowrap"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${generatingProof ? "animate-spin" : ""}`} />
+              {generatingProof ? "Synthesizing SNARK..." : "Generate ConMon ZK-SNARK Proof"}
+            </button>
+          </div>
+
+          {/* Receipt Banner */}
+          {govcloudReceipt && (
+            <div
+              data-testid="zk-proof-receipt"
+              className="p-4 rounded-xl bg-blue-950/40 border border-blue-500/30 flex items-start justify-between gap-4"
+            >
+              <div className="flex items-center gap-3">
+                <CheckCircle2 className="w-5 h-5 text-blue-400 shrink-0" />
+                <div className="space-y-0.5">
+                  <div className="flex items-center gap-2 font-mono text-xs">
+                    <span className="font-bold text-white">{govcloudReceipt.proof_id}</span>
+                    <span className="text-blue-400 font-semibold">{govcloudReceipt.status}</span>
+                  </div>
+                  <p className="text-xs text-slate-300">
+                    Proved {govcloudReceipt.target_control} via Recursive SNARK (Curve BN254) — {govcloudReceipt.verification_result}.
+                  </p>
+                  <p className="text-[10px] text-slate-500 font-mono">
+                    Public Input: {govcloudReceipt.public_input_hash} | Proof Hex: {govcloudReceipt.zk_proof_hex.slice(0, 32)}...
+                  </p>
+                </div>
+              </div>
+              <span className="text-[10px] text-slate-400 font-mono shrink-0">
+                {new Date(govcloudReceipt.timestamp).toLocaleTimeString()}
+              </span>
+            </div>
+          )}
+
+          {/* Metrics Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-blue-400" /> Continuous Attestation
+              </span>
+              <p className="text-2xl font-black text-blue-300 font-mono">
+                {govcloudPosture?.continuous_attestation_score_pct || 99.94}%
+              </p>
+              <span className="text-[10px] text-emerald-400 font-semibold">NIST SP 800-53 Certified</span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <FileCheck2 className="w-3.5 h-3.5 text-indigo-400" /> High Baseline Controls
+              </span>
+              <p className="text-2xl font-black text-white font-mono">
+                {govcloudPosture?.total_nist_controls_certified || 325} / 325
+              </p>
+              <span className="text-[10px] text-emerald-400 font-semibold">100% Automated Sampling</span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <AlertTriangle className="w-3.5 h-3.5 text-teal-400" /> Open PO&amp;M Items
+              </span>
+              <p className="text-2xl font-black text-teal-300 font-mono">
+                {govcloudPosture?.open_poam_items_count || 0} Critical
+              </p>
+              <span className="text-[10px] text-emerald-400 font-semibold">Zero Outstanding Deficiencies</span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Zap className="w-3.5 h-3.5 text-purple-400" /> SNARK Proof Latency
+              </span>
+              <p className="text-2xl font-black text-purple-300 font-mono">
+                {govcloudPosture?.proof_generation_latency_ms || 320} ms
+              </p>
+              <span className="text-[10px] text-slate-400 font-mono">Sub-Second ConMon Telemetry</span>
+            </div>
+          </div>
+
+          {/* Controls Table */}
+          <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <Shield className="w-4 h-4 text-blue-400" />
+                FedRAMP High Automated NIST SP 800-53 Control Posture
+              </h3>
+              <span className="text-xs text-slate-400 font-mono">
+                {govcloudControls.length} Monitored Control Families
+              </span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs text-slate-300">
+                <thead>
+                  <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                    <th className="pb-3 px-3">Control ID</th>
+                    <th className="pb-3 px-3">Name &amp; Family</th>
+                    <th className="pb-3 px-3">Telemetry Feed</th>
+                    <th className="pb-3 px-3">Cadence</th>
+                    <th className="pb-3 px-3 text-right">ZK Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60 font-mono">
+                  {govcloudControls.map((ctrl) => (
+                    <tr key={ctrl.control_id} className="hover:bg-slate-800/30 transition">
+                      <td className="py-3 px-3 text-white font-bold">{ctrl.control_id}</td>
+                      <td className="py-3 px-3 font-sans">
+                        <span className="text-slate-200 font-bold">{ctrl.name}</span>
+                        <p className="text-[10px] text-slate-500 font-mono">{ctrl.family}</p>
+                      </td>
+                      <td className="py-3 px-3 text-slate-400 text-[11px]">{ctrl.telemetry_stream}</td>
+                      <td className="py-3 px-3 text-blue-300">{ctrl.sampling_cadence}</td>
+                      <td className="py-3 px-3 text-right">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                          {ctrl.zk_proof_status}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 38: Deep-Space Optical Laser Mesh & Entanglement QKD */}
+      {activeTab === "space_quantum_link" && (
+        <div className="space-y-6">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-slate-900/80 via-violet-950/40 to-slate-900/80 border border-violet-500/20 backdrop-blur-xl">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-violet-500/20 text-violet-300 border border-violet-500/30 uppercase tracking-wider">
+                  Adaptive Optics &amp; Free-Space QKD Interconnect
+                </span>
+                <span className="text-xs text-slate-400 font-mono">
+                  Mesh: {spaceQuantumTelemetry?.mesh_id || "space-fso-qkd-interconnect"}
+                </span>
+              </div>
+              <h2 className="text-xl font-black text-white tracking-tight flex items-center gap-2">
+                <Radio className="w-5 h-5 text-violet-400" />
+                Deep-Space Optical Ground Station &amp; Satellite Entanglement QKD Repeater Mesh
+              </h2>
+              <p className="text-xs text-slate-400 max-w-2xl">
+                High-altitude astronomical optical terminals interconnecting LEO quantum satellites and lunar relays with adaptive optics deformable mirrors and photon-pair entanglement distribution.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              data-testid="align-laser-btn"
+              onClick={() => handleAlignSpaceLaser()}
+              disabled={aligningLaser}
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-violet-500 to-purple-600 hover:from-violet-400 hover:to-purple-500 text-white shadow-lg shadow-violet-500/25 transition disabled:opacity-50 whitespace-nowrap"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${aligningLaser ? "animate-spin" : ""}`} />
+              {aligningLaser ? "Tracking Satellite..." : "Align Optical Laser & Lock QKD"}
+            </button>
+          </div>
+
+          {/* Receipt Banner */}
+          {spaceAlignmentReceipt && (
+            <div
+              data-testid="laser-align-receipt"
+              className="p-4 rounded-xl bg-violet-950/40 border border-violet-500/30 flex items-start justify-between gap-4"
+            >
+              <div className="flex items-center gap-3">
+                <CheckCircle2 className="w-5 h-5 text-violet-400 shrink-0" />
+                <div className="space-y-0.5">
+                  <div className="flex items-center gap-2 font-mono text-xs">
+                    <span className="font-bold text-white">{spaceAlignmentReceipt.alignment_id}</span>
+                    <span className="text-violet-400 font-semibold">{spaceAlignmentReceipt.status}</span>
+                  </div>
+                  <p className="text-xs text-slate-300">
+                    Station {spaceAlignmentReceipt.station_id} locked to {spaceAlignmentReceipt.target_satellite} (QBER: {spaceAlignmentReceipt.qber_pct}% | SNR: {spaceAlignmentReceipt.snr_db} dB).
+                  </p>
+                  <p className="text-[10px] text-slate-500 font-mono">
+                    Adaptive Optics Deformable Mirror: Converged at 0.08 µrad offset.
+                  </p>
+                </div>
+              </div>
+              <span className="text-[10px] text-slate-400 font-mono shrink-0">
+                {new Date(spaceAlignmentReceipt.timestamp).toLocaleTimeString()}
+              </span>
+            </div>
+          )}
+
+          {/* Metrics Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Zap className="w-3.5 h-3.5 text-violet-400" /> Optical FSO Bandwidth
+              </span>
+              <p className="text-2xl font-black text-violet-300 font-mono">
+                {spaceQuantumTelemetry?.optical_bandwidth_gbps || 2.5} Gbps
+              </p>
+              <span className="text-[10px] text-slate-400 font-mono">1550nm Downlink Carrier</span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Activity className="w-3.5 h-3.5 text-emerald-400" /> Quantum Bit Error Rate
+              </span>
+              <p className="text-2xl font-black text-emerald-300 font-mono">
+                {spaceQuantumTelemetry?.mean_quantum_ber_pct || 0.42}%
+              </p>
+              <span className="text-[10px] text-emerald-400 font-semibold">Threshold: &lt; 1.00% QBER</span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Globe className="w-3.5 h-3.5 text-cyan-400" /> Max Link Distance
+              </span>
+              <p className="text-2xl font-black text-cyan-300 font-mono">
+                {(spaceQuantumTelemetry?.max_link_distance_km || 1420).toLocaleString()} km
+              </p>
+              <span className="text-[10px] text-slate-400 font-mono">LEO to Mountain Apex FSO</span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Key className="w-3.5 h-3.5 text-amber-400" /> Secret Key Generation
+              </span>
+              <p className="text-2xl font-black text-amber-300 font-mono">
+                {spaceQuantumTelemetry?.secret_key_rate_kbps || 380} kbps
+              </p>
+              <span className="text-[10px] text-emerald-400 font-semibold">10M Entangled Pairs/sec</span>
+            </div>
+          </div>
+
+          {/* Ground Stations Table */}
+          <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <Radio className="w-4 h-4 text-violet-400" />
+                Astronomical Optical Ground Stations &amp; Deep-Space Terminals
+              </h3>
+              <span className="text-xs text-slate-400 font-mono">
+                {spaceGroundStations.length} Optical Ground Terminals
+              </span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs text-slate-300">
+                <thead>
+                  <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                    <th className="pb-3 px-3">Station ID</th>
+                    <th className="pb-3 px-3">Observatory &amp; Location</th>
+                    <th className="pb-3 px-3">Aperture</th>
+                    <th className="pb-3 px-3">QBER</th>
+                    <th className="pb-3 px-3">SNR</th>
+                    <th className="pb-3 px-3 text-right">Channel Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60 font-mono">
+                  {spaceGroundStations.map((station) => (
+                    <tr key={station.station_id} className="hover:bg-slate-800/30 transition">
+                      <td className="py-3 px-3 text-white font-bold">{station.station_id}</td>
+                      <td className="py-3 px-3 font-sans">
+                        <span className="text-slate-200 font-bold">{station.name}</span>
+                        <p className="text-[10px] text-slate-500">{station.location}</p>
+                      </td>
+                      <td className="py-3 px-3 text-slate-300">{station.telescope_aperture_m}m Telescope</td>
+                      <td className="py-3 px-3 text-emerald-300 font-bold">{station.qber_pct}%</td>
+                      <td className="py-3 px-3 text-cyan-300">{station.snr_db} dB</td>
+                      <td className="py-3 px-3 text-right">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                          {station.optical_channel_status}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 39: Synthetic IPO Dutch Auction & Greenshoe Engine */}
+      {activeTab === "synthetic_ipo_auction" && (
+        <div className="space-y-6">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-slate-900/80 via-amber-950/40 to-slate-900/80 border border-amber-500/20 backdrop-blur-xl">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 uppercase tracking-wider">
+                  SEC-Compliant Dutch Auction &amp; Direct Listing
+                </span>
+                <span className="text-xs text-slate-400 font-mono">
+                  Ticker: {ipoMarket?.ticker_symbol || "SAGE"} | {ipoMarket?.exchange_target || "NASDAQ Global Select"}
+                </span>
+              </div>
+              <h2 className="text-xl font-black text-white tracking-tight flex items-center gap-2">
+                <TrendingUp className="w-5 h-5 text-amber-400" />
+                Synthetic IPO Dutch Auction, Direct Listing &amp; Greenshoe Stabilization Engine
+              </h2>
+              <p className="text-xs text-slate-400 max-w-2xl">
+                Public market direct listing price discovery facility allocating primary and secondary float via algorithmic Dutch auction clearing with real-time DTCC Merkle float reconciliation.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              data-testid="clear-ipo-auction-btn"
+              onClick={() => handleClearIpoAuction()}
+              disabled={clearingIpo}
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white shadow-lg shadow-amber-500/25 transition disabled:opacity-50 whitespace-nowrap"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${clearingIpo ? "animate-spin" : ""}`} />
+              {clearingIpo ? "Clearing Auction..." : "Clear Dutch Auction & Finalize IPO"}
+            </button>
+          </div>
+
+          {/* Receipt Banner */}
+          {ipoReceipt && (
+            <div
+              data-testid="ipo-clear-receipt"
+              className="p-4 rounded-xl bg-amber-950/40 border border-amber-500/30 flex items-start justify-between gap-4"
+            >
+              <div className="flex items-center gap-3">
+                <CheckCircle2 className="w-5 h-5 text-amber-400 shrink-0" />
+                <div className="space-y-0.5">
+                  <div className="flex items-center gap-2 font-mono text-xs">
+                    <span className="font-bold text-white">{ipoReceipt.receipt_id}</span>
+                    <span className="text-amber-400 font-semibold">{ipoReceipt.status}</span>
+                  </div>
+                  <p className="text-xs text-slate-300">
+                    Priced at ${ipoReceipt.clearing_price_usd.toFixed(2)} / share — Distributed {ipoReceipt.shares_distributed.toLocaleString()} shares for ${ipoReceipt.gross_capital_raised_usd.toLocaleString()} gross proceeds.
+                  </p>
+                  <p className="text-[10px] text-slate-500 font-mono">
+                    DTCC FAST Merkle Root: {ipoReceipt.merkle_root}
+                  </p>
+                </div>
+              </div>
+              <span className="text-[10px] text-slate-400 font-mono shrink-0">
+                {new Date(ipoReceipt.timestamp).toLocaleTimeString()}
+              </span>
+            </div>
+          )}
+
+          {/* Metrics Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <DollarSign className="w-3.5 h-3.5 text-amber-400" /> IPO Clearing Price
+              </span>
+              <p className="text-2xl font-black text-amber-300 font-mono">
+                ${ipoMarket?.clearing_price_usd?.toFixed(2) || "34.50"}
+              </p>
+              <span className="text-[10px] text-slate-400 font-mono">
+                Implied Valuation: ${((ipoMarket?.implied_market_cap_usd || 1200000000) / 1e9).toFixed(1)}B
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <TrendingUp className="w-3.5 h-3.5 text-emerald-400" /> Book Oversubscription
+              </span>
+              <p className="text-2xl font-black text-emerald-300 font-mono">
+                {ipoMarket?.oversubscription_ratio?.toFixed(2) || "2.50"}x
+              </p>
+              <span className="text-[10px] text-emerald-400 font-semibold">
+                {(ipoMarket?.total_demand_shares || 10869565).toLocaleString()} Shares Demanded
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Award className="w-3.5 h-3.5 text-purple-400" /> Gross Proceeds Raised
+              </span>
+              <p className="text-2xl font-black text-purple-300 font-mono">
+                ${((ipoMarket?.gross_proceeds_usd || 150000000) / 1e6).toFixed(1)}M
+              </p>
+              <span className="text-[10px] text-slate-400 font-mono">
+                {(ipoMarket?.shares_offered_count || 4347826).toLocaleString()} Float Shares
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-teal-400" /> Greenshoe Stabilization
+              </span>
+              <p className="text-2xl font-black text-teal-300 font-mono">
+                {(ipoMarket?.greenshoe_overallotment_shares || 652174).toLocaleString()}
+              </p>
+              <span className="text-[10px] text-emerald-400 font-semibold">15% Greenshoe Armed</span>
+            </div>
+          </div>
+
+          {/* Institutional Order Book */}
+          <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <DollarSign className="w-4 h-4 text-amber-400" />
+                Institutional Dutch Auction Bids &amp; Syndicate Allocation Ledger
+              </h3>
+              <span className="text-xs text-slate-400 font-mono">
+                {ipoBids.length} Institutional Syndicate Bids
+              </span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs text-slate-300">
+                <thead>
+                  <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                    <th className="pb-3 px-3">Bid ID</th>
+                    <th className="pb-3 px-3">Institutional Bidder</th>
+                    <th className="pb-3 px-3">Shares Requested</th>
+                    <th className="pb-3 px-3">Bid Price</th>
+                    <th className="pb-3 px-3">Final Allocation</th>
+                    <th className="pb-3 px-3 text-right">Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60 font-mono">
+                  {ipoBids.map((bid) => (
+                    <tr key={bid.bid_id} className="hover:bg-slate-800/30 transition">
+                      <td className="py-3 px-3 text-white font-bold">{bid.bid_id}</td>
+                      <td className="py-3 px-3 text-slate-200 font-sans text-[11px] font-bold">{bid.bidder_name}</td>
+                      <td className="py-3 px-3 text-white">{bid.shares_requested.toLocaleString()}</td>
+                      <td className="py-3 px-3 text-amber-300 font-bold">${bid.bid_price_usd.toFixed(2)}</td>
+                      <td className="py-3 px-3 text-emerald-300 font-bold">
+                        {bid.allocation_shares.toLocaleString()} shares (${bid.allocation_value_usd.toLocaleString()})
+                      </td>
+                      <td className="py-3 px-3 text-right">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                          {bid.status}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 37: FedRAMP High ZK GovCloud Attestation Gateway */}
+      {activeTab === "zk_govcloud" && (
+        <div className="space-y-6">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-slate-900/80 via-blue-950/40 to-slate-900/80 border border-blue-500/20 backdrop-blur-xl">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30 uppercase tracking-wider">
+                  FedRAMP High &amp; DoD IL 5/6 Continuous ConMon
+                </span>
+                <span className="text-xs text-slate-400 font-mono">
+                  Gateway: {govcloudPosture?.gateway_id || "zk-govcloud-gateway-01"}
+                </span>
+              </div>
+              <h2 className="text-xl font-black text-white tracking-tight flex items-center gap-2">
+                <ShieldCheck className="w-5 h-5 text-blue-400" />
+                FedRAMP High Continuous ConMon &amp; Zero-Knowledge 3PAO Attestation Gateway
+              </h2>
+              <p className="text-xs text-slate-400 max-w-2xl">
+                Automated recursive Plonk/Groth16 SNARK validity generation proving 325 NIST SP 800-53 Rev. 5 controls without exposing confidential payloads or network topologies to 3PAO auditors.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              data-testid="generate-zk-proof-btn"
+              onClick={() => handleGenerateZkProof()}
+              disabled={generatingProof}
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-400 hover:to-indigo-500 text-white shadow-lg shadow-blue-500/25 transition disabled:opacity-50 whitespace-nowrap"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${generatingProof ? "animate-spin" : ""}`} />
+              {generatingProof ? "Synthesizing SNARK..." : "Generate ConMon ZK-SNARK Proof"}
+            </button>
+          </div>
+
+          {/* Receipt Banner */}
+          {govcloudReceipt && (
+            <div
+              data-testid="zk-proof-receipt"
+              className="p-4 rounded-xl bg-blue-950/40 border border-blue-500/30 flex items-start justify-between gap-4"
+            >
+              <div className="flex items-center gap-3">
+... [truncated for diff preview]

@@ -277,6 +277,9 @@ from app.routers import (
     quantum_rng_routes,
     datacenter_thermal_routes,
     secondary_exchange_routes,
+    zk_govcloud_routes,
+    space_quantum_link_routes,
+    synthetic_ipo_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -477,6 +480,9 @@ app.include_router(share_buyback_routes.router)
 app.include_router(quantum_rng_routes.router)
 app.include_router(datacenter_thermal_routes.router)
 app.include_router(secondary_exchange_routes.router)
+app.include_router(zk_govcloud_routes.router)
+app.include_router(space_quantum_link_routes.router)
+app.include_router(synthetic_ipo_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)
