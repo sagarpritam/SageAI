@@ -41,7 +41,7 @@
       "laser_wavelength_nm": 1550,
       "qber_pct": 0.34,
       "snr_db": 36.8,
-      "last_alignment": "2026-11-17T22:28:39.074516+00:00"
+      "last_alignment": "2026-11-17T22:46:49.690943+00:00"
     },
     {
       "station_id": "gs-la-palma-04",
@@ -56,6 +56,33 @@
     }
   ],
   "alignments": [
+    {
+      "alignment_id": "ALIGN-FSO-1794955609",
+      "timestamp": "2026-11-17T22:46:49.690943+00:00",
+      "station_id": "gs-atacama-03",
+      "target_satellite": "Sage-LEO-Quantum-01",
+      "quadrant_offset_urad": 0.08,
+      "qber_achieved": 0.34,
+      "status": "BEAM_CONVERGED_QKD_ACTIVE"
+    },
+    {
+      "alignment_id": "ALIGN-FSO-1794955322",
+      "timestamp": "2026-11-17T22:42:02.123073+00:00",
+      "station_id": "gs-atacama-03",
+      "target_satellite": "Sage-LEO-Quantum-01",
+      "quadrant_offset_urad": 0.08,
+      "qber_achieved": 0.34,
+      "status": "BEAM_CONVERGED_QKD_ACTIVE"
+    },
+    {
+      "alignment_id": "ALIGN-FSO-1794955025",
+      "timestamp": "2026-11-17T22:37:05.504282+00:00",
+      "station_id": "gs-atacama-03",
+      "target_satellite": "Sage-LEO-Quantum-01",
+      "quadrant_offset_urad": 0.08,
+      "qber_achieved": 0.34,
+      "status": "BEAM_CONVERGED_QKD_ACTIVE"
+    },
     {
       "alignment_id": "ALIGN-FSO-1794954519",
       "timestamp": "2026-11-17T22:28:39.074516+00:00",

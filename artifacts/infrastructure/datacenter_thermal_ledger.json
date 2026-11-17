@@ -63,12 +63,39 @@
       "fluid_temp_c": 32.0,
       "target_temp_c": 39.5,
       "pue": 1.015,
-      "coolant_flow_lpm": 2326,
+      "coolant_flow_lpm": 4018,
       "status": "OPTIMAL",
-      "last_telemetry": "2026-11-17T22:28:39.067637+00:00"
+      "last_telemetry": "2026-11-17T22:46:49.683394+00:00"
     }
   ],
   "optimizations": [
+    {
+      "opt_id": "OPT-THERM-1794955609",
+      "timestamp": "2026-11-17T22:46:49.683394+00:00",
+      "target_pod": "pod-04-alpine-hydro",
+      "action": "Modulated Dielectric Coolant Pump (+20% flow rate)",
+      "pue_delta": 0.0,
+      "energy_saved_kwh": 3850,
+      "status": "COMPLETED"
+    },
+    {
+      "opt_id": "OPT-THERM-1794955322",
+      "timestamp": "2026-11-17T22:42:02.096959+00:00",
+      "target_pod": "pod-04-alpine-hydro",
+      "action": "Modulated Dielectric Coolant Pump (+20% flow rate)",
+      "pue_delta": 0.0,
+      "energy_saved_kwh": 3850,
+      "status": "COMPLETED"
+    },
+    {
+      "opt_id": "OPT-THERM-1794955025",
+      "timestamp": "2026-11-17T22:37:05.497897+00:00",
+      "target_pod": "pod-04-alpine-hydro",
+      "action": "Modulated Dielectric Coolant Pump (+20% flow rate)",
+      "pue_delta": 0.0,
+      "energy_saved_kwh": 3850,
+      "status": "COMPLETED"
+    },
     {
       "opt_id": "OPT-THERM-1794954519",
       "timestamp": "2026-11-17T22:28:39.067637+00:00",

@@ -1,0 +1,92 @@
+{
+  "syndicate_id": "cat-bond-reinsurance-mesh-01",
+  "status": "PARAMETRIC_POOL_ACTIVE",
+  "total_underwriting_capacity_usd": 350000000.0,
+  "collateral_in_sovereign_escrow_usd": 350000000.0,
+  "weighted_coupon_yield_pct": 6.25,
+  "cumulative_claims_paid_usd": 0.0,
+  "loss_ratio_pct": 0.0,
+  "parametric_oracle_source": "Multi-Vendor Dual Space-Weather & NOAA / USGS Sensor Consensus",
+  "smart_contract_escrow_standard": "ISDA Parametric Digital Tokenized Note",
+  "last_audit_timestamp": "2026-11-17T22:46:49.712325+00:00",
+  "bonds": [
+    {
+      "bond_id": "cat-bond-subsea-cut",
+      "peril_name": "Transatlantic & Transpacific Subsea Fiber Rupture",
+      "principal_usd": 125000000.0,
+      "coupon_pct": 6.1,
+      "trigger_condition": ">= 3 Major Fiber Cuts in 24h Window",
+      "underwriting_lead": "Swiss Re Capital Markets Syndicate",
+      "rating": "A+",
+      "status": "ARMED_ZERO_LOSS"
+    },
+    {
+      "bond_id": "cat-bond-solar-flare",
+      "peril_name": "G5 Extreme Geomagnetic Solar Storm Outage",
+      "principal_usd": 100000000.0,
+      "coupon_pct": 6.8,
+      "trigger_condition": "Kp Index >= 9 with Grid Inverter Trip",
+      "underwriting_lead": "Munich Re Digital Assets SPV",
+      "rating": "AA-",
+      "status": "ARMED_ZERO_LOSS"
+    },
+    {
+      "bond_id": "cat-bond-seismic-quake",
+      "peril_name": "Pacific Rim Hyperscale Datacenter Seismic Event",
+      "principal_usd": 75000000.0,
+      "coupon_pct": 5.9,
+      "trigger_condition": "PGA >= 0.65g within 25km of Pods",
+      "underwriting_lead": "Hannover Re Parametric Syndicate",
+      "rating": "A",
+      "status": "ARMED_ZERO_LOSS"
+    },
+    {
+      "bond_id": "cat-bond-grid-blackout",
+      "peril_name": "Regional Multicounty Grid Cascading Blackout",
+      "principal_usd": 50000000.0,
+      "coupon_pct": 6.2,
+      "trigger_condition": "Synchronous Grid Failure > 48 Hours",
+      "underwriting_lead": "Lloyd's of London Cyber & Parametric SPV",
+      "rating": "A+",
+      "status": "ARMED_ZERO_LOSS"
+    }
+  ],
+  "payout_records": [
+    {
+      "receipt_id": "CAT-ORACLE-PAY-1794955609",
+      "bond_id": "cat-bond-subsea-cut",
+      "oracle_verified_trigger": "USGS_NOAA_SENSOR_SIMULATED_TEST",
+      "settlement_action": "ORACLE_VERIFIED_ARMED_NO_DRAWDOWN",
+      "net_drawdown_usd": 0.0,
+      "timestamp": "2026-11-17T22:46:49.712325+00:00",
+      "status": "PARAMETRIC_ZERO_LOSS_PRESERVED"
+    },
+    {
+      "receipt_id": "CAT-ORACLE-PAY-1794955322",
+      "bond_id": "cat-bond-subsea-cut",
+      "oracle_verified_trigger": "USGS_NOAA_SENSOR_SIMULATED_TEST",
+      "settlement_action": "ORACLE_VERIFIED_ARMED_NO_DRAWDOWN",
+      "net_drawdown_usd": 0.0,
+      "timestamp": "2026-11-17T22:42:02.179111+00:00",
+      "status": "PARAMETRIC_ZERO_LOSS_PRESERVED"
+    },
+    {
+      "receipt_id": "CAT-ORACLE-PAY-1794955025",
+      "bond_id": "cat-bond-subsea-cut",
+      "oracle_verified_trigger": "USGS_NOAA_SENSOR_SIMULATED_TEST",
+      "settlement_action": "ORACLE_VERIFIED_ARMED_NO_DRAWDOWN",
+      "net_drawdown_usd": 0.0,
+      "timestamp": "2026-11-17T22:37:05.525384+00:00",
+      "status": "PARAMETRIC_ZERO_LOSS_PRESERVED"
+    },
+    {
+      "receipt_id": "CAT-ORACLE-PAY-992144",
+      "bond_id": "cat-bond-subsea-cut",
+      "oracle_verified_trigger": "USGS_NOAA_SENSOR_SIMULATED_TEST",
+      "settlement_action": "ORACLE_VERIFIED_ARMED_NO_DRAWDOWN",
+      "net_drawdown_usd": 0.0,
+      "timestamp": "2026-11-18T04:00:00Z",
+      "status": "PARAMETRIC_ZERO_LOSS_PRESERVED"
+    }
+  ]
+}

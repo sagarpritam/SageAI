@@ -3,12 +3,12 @@
     "total_authorized_buyback_usd": 10000000.0,
     "executed_repurchases_usd": 10000000.0,
     "remaining_facility_usd": 0.0,
-    "shares_retired_count": 487117,
+    "shares_retired_count": 634657,
     "avg_execution_price_usd": 29.75,
     "sec_rule_10b18_status": "FULL_SAFE_HARBOR_COMPLIANT",
     "vwap_price_improvement_pct": 2.15,
     "eps_accretion_pct": 3.42,
-    "last_execution_timestamp": "2026-11-17T22:28:39.062596+00:00"
+    "last_execution_timestamp": "2026-11-17T22:46:49.678334+00:00"
   },
   "orders": [
     {
@@ -39,10 +39,49 @@
       "execution_venue": "Apex Syndicate Dark Liquidity Crossing",
       "algorithm": "SEC-10b-18-VWAP-Adaptive",
       "status": "FILLED_AND_RETIRED",
-      "fill_timestamp": "2026-11-17T22:28:39.062596+00:00"
+      "fill_timestamp": "2026-11-17T22:46:49.678334+00:00"
     }
   ],
   "execution_history": [
+    {
+      "receipt_id": "bb-rec-37269338",
+      "order_id": "bb-ord-03",
+      "tranche_name": "Q4-2026 Board Authorized Tranche Gamma",
+      "shares_repurchased": 49180,
+      "amount_spent_usd": 1500000.0,
+      "avg_price_usd": 30.5,
+      "timestamp": "2026-11-17T22:46:49.678334+00:00",
+      "safe_harbor_volume_cap_pct": 22.8,
+      "sec_rule_10b18_compliant": true,
+      "shares_cancelled_ledger_seal": "0x712e2ef3cd5a4c6faabe38548813654a",
+      "status": "SETTLED_SHARES_CANCELLED"
+    },
+    {
+      "receipt_id": "bb-rec-b7db12e7",
+      "order_id": "bb-ord-03",
+      "tranche_name": "Q4-2026 Board Authorized Tranche Gamma",
+      "shares_repurchased": 49180,
+      "amount_spent_usd": 1500000.0,
+      "avg_price_usd": 30.5,
+      "timestamp": "2026-11-17T22:42:02.080779+00:00",
+      "safe_harbor_volume_cap_pct": 22.8,
+      "sec_rule_10b18_compliant": true,
+      "shares_cancelled_ledger_seal": "0x7d2d693ceaf9468e887591d0babbc251",
+      "status": "SETTLED_SHARES_CANCELLED"
+    },
+    {
+      "receipt_id": "bb-rec-993f0aa9",
+      "order_id": "bb-ord-03",
+      "tranche_name": "Q4-2026 Board Authorized Tranche Gamma",
+      "shares_repurchased": 49180,
+      "amount_spent_usd": 1500000.0,
+      "avg_price_usd": 30.5,
+      "timestamp": "2026-11-17T22:37:05.493055+00:00",
+      "safe_harbor_volume_cap_pct": 22.8,
+      "sec_rule_10b18_compliant": true,
+      "shares_cancelled_ledger_seal": "0x67e5bec5f4d24d71b04535b37bf8dfd5",
+      "status": "SETTLED_SHARES_CANCELLED"
+    },
     {
       "receipt_id": "bb-rec-15fd8b52",
       "order_id": "bb-ord-03",

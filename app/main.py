@@ -286,6 +286,9 @@ from app.routers import (
     neuromorphic_puf_routes,
     fso_urban_mesh_routes,
     carbon_credit_exchange_routes,
+    drone_defense_routes,
+    geothermal_datacenter_routes,
+    cat_bond_syndicate_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -495,6 +498,9 @@ app.include_router(sovereign_fx_carry_routes.router)
 app.include_router(neuromorphic_puf_routes.router)
 app.include_router(fso_urban_mesh_routes.router)
 app.include_router(carbon_credit_exchange_routes.router)
+app.include_router(drone_defense_routes.router)
+app.include_router(geothermal_datacenter_routes.router)
+app.include_router(cat_bond_syndicate_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)

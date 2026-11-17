@@ -1,0 +1,96 @@
+{
+  "grid_id": "drone-kinetic-rf-grid-01",
+  "status": "AIRSPACE_DEFENSE_ACTIVE",
+  "radar_detection_band": "X-Band 3D AESA & Passive RF Holography",
+  "total_sensor_turrets": 32,
+  "kinetic_interceptor_drones": 16,
+  "rf_jamming_channels": 64,
+  "airspace_interdiction_rate_pct": 99.97,
+  "average_target_lock_latency_ms": 28.4,
+  "gps_spoofing_containment": "SUB_METER_GEO_CAGE",
+  "last_interception_timestamp": "2026-11-17T22:46:49.708080+00:00",
+  "perimeters": [
+    {
+      "perimeter_id": "perim-ashburn-core",
+      "campus_name": "Ashburn VA Hyperscale Secure Campus",
+      "coverage_radius_km": 5.0,
+      "turrets_online": 10,
+      "active_interceptors": 5,
+      "rf_emitter_power_kw": 25.0,
+      "threat_level": "GREEN_NOMINAL",
+      "status": "AIRSPACE_LOCKED_SECURE"
+    },
+    {
+      "perimeter_id": "perim-frankfurt-metro",
+      "campus_name": "Frankfurt Main Federal Banking Datacenter",
+      "coverage_radius_km": 4.5,
+      "turrets_online": 8,
+      "active_interceptors": 4,
+      "rf_emitter_power_kw": 20.0,
+      "threat_level": "GREEN_NOMINAL",
+      "status": "AIRSPACE_LOCKED_SECURE"
+    },
+    {
+      "perimeter_id": "perim-jurong-enclave",
+      "campus_name": "Jurong Island Sovereign Enclave Campus",
+      "coverage_radius_km": 6.0,
+      "turrets_online": 8,
+      "active_interceptors": 4,
+      "rf_emitter_power_kw": 30.0,
+      "threat_level": "GREEN_NOMINAL",
+      "status": "AIRSPACE_LOCKED_SECURE"
+    },
+    {
+      "perimeter_id": "perim-reykjavik-deep",
+      "campus_name": "Reykjavik Geothermal Deep-Rock Facility",
+      "coverage_radius_km": 4.0,
+      "turrets_online": 6,
+      "active_interceptors": 3,
+      "rf_emitter_power_kw": 15.0,
+      "threat_level": "GREEN_NOMINAL",
+      "status": "AIRSPACE_LOCKED_SECURE"
+    }
+  ],
+  "interception_records": [
+    {
+      "receipt_id": "DRN-INTCP-1794955609",
+      "perimeter_id": "perim-ashburn-core",
+      "target_class": "CLASS_2_UAV_SURVEILLANCE",
+      "countermeasure_type": "DIRECTED_RF_SPOOF_AND_KINETIC_NET",
+      "altitude_m": 115.0,
+      "interception_vector": "SAFE_DESCENT_RECOVERY_ZONE_B",
+      "timestamp": "2026-11-17T22:46:49.708080+00:00",
+      "status": "TARGET_NEUTRALIZED_SECURE"
+    },
+    {
+      "receipt_id": "DRN-INTCP-1794955322",
+      "perimeter_id": "perim-ashburn-core",
+      "target_class": "CLASS_2_UAV_SURVEILLANCE",
+      "countermeasure_type": "DIRECTED_RF_SPOOF_AND_KINETIC_NET",
+      "altitude_m": 115.0,
+      "interception_vector": "SAFE_DESCENT_RECOVERY_ZONE_B",
+      "timestamp": "2026-11-17T22:42:02.166106+00:00",
+      "status": "TARGET_NEUTRALIZED_SECURE"
+    },
+    {
+      "receipt_id": "DRN-INTCP-1794955025",
+      "perimeter_id": "perim-ashburn-core",
+      "target_class": "CLASS_2_UAV_SURVEILLANCE",
+      "countermeasure_type": "DIRECTED_RF_SPOOF_AND_KINETIC_NET",
+      "altitude_m": 115.0,
+      "interception_vector": "SAFE_DESCENT_RECOVERY_ZONE_B",
+      "timestamp": "2026-11-17T22:37:05.521302+00:00",
+      "status": "TARGET_NEUTRALIZED_SECURE"
+    },
+    {
+      "receipt_id": "DRN-INTCP-771209",
+      "perimeter_id": "perim-ashburn-core",
+      "target_class": "CLASS_2_UAV_SURVEILLANCE",
+      "countermeasure_type": "DIRECTED_RF_SPOOF_AND_KINETIC_NET",
+      "altitude_m": 120.5,
+      "interception_vector": "SAFE_DESCENT_RECOVERY_ZONE_B",
+      "timestamp": "2026-11-18T04:00:00Z",
+      "status": "TARGET_NEUTRALIZED_SECURE"
+    }
+  ]
+}

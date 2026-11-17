@@ -8,7 +8,7 @@
   "mpc_secret_sharing_scheme": "Shamir (t, n) Threshold Cryptography (5-of-7)",
   "zero_plaintext_leakage_verified": true,
   "memory_encryption_cipher": "AES-256-XTS Hardware Lock",
-  "last_attestation_timestamp": "2026-11-17T22:28:39.079076+00:00",
+  "last_attestation_timestamp": "2026-11-17T22:46:49.695279+00:00",
   "clusters": [
     {
       "cluster_id": "cc-cluster-us-east-h100",
@@ -18,7 +18,7 @@
       "attestation_status": "ATTESTED_SPDM_VALID",
       "pci_encryption_state": "LOCKED",
       "mpc_participants_online": 7,
-      "last_health_check": "2026-11-17T22:28:39.079076+00:00"
+      "last_health_check": "2026-11-17T22:46:49.695279+00:00"
     },
     {
       "cluster_id": "cc-cluster-eu-central-h100",
@@ -42,6 +42,33 @@
     }
   ],
   "attestation_records": [
+    {
+      "receipt_id": "CC-ATTEST-1794955609",
+      "timestamp": "2026-11-17T22:46:49.695279+00:00",
+      "cluster_id": "cc-cluster-us-east-h100",
+      "spdm_cert_chain_hash": "0x77380c3278c28836923f49ad041849597ab9d9af",
+      "rim_measurement_pcrs": "PCR-00: 0x82f...a91 | PCR-08: 0x11c...74e",
+      "attestation_verdict": "GENUINE_NVIDIA_H100_TEE_CONFIDENTIAL",
+      "status": "ENCLAVE_CRYPTOGRAPHICALLY_SEALED"
+    },
+    {
+      "receipt_id": "CC-ATTEST-1794955322",
+      "timestamp": "2026-11-17T22:42:02.139015+00:00",
+      "cluster_id": "cc-cluster-us-east-h100",
+      "spdm_cert_chain_hash": "0x792579479ebb0cc3385946ce0455b6694309d908",
+      "rim_measurement_pcrs": "PCR-00: 0x82f...a91 | PCR-08: 0x11c...74e",
+      "attestation_verdict": "GENUINE_NVIDIA_H100_TEE_CONFIDENTIAL",
+      "status": "ENCLAVE_CRYPTOGRAPHICALLY_SEALED"
+    },
+    {
+      "receipt_id": "CC-ATTEST-1794955025",
+      "timestamp": "2026-11-17T22:37:05.508911+00:00",
+      "cluster_id": "cc-cluster-us-east-h100",
+      "spdm_cert_chain_hash": "0x65a31d39521e181e5f0a2894865ddb511259e6c3",
+      "rim_measurement_pcrs": "PCR-00: 0x82f...a91 | PCR-08: 0x11c...74e",
+      "attestation_verdict": "GENUINE_NVIDIA_H100_TEE_CONFIDENTIAL",
+      "status": "ENCLAVE_CRYPTOGRAPHICALLY_SEALED"
+    },
     {
       "receipt_id": "CC-ATTEST-1794954519",
       "timestamp": "2026-11-17T22:28:39.079076+00:00",

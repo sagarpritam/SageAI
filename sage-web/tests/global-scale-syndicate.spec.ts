@@ -1326,6 +1326,75 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     expect(retData.status).toBe('RETIRED_ON_CHAIN_IMMUTABLE');
   });
 
+  test('GET /api/security/drone-defense and POST /neutralize-target verifies Drone Defense Grid', async ({
+    request,
+  }) => {
+    const posRes = await request.get('/api/security/drone-defense/posture');
+    expect(posRes.status()).toBe(200);
+    const posture = await posRes.json();
+    expect(posture.total_sensor_turrets).toBeGreaterThan(0);
+    expect(posture.airspace_interdiction_rate_pct).toBeGreaterThan(95.0);
+
+    const perimRes = await request.get('/api/security/drone-defense/perimeters');
+    expect(perimRes.status()).toBe(200);
+    const perimeters = await perimRes.json();
+    expect(perimeters.length).toBeGreaterThanOrEqual(3);
+
+    const neutRes = await request.post('/api/security/drone-defense/neutralize-target', {
+      data: { perimeter_id: 'perim-ashburn-core' },
+    });
+    expect(neutRes.status()).toBe(200);
+    const neutData = await neutRes.json();
+    expect(neutData.success).toBe(true);
+    expect(neutData.status).toBe('TARGET_NEUTRALIZED_SECURE');
+  });
+
+  test('GET /api/infrastructure/geothermal-datacenter and POST /modulate-reactor verifies Geothermal Reactor Mesh', async ({
+    request,
+  }) => {
+    const telRes = await request.get('/api/infrastructure/geothermal-datacenter/telemetry');
+    expect(telRes.status()).toBe(200);
+    const telemetry = await telRes.json();
+    expect(telemetry.total_electrical_generation_mw).toBeGreaterThan(0);
+    expect(telemetry.power_usage_effectiveness_pue).toBeLessThan(1.10);
+
+    const boreRes = await request.get('/api/infrastructure/geothermal-datacenter/boreholes');
+    expect(boreRes.status()).toBe(200);
+    const boreholes = await boreRes.json();
+    expect(boreholes.length).toBeGreaterThanOrEqual(3);
+
+    const modRes = await request.post('/api/infrastructure/geothermal-datacenter/modulate-reactor', {
+      data: { borehole_id: 'borehole-iceland-bh01', throttle_pct: 105.0 },
+    });
+    expect(modRes.status()).toBe(200);
+    const modData = await modRes.json();
+    expect(modData.success).toBe(true);
+    expect(modData.status).toBe('SUPERCRITICAL_MODULATION_APPLIED');
+  });
+
+  test('GET /api/finance/cat-bond-syndicate and POST /trigger-parametric verifies Cat Bond Syndicate', async ({
+    request,
+  }) => {
+    const sumRes = await request.get('/api/finance/cat-bond-syndicate/summary');
+    expect(sumRes.status()).toBe(200);
+    const summary = await sumRes.json();
+    expect(summary.total_underwriting_capacity_usd).toBeGreaterThan(0);
+    expect(summary.loss_ratio_pct).toBe(0.0);
+
+    const bondRes = await request.get('/api/finance/cat-bond-syndicate/bonds');
+    expect(bondRes.status()).toBe(200);
+    const bonds = await bondRes.json();
+    expect(bonds.length).toBeGreaterThanOrEqual(4);
+
+    const trigRes = await request.post('/api/finance/cat-bond-syndicate/trigger-parametric', {
+      data: { bond_id: 'cat-bond-subsea-cut' },
+    });
+    expect(trigRes.status()).toBe(200);
+    const trigData = await trigRes.json();
+    expect(trigData.success).toBe(true);
+    expect(trigData.status).toBe('PARAMETRIC_ZERO_LOSS_PRESERVED');
+  });
+
   test('Dashboard loads Global Scale Syndicate tab and verifies all 5 interactive workflows', async ({
     browser,
   }) => {
@@ -2042,6 +2111,48 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     await retireCarbonBtn.click();
     await expect(page.locator('[data-testid="carbon-retire-receipt"]')).toBeVisible({ timeout: 10000 });
     await expect(page.locator('text=UNFCCC Article 6 Retirement Certificate:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 46: Autonomous Drone Kinetic Countermeasure & RF Jamming Perimeter Grid
+    const droneDefenseTab = page.locator('[data-testid="drone-defense-tab"]');
+    await expect(droneDefenseTab).toBeVisible();
+    await droneDefenseTab.click();
+
+    await expect(page.locator('text=Autonomous Drone Kinetic Countermeasure & RF Jamming Perimeter Grid')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Airspace Defense Campus Perimeters & Sensor Clusters')).toBeVisible({ timeout: 10000 });
+
+    const neutralizeDroneBtn = page.locator('[data-testid="neutralize-drone-btn"]');
+    await expect(neutralizeDroneBtn).toBeVisible({ timeout: 10000 });
+    await neutralizeDroneBtn.click();
+    await expect(page.locator('[data-testid="drone-neutralize-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Airspace Interception Receipt:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 47: Geothermal Supercritical Steam HyperCore Datacenter Reactor
+    const geothermalTab = page.locator('[data-testid="geothermal-datacenter-tab"]');
+    await expect(geothermalTab).toBeVisible();
+    await geothermalTab.click();
+
+    await expect(page.locator('text=Geothermal Supercritical Steam HyperCore Datacenter Reactor')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Active Supercritical Geothermal Production Boreholes')).toBeVisible({ timeout: 10000 });
+
+    const modulateGeothermalBtn = page.locator('[data-testid="modulate-geothermal-btn"]');
+    await expect(modulateGeothermalBtn).toBeVisible({ timeout: 10000 });
+    await modulateGeothermalBtn.click();
+    await expect(page.locator('[data-testid="geothermal-modulate-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Reactor Modulation Receipt:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 48: Decentralized Reinsurance Catastrophe Bond (Cat Bond) Syndicate
+    const catBondTab = page.locator('[data-testid="cat-bond-tab"]');
+    await expect(catBondTab).toBeVisible();
+    await catBondTab.click();
+
+    await expect(page.locator('text=Decentralized Reinsurance Catastrophe Bond (Cat Bond) Syndicate')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Collateralized Parametric Catastrophe Reinsurance Notes')).toBeVisible({ timeout: 10000 });
+
+    const triggerCatBondBtn = page.locator('[data-testid="trigger-cat-bond-btn"]');
+    await expect(triggerCatBondBtn).toBeVisible({ timeout: 10000 });
+    await triggerCatBondBtn.click();
+    await expect(page.locator('[data-testid="cat-bond-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Parametric Evaluation Certificate:').first()).toBeVisible({ timeout: 10000 });
 
     await context.close();
   });

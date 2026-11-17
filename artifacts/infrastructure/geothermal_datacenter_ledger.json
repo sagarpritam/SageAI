@@ -1,0 +1,93 @@
+{
+  "reactor_id": "geotherm-hypercore-iceland-01",
+  "status": "SUPERCRITICAL_PHASE_ACTIVE",
+  "thermal_source_depth_km": 4.8,
+  "borehole_steam_temp_c": 450.0,
+  "borehole_pressure_bar": 220.5,
+  "total_electrical_generation_mw": 250.0,
+  "active_compute_load_mw": 195.0,
+  "power_usage_effectiveness_pue": 1.028,
+  "carbon_footprint_g_co2_per_kwh": 0.0,
+  "binary_cycle_cooling_sink": "THERMODYNAMIC_CLOSED_LOOP_PHASE_CHANGE",
+  "seismic_damping_status": "HYDRAULIC_HARMONIC_ABSORBERS_OPTIMAL",
+  "boreholes": [
+    {
+      "borehole_id": "borehole-iceland-bh01",
+      "name": "Reykjanes Magma-Boundary Borehole #01",
+      "depth_m": 4820,
+      "flow_rate_kg_s": 85.4,
+      "wellhead_temp_c": 452.1,
+      "turbine_output_mw": 65.0,
+      "cooling_efficiency_cop": 14.8,
+      "status": "CONTINUOUS_SUPERCRITICAL_STREAM"
+    },
+    {
+      "borehole_id": "borehole-iceland-bh02",
+      "name": "Hengill Volcanic Fracture Borehole #02",
+      "depth_m": 4750,
+      "flow_rate_kg_s": 82.1,
+      "wellhead_temp_c": 448.6,
+      "turbine_output_mw": 62.5,
+      "cooling_efficiency_cop": 14.5,
+      "status": "CONTINUOUS_SUPERCRITICAL_STREAM"
+    },
+    {
+      "borehole_id": "borehole-iceland-bh03",
+      "name": "Krafla Caldera Superheated Borehole #03",
+      "depth_m": 4900,
+      "flow_rate_kg_s": 88.0,
+      "wellhead_temp_c": 454.2,
+      "turbine_output_mw": 67.5,
+      "cooling_efficiency_cop": 15.1,
+      "status": "CONTINUOUS_SUPERCRITICAL_STREAM"
+    },
+    {
+      "borehole_id": "borehole-iceland-bh04",
+      "name": "Hellisheidi Basalt Deep Injection Borehole #04",
+      "depth_m": 4680,
+      "flow_rate_kg_s": 78.5,
+      "wellhead_temp_c": 445.0,
+      "turbine_output_mw": 55.0,
+      "cooling_efficiency_cop": 14.2,
+      "status": "CONTINUOUS_SUPERCRITICAL_STREAM"
+    }
+  ],
+  "modulation_records": [
+    {
+      "receipt_id": "GEO-MOD-1794955609",
+      "borehole_id": "borehole-iceland-bh01",
+      "turbine_throttle_pct": 95.0,
+      "generator_output_mw": 61.8,
+      "pressure_relief_state": "CLOSED_OPTIMAL",
+      "timestamp": "2026-11-17T22:46:49.710096+00:00",
+      "status": "SUPERCRITICAL_MODULATION_APPLIED"
+    },
+    {
+      "receipt_id": "GEO-MOD-1794955322",
+      "borehole_id": "borehole-iceland-bh01",
+      "turbine_throttle_pct": 95.0,
+      "generator_output_mw": 61.8,
+      "pressure_relief_state": "CLOSED_OPTIMAL",
+      "timestamp": "2026-11-17T22:42:02.172217+00:00",
+      "status": "SUPERCRITICAL_MODULATION_APPLIED"
+    },
+    {
+      "receipt_id": "GEO-MOD-1794955025",
+      "borehole_id": "borehole-iceland-bh01",
+      "turbine_throttle_pct": 95.0,
+      "generator_output_mw": 61.8,
+      "pressure_relief_state": "CLOSED_OPTIMAL",
+      "timestamp": "2026-11-17T22:37:05.523439+00:00",
+      "status": "SUPERCRITICAL_MODULATION_APPLIED"
+    },
+    {
+      "receipt_id": "GEO-MOD-881290",
+      "borehole_id": "borehole-iceland-bh01",
+      "turbine_throttle_pct": 100.0,
+      "generator_output_mw": 65.0,
+      "pressure_relief_state": "CLOSED_OPTIMAL",
+      "timestamp": "2026-11-18T04:00:00Z",
+      "status": "SUPERCRITICAL_MODULATION_APPLIED"
+    }
+  ]
+}

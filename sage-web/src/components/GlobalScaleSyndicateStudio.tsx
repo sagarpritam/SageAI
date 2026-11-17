@@ -1879,6 +1879,110 @@ interface CarbonCreditReceipt {
   status: string;
 }
 
+interface DroneDefensePosture {
+  grid_id: string;
+  status: string;
+  radar_detection_band: string;
+  total_sensor_turrets: number;
+  kinetic_interceptor_drones: number;
+  rf_jamming_channels: number;
+  airspace_interdiction_rate_pct: number;
+  average_target_lock_latency_ms: number;
+  gps_spoofing_containment: string;
+  last_interception_timestamp: string;
+}
+
+interface DroneDefensePerimeter {
+  perimeter_id: string;
+  campus_name: string;
+  coverage_radius_km: number;
+  turrets_online: number;
+  active_interceptors: number;
+  rf_emitter_power_kw: number;
+  threat_level: string;
+  status: string;
+}
+
+interface DroneDefenseReceipt {
+  success: boolean;
+  receipt_id: string;
+  perimeter_id: string;
+  target_class: string;
+  countermeasure_type: string;
+  timestamp: string;
+  status: string;
+}
+
+interface GeothermalTelemetry {
+  reactor_id: string;
+  status: string;
+  thermal_source_depth_km: number;
+  borehole_steam_temp_c: number;
+  borehole_pressure_bar: number;
+  total_electrical_generation_mw: number;
+  active_compute_load_mw: number;
+  power_usage_effectiveness_pue: number;
+  carbon_footprint_g_co2_per_kwh: number;
+  binary_cycle_cooling_sink: string;
+  seismic_damping_status: string;
+}
+
+interface GeothermalBorehole {
+  borehole_id: string;
+  name: string;
+  depth_m: number;
+  flow_rate_kg_s: number;
+  wellhead_temp_c: number;
+  turbine_output_mw: number;
+  cooling_efficiency_cop: number;
+  status: string;
+}
+
+interface GeothermalReceipt {
+  success: boolean;
+  receipt_id: string;
+  borehole_id: string;
+  turbine_throttle_pct: number;
+  generator_output_mw: number;
+  timestamp: string;
+  status: string;
+}
+
+interface CatBondSummary {
+  syndicate_id: string;
+  status: string;
+  total_underwriting_capacity_usd: number;
+  collateral_in_sovereign_escrow_usd: number;
+  weighted_coupon_yield_pct: number;
+  cumulative_claims_paid_usd: number;
+  loss_ratio_pct: number;
+  parametric_oracle_source: string;
+  smart_contract_escrow_standard: string;
+  last_audit_timestamp: string;
+}
+
+interface CatBond {
+  bond_id: string;
+  peril_name: string;
+  principal_usd: number;
+  coupon_pct: number;
+  trigger_condition: string;
+  underwriting_lead: string;
+  rating: string;
+  status: string;
+}
+
+interface CatBondReceipt {
+  success: boolean;
+  receipt_id: string;
+  bond_id: string;
+  oracle_verified_trigger: string;
+  settlement_action: string;
+  net_drawdown_usd: number;
+  timestamp: string;
+  status: string;
+}
+
 export default function GlobalScaleSyndicateStudio() {
   const [activeTab, setActiveTab] = useState<
     | "cti"
@@ -1926,6 +2030,9 @@ export default function GlobalScaleSyndicateStudio() {
     | "neuromorphic_puf"
     | "fso_urban_mesh"
     | "carbon_credit_exchange"
+    | "drone_defense"
+    | "geothermal_datacenter"
+    | "cat_bond_syndicate"
   >("cti");
 
   // Tab 1 States
@@ -2227,6 +2334,24 @@ export default function GlobalScaleSyndicateStudio() {
   const [carbonTranches, setCarbonTranches] = useState<CarbonCreditTranche[]>([]);
   const [retiringCarbonCredits, setRetiringCarbonCredits] = useState<boolean>(false);
   const [carbonReceipt, setCarbonReceipt] = useState<CarbonCreditReceipt | null>(null);
+
+  // Tab 46: Drone Defense Grid States
+  const [dronePosture, setDronePosture] = useState<DroneDefensePosture | null>(null);
+  const [dronePerimeters, setDronePerimeters] = useState<DroneDefensePerimeter[]>([]);
+  const [neutralizingDrone, setNeutralizingDrone] = useState<boolean>(false);
+  const [droneReceipt, setDroneReceipt] = useState<DroneDefenseReceipt | null>(null);
+
+  // Tab 47: Geothermal Datacenter States
+  const [geothermalTelemetry, setGeothermalTelemetry] = useState<GeothermalTelemetry | null>(null);
+  const [geothermalBoreholes, setGeothermalBoreholes] = useState<GeothermalBorehole[]>([]);
+  const [modulatingReactor, setModulatingReactor] = useState<boolean>(false);
+  const [geothermalReceipt, setGeothermalReceipt] = useState<GeothermalReceipt | null>(null);
+
+  // Tab 48: Cat Bond Syndicate States
+  const [catBondSummary, setCatBondSummary] = useState<CatBondSummary | null>(null);
+  const [catBonds, setCatBonds] = useState<CatBond[]>([]);
+  const [triggeringParametric, setTriggeringParametric] = useState<boolean>(false);
+  const [catBondReceipt, setCatBondReceipt] = useState<CatBondReceipt | null>(null);
 
   // Global Loading State
   const [loading, setLoading] = useState<boolean>(true);
@@ -3119,6 +3244,63 @@ export default function GlobalScaleSyndicateStudio() {
     }
   };
 
+  const fetchDroneDefense = async () => {
+    try {
+      const [posRes, perRes] = await Promise.all([
+        fetch("/api/security/drone-defense/posture"),
+        fetch("/api/security/drone-defense/perimeters"),
+      ]);
+      if (posRes.ok) {
+        const data: DroneDefensePosture = await posRes.json();
+        setDronePosture(data);
+      }
+      if (perRes.ok) {
+        const data: DroneDefensePerimeter[] = await perRes.json();
+        setDronePerimeters(data);
+      }
+    } catch (err) {
+      console.error("Failed to load Drone Defense data:", err);
+    }
+  };
+
+  const fetchGeothermalDatacenter = async () => {
+    try {
+      const [telRes, borRes] = await Promise.all([
+        fetch("/api/infrastructure/geothermal-datacenter/telemetry"),
+        fetch("/api/infrastructure/geothermal-datacenter/boreholes"),
+      ]);
+      if (telRes.ok) {
+        const data: GeothermalTelemetry = await telRes.json();
+        setGeothermalTelemetry(data);
+      }
+      if (borRes.ok) {
+        const data: GeothermalBorehole[] = await borRes.json();
+        setGeothermalBoreholes(data);
+      }
+    } catch (err) {
+      console.error("Failed to load Geothermal Datacenter data:", err);
+    }
+  };
+
+  const fetchCatBondSyndicate = async () => {
+    try {
+      const [sumRes, bndRes] = await Promise.all([
+        fetch("/api/finance/cat-bond-syndicate/summary"),
+        fetch("/api/finance/cat-bond-syndicate/bonds"),
+      ]);
+      if (sumRes.ok) {
+        const data: CatBondSummary = await sumRes.json();
+        setCatBondSummary(data);
+      }
+      if (bndRes.ok) {
+        const data: CatBond[] = await bndRes.json();
+        setCatBonds(data);
+      }
+    } catch (err) {
+      console.error("Failed to load Cat Bond Syndicate data:", err);
+    }
+  };
+
   const refreshAll = async () => {
     setLoading(true);
     await Promise.all([
@@ -3170,6 +3352,9 @@ export default function GlobalScaleSyndicateStudio() {
       fetchNeuromorphicPuf(),
       fetchFsoUrbanMesh(),
       fetchCarbonCreditExchange(),
+      fetchDroneDefense(),
+      fetchGeothermalDatacenter(),
+      fetchCatBondSyndicate(),
     ]);
     setLoading(false);
   };
@@ -4576,6 +4761,69 @@ export default function GlobalScaleSyndicateStudio() {
     }
   };
 
+  // Action: Neutralize Hostile Drone Threat
+  const handleNeutralizeDroneTarget = async (perimeterId: string = "perim-ashburn-core") => {
+    setNeutralizingDrone(true);
+    try {
+      const res = await fetch("/api/security/drone-defense/neutralize-target", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ perimeter_id: perimeterId }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setDroneReceipt(data as DroneDefenseReceipt);
+        await fetchDroneDefense();
+      }
+    } catch (err) {
+      console.error("Failed to neutralize drone target:", err);
+    } finally {
+      setNeutralizingDrone(false);
+    }
+  };
+
+  // Action: Modulate Geothermal Reactor Borehole Turbine
+  const handleModulateGeothermalReactor = async (boreholeId: string = "borehole-iceland-bh01", throttlePct: number = 100.0) => {
+    setModulatingReactor(true);
+    try {
+      const res = await fetch("/api/infrastructure/geothermal-datacenter/modulate-reactor", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ borehole_id: boreholeId, throttle_pct: throttlePct }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setGeothermalReceipt(data as GeothermalReceipt);
+        await fetchGeothermalDatacenter();
+      }
+    } catch (err) {
+      console.error("Failed to modulate geothermal reactor:", err);
+    } finally {
+      setModulatingReactor(false);
+    }
+  };
+
+  // Action: Trigger Cat Bond Parametric Evaluation
+  const handleTriggerParametricPayout = async (bondId: string = "cat-bond-subsea-cut") => {
+    setTriggeringParametric(true);
+    try {
+      const res = await fetch("/api/finance/cat-bond-syndicate/trigger-parametric", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ bond_id: bondId }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setCatBondReceipt(data as CatBondReceipt);
+        await fetchCatBondSyndicate();
+      }
+    } catch (err) {
+      console.error("Failed to trigger cat bond parametric evaluation:", err);
+    } finally {
+      setTriggeringParametric(false);
+    }
+  };
+
   const filteredLeaks = leaks.filter((leak) => {
     if (selectedDomainFilter === "ALL") return true;
     return leak.domain === selectedDomainFilter;
@@ -5296,6 +5544,48 @@ export default function GlobalScaleSyndicateStudio() {
         >
           <Globe className="w-4 h-4" />
           Sovereign Carbon Credit &amp; Energy Exchange
+        </button>
+
+        <button
+          type="button"
+          data-testid="drone-defense-tab"
+          onClick={() => setActiveTab("drone_defense")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "drone_defense"
+              ? "border-red-400 text-red-300 bg-red-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Crosshair className="w-4 h-4" />
+          Autonomous Drone Kinetic Countermeasure Grid
+        </button>
+
+        <button
+          type="button"
+          data-testid="geothermal-datacenter-tab"
+          onClick={() => setActiveTab("geothermal_datacenter")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "geothermal_datacenter"
+              ? "border-orange-400 text-orange-300 bg-orange-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Flame className="w-4 h-4" />
+          Supercritical Geothermal Reactor
+        </button>
+
+        <button
+          type="button"
+          data-testid="cat-bond-tab"
+          onClick={() => setActiveTab("cat_bond_syndicate")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "cat_bond_syndicate"
+              ? "border-amber-400 text-amber-300 bg-amber-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <ShieldAlert className="w-4 h-4" />
+          Parametric Cat Bond Syndicate
         </button>
       </div>
 
@@ -12820,6 +13110,489 @@ export default function GlobalScaleSyndicateStudio() {
                       <td className="py-3 px-3 text-right">
                         <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                           {trn.status}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 46: Autonomous Drone Kinetic Countermeasure & RF Jamming Grid */}
+      {activeTab === "drone_defense" && (
+        <div className="space-y-6">
+          {/* Header Action Banner */}
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-red-950/40 via-slate-900 to-slate-950 border border-red-800/40 shadow-xl">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-red-500/20 text-red-400 border border-red-500/30">
+                  X-Band 3D AESA &amp; Passive RF Holography
+                </span>
+                <span className="flex items-center gap-1 text-[11px] text-slate-400">
+                  <Crosshair className="w-3 h-3 text-red-400" />
+                  Sub-Meter Geofenced Interdiction
+                </span>
+              </div>
+              <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                <Crosshair className="w-5 h-5 text-red-400" />
+                Autonomous Drone Kinetic Countermeasure &amp; RF Jamming Perimeter Grid
+              </h2>
+              <p className="text-xs text-slate-400 max-w-2xl">
+                Low-altitude airspace defense system protecting physical datacenter campuses against unauthorized aerial surveillance, RF interception, and kinetic drone payloads via directional microwave spoofing and net-capture interceptors.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              data-testid="neutralize-drone-btn"
+              onClick={() => handleNeutralizeDroneTarget()}
+              disabled={neutralizingDrone}
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white shadow-lg shadow-red-500/25 transition disabled:opacity-50 whitespace-nowrap"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${neutralizingDrone ? "animate-spin" : ""}`} />
+              {neutralizingDrone ? "Neutralizing Target..." : "Neutralize Drone Incursion"}
+            </button>
+          </div>
+
+          {/* Receipt Banner */}
+          {droneReceipt && (
+            <div
+              data-testid="drone-neutralize-receipt"
+              className="p-4 rounded-xl bg-red-950/30 border border-red-500/40 flex items-start justify-between gap-4 animate-in fade-in slide-in-from-top-2 duration-300"
+            >
+              <div className="flex items-start gap-3">
+                <CheckCircle2 className="w-5 h-5 text-red-400 mt-0.5 flex-shrink-0" />
+                <div>
+                  <h4 className="text-sm font-semibold text-white">
+                    Airspace Interception Receipt: {droneReceipt.receipt_id}
+                  </h4>
+                  <p className="text-xs text-slate-300 mt-0.5">
+                    Perimeter: <span className="font-mono text-red-300 font-bold">{droneReceipt.perimeter_id}</span> | Target: <span className="font-mono text-slate-200">{droneReceipt.target_class}</span> | Countermeasure: <span className="font-mono text-red-400">{droneReceipt.countermeasure_type}</span>
+                  </p>
+                  <p className="text-[11px] text-slate-400 mt-1">
+                    Threat neutralized and forced to controlled descent in designated containment recovery zone.
+                  </p>
+                </div>
+              </div>
+              <span className="px-2.5 py-1 rounded text-[10px] font-mono font-bold bg-red-500/20 text-red-300 border border-red-500/30 whitespace-nowrap">
+                {droneReceipt.status}
+              </span>
+            </div>
+          )}
+
+          {/* Metric Cards Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Crosshair className="w-3.5 h-3.5 text-red-400" /> Sensor Turrets
+              </span>
+              <p className="text-2xl font-black text-red-300 font-mono">
+                {dronePosture?.total_sensor_turrets ?? 32} Units
+              </p>
+              <span className="text-[10px] text-slate-400 font-mono">
+                {dronePosture?.radar_detection_band ?? "X-Band 3D AESA Radar"}
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> Interdiction Rate
+              </span>
+              <p className="text-2xl font-black text-emerald-300 font-mono">
+                {dronePosture?.airspace_interdiction_rate_pct ?? 99.97}%
+              </p>
+              <span className="text-[10px] text-slate-400 font-mono">
+                Average Lock: {dronePosture?.average_target_lock_latency_ms ?? 28.4} ms
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Radio className="w-3.5 h-3.5 text-purple-400" /> RF Jamming Channels
+              </span>
+              <p className="text-2xl font-black text-purple-300 font-mono">
+                {dronePosture?.rf_jamming_channels ?? 64} Channels
+              </p>
+              <span className="text-[10px] text-slate-400 font-mono">
+                {dronePosture?.gps_spoofing_containment ?? "Sub-Meter Geocaged"}
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Target className="w-3.5 h-3.5 text-amber-400" /> Interceptor Drones
+              </span>
+              <p className="text-2xl font-black text-amber-300 font-mono">
+                {dronePosture?.kinetic_interceptor_drones ?? 16} Drones
+              </p>
+              <span className="text-[10px] text-emerald-400 font-semibold">
+                Autonomous Launch Armed
+              </span>
+            </div>
+          </div>
+
+          {/* Defense Perimeters Table */}
+          <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <Crosshair className="w-4 h-4 text-red-400" />
+                Airspace Defense Campus Perimeters &amp; Sensor Clusters
+              </h3>
+              <span className="text-xs text-slate-400 font-mono">
+                {dronePerimeters.length} Protected Datacenter Campuses
+              </span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs text-slate-300">
+                <thead>
+                  <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                    <th className="pb-3 px-3">Perimeter ID</th>
+                    <th className="pb-3 px-3">Campus Name</th>
+                    <th className="pb-3 px-3">Coverage Radius</th>
+                    <th className="pb-3 px-3">Sensor Turrets</th>
+                    <th className="pb-3 px-3">Interceptors</th>
+                    <th className="pb-3 px-3">RF Emitter Power</th>
+                    <th className="pb-3 px-3 text-right">Defense Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60 font-mono">
+                  {dronePerimeters.map((perim) => (
+                    <tr key={perim.perimeter_id} className="hover:bg-slate-800/30 transition">
+                      <td className="py-3 px-3 text-white font-bold">{perim.perimeter_id}</td>
+                      <td className="py-3 px-3 text-slate-200 font-sans text-[11px] font-bold">{perim.campus_name}</td>
+                      <td className="py-3 px-3 text-slate-300">{perim.coverage_radius_km} km</td>
+                      <td className="py-3 px-3 text-red-300 font-bold">{perim.turrets_online} online</td>
+                      <td className="py-3 px-3 text-amber-300 font-bold">{perim.active_interceptors} armed</td>
+                      <td className="py-3 px-3 text-purple-300">{perim.rf_emitter_power_kw} kW</td>
+                      <td className="py-3 px-3 text-right">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                          {perim.status}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 47: Geothermal Supercritical Steam HyperCore Datacenter Reactor */}
+      {activeTab === "geothermal_datacenter" && (
+        <div className="space-y-6">
+          {/* Header Action Banner */}
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-orange-950/40 via-slate-900 to-slate-950 border border-orange-800/40 shadow-xl">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-orange-500/20 text-orange-400 border border-orange-500/30">
+                  450°C Supercritical Magma-Boundary Borehole
+                </span>
+                <span className="flex items-center gap-1 text-[11px] text-slate-400">
+                  <Flame className="w-3 h-3 text-orange-400" />
+                  Closed-Loop Thermodynamic Binary Cycle
+                </span>
+              </div>
+              <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                <Flame className="w-5 h-5 text-orange-400" />
+                Geothermal Supercritical Steam HyperCore Datacenter Reactor
+              </h2>
+              <p className="text-xs text-slate-400 max-w-2xl">
+                Baseload zero-carbon energy harvesting and thermodynamic phase-change cooling powered directly by 4.8 km deep supercritical magma fracture boreholes, achieving an industry-leading 1.028 PUE.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              data-testid="modulate-geothermal-btn"
+              onClick={() => handleModulateGeothermalReactor()}
+              disabled={modulatingReactor}
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-400 hover:to-amber-500 text-white shadow-lg shadow-orange-500/25 transition disabled:opacity-50 whitespace-nowrap"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${modulatingReactor ? "animate-spin" : ""}`} />
+              {modulatingReactor ? "Modulating Reactor..." : "Modulate Borehole Turbine"}
+            </button>
+          </div>
+
+          {/* Receipt Banner */}
+          {geothermalReceipt && (
+            <div
+              data-testid="geothermal-modulate-receipt"
+              className="p-4 rounded-xl bg-orange-950/30 border border-orange-500/40 flex items-start justify-between gap-4 animate-in fade-in slide-in-from-top-2 duration-300"
+            >
+              <div className="flex items-start gap-3">
+                <CheckCircle2 className="w-5 h-5 text-orange-400 mt-0.5 flex-shrink-0" />
+                <div>
+                  <h4 className="text-sm font-semibold text-white">
+                    Reactor Modulation Receipt: {geothermalReceipt.receipt_id}
+                  </h4>
+                  <p className="text-xs text-slate-300 mt-0.5">
+                    Borehole: <span className="font-mono text-orange-300 font-bold">{geothermalReceipt.borehole_id}</span> | Throttle: <span className="font-mono text-emerald-400 font-bold">{geothermalReceipt.turbine_throttle_pct}%</span> | Generator Output: <span className="font-mono text-amber-300 font-bold">{geothermalReceipt.generator_output_mw} MW</span>
+                  </p>
+                  <p className="text-[11px] text-slate-400 mt-1">
+                    Supercritical steam pressure equilibrium maintained across deep subterranean loop.
+                  </p>
+                </div>
+              </div>
+              <span className="px-2.5 py-1 rounded text-[10px] font-mono font-bold bg-orange-500/20 text-orange-300 border border-orange-500/30 whitespace-nowrap">
+                {geothermalReceipt.status}
+              </span>
+            </div>
+          )}
+
+          {/* Metric Cards Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Zap className="w-3.5 h-3.5 text-orange-400" /> Electrical Generation
+              </span>
+              <p className="text-2xl font-black text-orange-300 font-mono">
+                {geothermalTelemetry?.total_electrical_generation_mw ?? 250} MW
+              </p>
+              <span className="text-[10px] text-slate-400 font-mono">
+                {geothermalTelemetry?.active_compute_load_mw ?? 195} MW Compute Load
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Activity className="w-3.5 h-3.5 text-emerald-400" /> Datacenter PUE
+              </span>
+              <p className="text-2xl font-black text-emerald-300 font-mono">
+                {geothermalTelemetry?.power_usage_effectiveness_pue ?? 1.028}
+              </p>
+              <span className="text-[10px] text-emerald-400 font-semibold">
+                0.0g CO2/kWh Zero-Carbon Baseload
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Flame className="w-3.5 h-3.5 text-amber-400" /> Steam Temperature
+              </span>
+              <p className="text-2xl font-black text-amber-300 font-mono">
+                {geothermalTelemetry?.borehole_steam_temp_c ?? 450}°C
+              </p>
+              <span className="text-[10px] text-slate-400 font-mono">
+                {geothermalTelemetry?.borehole_pressure_bar ?? 220.5} Bar Supercritical
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" /> Deep Borehole Depth
+              </span>
+              <p className="text-2xl font-black text-cyan-300 font-mono">
+                {geothermalTelemetry?.thermal_source_depth_km ?? 4.8} km
+              </p>
+              <span className="text-[10px] text-slate-400 font-mono">
+                Closed-Loop Binary Phase Change
+              </span>
+            </div>
+          </div>
+
+          {/* Boreholes Table */}
+          <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <Flame className="w-4 h-4 text-orange-400" />
+                Active Supercritical Geothermal Production Boreholes
+              </h3>
+              <span className="text-xs text-slate-400 font-mono">
+                {geothermalBoreholes.length} High-Enthalpy Deep Wells
+              </span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs text-slate-300">
+                <thead>
+                  <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                    <th className="pb-3 px-3">Borehole ID</th>
+                    <th className="pb-3 px-3">Well Name</th>
+                    <th className="pb-3 px-3">Depth</th>
+                    <th className="pb-3 px-3">Steam Flow</th>
+                    <th className="pb-3 px-3">Wellhead Temp</th>
+                    <th className="pb-3 px-3">Turbine Output</th>
+                    <th className="pb-3 px-3 text-right">Operational Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60 font-mono">
+                  {geothermalBoreholes.map((bh) => (
+                    <tr key={bh.borehole_id} className="hover:bg-slate-800/30 transition">
+                      <td className="py-3 px-3 text-white font-bold">{bh.borehole_id}</td>
+                      <td className="py-3 px-3 text-slate-200 font-sans text-[11px] font-bold">{bh.name}</td>
+                      <td className="py-3 px-3 text-slate-300">{bh.depth_m} m</td>
+                      <td className="py-3 px-3 text-cyan-300 font-bold">{bh.flow_rate_kg_s} kg/s</td>
+                      <td className="py-3 px-3 text-orange-300 font-bold">{bh.wellhead_temp_c}°C</td>
+                      <td className="py-3 px-3 text-amber-300 font-bold">{bh.turbine_output_mw} MW</td>
+                      <td className="py-3 px-3 text-right">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-orange-500/10 text-orange-400 border border-orange-500/30">
+                          {bh.status}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 48: Decentralized Reinsurance Catastrophe Bond (Cat Bond) Syndicate */}
+      {activeTab === "cat_bond_syndicate" && (
+        <div className="space-y-6">
+          {/* Header Action Banner */}
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-amber-950/40 via-slate-900 to-slate-950 border border-amber-800/40 shadow-xl">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-amber-500/20 text-amber-400 border border-amber-500/30">
+                  Parametric Smart Contract Underwriting
+                </span>
+                <span className="flex items-center gap-1 text-[11px] text-slate-400">
+                  <ShieldAlert className="w-3 h-3 text-amber-400" />
+                  Dual Space-Weather / USGS Consensus Oracles
+                </span>
+              </div>
+              <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                <ShieldAlert className="w-5 h-5 text-amber-400" />
+                Decentralized Reinsurance Catastrophe Bond (Cat Bond) Syndicate
+              </h2>
+              <p className="text-xs text-slate-400 max-w-2xl">
+                Collateralized parametric catastrophe bond facility underwriting severe subsea cable cuts, G5 solar geomagnetic disturbances, and regional grid blackouts with instant oracle verification and zero loss ratio.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              data-testid="trigger-cat-bond-btn"
+              onClick={() => handleTriggerParametricPayout()}
+              disabled={triggeringParametric}
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white shadow-lg shadow-amber-500/25 transition disabled:opacity-50 whitespace-nowrap"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${triggeringParametric ? "animate-spin" : ""}`} />
+              {triggeringParametric ? "Evaluating Oracles..." : "Evaluate Parametric Triggers"}
+            </button>
+          </div>
+
+          {/* Receipt Banner */}
+          {catBondReceipt && (
+            <div
+              data-testid="cat-bond-receipt"
+              className="p-4 rounded-xl bg-amber-950/30 border border-amber-500/40 flex items-start justify-between gap-4 animate-in fade-in slide-in-from-top-2 duration-300"
+            >
+              <div className="flex items-start gap-3">
+                <CheckCircle2 className="w-5 h-5 text-amber-400 mt-0.5 flex-shrink-0" />
+                <div>
+                  <h4 className="text-sm font-semibold text-white">
+                    Parametric Evaluation Certificate: {catBondReceipt.receipt_id}
+                  </h4>
+                  <p className="text-xs text-slate-300 mt-0.5">
+                    Target Bond: <span className="font-mono text-amber-300 font-bold">{catBondReceipt.bond_id}</span> | Action: <span className="text-slate-200 font-bold">{catBondReceipt.settlement_action}</span> | Net Drawdown: <span className="font-mono text-emerald-400 font-bold">${catBondReceipt.net_drawdown_usd.toFixed(2)}</span>
+                  </p>
+                  <p className="text-[11px] text-slate-400 mt-1">
+                    Multi-vendor oracle consensus verified all sensor streams within nominal safety envelope. Principal collateral locked.
+                  </p>
+                </div>
+              </div>
+              <span className="px-2.5 py-1 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 whitespace-nowrap">
+                {catBondReceipt.status}
+              </span>
+            </div>
+          )}
+
+          {/* Metric Cards Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <DollarSign className="w-3.5 h-3.5 text-amber-400" /> Underwriting Pool
+              </span>
+              <p className="text-2xl font-black text-amber-300 font-mono">
+                ${((catBondSummary?.total_underwriting_capacity_usd || 350000000) / 1e6).toFixed(0)}M
+              </p>
+              <span className="text-[10px] text-slate-400 font-mono">
+                100% Collateralized Sovereign Escrow
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <TrendingUp className="w-3.5 h-3.5 text-emerald-400" /> Coupon Yield
+              </span>
+              <p className="text-2xl font-black text-emerald-300 font-mono">
+                {catBondSummary?.weighted_coupon_yield_pct ?? 6.25}%
+              </p>
+              <span className="text-[10px] text-slate-400 font-mono">
+                Weighted Sovereign Yield
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" /> Historical Loss Ratio
+              </span>
+              <p className="text-2xl font-black text-cyan-300 font-mono">
+                {catBondSummary?.loss_ratio_pct ?? 0.0}%
+              </p>
+              <span className="text-[10px] text-emerald-400 font-semibold">
+                $0.00 Cumulative Claims Paid
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Radio className="w-3.5 h-3.5 text-purple-400" /> Oracle Standard
+              </span>
+              <p className="text-2xl font-black text-purple-300 font-mono">
+                ISDA Digital
+              </p>
+              <span className="text-[10px] text-slate-400 font-mono">
+                Dual Space-Weather &amp; USGS Consensus
+              </span>
+            </div>
+          </div>
+
+          {/* Cat Bonds Table */}
+          <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <ShieldAlert className="w-4 h-4 text-amber-400" />
+                Collateralized Parametric Catastrophe Reinsurance Notes
+              </h3>
+              <span className="text-xs text-slate-400 font-mono">
+                {catBonds.length} Active Parametric Tranches
+              </span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs text-slate-300">
+                <thead>
+                  <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                    <th className="pb-3 px-3">Bond ID</th>
+                    <th className="pb-3 px-3">Peril Name</th>
+                    <th className="pb-3 px-3">Principal (USD)</th>
+                    <th className="pb-3 px-3">Coupon</th>
+                    <th className="pb-3 px-3">Trigger Condition</th>
+                    <th className="pb-3 px-3">Underwriter</th>
+                    <th className="pb-3 px-3 text-right">Pool Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60 font-mono">
+                  {catBonds.map((bond) => (
+                    <tr key={bond.bond_id} className="hover:bg-slate-800/30 transition">
+                      <td className="py-3 px-3 text-white font-bold">{bond.bond_id}</td>
+                      <td className="py-3 px-3 text-slate-200 font-sans text-[11px] font-bold">{bond.peril_name}</td>
+                      <td className="py-3 px-3 text-white font-bold">${(bond.principal_usd / 1e6).toFixed(0)}M</td>
+                      <td className="py-3 px-3 text-emerald-300 font-bold">{bond.coupon_pct.toFixed(2)}%</td>
+                      <td className="py-3 px-3 text-amber-300 font-sans text-[11px]">{bond.trigger_condition}</td>
+                      <td className="py-3 px-3 text-slate-300 font-sans text-[11px]">{bond.underwriting_lead}</td>
+                      <td className="py-3 px-3 text-right">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                          {bond.status}
                         </span>
                       </td>
                     </tr>

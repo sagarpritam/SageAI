@@ -3,13 +3,13 @@
   "status": "SOVEREIGN_REGISTRY_LINKED_ACTIVE",
   "registry_standard": "UNFCCC Article 6.4 / Verra VCS Sovereign Dual-Pillar",
   "total_credit_pool_tco2e": 500000,
-  "active_credits_available_tco2e": 374000,
-  "retired_credits_cumulative_tco2e": 126000,
+  "active_credits_available_tco2e": 371000,
+  "retired_credits_cumulative_tco2e": 129000,
   "credit_spot_price_usd_per_ton": 42.5,
   "datacenter_power_offset_ratio_pct": 100.0,
   "green_bond_settlement_currency": "USD / EUR Sovereign Escrow",
   "dual_counting_prevention_guarantee": true,
-  "last_settlement_timestamp": "2026-11-17T22:28:39.089577+00:00",
+  "last_settlement_timestamp": "2026-11-17T22:46:49.706021+00:00",
   "credit_tranches": [
     {
       "tranche_id": "carb-tranche-nordic-hydro",
@@ -53,6 +53,36 @@
     }
   ],
   "retirement_records": [
+    {
+      "receipt_id": "CARB-RETIRE-1794955609",
+      "tranche_id": "carb-tranche-nordic-hydro",
+      "tons_retired": 1000,
+      "total_value_usd": 38000.0,
+      "unfccc_retirement_serial": "A6-SAGE-2026-BE370C99D70D-001000",
+      "datacenter_facility_matched": "Ashburn VA Hyperscale Pod 04",
+      "timestamp": "2026-11-17T22:46:49.706021+00:00",
+      "status": "RETIRED_ON_CHAIN_IMMUTABLE"
+    },
+    {
+      "receipt_id": "CARB-RETIRE-1794955322",
+      "tranche_id": "carb-tranche-nordic-hydro",
+      "tons_retired": 1000,
+      "total_value_usd": 38000.0,
+      "unfccc_retirement_serial": "A6-SAGE-2026-BC34FF666A68-001000",
+      "datacenter_facility_matched": "Ashburn VA Hyperscale Pod 04",
+      "timestamp": "2026-11-17T22:42:02.159317+00:00",
+      "status": "RETIRED_ON_CHAIN_IMMUTABLE"
+    },
+    {
+      "receipt_id": "CARB-RETIRE-1794955025",
+      "tranche_id": "carb-tranche-nordic-hydro",
+      "tons_retired": 1000,
+      "total_value_usd": 38000.0,
+      "unfccc_retirement_serial": "A6-SAGE-2026-A70B2261E38D-001000",
+      "datacenter_facility_matched": "Ashburn VA Hyperscale Pod 04",
+      "timestamp": "2026-11-17T22:37:05.519204+00:00",
+      "status": "RETIRED_ON_CHAIN_IMMUTABLE"
+    },
     {
       "receipt_id": "CARB-RETIRE-1794954519",
       "tranche_id": "carb-tranche-nordic-hydro",
