@@ -118,5 +118,45 @@
     "execution_duration_ms": 11.4,
     "tamper_reactive_status": "ALL_REGISTERS_OVERWRITTEN_WITH_ENTROPY",
     "timestamp": 1794928279.6352894
+  },
+  {
+    "wipe_id": "HSM-WIPE-1794928723",
+    "operator": "CISO-TEST-SUITE",
+    "shredded_shards_count": 5,
+    "zeroization_hash": "ceab5c84a32a7c105b866cc508e4d110bb114db0938f54657c15989f0e2e2a89",
+    "action": "CRYPTOGRAPHIC_KEY_ZEROIZATION",
+    "execution_duration_ms": 11.4,
+    "tamper_reactive_status": "ALL_REGISTERS_OVERWRITTEN_WITH_ENTROPY",
+    "timestamp": 1794928723.9771729
+  },
+  {
+    "wipe_id": "HSM-WIPE-1794928723",
+    "operator": "API-CISO",
+    "shredded_shards_count": 5,
+    "zeroization_hash": "efc554ac5fcfcc9477b11dbf1b131d832395be21d0f3b5f25a2b79b6caf5b933",
+    "action": "CRYPTOGRAPHIC_KEY_ZEROIZATION",
+    "execution_duration_ms": 11.4,
+    "tamper_reactive_status": "ALL_REGISTERS_OVERWRITTEN_WITH_ENTROPY",
+    "timestamp": 1794928723.9873426
+  },
+  {
+    "wipe_id": "HSM-WIPE-1794929372",
+    "operator": "CISO-TEST-SUITE",
+    "shredded_shards_count": 5,
+    "zeroization_hash": "f1a22d0263a6eaa09310b88e67c7674628a8b45b0ecab26fc29dc0fcff53b4b2",
+    "action": "CRYPTOGRAPHIC_KEY_ZEROIZATION",
+    "execution_duration_ms": 11.4,
+    "tamper_reactive_status": "ALL_REGISTERS_OVERWRITTEN_WITH_ENTROPY",
+    "timestamp": 1794929372.394492
+  },
+  {
+    "wipe_id": "HSM-WIPE-1794929372",
+    "operator": "API-CISO",
+    "shredded_shards_count": 5,
+    "zeroization_hash": "23832fdf94fec25a8928f899df31100e6e447170dde27f6403124b4a1c9b2f7d",
+    "action": "CRYPTOGRAPHIC_KEY_ZEROIZATION",
+    "execution_duration_ms": 11.4,
+    "tamper_reactive_status": "ALL_REGISTERS_OVERWRITTEN_WITH_ENTROPY",
+    "timestamp": 1794929372.4066834
   }
 ]

@@ -262,6 +262,9 @@ from app.routers import (
     ebpf_microsegmentation_routes,
     global_db_shard_routes,
     series_b_s1_routes,
+    dspm_leak_routes,
+    finops_governor_routes,
+    mna_vdr_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -447,6 +450,9 @@ app.include_router(esop_liquidity_routes.router)
 app.include_router(ebpf_microsegmentation_routes.router)
 app.include_router(global_db_shard_routes.router)
 app.include_router(series_b_s1_routes.router)
+app.include_router(dspm_leak_routes.router)
+app.include_router(finops_governor_routes.router)
+app.include_router(mna_vdr_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)

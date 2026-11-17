@@ -752,6 +752,87 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     expect(s1Data.receipt.sections_compiled).toBe(5);
   });
 
+  test('GET /api/security/dspm and POST /sanitize verifies AI DSPM PII Firewall', async ({
+    request,
+  }) => {
+    const metRes = await request.get('/api/security/dspm/metrics');
+    expect(metRes.status()).toBe(200);
+    const metrics = await metRes.json();
+    expect(metrics.total_prompts_scanned).toBeGreaterThan(1000000);
+    expect(metrics.leak_prevention_rate).toBe('99.998%');
+
+    const fndRes = await request.get('/api/security/dspm/findings');
+    expect(fndRes.status()).toBe(200);
+    const findings = await fndRes.json();
+    expect(findings.length).toBeGreaterThanOrEqual(4);
+
+    const sanRes = await request.post('/api/security/dspm/sanitize', {
+      data: {
+        source_channel: 'LLM-Inference-Prompt-Stream',
+        finding_id: 'DSPM-FND-8821',
+        enforce_memory_purge: true,
+      },
+    });
+    expect(sanRes.status()).toBe(200);
+    const sanData = await sanRes.json();
+    expect(sanData.quarantine_status).toBe('BUFFER_SANITIZED_AND_LOCKED');
+    expect(sanData.audit_compliance_seal).toContain('SEAL-DSPM-');
+  });
+
+  test('GET /api/finance/finops and POST /optimize verifies Multi-Cloud FinOps Cost Governor', async ({
+    request,
+  }) => {
+    const telemRes = await request.get('/api/finance/finops/telemetry');
+    expect(telemRes.status()).toBe(200);
+    const telemetry = await telemRes.json();
+    expect(telemetry.gross_margin_pct).toBeGreaterThanOrEqual(78.0);
+    expect(telemetry.cost_per_scan_usd).toBeLessThan(0.0050);
+
+    const wklRes = await request.get('/api/finance/finops/workloads');
+    expect(wklRes.status()).toBe(200);
+    const workloads = await wklRes.json();
+    expect(workloads.length).toBeGreaterThanOrEqual(4);
+
+    const optRes = await request.post('/api/finance/finops/optimize', {
+      data: {
+        workload_id: 'WKL-AZURE-VECTOR-STORE',
+        action: 'RIGHTSIZE_AND_THROTTLE',
+        throttle_budget_pct: 15.0,
+      },
+    });
+    expect(optRes.status()).toBe(200);
+    const optData = await optRes.json();
+    expect(optData.governor_status).toBe('UNIT_ECONOMICS_RIGHTSIZED');
+    expect(optData.finops_verification_seal).toContain('SEAL-FINOPS-');
+  });
+
+  test('GET /api/finance/mna-vdr and POST /seal-cleanroom verifies Strategic M&A Cleanroom', async ({
+    request,
+  }) => {
+    const ovRes = await request.get('/api/finance/mna-vdr/overview');
+    expect(ovRes.status()).toBe(200);
+    const overview = await ovRes.json();
+    expect(overview.target_valuation_range).toContain('$180M');
+    expect(overview.cleanroom_session_status).toBe('ACTIVE_EPHEMERAL_WATERMARKED');
+
+    const acqRes = await request.get('/api/finance/mna-vdr/acquirers');
+    expect(acqRes.status()).toBe(200);
+    const acquirers = await acqRes.json();
+    expect(acquirers.length).toBeGreaterThanOrEqual(4);
+
+    const sealRes = await request.post('/api/finance/mna-vdr/seal-cleanroom', {
+      data: {
+        acquirer_id: 'ACQ-CISCO-CORP-DEV',
+        access_level: 'LEVEL_4_FULL_ALGO_AUDIT',
+        validity_hours: 48,
+      },
+    });
+    expect(sealRes.status()).toBe(200);
+    const sealData = await sealRes.json();
+    expect(sealData.cleanroom_status).toBe('SEALED_EPHEMERAL_TOKEN_ISSUED');
+    expect(sealData.audit_compliance_seal).toContain('SEAL-MNA-');
+  });
+
   test('Dashboard loads Global Scale Syndicate tab and verifies all 5 interactive workflows', async ({
     browser,
   }) => {
@@ -1132,6 +1213,48 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     await generateS1Btn.click();
     await expect(page.locator('[data-testid="s1-prospectus-banner"]')).toBeVisible({ timeout: 10000 });
     await expect(page.locator('text=SEC Form S-1 Registration Statement Compiled:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 22: AI DSPM & PII Leak Firewall
+    const dspmTab = page.locator('[data-testid="dspm-tab"]');
+    await expect(dspmTab).toBeVisible();
+    await dspmTab.click();
+
+    await expect(page.locator('text=Autonomous AI Data Security Posture Management & PII Firewall')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Active Intercepted Prompt & Vector Data Findings')).toBeVisible({ timeout: 10000 });
+
+    const purgeDspmBtn = page.locator('[data-testid="purge-dspm-btn"]');
+    await expect(purgeDspmBtn).toBeVisible({ timeout: 10000 });
+    await purgeDspmBtn.click();
+    await expect(page.locator('[data-testid="dspm-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Buffer Sanitized & Cryptographically Sealed:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 23: Multi-Cloud FinOps & Fluid Optimizer
+    const finopsTab = page.locator('[data-testid="finops-tab"]');
+    await expect(finopsTab).toBeVisible();
+    await finopsTab.click();
+
+    await expect(page.locator('text=Multi-Cloud GPU/CPU FinOps Cost Governor & Fluid Optimizer')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Active Multi-Cloud Compute Infrastructure & Unit Economics')).toBeVisible({ timeout: 10000 });
+
+    const optimizeWorkloadBtn = page.locator('[data-testid="optimize-workload-btn"]').first();
+    await expect(optimizeWorkloadBtn).toBeVisible({ timeout: 10000 });
+    await optimizeWorkloadBtn.click();
+    await expect(page.locator('[data-testid="finops-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Workload Rightsized & Margin Protected:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 24: Strategic M&A Cleanroom & VDR
+    const mnaTab = page.locator('[data-testid="mna-tab"]');
+    await expect(mnaTab).toBeVisible();
+    await mnaTab.click();
+
+    await expect(page.locator('text=Strategic M&A Due Diligence VDR & Confidential Clean-Room')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Tier-1 Strategic Acquirer Manifest & Diligence Clearances')).toBeVisible({ timeout: 10000 });
+
+    const sealCleanroomBtn = page.locator('[data-testid="seal-cleanroom-btn"]').first();
+    await expect(sealCleanroomBtn).toBeVisible({ timeout: 10000 });
+    await sealCleanroomBtn.click();
+    await expect(page.locator('[data-testid="mna-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Clean-Room Ephemeral Token Issued:').first()).toBeVisible({ timeout: 10000 });
 
     await context.close();
   });

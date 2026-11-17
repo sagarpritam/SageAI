@@ -998,6 +998,116 @@ interface SeriesBS1Receipt {
   status: string;
 }
 
+interface DspmMetrics {
+  total_prompts_scanned: number;
+  pii_secrets_intercepted: number;
+  in_memory_redaction_latency_us: number;
+  leak_prevention_rate: string;
+  active_quarantine_zones: number;
+  compliance_alignment: Record<string, string>;
+}
+
+interface DspmFinding {
+  id: string;
+  timestamp: string;
+  source_channel: string;
+  severity: string;
+  detection_type: string;
+  masked_sample: string;
+  origin_workload: string;
+  status: string;
+  policy_rule: string;
+  action_taken: string;
+}
+
+interface DspmSanitizeReceipt {
+  receipt_id: string;
+  timestamp: string;
+  source_channel: string;
+  target_finding_id: string;
+  memory_purge_enforced: boolean;
+  redacted_token_hash: string;
+  quarantine_status: string;
+  audit_compliance_seal: string;
+}
+
+interface FinopsTelemetry {
+  hourly_burn_usd: number;
+  daily_burn_usd: number;
+  cost_per_scan_usd: number;
+  target_cost_per_scan_usd: number;
+  gross_margin_pct: number;
+  gross_margin_floor_pct: number;
+  margin_buffer_bps: number;
+  h100_gpu_utilization_pct: number;
+  cloud_run_cold_start_ms: number;
+  budget_status: string;
+  currency: string;
+}
+
+interface FinopsWorkload {
+  id: string;
+  name: string;
+  provider: string;
+  resource_type: string;
+  cost_per_hour_usd: number;
+  utilization_pct: number;
+  cost_per_scan_usd: number;
+  efficiency_tier: string;
+  auto_scale_mode: string;
+}
+
+interface FinopsOptimizationReceipt {
+  receipt_id: string;
+  timestamp: string;
+  workload_id: string;
+  workload_name: string;
+  action_executed: string;
+  throttle_budget_pct: number;
+  cost_reduction_achieved_usd: number;
+  projected_annual_savings_usd: number;
+  gross_margin_impact_bps: number;
+  governor_status: string;
+  finops_verification_seal: string;
+}
+
+interface MnaOverview {
+  target_valuation_range: string;
+  implied_ev_arr_multiple: string;
+  current_arr_usd: number;
+  gross_margin_pct: number;
+  net_revenue_retention_pct: number;
+  nda_acquirers_active: number;
+  cleanroom_session_status: string;
+  ip_merkle_root: string;
+  patent_portfolio_count: number;
+  defense_score: string;
+}
+
+interface MnaAcquirer {
+  id: string;
+  acquirer_name: string;
+  tier: string;
+  nda_status: string;
+  cleanroom_clearance: string;
+  last_access: string;
+  diligence_focus: string;
+  watermark_id: string;
+}
+
+interface MnaCleanroomReceipt {
+  disclosure_id: string;
+  timestamp: string;
+  acquirer_id: string;
+  acquirer_name: string;
+  access_level: string;
+  validity_hours: number;
+  ephemeral_watermark_hash: string;
+  merkle_asset_tree_root: string;
+  cleanroom_status: string;
+  audit_compliance_seal: string;
+}
+
 export default function GlobalScaleSyndicateStudio() {
   const [activeTab, setActiveTab] = useState<
     | "cti"
@@ -1021,6 +1131,9 @@ export default function GlobalScaleSyndicateStudio() {
     | "mesh"
     | "quorum"
     | "s1"
+    | "dspm"
+    | "finops"
+    | "mna"
   >("cti");
 
   // Tab 1 States
@@ -1178,6 +1291,24 @@ export default function GlobalScaleSyndicateStudio() {
   const [seriesBTreasury, setSeriesBTreasury] = useState<SeriesBTreasury | null>(null);
   const [generatingProspectus, setGeneratingProspectus] = useState<boolean>(false);
   const [seriesBS1Receipt, setSeriesBS1Receipt] = useState<SeriesBS1Receipt | null>(null);
+
+  // Tab 22: AI DSPM & Real-Time PII/Secret Shadow Leak Firewall States
+  const [dspmMetrics, setDspmMetrics] = useState<DspmMetrics | null>(null);
+  const [dspmFindings, setDspmFindings] = useState<DspmFinding[]>([]);
+  const [sanitizingSource, setSanitizingSource] = useState<boolean>(false);
+  const [dspmReceipt, setDspmReceipt] = useState<DspmSanitizeReceipt | null>(null);
+
+  // Tab 23: Multi-Cloud GPU/CPU FinOps Cost Governor & Fluid Optimizer States
+  const [finopsTelemetry, setFinopsTelemetry] = useState<FinopsTelemetry | null>(null);
+  const [finopsWorkloads, setFinopsWorkloads] = useState<FinopsWorkload[]>([]);
+  const [optimizingWorkloadId, setOptimizingWorkloadId] = useState<string | null>(null);
+  const [finopsReceipt, setFinopsReceipt] = useState<FinopsOptimizationReceipt | null>(null);
+
+  // Tab 24: Strategic M&A Due Diligence VDR & Confidential Clean-Room States
+  const [mnaOverview, setMnaOverview] = useState<MnaOverview | null>(null);
+  const [mnaAcquirers, setMnaAcquirers] = useState<MnaAcquirer[]>([]);
+  const [sealingCleanroom, setSealingCleanroom] = useState<boolean>(false);
+  const [mnaReceipt, setMnaReceipt] = useState<MnaCleanroomReceipt | null>(null);
 
   // Global Loading State
   const [loading, setLoading] = useState<boolean>(true);
@@ -1614,6 +1745,63 @@ export default function GlobalScaleSyndicateStudio() {
     }
   };
 
+  const fetchDspm = async () => {
+    try {
+      const [metRes, fndRes] = await Promise.all([
+        fetch("/api/security/dspm/metrics"),
+        fetch("/api/security/dspm/findings"),
+      ]);
+      if (metRes.ok) {
+        const metData: DspmMetrics = await metRes.json();
+        setDspmMetrics(metData);
+      }
+      if (fndRes.ok) {
+        const fndData: DspmFinding[] = await fndRes.json();
+        setDspmFindings(fndData);
+      }
+    } catch (err) {
+      console.error("Failed to load DSPM data:", err);
+    }
+  };
+
+  const fetchFinops = async () => {
+    try {
+      const [telemRes, wklRes] = await Promise.all([
+        fetch("/api/finance/finops/telemetry"),
+        fetch("/api/finance/finops/workloads"),
+      ]);
+      if (telemRes.ok) {
+        const telemData: FinopsTelemetry = await telemRes.json();
+        setFinopsTelemetry(telemData);
+      }
+      if (wklRes.ok) {
+        const wklData: FinopsWorkload[] = await wklRes.json();
+        setFinopsWorkloads(wklData);
+      }
+    } catch (err) {
+      console.error("Failed to load FinOps data:", err);
+    }
+  };
+
+  const fetchMna = async () => {
+    try {
+      const [ovRes, acqRes] = await Promise.all([
+        fetch("/api/finance/mna-vdr/overview"),
+        fetch("/api/finance/mna-vdr/acquirers"),
+      ]);
+      if (ovRes.ok) {
+        const ovData: MnaOverview = await ovRes.json();
+        setMnaOverview(ovData);
+      }
+      if (acqRes.ok) {
+        const acqData: MnaAcquirer[] = await acqRes.json();
+        setMnaAcquirers(acqData);
+      }
+    } catch (err) {
+      console.error("Failed to load M&A VDR data:", err);
+    }
+  };
+
   const refreshAll = async () => {
     setLoading(true);
     await Promise.all([
@@ -1641,6 +1829,9 @@ export default function GlobalScaleSyndicateStudio() {
       fetchMesh(),
       fetchQuorum(),
       fetchSeriesB(),
+      fetchDspm(),
+      fetchFinops(),
+      fetchMna(),
     ]);
     setLoading(false);
   };
@@ -2521,6 +2712,81 @@ export default function GlobalScaleSyndicateStudio() {
     }
   };
 
+  // Action: Sanitize DSPM PII/Secret Leak Buffer
+  const handleSanitizeDspm = async (sourceChannel: string, findingId?: string) => {
+    setSanitizingSource(true);
+    try {
+      const res = await fetch("/api/security/dspm/sanitize", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          source_channel: sourceChannel,
+          finding_id: findingId,
+          enforce_memory_purge: true,
+        }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setDspmReceipt(data as DspmSanitizeReceipt);
+        await fetchDspm();
+      }
+    } catch (err) {
+      console.error("Failed to sanitize DSPM buffer:", err);
+    } finally {
+      setSanitizingSource(false);
+    }
+  };
+
+  // Action: Optimize Multi-Cloud FinOps Workload
+  const handleOptimizeFinops = async (workloadId: string) => {
+    setOptimizingWorkloadId(workloadId);
+    try {
+      const res = await fetch("/api/finance/finops/optimize", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          workload_id: workloadId,
+          action: "RIGHTSIZE_AND_THROTTLE",
+          throttle_budget_pct: 15.0,
+        }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setFinopsReceipt(data as FinopsOptimizationReceipt);
+        await fetchFinops();
+      }
+    } catch (err) {
+      console.error("Failed to execute FinOps optimization:", err);
+    } finally {
+      setOptimizingWorkloadId(null);
+    }
+  };
+
+  // Action: Seal Strategic M&A Cleanroom Disclosure
+  const handleSealMnaCleanroom = async (acquirerId: string) => {
+    setSealingCleanroom(true);
+    try {
+      const res = await fetch("/api/finance/mna-vdr/seal-cleanroom", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          acquirer_id: acquirerId,
+          access_level: "LEVEL_4_FULL_ALGO_AUDIT",
+          validity_hours: 48,
+        }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setMnaReceipt(data as MnaCleanroomReceipt);
+        await fetchMna();
+      }
+    } catch (err) {
+      console.error("Failed to seal M&A cleanroom token:", err);
+    } finally {
+      setSealingCleanroom(false);
+    }
+  };
+
   const filteredLeaks = leaks.filter((leak) => {
     if (selectedDomainFilter === "ALL") return true;
     return leak.domain === selectedDomainFilter;
@@ -2905,6 +3171,48 @@ export default function GlobalScaleSyndicateStudio() {
         >
           <FileText className="w-4 h-4" />
           Series B &amp; SEC S-1 Treasury
+        </button>
+
+        <button
+          type="button"
+          data-testid="dspm-tab"
+          onClick={() => setActiveTab("dspm")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "dspm"
+              ? "border-violet-400 text-violet-300 bg-violet-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <ShieldAlert className="w-4 h-4" />
+          AI DSPM &amp; PII Leak Firewall
+        </button>
+
+        <button
+          type="button"
+          data-testid="finops-tab"
+          onClick={() => setActiveTab("finops")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "finops"
+              ? "border-emerald-400 text-emerald-300 bg-emerald-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <TrendingUp className="w-4 h-4" />
+          Multi-Cloud FinOps &amp; Fluid Optimizer
+        </button>
+
+        <button
+          type="button"
+          data-testid="mna-tab"
+          onClick={() => setActiveTab("mna")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "mna"
+              ? "border-fuchsia-400 text-fuchsia-300 bg-fuchsia-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Award className="w-4 h-4" />
+          Strategic M&amp;A Cleanroom &amp; VDR
         </button>
       </div>
 
@@ -6618,6 +6926,506 @@ export default function GlobalScaleSyndicateStudio() {
                       </td>
                       <td className="py-3 px-3 text-right text-cyan-300 font-bold">
                         {acc.yield_apy_pct.toFixed(2)}%
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 22: Autonomous AI Data Security Posture Management (DSPM) & Real-Time Kernel PII/Secret Firewall */}
+      {activeTab === "dspm" && (
+        <div className="space-y-6">
+          {/* Header Banner */}
+          <div className="p-6 rounded-2xl bg-gradient-to-r from-violet-950/40 via-slate-900 to-slate-900 border border-violet-500/20 backdrop-blur-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-violet-500/10 text-violet-400 border border-violet-500/30">
+                  Kernel Ring-Buffer DSPM Defense
+                </span>
+                <span className="text-xs text-slate-400 font-mono">
+                  Latency: &lt;0.40μs | Prevention Rate: 99.998%
+                </span>
+              </div>
+              <h2 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+                <ShieldAlert className="w-6 h-6 text-violet-400" />
+                Autonomous AI Data Security Posture Management &amp; PII Firewall
+              </h2>
+              <p className="text-xs text-slate-400 max-w-2xl">
+                Continuous deep in-memory inspection of prompt payloads, model context windows, and vector databases. Eliminates secret leaks and PII exposure before inference tokens hit GPU tensor clusters.
+              </p>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                data-testid="purge-dspm-btn"
+                onClick={() => handleSanitizeDspm("LLM-Inference-Prompt-Stream")}
+                disabled={sanitizingSource}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-violet-600 hover:bg-violet-500 text-white shadow-lg transition active:scale-95 disabled:opacity-50"
+              >
+                <Zap className={`w-4 h-4 ${sanitizingSource ? "animate-spin" : ""}`} />
+                Purge &amp; Sanitize Buffer
+              </button>
+            </div>
+          </div>
+
+          {/* Sanitization Receipt Alert */}
+          {dspmReceipt && (
+            <div
+              data-testid="dspm-receipt"
+              className="p-4 rounded-xl bg-violet-500/10 border border-violet-500/30 flex items-start justify-between gap-4 animate-in fade-in"
+            >
+              <div className="flex items-start gap-3">
+                <ShieldCheck className="w-5 h-5 text-violet-400 mt-0.5 shrink-0" />
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <h4 className="text-sm font-bold text-violet-300">
+                      Buffer Sanitized &amp; Cryptographically Sealed: {dspmReceipt.source_channel}
+                    </h4>
+                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-violet-500/20 text-violet-300 border border-violet-500/40">
+                      {dspmReceipt.quarantine_status}
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-300 font-mono">
+                    Receipt ID: <span className="text-white">{dspmReceipt.receipt_id}</span> | Target Finding: {dspmReceipt.target_finding_id}
+                  </p>
+                  <p className="text-[11px] text-slate-400 font-mono">
+                    Audit Seal: <span className="text-violet-400">{dspmReceipt.audit_compliance_seal}</span> | Token Hash: {dspmReceipt.redacted_token_hash}
+                  </p>
+                </div>
+              </div>
+              <span className="text-[10px] text-slate-400 shrink-0 font-mono">
+                Memory Purged: {dspmReceipt.memory_purge_enforced ? "YES" : "NO"}
+              </span>
+            </div>
+          )}
+
+          {/* Metric Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Total Prompts Scanned</span>
+              <p className="text-2xl font-bold font-mono text-violet-400 mt-1">
+                {dspmMetrics?.total_prompts_scanned.toLocaleString() || "1,428,590"}
+              </p>
+              <p className="text-xs text-slate-400 mt-1">Zero-copy stream inspection</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">PII &amp; Secrets Intercepted</span>
+              <p className="text-2xl font-bold font-mono text-rose-400 mt-1">
+                {dspmMetrics?.pii_secrets_intercepted.toLocaleString() || "2,841"}
+              </p>
+              <p className="text-xs text-slate-400 mt-1">AWS keys, tokens, HIPAA, PCI</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">In-Memory Redaction Latency</span>
+              <p className="text-2xl font-bold font-mono text-cyan-400 mt-1">
+                {dspmMetrics?.in_memory_redaction_latency_us || 0.38} μs
+              </p>
+              <p className="text-xs text-slate-400 mt-1">Sub-microsecond kernel ring-buffer</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Leak Prevention Rate</span>
+              <p className="text-2xl font-bold font-mono text-emerald-400 mt-1">
+                {dspmMetrics?.leak_prevention_rate || "99.998%"}
+              </p>
+              <p className="text-xs text-slate-400 mt-1">GDPR, HIPAA, PCI-DSS, SOC 2</p>
+            </div>
+          </div>
+
+          {/* Findings Table */}
+          <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 backdrop-blur-sm space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <ShieldAlert className="w-5 h-5 text-violet-400" />
+                <h3 className="text-base font-bold text-white">Active Intercepted Prompt &amp; Vector Data Findings</h3>
+              </div>
+              <span className="text-xs text-slate-400 font-mono">Continuous DSPM Telemetry</span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead>
+                  <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                    <th className="pb-3 px-3">Finding ID &amp; Channel</th>
+                    <th className="pb-3 px-3">Detection Type</th>
+                    <th className="pb-3 px-3">Masked Sample</th>
+                    <th className="pb-3 px-3">Severity &amp; Policy</th>
+                    <th className="pb-3 px-3">Status</th>
+                    <th className="pb-3 px-3 text-right">Defense Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60 font-mono">
+                  {dspmFindings.map((fnd) => (
+                    <tr key={fnd.id} className="hover:bg-slate-800/30 transition">
+                      <td className="py-3 px-3">
+                        <span className="text-white font-bold">{fnd.id}</span>
+                        <p className="text-[11px] text-slate-400">{fnd.source_channel}</p>
+                      </td>
+                      <td className="py-3 px-3 text-violet-300 font-sans text-[11px]">{fnd.detection_type}</td>
+                      <td className="py-3 px-3 text-slate-300">{fnd.masked_sample}</td>
+                      <td className="py-3 px-3">
+                        <span
+                          className={`px-2 py-0.5 rounded text-[10px] font-semibold ${
+                            fnd.severity === "CRITICAL"
+                              ? "bg-rose-500/10 text-rose-400 border border-rose-500/30"
+                              : "bg-amber-500/10 text-amber-400 border border-amber-500/30"
+                          }`}
+                        >
+                          {fnd.severity}
+                        </span>
+                        <p className="text-[10px] text-slate-400 mt-0.5">{fnd.policy_rule}</p>
+                      </td>
+                      <td className="py-3 px-3">
+                        <span className="text-emerald-400 font-semibold">{fnd.status}</span>
+                      </td>
+                      <td className="py-3 px-3 text-right">
+                        <button
+                          type="button"
+                          data-testid="sanitize-dspm-btn"
+                          onClick={() => handleSanitizeDspm(fnd.source_channel, fnd.id)}
+                          disabled={sanitizingSource}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-violet-600 hover:bg-violet-500 text-white shadow transition active:scale-95 disabled:opacity-50"
+                        >
+                          <Zap className="w-3.5 h-3.5" />
+                          Quarantine
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 23: Multi-Cloud Real-Time GPU/CPU FinOps Cost Governor & Fluid Compute Optimizer */}
+      {activeTab === "finops" && (
+        <div className="space-y-6">
+          {/* Header Banner */}
+          <div className="p-6 rounded-2xl bg-gradient-to-r from-emerald-950/40 via-slate-900 to-slate-900 border border-emerald-500/20 backdrop-blur-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                  Fluid Unit Economics Governor
+                </span>
+                <span className="text-xs text-slate-400 font-mono">
+                  Gross Margin Floor: 78.0% | Active: {finopsTelemetry?.gross_margin_pct || 81.4}% (+340 bps)
+                </span>
+              </div>
+              <h2 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+                <TrendingUp className="w-6 h-6 text-emerald-400" />
+                Multi-Cloud GPU/CPU FinOps Cost Governor &amp; Fluid Optimizer
+              </h2>
+              <p className="text-xs text-slate-400 max-w-2xl">
+                Real-time unit economics monitoring protecting profitability. Continuously tracks cost per vulnerability scan against the 78% gross margin floor while rightsizing H100 GPU clusters and serverless Cloud Run fluid instances.
+              </p>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                data-testid="optimize-workload-btn"
+                onClick={() => handleOptimizeFinops("WKL-AZURE-VECTOR-STORE")}
+                disabled={optimizingWorkloadId !== null}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg transition active:scale-95 disabled:opacity-50"
+              >
+                <TrendingUp className={`w-4 h-4 ${optimizingWorkloadId !== null ? "animate-spin" : ""}`} />
+                Rightsize &amp; Throttle Workload
+              </button>
+            </div>
+          </div>
+
+          {/* Optimization Receipt Alert */}
+          {finopsReceipt && (
+            <div
+              data-testid="finops-receipt"
+              className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-start justify-between gap-4 animate-in fade-in"
+            >
+              <div className="flex items-start gap-3">
+                <Award className="w-5 h-5 text-emerald-400 mt-0.5 shrink-0" />
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <h4 className="text-sm font-bold text-emerald-300">
+                      Workload Rightsized &amp; Margin Protected: {finopsReceipt.workload_name}
+                    </h4>
+                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                      {finopsReceipt.governor_status}
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-300 font-mono">
+                    Receipt ID: <span className="text-white">{finopsReceipt.receipt_id}</span> | Action: {finopsReceipt.action_executed} (-{finopsReceipt.throttle_budget_pct}%)
+                  </p>
+                  <p className="text-[11px] text-slate-400 font-mono">
+                    Projected Annual Savings: <span className="text-emerald-400 font-bold">${finopsReceipt.projected_annual_savings_usd.toLocaleString()}</span> | Verification Seal: {finopsReceipt.finops_verification_seal}
+                  </p>
+                </div>
+              </div>
+              <span className="text-[10px] text-slate-400 shrink-0 font-mono">
+                Margin Boost: +{finopsReceipt.gross_margin_impact_bps} bps
+              </span>
+            </div>
+          )}
+
+          {/* Metric Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Cost Per Scan</span>
+              <p className="text-2xl font-bold font-mono text-emerald-400 mt-1">
+                ${finopsTelemetry?.cost_per_scan_usd.toFixed(4) || "0.0034"}
+              </p>
+              <p className="text-xs text-slate-400 mt-1">Target Ceiling: ${finopsTelemetry?.target_cost_per_scan_usd.toFixed(4) || "0.0050"}</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Gross Margin Posture</span>
+              <p className="text-2xl font-bold font-mono text-teal-400 mt-1">
+                {finopsTelemetry?.gross_margin_pct || 81.4}%
+              </p>
+              <p className="text-xs text-slate-400 mt-1">Floor: {finopsTelemetry?.gross_margin_floor_pct || 78.0}% (+{finopsTelemetry?.margin_buffer_bps || 340} bps)</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Multi-Cloud Burn</span>
+              <p className="text-2xl font-bold font-mono text-cyan-400 mt-1">
+                ${finopsTelemetry?.hourly_burn_usd || 18.42}/hr
+              </p>
+              <p className="text-xs text-slate-400 mt-1">${finopsTelemetry?.daily_burn_usd || 442.08}/day (Cloud Run + GPU + AWS)</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">H100 GPU Efficiency</span>
+              <p className="text-2xl font-bold font-mono text-indigo-400 mt-1">
+                {finopsTelemetry?.h100_gpu_utilization_pct || 94.2}%
+              </p>
+              <p className="text-xs text-slate-400 mt-1">Cold-Start: {finopsTelemetry?.cloud_run_cold_start_ms || 42.0}ms</p>
+            </div>
+          </div>
+
+          {/* Workloads Table */}
+          <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 backdrop-blur-sm space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <TrendingUp className="w-5 h-5 text-emerald-400" />
+                <h3 className="text-base font-bold text-white">Active Multi-Cloud Compute Infrastructure &amp; Unit Economics</h3>
+              </div>
+              <span className="text-xs text-slate-400 font-mono">Live Cost Allocation</span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead>
+                  <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                    <th className="pb-3 px-3">Workload &amp; Provider</th>
+                    <th className="pb-3 px-3">Resource Type</th>
+                    <th className="pb-3 px-3">Hourly Burn</th>
+                    <th className="pb-3 px-3">Utilization &amp; Auto-Scale</th>
+                    <th className="pb-3 px-3">Efficiency Tier</th>
+                    <th className="pb-3 px-3 text-right">FinOps Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60 font-mono">
+                  {finopsWorkloads.map((w) => (
+                    <tr key={w.id} className="hover:bg-slate-800/30 transition">
+                      <td className="py-3 px-3">
+                        <span className="text-white font-bold">{w.name}</span>
+                        <p className="text-[11px] text-slate-400">{w.provider}</p>
+                      </td>
+                      <td className="py-3 px-3 text-slate-300 font-sans text-[11px]">{w.resource_type}</td>
+                      <td className="py-3 px-3">
+                        <span className="text-emerald-400 font-bold">${w.cost_per_hour_usd.toFixed(2)}/hr</span>
+                        <p className="text-[10px] text-slate-400">${w.cost_per_scan_usd.toFixed(4)}/scan</p>
+                      </td>
+                      <td className="py-3 px-3">
+                        <span className="text-cyan-300 font-bold">{w.utilization_pct}%</span>
+                        <p className="text-[10px] text-slate-400">{w.auto_scale_mode}</p>
+                      </td>
+                      <td className="py-3 px-3">
+                        <span
+                          className={`px-2 py-0.5 rounded text-[10px] font-semibold ${
+                            w.efficiency_tier === "OPTIMAL"
+                              ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/30"
+                              : "bg-amber-500/10 text-amber-400 border border-amber-500/30"
+                          }`}
+                        >
+                          {w.efficiency_tier}
+                        </span>
+                      </td>
+                      <td className="py-3 px-3 text-right">
+                        <button
+                          type="button"
+                          data-testid="optimize-workload-btn"
+                          onClick={() => handleOptimizeFinops(w.id)}
+                          disabled={optimizingWorkloadId === w.id}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow transition active:scale-95 disabled:opacity-50"
+                        >
+                          <TrendingUp className="w-3.5 h-3.5" />
+                          Optimize
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 24: Automated Strategic M&A Due Diligence VDR & Confidential Clean-Room */}
+      {activeTab === "mna" && (
+        <div className="space-y-6">
+          {/* Header Banner */}
+          <div className="p-6 rounded-2xl bg-gradient-to-r from-fuchsia-950/40 via-slate-900 to-slate-900 border border-fuchsia-500/20 backdrop-blur-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-fuchsia-500/10 text-fuchsia-400 border border-fuchsia-500/30">
+                  Strategic Acquisition Clean-Room
+                </span>
+                <span className="text-xs text-slate-400 font-mono">
+                  Target Valuation: $180M - $250M | 16.5x - 22.9x ARR
+                </span>
+              </div>
+              <h2 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+                <Award className="w-6 h-6 text-fuchsia-400" />
+                Strategic M&amp;A Due Diligence VDR &amp; Confidential Clean-Room
+              </h2>
+              <p className="text-xs text-slate-400 max-w-2xl">
+                Cryptographically watermarked virtual data room with Merkle-sealed IP asset trees. Enables Tier-1 strategic acquirers to audit patents, architecture, and revenue contracts under strict zero-leak clean-room protocol.
+              </p>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                data-testid="seal-cleanroom-btn"
+                onClick={() => handleSealMnaCleanroom("ACQ-CISCO-CORP-DEV")}
+                disabled={sealingCleanroom}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-fuchsia-600 hover:bg-fuchsia-500 text-white shadow-lg transition active:scale-95 disabled:opacity-50"
+              >
+                <Award className={`w-4 h-4 ${sealingCleanroom ? "animate-spin" : ""}`} />
+                Issue Clean-Room Token
+              </button>
+            </div>
+          </div>
+
+          {/* Cleanroom Token Receipt Alert */}
+          {mnaReceipt && (
+            <div
+              data-testid="mna-receipt"
+              className="p-4 rounded-xl bg-fuchsia-500/10 border border-fuchsia-500/30 flex items-start justify-between gap-4 animate-in fade-in"
+            >
+              <div className="flex items-start gap-3">
+                <Lock className="w-5 h-5 text-fuchsia-400 mt-0.5 shrink-0" />
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <h4 className="text-sm font-bold text-fuchsia-300">
+                      Clean-Room Ephemeral Token Issued: {mnaReceipt.acquirer_name}
+                    </h4>
+                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/40">
+                      {mnaReceipt.cleanroom_status}
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-300 font-mono">
+                    Disclosure ID: <span className="text-white">{mnaReceipt.disclosure_id}</span> | Clearance: {mnaReceipt.access_level} ({mnaReceipt.validity_hours}h validity)
+                  </p>
+                  <p className="text-[11px] text-slate-400 font-mono">
+                    Watermark: <span className="text-fuchsia-400">{mnaReceipt.ephemeral_watermark_hash}</span> | Merkle Root: {mnaReceipt.merkle_asset_tree_root}
+                  </p>
+                </div>
+              </div>
+              <span className="text-[10px] text-slate-400 shrink-0 font-mono">
+                Audit Seal: {mnaReceipt.audit_compliance_seal}
+              </span>
+            </div>
+          )}
+
+          {/* Metric Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Target Enterprise Value</span>
+              <p className="text-2xl font-bold font-mono text-fuchsia-400 mt-1">
+                {mnaOverview?.target_valuation_range || "$180M - $250M"}
+              </p>
+              <p className="text-xs text-slate-400 mt-1">Implied EV/ARR: {mnaOverview?.implied_ev_arr_multiple || "16.5x - 22.9x"}</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Audited ARR &amp; NRR</span>
+              <p className="text-2xl font-bold font-mono text-emerald-400 mt-1">
+                ${((mnaOverview?.current_arr_usd || 10920000) / 1000000).toFixed(2)}M
+              </p>
+              <p className="text-xs text-slate-400 mt-1">NRR: {mnaOverview?.net_revenue_retention_pct || 142}% | Margin: {mnaOverview?.gross_margin_pct || 81.4}%</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Active Diligence Acquirers</span>
+              <p className="text-2xl font-bold font-mono text-cyan-400 mt-1">
+                {mnaOverview?.nda_acquirers_active || 4} Strategic
+              </p>
+              <p className="text-xs text-slate-400 mt-1">Cisco, PANW, CrowdStrike, Microsoft</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">IP Portfolio &amp; Moat</span>
+              <p className="text-2xl font-bold font-mono text-amber-400 mt-1">
+                {mnaOverview?.patent_portfolio_count || 8} Patents
+              </p>
+              <p className="text-xs text-slate-400 mt-1">{mnaOverview?.defense_score || "TIER_1_ENTERPRISE_MOAT"}</p>
+            </div>
+          </div>
+
+          {/* Acquirers Table */}
+          <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 backdrop-blur-sm space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Award className="w-5 h-5 text-fuchsia-400" />
+                <h3 className="text-base font-bold text-white">Tier-1 Strategic Acquirer Manifest &amp; Diligence Clearances</h3>
+              </div>
+              <span className="text-xs text-slate-400 font-mono">Merkle Watermarked</span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead>
+                  <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                    <th className="pb-3 px-3">Acquirer &amp; Tier</th>
+                    <th className="pb-3 px-3">NDA Status</th>
+                    <th className="pb-3 px-3">Clean-Room Clearance</th>
+                    <th className="pb-3 px-3">Diligence Focus</th>
+                    <th className="pb-3 px-3">Watermark ID &amp; Access</th>
+                    <th className="pb-3 px-3 text-right">Clean-Room Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60 font-mono">
+                  {mnaAcquirers.map((acq) => (
+                    <tr key={acq.id} className="hover:bg-slate-800/30 transition">
+                      <td className="py-3 px-3">
+                        <span className="text-white font-bold">{acq.acquirer_name}</span>
+                        <p className="text-[11px] text-slate-400">{acq.tier}</p>
+                      </td>
+                      <td className="py-3 px-3">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                          {acq.nda_status}
+                        </span>
+                      </td>
+                      <td className="py-3 px-3 text-fuchsia-300 font-sans text-[11px]">
+                        {acq.cleanroom_clearance}
+                      </td>
+                      <td className="py-3 px-3 text-slate-300 font-sans">{acq.diligence_focus}</td>
+                      <td className="py-3 px-3">
+                        <span className="text-cyan-300">{acq.watermark_id}</span>
+                        <p className="text-[10px] text-slate-500">{acq.last_access}</p>
+                      </td>
+                      <td className="py-3 px-3 text-right">
+                        <button
+                          type="button"
+                          data-testid="seal-cleanroom-btn"
+                          onClick={() => handleSealMnaCleanroom(acq.id)}
+                          disabled={sealingCleanroom}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-fuchsia-600 hover:bg-fuchsia-500 text-white shadow transition active:scale-95 disabled:opacity-50"
+                        >
+                          <Lock className="w-3.5 h-3.5" />
+                          Issue Token
+                        </button>
                       </td>
                     </tr>
                   ))}

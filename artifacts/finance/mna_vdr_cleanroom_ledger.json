@@ -1,0 +1,57 @@
+{
+  "overview": {
+    "target_valuation_range": "$180M - $250M",
+    "implied_ev_arr_multiple": "16.5x - 22.9x",
+    "current_arr_usd": 10920000,
+    "gross_margin_pct": 81.4,
+    "net_revenue_retention_pct": 142,
+    "nda_acquirers_active": 4,
+    "cleanroom_session_status": "ACTIVE_EPHEMERAL_WATERMARKED",
+    "ip_merkle_root": "0x8f7a9411bc43f11e99824c084e72a44d1830e9d1bf7726a45b3f2081c7e239b2",
+    "patent_portfolio_count": 8,
+    "defense_score": "TIER_1_ENTERPRISE_MOAT"
+  },
+  "acquirers": [
+    {
+      "id": "ACQ-CISCO-CORP-DEV",
+      "acquirer_name": "Cisco Systems Corporate Development",
+      "tier": "Strategic Tier-1",
+      "nda_status": "FULLY_EXECUTED_MUTUAL",
+      "cleanroom_clearance": "LEVEL_4_FULL_ALGO_AUDIT",
+      "last_access": "2026-11-17T17:40:00Z",
+      "diligence_focus": "eBPF Kernel Mesh & Anycast BGP Guard",
+      "watermark_id": "WM-CSCO-9912"
+    },
+    {
+      "id": "ACQ-PANW-MNA",
+      "acquirer_name": "Palo Alto Networks Strategy & Ventures",
+      "tier": "Strategic Tier-1",
+      "nda_status": "FULLY_EXECUTED_MUTUAL",
+      "cleanroom_clearance": "LEVEL_4_FULL_ALGO_AUDIT",
+      "last_access": "2026-11-17T18:05:00Z",
+      "diligence_focus": "Autonomous Post-Quantum & Edge WAF",
+      "watermark_id": "WM-PANW-8402"
+    },
+    {
+      "id": "ACQ-CRWD-VENTURES",
+      "acquirer_name": "CrowdStrike Corporate Development",
+      "tier": "Strategic Tier-1",
+      "nda_status": "FULLY_EXECUTED_MUTUAL",
+      "cleanroom_clearance": "LEVEL_3_TECHNICAL_EVAL",
+      "last_access": "2026-11-17T16:15:00Z",
+      "diligence_focus": "Global CTI Panopticon & HoneyNet",
+      "watermark_id": "WM-CRWD-6619"
+    },
+    {
+      "id": "ACQ-MSFT-SECURITY",
+      "acquirer_name": "Microsoft Security & Enterprise M&A",
+      "tier": "Strategic Tier-1",
+      "nda_status": "STAGE_2_MANAGEMENT_REVIEW",
+      "cleanroom_clearance": "LEVEL_3_TECHNICAL_EVAL",
+      "last_access": "2026-11-17T15:20:00Z",
+      "diligence_focus": "Sovereign HSM Quorum & Cloud Run FinOps",
+      "watermark_id": "WM-MSFT-4029"
+    }
+  ],
+  "sealed_disclosures": []
+}

@@ -166,5 +166,61 @@
     "dgcl_board_seal": "c4b6b99feef8ad3e2108b26695dea5f6e39ea97782790f6e9033033f55d41563",
     "status": "SECONDARY_LIQUIDITY_DISBURSED",
     "timestamp": 1794928279.654171
+  },
+  {
+    "exercise_id": "TENDER-EX-GRANT-001-1794928723",
+    "grant_id": "GRANT-001",
+    "employee_name": "Elena Rostova",
+    "role": "Principal Distributed Systems Architect",
+    "shares_tendered": 18000,
+    "preferred_share_price_usd": 6.0,
+    "strike_cost_deducted_usd": 8100.0,
+    "net_liquidity_disbursed_usd": 99900.0,
+    "settlement_rail": "FEDWIRE_INSTITUTIONAL_CLEARING",
+    "dgcl_board_seal": "35a6d899c1eee6d9dd1504707456730a51dd9e1afcfd4201ede316d111e4c696",
+    "status": "SECONDARY_LIQUIDITY_DISBURSED",
+    "timestamp": 1794928723.9930775
+  },
+  {
+    "exercise_id": "TENDER-EX-GRANT-002-1794928724",
+    "grant_id": "GRANT-002",
+    "employee_name": "Marcus Vance",
+    "role": "Staff Threat Intelligence Lead",
+    "shares_tendered": 15000,
+    "preferred_share_price_usd": 6.0,
+    "strike_cost_deducted_usd": 6750.0,
+    "net_liquidity_disbursed_usd": 83250.0,
+    "settlement_rail": "FEDWIRE_INSTITUTIONAL_CLEARING",
+    "dgcl_board_seal": "289eea39ef0cc6cd801693e475bcfcb4de740a9d9a830dedc7a9e252dc72737a",
+    "status": "SECONDARY_LIQUIDITY_DISBURSED",
+    "timestamp": 1794928724.0034199
+  },
+  {
+    "exercise_id": "TENDER-EX-GRANT-001-1794929372",
+    "grant_id": "GRANT-001",
+    "employee_name": "Elena Rostova",
+    "role": "Principal Distributed Systems Architect",
+    "shares_tendered": 18000,
+    "preferred_share_price_usd": 6.0,
+    "strike_cost_deducted_usd": 8100.0,
+    "net_liquidity_disbursed_usd": 99900.0,
+    "settlement_rail": "FEDWIRE_INSTITUTIONAL_CLEARING",
+    "dgcl_board_seal": "783b9f80560bba7bee10ba080d81a5f3d46276a2a247b0e322f512325cba411e",
+    "status": "SECONDARY_LIQUIDITY_DISBURSED",
+    "timestamp": 1794929372.4137795
+  },
+  {
+    "exercise_id": "TENDER-EX-GRANT-002-1794929372",
+    "grant_id": "GRANT-002",
+    "employee_name": "Marcus Vance",
+    "role": "Staff Threat Intelligence Lead",
+    "shares_tendered": 15000,
+    "preferred_share_price_usd": 6.0,
+    "strike_cost_deducted_usd": 6750.0,
+    "net_liquidity_disbursed_usd": 83250.0,
+    "settlement_rail": "FEDWIRE_INSTITUTIONAL_CLEARING",
+    "dgcl_board_seal": "b736974d211af377449156897f7efe50333a6e6a1e2bce9aaec4ff613cd45b1c",
+    "status": "SECONDARY_LIQUIDITY_DISBURSED",
+    "timestamp": 1794929372.426612
   }
 ]
