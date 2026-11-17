@@ -8,7 +8,7 @@
     "spillover_active": false,
     "anycast_vip": "198.51.100.42/24",
     "fleet_orchestrator": "Kube-Fed v3.2 / Cilium Multi-Cluster Mesh",
-    "last_rebalance_timestamp": "2026-11-17T15:59:01.135251+00:00"
+    "last_rebalance_timestamp": "2026-11-17T16:45:29.064761+00:00"
   },
   "clusters": [
     {
@@ -19,7 +19,7 @@
       "traffic_weight_pct": 35.0,
       "cpu_utilization_pct": 64.2,
       "health_status": "HEALTHY",
-      "ingress_latency_ms": 10.9,
+      "ingress_latency_ms": 10.5,
       "cilium_mesh_connected": true
     },
     {
@@ -30,7 +30,7 @@
       "traffic_weight_pct": 28.0,
       "cpu_utilization_pct": 58.7,
       "health_status": "HEALTHY",
-      "ingress_latency_ms": 12.5,
+      "ingress_latency_ms": 12.0,
       "cilium_mesh_connected": true
     },
     {
@@ -41,7 +41,7 @@
       "traffic_weight_pct": 22.0,
       "cpu_utilization_pct": 61.5,
       "health_status": "HEALTHY",
-      "ingress_latency_ms": 13.8,
+      "ingress_latency_ms": 13.2,
       "cilium_mesh_connected": true
     },
     {
@@ -52,11 +52,22 @@
       "traffic_weight_pct": 15.0,
       "cpu_utilization_pct": 42.1,
       "health_status": "HEALTHY",
-      "ingress_latency_ms": 10.5,
+      "ingress_latency_ms": 10.1,
       "cilium_mesh_connected": true
     }
   ],
   "rebalance_history": [
+    {
+      "receipt_id": "reb-fcd0a467",
+      "timestamp": "2026-11-17T16:45:29.064761+00:00",
+      "strategy": "DYNAMIC_LATENCY_COST_BALANCED",
+      "clusters_updated": 4,
+      "traffic_diverted_pct": 5.2,
+      "new_ingress_mean_latency_ms": 12.6,
+      "spillover_active": false,
+      "status": "CONVERGED_SUB_15MS",
+      "audit_trail_signature": "0x6f5d10eecb504256bce5873fbb3fd71a"
+    },
     {
       "receipt_id": "reb-40768cdb",
       "timestamp": "2026-11-17T15:59:01.135251+00:00",

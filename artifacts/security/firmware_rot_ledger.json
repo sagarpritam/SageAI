@@ -1,13 +1,13 @@
 {
   "metrics": {
-    "total_nodes_monitored": 3843,
+    "total_nodes_monitored": 3844,
     "verified_attestation_rate": 99.999,
     "mean_attestation_cycle_ms": 11.4,
     "active_enclaves_count": 4,
     "firmware_drift_events": 0,
     "tpm_spec_version": "TPM 2.0 / DICE Post-Quantum ML-DSA-87",
     "nist_compliance": "NIST SP 800-193 Platform Firmware Resilience",
-    "last_attestation_timestamp": "2026-11-17T15:59:01.125729+00:00"
+    "last_attestation_timestamp": "2026-11-17T16:45:29.061816+00:00"
   },
   "enclaves": [
     {
@@ -64,6 +64,21 @@
     }
   ],
   "attestation_history": [
+    {
+      "receipt_id": "attest-4c1b050c",
+      "node_id": "node-rot-01",
+      "nonce": "challenge-test-nonce-123",
+      "timestamp": "2026-11-17T16:45:29.061816+00:00",
+      "hardware_silicon": "AMD EPYC SEV-SNP (Gen 4)",
+      "pcr_composite_hash": "0x8f7c32b5e91a0c4f8812de44901b22e1194ac38a2e5d9c72e21a",
+      "dice_layer_chain": "DICE-Layer-3-Cryptographically-Sealed",
+      "pqc_signature_scheme": "ML-DSA-87 (FIPS 204)",
+      "measurement_duration_ms": 11.2,
+      "pcr_valid": true,
+      "signature_verified": true,
+      "firmware_drift_detected": false,
+      "status": "COMPLIANT_NIST_SP_800_193"
+    },
     {
       "receipt_id": "attest-774ac37a",
       "node_id": "node-rot-01",

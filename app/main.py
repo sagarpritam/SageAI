@@ -271,6 +271,9 @@ from app.routers import (
     firmware_rot_routes,
     k8s_fleet_routes,
     sovereign_bond_routes,
+    continuous_compliance_routes,
+    leo_satellite_uplink_routes,
+    share_buyback_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -465,6 +468,9 @@ app.include_router(algorithmic_dividend_routes.router)
 app.include_router(firmware_rot_routes.router)
 app.include_router(k8s_fleet_routes.router)
 app.include_router(sovereign_bond_routes.router)
+app.include_router(continuous_compliance_routes.router)
+app.include_router(leo_satellite_uplink_routes.router)
+app.include_router(share_buyback_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)

@@ -53,16 +53,31 @@
   ],
   "metrics": {
     "total_db_nodes": 5,
-    "raft_term": 53,
+    "raft_term": 54,
     "current_leader_id": "db-node-gcp-uscent1",
     "raft_quorum_status": "HEALTHY_3_OF_5",
     "rpo_seconds": 0.0,
     "rto_failover_sla_ms": 12.0,
-    "committed_wal_index": 968342,
+    "committed_wal_index": 970182,
     "immutable_worm_sync_status": "CONTINUOUS_REPLICATED",
-    "last_synced_at": 1794931141
+    "last_synced_at": 1794933929
   },
   "evacuation_history": [
+    {
+      "evacuation_id": "EVAC-RAFT-929192",
+      "evacuated_region": "us-east-1",
+      "demoted_node": "db-node-gcp-uscent1",
+      "promoted_leader": "db-node-gcp-uscent1",
+      "promoted_provider": "Google Cloud Spanner",
+      "new_raft_term": 54,
+      "wal_commit_index": 970182,
+      "failover_duration_ms": 8.4,
+      "rto_sla_ceiling_ms": 12.0,
+      "worm_merkle_seal": "682683a6cbefdd2dd97110e07f4225000e71508390117d9b219265fef9e7b52d",
+      "reason": "CHAOS_BROWNOUT_TEST",
+      "timestamp": 1794933929,
+      "status": "CHAOS_FAILOVER_ACCOMPLISHED"
+    },
     {
       "evacuation_id": "EVAC-RAFT-141257",
       "evacuated_region": "us-east-1",

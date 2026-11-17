@@ -1328,6 +1328,112 @@ interface SovereignBondIssuanceReceipt {
   status: string;
 }
 
+interface ContinuousCompliancePosture {
+  overall_compliance_score_pct: number;
+  frameworks_evaluated_count: number;
+  total_controls_automated: number;
+  passing_controls_count: number;
+  continuous_evidence_collectors_active: number;
+  auditor_access_mode: string;
+  zero_trust_attestation_status: string;
+  last_evidence_sync_timestamp: string;
+}
+
+interface ContinuousComplianceFramework {
+  framework_id: string;
+  framework_name: string;
+  issuing_body: string;
+  controls_count: number;
+  compliance_rate_pct: number;
+  auditor: string;
+  status: string;
+  next_renewal_date: string;
+}
+
+interface ContinuousComplianceReceipt {
+  collection_id: string;
+  framework_id: string;
+  framework_name: string;
+  timestamp: string;
+  evidence_bundle_hash: string;
+  controls_verified: number;
+  auditor_notified: boolean;
+  merkle_verification_root: string;
+  status: string;
+}
+
+interface LeoSatelliteTelemetry {
+  total_satellites_linked: number;
+  active_constellations_count: number;
+  inter_satellite_laser_links: number;
+  uplink_bandwidth_gbps: number;
+  leo_mean_latency_ms: number;
+  terrestrial_fiber_bypass_active: boolean;
+  mesh_encryption: string;
+  last_orbital_switch_timestamp: string;
+}
+
+interface LeoSatelliteConstellation {
+  constellation_id: string;
+  operator: string;
+  altitude_km: number;
+  laser_crosslinks_active: number;
+  downlink_speed_gbps: number;
+  rtt_latency_ms: number;
+  signal_quality_pct: number;
+  status: string;
+}
+
+interface LeoSatelliteSwitchReceipt {
+  switch_id: string;
+  constellation_id: string;
+  operator: string;
+  timestamp: string;
+  reason: string;
+  switch_duration_ms: number;
+  packet_loss_pct: number;
+  laser_crosslinks_verified: number;
+  encryption_seal: string;
+  status: string;
+}
+
+interface ShareBuybackSummary {
+  total_authorized_buyback_usd: number;
+  executed_repurchases_usd: number;
+  remaining_facility_usd: number;
+  shares_retired_count: number;
+  avg_execution_price_usd: number;
+  sec_rule_10b18_status: string;
+  vwap_price_improvement_pct: number;
+  eps_accretion_pct: number;
+  last_execution_timestamp: string;
+}
+
+interface ShareBuybackOrder {
+  order_id: string;
+  tranche_name: string;
+  authorized_amount_usd: number;
+  shares_acquired: number;
+  execution_venue: string;
+  algorithm: string;
+  status: string;
+  fill_timestamp: string;
+}
+
+interface ShareBuybackReceipt {
+  receipt_id: string;
+  order_id: string;
+  tranche_name: string;
+  shares_repurchased: number;
+  amount_spent_usd: number;
+  avg_price_usd: number;
+  timestamp: string;
+  safe_harbor_volume_cap_pct: number;
+  sec_rule_10b18_compliant: boolean;
+  shares_cancelled_ledger_seal: string;
+  status: string;
+}
+
 export default function GlobalScaleSyndicateStudio() {
   const [activeTab, setActiveTab] = useState<
     | "cti"
@@ -1360,6 +1466,9 @@ export default function GlobalScaleSyndicateStudio() {
     | "firmware_attestation"
     | "k8s_fleet"
     | "bond_syndicate"
+    | "compliance_auditor"
+    | "satellite_uplink"
+    | "share_buyback"
   >("cti");
 
   // Tab 1 States
@@ -1571,6 +1680,24 @@ export default function GlobalScaleSyndicateStudio() {
   const [bondTranches, setBondTranches] = useState<SovereignBondTranche[]>([]);
   const [issuingBond, setIssuingBond] = useState<boolean>(false);
   const [bondReceipt, setBondReceipt] = useState<SovereignBondIssuanceReceipt | null>(null);
+
+  // Tab 31: Continuous SOC 2, ISO 27001 & FedRAMP Automated Evidence Auditor States
+  const [compliancePosture, setCompliancePosture] = useState<ContinuousCompliancePosture | null>(null);
+  const [complianceFrameworks, setComplianceFrameworks] = useState<ContinuousComplianceFramework[]>([]);
+  const [collectingEvidence, setCollectingEvidence] = useState<boolean>(false);
+  const [complianceReceipt, setComplianceReceipt] = useState<ContinuousComplianceReceipt | null>(null);
+
+  // Tab 32: LEO Satellite Interconnect & Direct-to-Cell Sovereign Uplink States
+  const [satelliteTelemetry, setSatelliteTelemetry] = useState<LeoSatelliteTelemetry | null>(null);
+  const [satelliteConstellations, setSatelliteConstellations] = useState<LeoSatelliteConstellation[]>([]);
+  const [switchingUplink, setSwitchingUplink] = useState<boolean>(false);
+  const [satelliteReceipt, setSatelliteReceipt] = useState<LeoSatelliteSwitchReceipt | null>(null);
+
+  // Tab 33: Programmatic Share Buyback & Capital Return States
+  const [buybackSummary, setBuybackSummary] = useState<ShareBuybackSummary | null>(null);
+  const [buybackOrders, setBuybackOrders] = useState<ShareBuybackOrder[]>([]);
+  const [executingBuyback, setExecutingBuyback] = useState<boolean>(false);
+  const [buybackReceipt, setBuybackReceipt] = useState<ShareBuybackReceipt | null>(null);
 
   // Global Loading State
   const [loading, setLoading] = useState<boolean>(true);
@@ -2178,6 +2305,63 @@ export default function GlobalScaleSyndicateStudio() {
     }
   };
 
+  const fetchContinuousCompliance = async () => {
+    try {
+      const [posRes, frmRes] = await Promise.all([
+        fetch("/api/security/continuous-compliance/posture"),
+        fetch("/api/security/continuous-compliance/frameworks"),
+      ]);
+      if (posRes.ok) {
+        const data: ContinuousCompliancePosture = await posRes.json();
+        setCompliancePosture(data);
+      }
+      if (frmRes.ok) {
+        const data: ContinuousComplianceFramework[] = await frmRes.json();
+        setComplianceFrameworks(data);
+      }
+    } catch (err) {
+      console.error("Failed to load Continuous Compliance data:", err);
+    }
+  };
+
+  const fetchSatelliteUplink = async () => {
+    try {
+      const [telRes, conRes] = await Promise.all([
+        fetch("/api/infrastructure/satellite-uplink/telemetry"),
+        fetch("/api/infrastructure/satellite-uplink/constellations"),
+      ]);
+      if (telRes.ok) {
+        const data: LeoSatelliteTelemetry = await telRes.json();
+        setSatelliteTelemetry(data);
+      }
+      if (conRes.ok) {
+        const data: LeoSatelliteConstellation[] = await conRes.json();
+        setSatelliteConstellations(data);
+      }
+    } catch (err) {
+      console.error("Failed to load Satellite Uplink data:", err);
+    }
+  };
+
+  const fetchShareBuyback = async () => {
+    try {
+      const [sumRes, ordRes] = await Promise.all([
+        fetch("/api/finance/share-buyback/summary"),
+        fetch("/api/finance/share-buyback/orders"),
+      ]);
+      if (sumRes.ok) {
+        const data: ShareBuybackSummary = await sumRes.json();
+        setBuybackSummary(data);
+      }
+      if (ordRes.ok) {
+        const data: ShareBuybackOrder[] = await ordRes.json();
+        setBuybackOrders(data);
+      }
+    } catch (err) {
+      console.error("Failed to load Share Buyback data:", err);
+    }
+  };
+
   const refreshAll = async () => {
     setLoading(true);
     await Promise.all([
@@ -2214,6 +2398,9 @@ export default function GlobalScaleSyndicateStudio() {
       fetchFirmwareRot(),
       fetchK8sFleet(),
       fetchSovereignBond(),
+      fetchContinuousCompliance(),
+      fetchSatelliteUplink(),
+      fetchShareBuyback(),
     ]);
     setLoading(false);
   };
@@ -3305,6 +3492,69 @@ export default function GlobalScaleSyndicateStudio() {
     }
   };
 
+  // Action: Collect Compliance Evidence Bundle
+  const handleCollectEvidence = async (frameworkId: string = "soc2-type2") => {
+    setCollectingEvidence(true);
+    try {
+      const res = await fetch("/api/security/continuous-compliance/collect-evidence", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ framework_id: frameworkId }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setComplianceReceipt(data as ContinuousComplianceReceipt);
+        await fetchContinuousCompliance();
+      }
+    } catch (err) {
+      console.error("Failed to collect compliance evidence:", err);
+    } finally {
+      setCollectingEvidence(false);
+    }
+  };
+
+  // Action: Switch LEO Satellite Uplink
+  const handleSwitchSatelliteUplink = async (constellationId: string = "starlink-direct-gen2") => {
+    setSwitchingUplink(true);
+    try {
+      const res = await fetch("/api/infrastructure/satellite-uplink/switch-uplink", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ constellation_id: constellationId, reason: "MANUAL_OPERATIONAL_SWING" }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setSatelliteReceipt(data as LeoSatelliteSwitchReceipt);
+        await fetchSatelliteUplink();
+      }
+    } catch (err) {
+      console.error("Failed to switch satellite uplink:", err);
+    } finally {
+      setSwitchingUplink(false);
+    }
+  };
+
+  // Action: Execute Programmatic Share Buyback Tranche
+  const handleExecuteBuybackTranche = async (orderId: string = "bb-ord-03") => {
+    setExecutingBuyback(true);
+    try {
+      const res = await fetch("/api/finance/share-buyback/execute-tranche", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ order_id: orderId, amount_usd: 1500000.0 }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setBuybackReceipt(data as ShareBuybackReceipt);
+        await fetchShareBuyback();
+      }
+    } catch (err) {
+      console.error("Failed to execute share buyback tranche:", err);
+    } finally {
+      setExecutingBuyback(false);
+    }
+  };
+
   const filteredLeaks = leaks.filter((leak) => {
     if (selectedDomainFilter === "ALL") return true;
     return leak.domain === selectedDomainFilter;
@@ -3815,6 +4065,48 @@ export default function GlobalScaleSyndicateStudio() {
         >
           <TrendingUp className="w-4 h-4" />
           Sovereign Enterprise Bond Syndicate
+        </button>
+
+        <button
+          type="button"
+          data-testid="compliance-auditor-tab"
+          onClick={() => setActiveTab("compliance_auditor")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "compliance_auditor"
+              ? "border-teal-400 text-teal-300 bg-teal-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <FileCheck2 className="w-4 h-4" />
+          Continuous Compliance Auditor
+        </button>
+
+        <button
+          type="button"
+          data-testid="satellite-uplink-tab"
+          onClick={() => setActiveTab("satellite_uplink")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "satellite_uplink"
+              ? "border-violet-400 text-violet-300 bg-violet-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Radio className="w-4 h-4" />
+          LEO Satellite Uplink Mesh
+        </button>
+
+        <button
+          type="button"
+          data-testid="share-buyback-tab"
+          onClick={() => setActiveTab("share_buyback")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "share_buyback"
+              ? "border-amber-400 text-amber-300 bg-amber-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <DollarSign className="w-4 h-4" />
+          Programmatic Share Buyback
         </button>
       </div>
 
@@ -8950,6 +9242,455 @@ export default function GlobalScaleSyndicateStudio() {
                       <td className="py-3 px-3 text-right">
                         <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                           {tr.status}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 31: Continuous SOC 2, ISO 27001 & FedRAMP Automated Evidence Auditor */}
+      {activeTab === "compliance_auditor" && (
+        <div className="space-y-6">
+          <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl backdrop-blur-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-500/10 text-teal-400 border border-teal-500/30">
+                  Directive 31 &bull; Continuous Evidence &bull; Zero Screenshots
+                </span>
+                <span className="flex items-center gap-1 text-xs text-emerald-400 font-mono">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  Live Cryptographic Room
+                </span>
+              </div>
+              <h2 className="text-xl font-bold text-white mt-1">
+                Continuous SOC 2 Type II, ISO 27001 &amp; FedRAMP High Automated Evidence Auditor
+              </h2>
+              <p className="text-xs text-slate-400 mt-1 max-w-3xl">
+                Autonomous real-time cryptographic audit log collectors synthesizing evidence bundles for AICPA,
+                ISO 27001:2022, and FedRAMP High with zero manual screenshots and instant auditor read-only verification.
+              </p>
+            </div>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                data-testid="collect-evidence-btn"
+                onClick={() => handleCollectEvidence("soc2-type2")}
+                disabled={collectingEvidence}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-teal-600 hover:bg-teal-500 text-white shadow-lg transition active:scale-95 disabled:opacity-50"
+              >
+                <FileCheck2 className={`w-4 h-4 ${collectingEvidence ? "animate-spin" : ""}`} />
+                Collect Audit Evidence
+              </button>
+            </div>
+          </div>
+
+          {/* Compliance Receipt Alert */}
+          {complianceReceipt && (
+            <div
+              data-testid="compliance-receipt"
+              className="p-4 rounded-xl bg-teal-500/10 border border-teal-500/30 flex items-start justify-between gap-4 animate-in fade-in"
+            >
+              <div className="flex items-start gap-3">
+                <ShieldCheck className="w-5 h-5 text-teal-400 shrink-0 mt-0.5" />
+                <div className="text-xs">
+                  <p className="font-semibold text-teal-200">
+                    Compliance Evidence Bundle Sealed:{" "}
+                    <span className="font-mono text-white">{complianceReceipt.collection_id}</span>
+                  </p>
+                  <p className="text-slate-300 mt-1">
+                    Framework: <span className="font-mono text-white">{complianceReceipt.framework_name}</span> &bull; Verified:{" "}
+                    <span className="font-mono text-teal-300">{complianceReceipt.controls_verified} Controls</span> &bull; Auditor Room:{" "}
+                    <span className="font-mono text-emerald-400">READ_ONLY_SEALED</span>
+                  </p>
+                  <p className="text-[11px] text-slate-400 font-mono mt-1 truncate max-w-xl">
+                    Merkle Root: {complianceReceipt.merkle_verification_root}
+                  </p>
+                </div>
+              </div>
+              <span className="px-2.5 py-1 rounded text-[10px] font-bold bg-teal-500/20 text-teal-300 border border-teal-500/40">
+                {complianceReceipt.status}
+              </span>
+            </div>
+          )}
+
+          {/* Telemetry Metric Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800">
+              <span className="text-xs text-slate-400">Overall Compliance Score</span>
+              <p className="text-xl font-bold text-emerald-400 mt-1 font-mono">
+                {compliancePosture?.overall_compliance_score_pct ?? 99.85}%
+              </p>
+              <span className="text-[11px] text-teal-400 font-mono">411 / 412 Passing Controls</span>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800">
+              <span className="text-xs text-slate-400">Active Frameworks</span>
+              <p className="text-xl font-bold text-white mt-1 font-mono">
+                {compliancePosture?.frameworks_evaluated_count ?? 4} Certified
+              </p>
+              <span className="text-[11px] text-slate-400 font-mono">AICPA &bull; ISO &bull; FedRAMP</span>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800">
+              <span className="text-xs text-slate-400">Automated Collectors</span>
+              <p className="text-xl font-bold text-teal-400 mt-1 font-mono">
+                {compliancePosture?.continuous_evidence_collectors_active ?? 48} Streams
+              </p>
+              <span className="text-[11px] text-slate-400 font-mono">Zero Screenshot Policy</span>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800">
+              <span className="text-xs text-slate-400">Auditor Access Room</span>
+              <p className="text-xl font-bold text-white mt-1 font-mono">
+                PwC / EY Trust
+              </p>
+              <span className="text-[11px] text-emerald-400 font-mono">Zero-Trust Attestation</span>
+            </div>
+          </div>
+
+          {/* Frameworks Table */}
+          <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <FileCheck2 className="w-4 h-4 text-teal-400" />
+                Continuous Compliance Framework Matrix &amp; External Auditor Clearances
+              </h3>
+              <span className="text-xs text-slate-400 font-mono">
+                {complianceFrameworks.length} Frameworks Monitored
+              </span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs text-slate-300">
+                <thead>
+                  <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                    <th className="pb-3 px-3">Framework Identifier</th>
+                    <th className="pb-3 px-3">Standard &amp; Issuing Body</th>
+                    <th className="pb-3 px-3">Controls Count</th>
+                    <th className="pb-3 px-3">Compliance Rate</th>
+                    <th className="pb-3 px-3">Accredited Auditor</th>
+                    <th className="pb-3 px-3 text-right">Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60 font-mono">
+                  {complianceFrameworks.map((frm) => (
+                    <tr key={frm.framework_id} className="hover:bg-slate-800/30 transition">
+                      <td className="py-3 px-3">
+                        <span className="text-white font-bold">{frm.framework_name}</span>
+                        <p className="text-[11px] text-teal-400">{frm.framework_id}</p>
+                      </td>
+                      <td className="py-3 px-3 text-slate-300 font-sans text-[11px]">
+                        {frm.issuing_body}
+                        <p className="text-[10px] text-slate-500 font-mono">Renewal: {frm.next_renewal_date}</p>
+                      </td>
+                      <td className="py-3 px-3 text-white font-bold">{frm.controls_count} controls</td>
+                      <td className="py-3 px-3 text-emerald-400 font-bold">{frm.compliance_rate_pct}%</td>
+                      <td className="py-3 px-3 text-slate-400 text-[11px]">{frm.auditor}</td>
+                      <td className="py-3 px-3 text-right">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                          {frm.status}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 32: Low Earth Orbit (LEO) Satellite Interconnect & Direct-to-Cell Sovereign Uplink Mesh */}
+      {activeTab === "satellite_uplink" && (
+        <div className="space-y-6">
+          <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl backdrop-blur-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-violet-500/10 text-violet-400 border border-violet-500/30">
+                  Directive 32 &bull; Starlink &bull; Kuiper &bull; Optical Lasers
+                </span>
+                <span className="flex items-center gap-1 text-xs text-emerald-400 font-mono">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  64 Satellites Linked
+                </span>
+              </div>
+              <h2 className="text-xl font-bold text-white mt-1">
+                Low Earth Orbit (LEO) Satellite Interconnect &amp; Sovereign Uplink Mesh
+              </h2>
+              <p className="text-xs text-slate-400 mt-1 max-w-3xl">
+                Redundant out-of-band communication mesh routing critical telemetry over Starlink and Kuiper LEO constellations
+                with automatic optical inter-satellite laser handoffs during terrestrial fiber cuts.
+              </p>
+            </div>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                data-testid="switch-uplink-btn"
+                onClick={() => handleSwitchSatelliteUplink("starlink-direct-gen2")}
+                disabled={switchingUplink}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-violet-600 hover:bg-violet-500 text-white shadow-lg transition active:scale-95 disabled:opacity-50"
+              >
+                <Radio className={`w-4 h-4 ${switchingUplink ? "animate-spin" : ""}`} />
+                Switch Satellite Uplink
+              </button>
+            </div>
+          </div>
+
+          {/* Satellite Switch Receipt Alert */}
+          {satelliteReceipt && (
+            <div
+              data-testid="satellite-receipt"
+              className="p-4 rounded-xl bg-violet-500/10 border border-violet-500/30 flex items-start justify-between gap-4 animate-in fade-in"
+            >
+              <div className="flex items-start gap-3">
+                <Activity className="w-5 h-5 text-violet-400 shrink-0 mt-0.5" />
+                <div className="text-xs">
+                  <p className="font-semibold text-violet-200">
+                    Orbital Laser Crosslink Converged:{" "}
+                    <span className="font-mono text-white">{satelliteReceipt.switch_id}</span>
+                  </p>
+                  <p className="text-slate-300 mt-1">
+                    Constellation: <span className="font-mono text-white">{satelliteReceipt.constellation_id}</span> ({satelliteReceipt.operator}) &bull; Handover:{" "}
+                    <span className="font-mono text-emerald-400">{satelliteReceipt.switch_duration_ms}ms</span> &bull; Loss:{" "}
+                    <span className="font-mono text-emerald-400">{satelliteReceipt.packet_loss_pct}%</span>
+                  </p>
+                  <p className="text-[11px] text-slate-400 font-mono mt-1">
+                    Encryption Seal: {satelliteReceipt.encryption_seal} &bull; Verified Lasers: {satelliteReceipt.laser_crosslinks_verified}
+                  </p>
+                </div>
+              </div>
+              <span className="px-2.5 py-1 rounded text-[10px] font-bold bg-violet-500/20 text-violet-300 border border-violet-500/40">
+                {satelliteReceipt.status}
+              </span>
+            </div>
+          )}
+
+          {/* Telemetry Metric Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800">
+              <span className="text-xs text-slate-400">Total Linked Satellites</span>
+              <p className="text-xl font-bold text-white mt-1 font-mono">
+                {satelliteTelemetry?.total_satellites_linked ?? 64} Orbiters
+              </p>
+              <span className="text-[11px] text-emerald-400 font-mono">128 Laser Crosslinks</span>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800">
+              <span className="text-xs text-slate-400">Uplink Bandwidth</span>
+              <p className="text-xl font-bold text-violet-400 mt-1 font-mono">
+                {satelliteTelemetry?.uplink_bandwidth_gbps ?? 40.0} Gbps
+              </p>
+              <span className="text-[11px] text-slate-400 font-mono">Across 3 Constellations</span>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800">
+              <span className="text-xs text-slate-400">LEO Mean Latency</span>
+              <p className="text-xl font-bold text-emerald-400 mt-1 font-mono">
+                {satelliteTelemetry?.leo_mean_latency_ms ?? 18.2}ms
+              </p>
+              <span className="text-[11px] text-slate-400 font-mono">Terrestrial Fiber Parity</span>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800">
+              <span className="text-xs text-slate-400">PQC Mesh Encryption</span>
+              <p className="text-xl font-bold text-amber-300 mt-1 font-mono">
+                ML-KEM-1024
+              </p>
+              <span className="text-[11px] text-slate-400 font-mono">AES-256-GCM Direct</span>
+            </div>
+          </div>
+
+          {/* Constellations Table */}
+          <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <Radio className="w-4 h-4 text-violet-400" />
+                Orbital Constellation Mesh &amp; Crosslink Routing Matrix
+              </h3>
+              <span className="text-xs text-slate-400 font-mono">
+                {satelliteConstellations.length} Active Constellations
+              </span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs text-slate-300">
+                <thead>
+                  <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                    <th className="pb-3 px-3">Constellation ID</th>
+                    <th className="pb-3 px-3">Operator &amp; Orbit</th>
+                    <th className="pb-3 px-3">Laser Crosslinks</th>
+                    <th className="pb-3 px-3">Downlink Speed</th>
+                    <th className="pb-3 px-3">RTT Latency</th>
+                    <th className="pb-3 px-3">Signal Quality</th>
+                    <th className="pb-3 px-3 text-right">Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60 font-mono">
+                  {satelliteConstellations.map((con) => (
+                    <tr key={con.constellation_id} className="hover:bg-slate-800/30 transition">
+                      <td className="py-3 px-3">
+                        <span className="text-white font-bold">{con.constellation_id}</span>
+                      </td>
+                      <td className="py-3 px-3 text-slate-300 font-sans text-[11px]">
+                        {con.operator}
+                        <p className="text-[10px] text-slate-500 font-mono">Alt: {con.altitude_km} km</p>
+                      </td>
+                      <td className="py-3 px-3 text-violet-300 font-bold">{con.laser_crosslinks_active} links</td>
+                      <td className="py-3 px-3 text-white font-bold">{con.downlink_speed_gbps} Gbps</td>
+                      <td className="py-3 px-3 text-emerald-400 font-bold">{con.rtt_latency_ms}ms</td>
+                      <td className="py-3 px-3 text-slate-400">{con.signal_quality_pct}%</td>
+                      <td className="py-3 px-3 text-right">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                          {con.status}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 33: Programmatic Share Buyback, Treasury Liquidity Yield & Capital Return */}
+      {activeTab === "share_buyback" && (
+        <div className="space-y-6">
+          <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl backdrop-blur-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/30">
+                  Directive 33 &bull; SEC Rule 10b-18 &bull; Algorithmic VWAP
+                </span>
+                <span className="flex items-center gap-1 text-xs text-emerald-400 font-mono">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  Safe Harbor Compliant
+                </span>
+              </div>
+              <h2 className="text-xl font-bold text-white mt-1">
+                Programmatic Share Buyback &amp; Capital Return Optimization Engine
+              </h2>
+              <p className="text-xs text-slate-400 mt-1 max-w-3xl">
+                Automated SEC Rule 10b-18 compliant stock repurchase facility executing algorithmic VWAP limit orders
+                against secondary liquidity pools to maximize EPS and return surplus cash to shareholders.
+              </p>
+            </div>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                data-testid="execute-buyback-btn"
+                onClick={() => handleExecuteBuybackTranche("bb-ord-03")}
+                disabled={executingBuyback}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-500 text-white shadow-lg transition active:scale-95 disabled:opacity-50"
+              >
+                <DollarSign className={`w-4 h-4 ${executingBuyback ? "animate-spin" : ""}`} />
+                Execute Buyback Order
+              </button>
+            </div>
+          </div>
+
+          {/* Buyback Receipt Alert */}
+          {buybackReceipt && (
+            <div
+              data-testid="buyback-receipt"
+              className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-start justify-between gap-4 animate-in fade-in"
+            >
+              <div className="flex items-start gap-3">
+                <CheckCircle2 className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+                <div className="text-xs">
+                  <p className="font-semibold text-amber-200">
+                    Share Buyback Executed &amp; Retired:{" "}
+                    <span className="font-mono text-white">{buybackReceipt.receipt_id}</span>
+                  </p>
+                  <p className="text-slate-300 mt-1">
+                    Tranche: <span className="font-mono text-white">{buybackReceipt.order_id}</span> &bull; Shares:{" "}
+                    <span className="font-mono text-amber-300">{buybackReceipt.shares_repurchased.toLocaleString()}</span> &bull; Value:{" "}
+                    <span className="font-mono text-emerald-400">${buybackReceipt.amount_spent_usd.toLocaleString()}</span> (@ ${buybackReceipt.avg_price_usd}/sh)
+                  </p>
+                  <p className="text-[11px] text-slate-400 font-mono mt-1">
+                    Cap Table Seal: {buybackReceipt.shares_cancelled_ledger_seal} &bull; Safe Harbor Volume: {buybackReceipt.safe_harbor_volume_cap_pct}%
+                  </p>
+                </div>
+              </div>
+              <span className="px-2.5 py-1 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                {buybackReceipt.status}
+              </span>
+            </div>
+          )}
+
+          {/* Telemetry Metric Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800">
+              <span className="text-xs text-slate-400">Total Buyback Facility</span>
+              <p className="text-xl font-bold text-white mt-1 font-mono">
+                ${(buybackSummary?.total_authorized_buyback_usd ?? 10000000) / 1e6}M
+              </p>
+              <span className="text-[11px] text-amber-400 font-mono">Board Authorized</span>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800">
+              <span className="text-xs text-slate-400">Executed Repurchases</span>
+              <p className="text-xl font-bold text-emerald-400 mt-1 font-mono">
+                ${(buybackSummary?.executed_repurchases_usd ?? 4250000) / 1e6}M
+              </p>
+              <span className="text-[11px] text-slate-400 font-mono">Remaining: ${(buybackSummary?.remaining_facility_usd ?? 5750000) / 1e6}M</span>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800">
+              <span className="text-xs text-slate-400">Shares Retired Count</span>
+              <p className="text-xl font-bold text-white mt-1 font-mono">
+                {buybackSummary?.shares_retired_count.toLocaleString() ?? "142,857"}
+              </p>
+              <span className="text-[11px] text-emerald-400 font-mono">EPS Accretion: +{buybackSummary?.eps_accretion_pct ?? 3.42}%</span>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800">
+              <span className="text-xs text-slate-400">SEC Rule 10b-18 Status</span>
+              <p className="text-xl font-bold text-emerald-400 mt-1 font-mono">
+                SAFE_HARBOR
+              </p>
+              <span className="text-[11px] text-slate-400 font-mono">VWAP Imprv: +{buybackSummary?.vwap_price_improvement_pct ?? 2.15}%</span>
+            </div>
+          </div>
+
+          {/* Orders Table */}
+          <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <DollarSign className="w-4 h-4 text-amber-400" />
+                Institutional Share Repurchase Tranches &amp; Execution Schedule
+              </h3>
+              <span className="text-xs text-slate-400 font-mono">
+                {buybackOrders.length} Execution Tranches
+              </span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs text-slate-300">
+                <thead>
+                  <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                    <th className="pb-3 px-3">Order ID</th>
+                    <th className="pb-3 px-3">Tranche Name</th>
+                    <th className="pb-3 px-3">Authorized Amount</th>
+                    <th className="pb-3 px-3">Shares Acquired</th>
+                    <th className="pb-3 px-3">Venue &amp; Algorithm</th>
+                    <th className="pb-3 px-3 text-right">Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60 font-mono">
+                  {buybackOrders.map((ord) => (
+                    <tr key={ord.order_id} className="hover:bg-slate-800/30 transition">
+                      <td className="py-3 px-3">
+                        <span className="text-white font-bold">{ord.order_id}</span>
+                      </td>
+                      <td className="py-3 px-3 text-slate-300 font-sans text-[11px]">
+                        {ord.tranche_name}
+                      </td>
+                      <td className="py-3 px-3 text-white font-bold">${ord.authorized_amount_usd.toLocaleString()}</td>
+                      <td className="py-3 px-3 text-amber-300 font-bold">{ord.shares_acquired.toLocaleString()} shares</td>
+                      <td className="py-3 px-3 text-slate-400 text-[11px]">
+                        {ord.execution_venue}
+                        <p className="text-[10px] text-slate-500 font-mono">{ord.algorithm}</p>
+                      </td>
+                      <td className="py-3 px-3 text-right">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                          {ord.status}
                         </span>
                       </td>
                     </tr>

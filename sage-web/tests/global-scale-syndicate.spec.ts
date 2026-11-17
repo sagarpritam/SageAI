@@ -980,6 +980,74 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     expect(issData.covenant_status).toBe('VERIFIED_COMPLIANT');
   });
 
+  test('GET /api/security/continuous-compliance and POST /collect-evidence verifies Compliance Auditor', async ({
+    request,
+  }) => {
+    const posRes = await request.get('/api/security/continuous-compliance/posture');
+    expect(posRes.status()).toBe(200);
+    const posture = await posRes.json();
+    expect(posture.overall_compliance_score_pct).toBeGreaterThan(95.0);
+    expect(posture.zero_trust_attestation_status).toBe('CERTIFIED_CURRENT');
+
+    const frmRes = await request.get('/api/security/continuous-compliance/frameworks');
+    expect(frmRes.status()).toBe(200);
+    const frameworks = await frmRes.json();
+    expect(frameworks.length).toBeGreaterThanOrEqual(4);
+
+    const evdRes = await request.post('/api/security/continuous-compliance/collect-evidence', {
+      data: { framework_id: 'soc2-type2' },
+    });
+    expect(evdRes.status()).toBe(200);
+    const evdData = await evdRes.json();
+    expect(evdData.status).toBe('COLLECTION_SEALED');
+    expect(evdData.auditor_notified).toBe(true);
+  });
+
+  test('GET /api/infrastructure/satellite-uplink and POST /switch-uplink verifies LEO Satellite Uplink', async ({
+    request,
+  }) => {
+    const telRes = await request.get('/api/infrastructure/satellite-uplink/telemetry');
+    expect(telRes.status()).toBe(200);
+    const telemetry = await telRes.json();
+    expect(telemetry.total_satellites_linked).toBeGreaterThanOrEqual(60);
+    expect(telemetry.leo_mean_latency_ms).toBeLessThan(30.0);
+
+    const conRes = await request.get('/api/infrastructure/satellite-uplink/constellations');
+    expect(conRes.status()).toBe(200);
+    const constellations = await conRes.json();
+    expect(constellations.length).toBeGreaterThanOrEqual(3);
+
+    const swRes = await request.post('/api/infrastructure/satellite-uplink/switch-uplink', {
+      data: { constellation_id: 'starlink-direct-gen2', reason: 'E2E_DRILL_SWING' },
+    });
+    expect(swRes.status()).toBe(200);
+    const swData = await swRes.json();
+    expect(swData.status).toBe('ORBITAL_LINK_CONVERGED');
+  });
+
+  test('GET /api/finance/share-buyback and POST /execute-tranche verifies Programmatic Share Buyback', async ({
+    request,
+  }) => {
+    const sumRes = await request.get('/api/finance/share-buyback/summary');
+    expect(sumRes.status()).toBe(200);
+    const summary = await sumRes.json();
+    expect(summary.total_authorized_buyback_usd).toBeGreaterThanOrEqual(10000000.0);
+    expect(summary.sec_rule_10b18_status).toContain('SAFE_HARBOR');
+
+    const ordRes = await request.get('/api/finance/share-buyback/orders');
+    expect(ordRes.status()).toBe(200);
+    const orders = await ordRes.json();
+    expect(orders.length).toBeGreaterThanOrEqual(3);
+
+    const execRes = await request.post('/api/finance/share-buyback/execute-tranche', {
+      data: { order_id: 'bb-ord-03', amount_usd: 1500000.0 },
+    });
+    expect(execRes.status()).toBe(200);
+    const execData = await execRes.json();
+    expect(execData.status).toBe('SETTLED_SHARES_CANCELLED');
+    expect(execData.sec_rule_10b18_compliant).toBe(true);
+  });
+
   test('Dashboard loads Global Scale Syndicate tab and verifies all 5 interactive workflows', async ({
     browser,
   }) => {
@@ -1486,6 +1554,48 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     await issueTrancheBtn.click();
     await expect(page.locator('[data-testid="bond-receipt"]')).toBeVisible({ timeout: 10000 });
     await expect(page.locator('text=Sovereign Bond Tranche Issued & Cleared:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 31: Continuous Compliance Auditor
+    const complianceTab = page.locator('[data-testid="compliance-auditor-tab"]');
+    await expect(complianceTab).toBeVisible();
+    await complianceTab.click();
+
+    await expect(page.locator('text=Continuous SOC 2 Type II, ISO 27001 & FedRAMP High Automated Evidence Auditor')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Continuous Compliance Framework Matrix & External Auditor Clearances')).toBeVisible({ timeout: 10000 });
+
+    const collectEvidenceBtn = page.locator('[data-testid="collect-evidence-btn"]');
+    await expect(collectEvidenceBtn).toBeVisible({ timeout: 10000 });
+    await collectEvidenceBtn.click();
+    await expect(page.locator('[data-testid="compliance-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Compliance Evidence Bundle Sealed:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 32: LEO Satellite Uplink Mesh
+    const satelliteTab = page.locator('[data-testid="satellite-uplink-tab"]');
+    await expect(satelliteTab).toBeVisible();
+    await satelliteTab.click();
+
+    await expect(page.locator('text=Low Earth Orbit (LEO) Satellite Interconnect & Sovereign Uplink Mesh')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Orbital Constellation Mesh & Crosslink Routing Matrix')).toBeVisible({ timeout: 10000 });
+
+    const switchUplinkBtn = page.locator('[data-testid="switch-uplink-btn"]');
+    await expect(switchUplinkBtn).toBeVisible({ timeout: 10000 });
+    await switchUplinkBtn.click();
+    await expect(page.locator('[data-testid="satellite-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Orbital Laser Crosslink Converged:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 33: Programmatic Share Buyback
+    const buybackTab = page.locator('[data-testid="share-buyback-tab"]');
+    await expect(buybackTab).toBeVisible();
+    await buybackTab.click();
+
+    await expect(page.locator('text=Programmatic Share Buyback & Capital Return Optimization Engine')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Institutional Share Repurchase Tranches & Execution Schedule')).toBeVisible({ timeout: 10000 });
+
+    const executeBuybackBtn = page.locator('[data-testid="execute-buyback-btn"]');
+    await expect(executeBuybackBtn).toBeVisible({ timeout: 10000 });
+    await executeBuybackBtn.click();
+    await expect(page.locator('[data-testid="buyback-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Share Buyback Executed & Retired:').first()).toBeVisible({ timeout: 10000 });
 
     await context.close();
   });

@@ -1,0 +1,79 @@
+{
+  "telemetry": {
+    "total_satellites_linked": 64,
+    "active_constellations_count": 3,
+    "inter_satellite_laser_links": 128,
+    "uplink_bandwidth_gbps": 40.0,
+    "leo_mean_latency_ms": 16.4,
+    "terrestrial_fiber_bypass_active": true,
+    "mesh_encryption": "Post-Quantum ML-KEM-1024 / AES-256-GCM",
+    "last_orbital_switch_timestamp": "2026-11-17T16:45:29.050383+00:00"
+  },
+  "constellations": [
+    {
+      "constellation_id": "starlink-direct-gen2",
+      "operator": "SpaceX Starlink LEO",
+      "altitude_km": 550,
+      "laser_crosslinks_active": 48,
+      "downlink_speed_gbps": 18.5,
+      "rtt_latency_ms": 16.4,
+      "signal_quality_pct": 99.8,
+      "status": "PRIMARY_UPLINK_ACTIVE"
+    },
+    {
+      "constellation_id": "project-kuiper-polar",
+      "operator": "Amazon Kuiper LEO",
+      "altitude_km": 630,
+      "laser_crosslinks_active": 42,
+      "downlink_speed_gbps": 12.0,
+      "rtt_latency_ms": 19.8,
+      "signal_quality_pct": 98.9,
+      "status": "HOT_STANDBY"
+    },
+    {
+      "constellation_id": "oneweb-enterprise-mesh",
+      "operator": "Eutelsat OneWeb LEO",
+      "altitude_km": 1200,
+      "laser_crosslinks_active": 38,
+      "downlink_speed_gbps": 9.5,
+      "rtt_latency_ms": 24.2,
+      "signal_quality_pct": 97.4,
+      "status": "HOT_STANDBY"
+    }
+  ],
+  "switch_history": [
+    {
+      "switch_id": "sat-sw-1d44854f",
+      "constellation_id": "starlink-direct-gen2",
+      "operator": "SpaceX Starlink LEO",
+      "timestamp": "2026-11-17T16:45:29.050383+00:00",
+      "reason": "TERRESTRIAL_FIBER_CUT_SIMULATION",
+      "switch_duration_ms": 13.6,
+      "packet_loss_pct": 0.0,
+      "laser_crosslinks_verified": 48,
+      "encryption_seal": "ML-KEM-1024-72c3c4db8cdf4eac",
+      "status": "ORBITAL_LINK_CONVERGED"
+    },
+    {
+      "switch_id": "sat-sw-fdca735a",
+      "constellation_id": "starlink-direct-gen2",
+      "operator": "SpaceX Starlink LEO",
+      "timestamp": "2026-11-17T16:03:26.960481+00:00",
+      "reason": "TERRESTRIAL_FIBER_CUT_SIMULATION",
+      "switch_duration_ms": 13.6,
+      "packet_loss_pct": 0.0,
+      "laser_crosslinks_verified": 48,
+      "encryption_seal": "ML-KEM-1024-2754c349eece4858",
+      "status": "ORBITAL_LINK_CONVERGED"
+    },
+    {
+      "switch_id": "sat-sw-102",
+      "constellation_id": "starlink-direct-gen2",
+      "timestamp": "2026-11-17T21:28:00Z",
+      "reason": "SCHEDULED_ORBITAL_HANDOFF",
+      "switch_duration_ms": 14.8,
+      "packet_loss_pct": 0.0,
+      "status": "ORBITAL_LINK_CONVERGED"
+    }
+  ]
+}
