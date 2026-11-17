@@ -1,0 +1,107 @@
+{
+  "ats_venue_id": "ats-sage-darkpool-01",
+  "name": "Sage Institutional Alternative Trading System (ATS)",
+  "status": "ACTIVE",
+  "sec_crd_number": "318492",
+  "regulatory_framework": "SEC Rule 301 Reg ATS & Rule 144 Secondary Liquidity",
+  "total_notional_volume_crossed_usd": 73375000.0,
+  "settled_blocks_count": 45,
+  "clearing_latency_ms": 1.45,
+  "crossing_spread_bps": 0.0,
+  "midpoint_reference_price_usd": 31.25,
+  "total_buy_interest_usd": 24500000.0,
+  "total_sell_interest_usd": 19800000.0,
+  "market_depth_match_ratio": 0.808,
+  "orders": [
+    {
+      "order_id": "ord-ats-701",
+      "side": "BUY",
+      "participant_type": "Sovereign Wealth Fund",
+      "shares": 160000,
+      "price_limit_usd": 31.25,
+      "notional_usd": 5000000.0,
+      "order_type": "MIDPOINT_CROSS_ONLY",
+      "status": "SETTLED",
+      "timestamp": "2026-11-17T22:10:00Z"
+    },
+    {
+      "order_id": "ord-ats-702",
+      "side": "SELL",
+      "participant_type": "Employee Equity Pool Tender",
+      "shares": 80000,
+      "price_limit_usd": 31.25,
+      "notional_usd": 2500000.0,
+      "order_type": "MIDPOINT_CROSS_ONLY",
+      "status": "SETTLED",
+      "timestamp": "2026-11-17T22:10:00Z"
+    },
+    {
+      "order_id": "ord-ats-703",
+      "side": "BUY",
+      "participant_type": "Tier-1 Growth Equity Syndicate",
+      "shares": 128000,
+      "price_limit_usd": 31.25,
+      "notional_usd": 4000000.0,
+      "order_type": "MIDPOINT_CROSS_ONLY",
+      "status": "SETTLED",
+      "timestamp": "2026-11-17T22:15:30Z"
+    },
+    {
+      "order_id": "ord-ats-704",
+      "side": "SELL",
+      "participant_type": "Accredited Angel Syndicate",
+      "shares": 57600,
+      "price_limit_usd": 31.25,
+      "notional_usd": 1800000.0,
+      "order_type": "MIDPOINT_CROSS_ONLY",
+      "status": "SETTLED",
+      "timestamp": "2026-11-17T22:16:15Z"
+    }
+  ],
+  "recent_crosses": [
+    {
+      "cross_id": "CROSS-ATS-1794934965",
+      "timestamp": "2026-11-17T17:02:45.458600+00:00",
+      "shares_cleared": 50000,
+      "clearing_price_usd": 31.25,
+      "gross_value_usd": 1562500.0,
+      "buyer_order_id": "ord-ats-growth-syndicate",
+      "seller_order_id": "ord-ats-employee-tender",
+      "merkle_cap_table_root": "0x1eb1aecde49a24c18ca8ad1d4e86c1d512f5bafe",
+      "settlement_status": "INSTANT_SETTLED_MERKLE_LOCKED"
+    },
+    {
+      "cross_id": "CROSS-ATS-1794934956",
+      "timestamp": "2026-11-17T17:02:36.399610+00:00",
+      "shares_cleared": 50000,
+      "clearing_price_usd": 31.25,
+      "gross_value_usd": 1562500.0,
+      "buyer_order_id": "ord-ats-growth-syndicate",
+      "seller_order_id": "ord-ats-employee-tender",
+      "merkle_cap_table_root": "0x2a1083ed324a65d9d75145a8d40ca04a033aba44",
+      "settlement_status": "INSTANT_SETTLED_MERKLE_LOCKED"
+    },
+    {
+      "cross_id": "CROSS-ATS-1794934533",
+      "timestamp": "2026-11-17T16:55:33.104965+00:00",
+      "shares_cleared": 57600,
+      "clearing_price_usd": 31.25,
+      "gross_value_usd": 1800000.0,
+      "buyer_order_id": "ord-ats-703",
+      "seller_order_id": "ord-ats-704",
+      "merkle_cap_table_root": "0x28c69a2ca90136e8d170391414ea0b926a643a26",
+      "settlement_status": "INSTANT_SETTLED_MERKLE_LOCKED"
+    },
+    {
+      "cross_id": "CROSS-ATS-901",
+      "timestamp": "2026-11-17T22:10:00Z",
+      "shares_cleared": 80000,
+      "clearing_price_usd": 31.25,
+      "gross_value_usd": 2500000.0,
+      "buyer_order_id": "ord-ats-701",
+      "seller_order_id": "ord-ats-702",
+      "merkle_cap_table_root": "0x7f9a88c21de40899ab4c88e994209fa238c91924bb71",
+      "settlement_status": "INSTANT_SETTLED_MERKLE_LOCKED"
+    }
+  ]
+}

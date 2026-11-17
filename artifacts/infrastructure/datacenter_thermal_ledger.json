@@ -1,0 +1,109 @@
+{
+  "fleet_id": "dc-hyperscale-thermal-mesh",
+  "status": "OPTIMAL",
+  "aggregate_pue": 1.02,
+  "target_pue": 1.025,
+  "total_cooling_capacity_mw": 180.0,
+  "current_thermal_load_mw": 114.6,
+  "average_fluid_temp_c": 38.4,
+  "subsea_heat_dissipation_kw_m2": 42.8,
+  "renewable_mix_percentage": 96.4,
+  "active_immersion_pods": 4,
+  "total_subsea_servers": 10000,
+  "pods": [
+    {
+      "pod_id": "pod-01-atlantis-subsea",
+      "name": "Atlantis Subsea Pod Alpha",
+      "location": "North Sea (Norway Coast, 120m Depth)",
+      "cooling_technology": "Subsea Direct Seawater Heat Sink (Closed Loop)",
+      "server_count": 2400,
+      "power_draw_mw": 28.5,
+      "fluid_temp_c": 34.2,
+      "target_temp_c": 35.0,
+      "pue": 1.018,
+      "coolant_flow_lpm": 850,
+      "status": "OPTIMAL",
+      "last_telemetry": "2026-11-17T22:21:00Z"
+    },
+    {
+      "pod_id": "pod-02-nordic-immersion",
+      "name": "Nordic Geothermal Immersion Tank Beta",
+      "location": "Reykjavik, Iceland",
+      "cooling_technology": "Two-Phase Liquid Fluorochemical Immersion",
+      "server_count": 3600,
+      "power_draw_mw": 44.2,
+      "fluid_temp_c": 38.6,
+      "target_temp_c": 39.0,
+      "pue": 1.022,
+      "coolant_flow_lpm": 1200,
+      "status": "OPTIMAL",
+      "last_telemetry": "2026-11-17T22:21:10Z"
+    },
+    {
+      "pod_id": "pod-03-pacific-subsea",
+      "name": "Pacific Subsea Capsule Gamma",
+      "location": "Puget Sound, WA, USA (95m Depth)",
+      "cooling_technology": "Seawater Thermocline Thermal Exchanger",
+      "server_count": 1800,
+      "power_draw_mw": 21.4,
+      "fluid_temp_c": 36.5,
+      "target_temp_c": 37.0,
+      "pue": 1.024,
+      "coolant_flow_lpm": 620,
+      "status": "OPTIMAL",
+      "last_telemetry": "2026-11-17T22:21:15Z"
+    },
+    {
+      "pod_id": "pod-04-alpine-hydro",
+      "name": "Alpine Glacial Runoff Thermal Pod Delta",
+      "location": "Valais, Switzerland",
+      "cooling_technology": "Glacial Meltwater Micro-Hydro Heat Recovery",
+      "server_count": 2200,
+      "power_draw_mw": 20.5,
+      "fluid_temp_c": 35.8,
+      "target_temp_c": 39.5,
+      "pue": 1.016,
+      "coolant_flow_lpm": 1347,
+      "status": "OPTIMAL",
+      "last_telemetry": "2026-11-17T17:02:45.456488+00:00"
+    }
+  ],
+  "optimizations": [
+    {
+      "opt_id": "OPT-THERM-1794934965",
+      "timestamp": "2026-11-17T17:02:45.456488+00:00",
+      "target_pod": "pod-04-alpine-hydro",
+      "action": "Modulated Dielectric Coolant Pump (+20% flow rate)",
+      "pue_delta": -0.005,
+      "energy_saved_kwh": 3850,
+      "status": "COMPLETED"
+    },
+    {
+      "opt_id": "OPT-THERM-1794934956",
+      "timestamp": "2026-11-17T17:02:36.397512+00:00",
+      "target_pod": "pod-04-alpine-hydro",
+      "action": "Modulated Dielectric Coolant Pump (+20% flow rate)",
+      "pue_delta": -0.005,
+      "energy_saved_kwh": 3850,
+      "status": "COMPLETED"
+    },
+    {
+      "opt_id": "OPT-THERM-1794934533",
+      "timestamp": "2026-11-17T16:55:33.102773+00:00",
+      "target_pod": "pod-04-alpine-hydro",
+      "action": "Modulated Dielectric Coolant Pump (+20% flow rate)",
+      "pue_delta": -0.005,
+      "energy_saved_kwh": 3850,
+      "status": "COMPLETED"
+    },
+    {
+      "opt_id": "OPT-THERM-8831",
+      "timestamp": "2026-11-17T22:18:00Z",
+      "target_pod": "pod-04-alpine-hydro",
+      "action": "Increase Coolant Flow +15% & Modulate Dielectric Chiller Pump",
+      "pue_delta": -0.004,
+      "energy_saved_kwh": 3400,
+      "status": "COMPLETED"
+    }
+  ]
+}

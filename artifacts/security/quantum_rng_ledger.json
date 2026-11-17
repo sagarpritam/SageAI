@@ -1,0 +1,113 @@
+{
+  "pool_id": "qrng-entropy-pool-alpha",
+  "status": "NOMINAL",
+  "min_entropy_bits_per_byte": 7.9998,
+  "nist_sp800_90b_compliant": true,
+  "entropy_generation_rate_gbps": 12.8,
+  "buffered_entropy_bytes": 1476395008,
+  "last_reseeding_timestamp": "2026-11-17T17:02:45.454219+00:00",
+  "active_devices": 4,
+  "total_bytes_streamed": 859396112384,
+  "devices": [
+    {
+      "device_id": "qrng-hw-us-east-1",
+      "model": "IDQ Clavis Q-TRNG 400X",
+      "source_physics": "Photonic Vacuum Phase Fluctuation",
+      "sampling_rate_ghz": 2.5,
+      "entropy_rate_gbps": 3.2,
+      "health_state": "HEALTHY",
+      "location": "Ashburn VA (US-East)",
+      "purity_score": 0.99997,
+      "last_health_check": "2026-11-17T22:20:15Z"
+    },
+    {
+      "device_id": "qrng-hw-us-west-1",
+      "model": "IDQ Clavis Q-TRNG 400X",
+      "source_physics": "Photonic Shot Noise & Spontaneous Emission",
+      "sampling_rate_ghz": 2.5,
+      "entropy_rate_gbps": 3.2,
+      "health_state": "HEALTHY",
+      "location": "San Jose CA (US-West)",
+      "purity_score": 0.99995,
+      "last_health_check": "2026-11-17T22:20:18Z"
+    },
+    {
+      "device_id": "qrng-hw-eu-central-1",
+      "model": "Quantis QRNG PCIe Enterprise",
+      "source_physics": "Continuous Wave Semiconductor Phase Jitter",
+      "sampling_rate_ghz": 2.5,
+      "entropy_rate_gbps": 3.2,
+      "health_state": "HEALTHY",
+      "location": "Frankfurt Germany (EU-Central)",
+      "purity_score": 0.99998,
+      "last_health_check": "2026-11-17T22:20:22Z"
+    },
+    {
+      "device_id": "qrng-hw-ap-southeast-1",
+      "model": "Quantis QRNG PCIe Enterprise",
+      "source_physics": "Photonic Vacuum Phase Fluctuation",
+      "sampling_rate_ghz": 2.5,
+      "entropy_rate_gbps": 3.2,
+      "health_state": "HEALTHY",
+      "location": "Jurong Singapore (AP-SouthEast)",
+      "purity_score": 0.99996,
+      "last_health_check": "2026-11-17T22:20:25Z"
+    }
+  ],
+  "consumers": [
+    {
+      "service": "Kyber-1024 Key Encapsulation Mechanism",
+      "consumption_rate_mbps": 450,
+      "entropy_standard": "FIPS 203 ML-KEM"
+    },
+    {
+      "service": "Dilithium-5 Post-Quantum Signatures",
+      "consumption_rate_mbps": 320,
+      "entropy_standard": "FIPS 204 ML-DSA"
+    },
+    {
+      "service": "Zero-Knowledge SNARK Prover Nonce Pool",
+      "consumption_rate_mbps": 850,
+      "entropy_standard": "Groth16 / Halo2"
+    },
+    {
+      "service": "Hardware Security Module (HSM) Master Seeds",
+      "consumption_rate_mbps": 120,
+      "entropy_standard": "NIST SP 800-90A/B"
+    }
+  ],
+  "audit_trail": [
+    {
+      "reseed_id": "RESEED-QRNG-1794934965",
+      "timestamp": "2026-11-17T17:02:45.454219+00:00",
+      "bytes_injected": 134217728,
+      "min_entropy_tested": 7.9998,
+      "source_device": "qrng-hw-us-east-1",
+      "digest_sha256": "e9b5f1f646df9962c1d77614342fb56f206f6822bfc61f487d55c489921079a2"
+    },
+    {
+      "reseed_id": "RESEED-QRNG-1794934956",
+      "timestamp": "2026-11-17T17:02:36.395389+00:00",
+      "bytes_injected": 134217728,
+      "min_entropy_tested": 7.9998,
+      "source_device": "qrng-hw-us-east-1",
+      "digest_sha256": "df5810cfff4ed4c3e7fd2ef3f0a9634a128bda3d43cdce59d48f8ba0ae266267"
+    },
+    {
+      "reseed_id": "RESEED-QRNG-1794934533",
+      "timestamp": "2026-11-17T16:55:33.100530+00:00",
+      "bytes_injected": 134217728,
+      "min_entropy_tested": 7.9998,
+      "source_device": "qrng-hw-us-east-1",
+      "digest_sha256": "a63f3cdca0fb492008d2cbd8f35190042194c5dcacebba3a0ddd1aadde3b5142"
+    },
+    {
+      "reseed_id": "RESEED-QRNG-94821",
+      "timestamp": "2026-11-17T22:15:00Z",
+      "bytes_injected": 268435456,
+      "min_entropy_tested": 7.9998,
+      "source_device": "qrng-hw-us-east-1",
+      "digest_sha256": "8f39a4b82c40c944ebda50bce427a1c9e88bf893c5921c25141ef192b0051e24"
+    }
+  ]
+}

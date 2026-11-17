@@ -274,6 +274,9 @@ from app.routers import (
     continuous_compliance_routes,
     leo_satellite_uplink_routes,
     share_buyback_routes,
+    quantum_rng_routes,
+    datacenter_thermal_routes,
+    secondary_exchange_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -471,6 +474,9 @@ app.include_router(sovereign_bond_routes.router)
 app.include_router(continuous_compliance_routes.router)
 app.include_router(leo_satellite_uplink_routes.router)
 app.include_router(share_buyback_routes.router)
+app.include_router(quantum_rng_routes.router)
+app.include_router(datacenter_thermal_routes.router)
+app.include_router(secondary_exchange_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)

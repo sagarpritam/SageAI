@@ -1434,6 +1434,127 @@ interface ShareBuybackReceipt {
   status: string;
 }
 
+interface QuantumEntropyConsumer {
+  service: string;
+  consumption_rate_mbps: number;
+  entropy_standard: string;
+}
+
+interface QuantumRngPosture {
+  pool_id: string;
+  status: string;
+  min_entropy_bits_per_byte: number;
+  nist_sp800_90b_compliant: boolean;
+  entropy_generation_rate_gbps: number;
+  buffered_entropy_bytes: number;
+  active_devices: number;
+  total_bytes_streamed: number;
+  last_reseeding_timestamp: string;
+  consumers: QuantumEntropyConsumer[];
+}
+
+interface QuantumRngDevice {
+  device_id: string;
+  model: string;
+  source_physics: string;
+  sampling_rate_ghz: number;
+  entropy_rate_gbps: number;
+  health_state: string;
+  location: string;
+  purity_score: number;
+  last_health_check: string;
+}
+
+interface QuantumRngReceipt {
+  success: boolean;
+  reseed_id: string;
+  source_device: string;
+  bytes_injected: number;
+  min_entropy: number;
+  digest_sha256: string;
+  timestamp: string;
+  pool_status: string;
+}
+
+interface DatacenterThermalTelemetry {
+  fleet_id: string;
+  status: string;
+  aggregate_pue: number;
+  target_pue: number;
+  total_cooling_capacity_mw: number;
+  current_thermal_load_mw: number;
+  average_fluid_temp_c: number;
+  subsea_heat_dissipation_kw_m2: number;
+  renewable_mix_percentage: number;
+  active_immersion_pods: number;
+  total_subsea_servers: number;
+}
+
+interface ImmersionPod {
+  pod_id: string;
+  name: string;
+  location: string;
+  cooling_technology: string;
+  server_count: number;
+  power_draw_mw: number;
+  fluid_temp_c: number;
+  target_temp_c: number;
+  pue: number;
+  coolant_flow_lpm: number;
+  status: string;
+  last_telemetry: string;
+}
+
+interface DatacenterCoolingReceipt {
+  success: boolean;
+  opt_id: string;
+  target_pod: string;
+  previous_pue: number;
+  optimized_pue: number;
+  new_fluid_temp_c: number;
+  fleet_aggregate_pue: number;
+  status: string;
+}
+
+interface SecondaryExchangeMarketSummary {
+  ats_venue_id: string;
+  name: string;
+  status: string;
+  sec_crd_number: string;
+  regulatory_framework: string;
+  total_notional_volume_crossed_usd: number;
+  settled_blocks_count: number;
+  clearing_latency_ms: number;
+  crossing_spread_bps: number;
+  midpoint_reference_price_usd: number;
+  total_buy_interest_usd: number;
+  total_sell_interest_usd: number;
+  market_depth_match_ratio: number;
+}
+
+interface SecondaryExchangeOrder {
+  order_id: string;
+  side: string;
+  participant_type: string;
+  shares: number;
+  price_limit_usd: number;
+  notional_usd: number;
+  order_type: string;
+  status: string;
+  timestamp: string;
+}
+
+interface SecondaryExchangeReceipt {
+  success: boolean;
+  cross_id: string;
+  shares_cleared: number;
+  clearing_price_usd: number;
+  gross_notional_usd: number;
+  merkle_root: string;
+  timestamp: string;
+  settlement_status: string;
+}
+
 export default function GlobalScaleSyndicateStudio() {
   const [activeTab, setActiveTab] = useState<
     | "cti"
@@ -1469,6 +1590,9 @@ export default function GlobalScaleSyndicateStudio() {
     | "compliance_auditor"
     | "satellite_uplink"
     | "share_buyback"
+    | "quantum_rng"
+    | "datacenter_thermal"
+    | "secondary_exchange"
   >("cti");
 
   // Tab 1 States
@@ -1698,6 +1822,24 @@ export default function GlobalScaleSyndicateStudio() {
   const [buybackOrders, setBuybackOrders] = useState<ShareBuybackOrder[]>([]);
   const [executingBuyback, setExecutingBuyback] = useState<boolean>(false);
   const [buybackReceipt, setBuybackReceipt] = useState<ShareBuybackReceipt | null>(null);
+
+  // Tab 34: Quantum Hardware RNG & Entropy Pool Sentinel States
+  const [quantumEntropy, setQuantumEntropy] = useState<QuantumRngPosture | null>(null);
+  const [quantumDevices, setQuantumDevices] = useState<QuantumRngDevice[]>([]);
+  const [reseedingPool, setReseedingPool] = useState<boolean>(false);
+  const [quantumReceipt, setQuantumReceipt] = useState<QuantumRngReceipt | null>(null);
+
+  // Tab 35: Subsea & Immersion-Cooled Datacenter Thermal Governor States
+  const [thermalTelemetry, setThermalTelemetry] = useState<DatacenterThermalTelemetry | null>(null);
+  const [immersionPods, setImmersionPods] = useState<ImmersionPod[]>([]);
+  const [optimizingCooling, setOptimizingCooling] = useState<boolean>(false);
+  const [coolingReceipt, setCoolingReceipt] = useState<DatacenterCoolingReceipt | null>(null);
+
+  // Tab 36: Institutional ATS Dark Pool Secondary Crossing States
+  const [exchangeMarket, setExchangeMarket] = useState<SecondaryExchangeMarketSummary | null>(null);
+  const [exchangeOrders, setExchangeOrders] = useState<SecondaryExchangeOrder[]>([]);
+  const [executingCross, setExecutingCross] = useState<boolean>(false);
+  const [exchangeReceipt, setExchangeReceipt] = useState<SecondaryExchangeReceipt | null>(null);
 
   // Global Loading State
   const [loading, setLoading] = useState<boolean>(true);
@@ -2362,6 +2504,63 @@ export default function GlobalScaleSyndicateStudio() {
     }
   };
 
+  const fetchQuantumRng = async () => {
+    try {
+      const [entRes, devRes] = await Promise.all([
+        fetch("/api/security/quantum-rng/entropy"),
+        fetch("/api/security/quantum-rng/devices"),
+      ]);
+      if (entRes.ok) {
+        const data: QuantumRngPosture = await entRes.json();
+        setQuantumEntropy(data);
+      }
+      if (devRes.ok) {
+        const data: QuantumRngDevice[] = await devRes.json();
+        setQuantumDevices(data);
+      }
+    } catch (err) {
+      console.error("Failed to load Quantum RNG data:", err);
+    }
+  };
+
+  const fetchDatacenterThermal = async () => {
+    try {
+      const [telRes, podRes] = await Promise.all([
+        fetch("/api/infrastructure/datacenter-thermal/telemetry"),
+        fetch("/api/infrastructure/datacenter-thermal/pods"),
+      ]);
+      if (telRes.ok) {
+        const data: DatacenterThermalTelemetry = await telRes.json();
+        setThermalTelemetry(data);
+      }
+      if (podRes.ok) {
+        const data: ImmersionPod[] = await podRes.json();
+        setImmersionPods(data);
+      }
+    } catch (err) {
+      console.error("Failed to load Datacenter Thermal data:", err);
+    }
+  };
+
+  const fetchSecondaryExchange = async () => {
+    try {
+      const [mktRes, ordRes] = await Promise.all([
+        fetch("/api/finance/secondary-exchange/market"),
+        fetch("/api/finance/secondary-exchange/orders"),
+      ]);
+      if (mktRes.ok) {
+        const data: SecondaryExchangeMarketSummary = await mktRes.json();
+        setExchangeMarket(data);
+      }
+      if (ordRes.ok) {
+        const data: SecondaryExchangeOrder[] = await ordRes.json();
+        setExchangeOrders(data);
+      }
+    } catch (err) {
+      console.error("Failed to load Secondary Exchange data:", err);
+    }
+  };
+
   const refreshAll = async () => {
     setLoading(true);
     await Promise.all([
@@ -2401,6 +2600,9 @@ export default function GlobalScaleSyndicateStudio() {
       fetchContinuousCompliance(),
       fetchSatelliteUplink(),
       fetchShareBuyback(),
+      fetchQuantumRng(),
+      fetchDatacenterThermal(),
+      fetchSecondaryExchange(),
     ]);
     setLoading(false);
   };
@@ -3555,6 +3757,69 @@ export default function GlobalScaleSyndicateStudio() {
     }
   };
 
+  // Action: Reseed Quantum RNG Entropy Pool
+  const handleReseedEntropyPool = async (deviceId: string = "qrng-hw-us-east-1") => {
+    setReseedingPool(true);
+    try {
+      const res = await fetch("/api/security/quantum-rng/reseed-pool", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ source_device_id: deviceId, bytes_to_inject: 268435456 }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setQuantumReceipt(data as QuantumRngReceipt);
+        await fetchQuantumRng();
+      }
+    } catch (err) {
+      console.error("Failed to reseed quantum entropy pool:", err);
+    } finally {
+      setReseedingPool(false);
+    }
+  };
+
+  // Action: Optimize Subsea & Immersion Datacenter Cooling Loop
+  const handleOptimizeCooling = async (podId: string = "pod-04-alpine-hydro") => {
+    setOptimizingCooling(true);
+    try {
+      const res = await fetch("/api/infrastructure/datacenter-thermal/optimize-cooling", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pod_id: podId, flow_boost_pct: 15 }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setCoolingReceipt(data as DatacenterCoolingReceipt);
+        await fetchDatacenterThermal();
+      }
+    } catch (err) {
+      console.error("Failed to optimize datacenter cooling:", err);
+    } finally {
+      setOptimizingCooling(false);
+    }
+  };
+
+  // Action: Execute ATS Secondary Dark Pool Cross Auction
+  const handleExecuteCrossAuction = async (price: number = 31.25) => {
+    setExecutingCross(true);
+    try {
+      const res = await fetch("/api/finance/secondary-exchange/cross-auction", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ target_midpoint_price: price }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setExchangeReceipt(data as SecondaryExchangeReceipt);
+        await fetchSecondaryExchange();
+      }
+    } catch (err) {
+      console.error("Failed to execute ATS cross auction:", err);
+    } finally {
+      setExecutingCross(false);
+    }
+  };
+
   const filteredLeaks = leaks.filter((leak) => {
     if (selectedDomainFilter === "ALL") return true;
     return leak.domain === selectedDomainFilter;
@@ -4107,6 +4372,48 @@ export default function GlobalScaleSyndicateStudio() {
         >
           <DollarSign className="w-4 h-4" />
           Programmatic Share Buyback
+        </button>
+
+        <button
+          type="button"
+          data-testid="quantum-rng-tab"
+          onClick={() => setActiveTab("quantum_rng")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "quantum_rng"
+              ? "border-cyan-400 text-cyan-300 bg-cyan-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Key className="w-4 h-4" />
+          Quantum Hardware RNG Sentinel
+        </button>
+
+        <button
+          type="button"
+          data-testid="datacenter-thermal-tab"
+          onClick={() => setActiveTab("datacenter_thermal")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "datacenter_thermal"
+              ? "border-teal-400 text-teal-300 bg-teal-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Flame className="w-4 h-4" />
+          Subsea Datacenter Thermal Governor
+        </button>
+
+        <button
+          type="button"
+          data-testid="secondary-exchange-tab"
+          onClick={() => setActiveTab("secondary_exchange")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "secondary_exchange"
+              ? "border-emerald-400 text-emerald-300 bg-emerald-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <ArrowRightLeft className="w-4 h-4" />
+          Institutional ATS Dark Pool
         </button>
       </div>
 
@@ -9688,6 +9995,516 @@ export default function GlobalScaleSyndicateStudio() {
                         {ord.execution_venue}
                         <p className="text-[10px] text-slate-500 font-mono">{ord.algorithm}</p>
                       </td>
+                      <td className="py-3 px-3 text-right">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                          {ord.status}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 34: Quantum Hardware RNG & Entropy Pool Sentinel */}
+      {activeTab === "quantum_rng" && (
+        <div className="space-y-6">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-slate-900/80 via-cyan-950/40 to-slate-900/80 border border-cyan-500/20 backdrop-blur-xl">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 uppercase tracking-wider">
+                  NIST SP 800-90B &amp; FIPS 203/204 Certified
+                </span>
+                <span className="text-xs text-slate-400 font-mono">
+                  Pool ID: {quantumEntropy?.pool_id || "qrng-entropy-pool-alpha"}
+                </span>
+              </div>
+              <h2 className="text-xl font-black text-white tracking-tight flex items-center gap-2">
+                <Key className="w-5 h-5 text-cyan-400" />
+                Quantum Hardware Random Number Generator (QRNG) &amp; True Entropy Sentinel
+              </h2>
+              <p className="text-xs text-slate-400 max-w-2xl">
+                Continuous photonic vacuum phase-fluctuation entropy harvesting with sub-nanosecond hardware injection, powering post-quantum Kyber/Dilithium key exchanges and ZK nonce generation.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              data-testid="reseed-entropy-btn"
+              onClick={() => handleReseedEntropyPool()}
+              disabled={reseedingPool}
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-lg shadow-cyan-500/25 transition disabled:opacity-50 whitespace-nowrap"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${reseedingPool ? "animate-spin" : ""}`} />
+              {reseedingPool ? "Harvesting Photons..." : "Reseed Entropy Pool (256MB)"}
+            </button>
+          </div>
+
+          {/* Receipt Banner */}
+          {quantumReceipt && (
+            <div
+              data-testid="reseed-receipt"
+              className="p-4 rounded-xl bg-cyan-950/40 border border-cyan-500/30 flex items-start justify-between gap-4"
+            >
+              <div className="flex items-center gap-3">
+                <CheckCircle2 className="w-5 h-5 text-cyan-400 shrink-0" />
+                <div className="space-y-0.5">
+                  <div className="flex items-center gap-2 font-mono text-xs">
+                    <span className="font-bold text-white">{quantumReceipt.reseed_id}</span>
+                    <span className="text-cyan-400 font-semibold">{quantumReceipt.pool_status}</span>
+                  </div>
+                  <p className="text-xs text-slate-300">
+                    Injected {(quantumReceipt.bytes_injected / 1024 / 1024).toFixed(0)}MB true quantum entropy from {quantumReceipt.source_device} (Min-Entropy: {quantumReceipt.min_entropy} bits/byte).
+                  </p>
+                  <p className="text-[10px] text-slate-500 font-mono">
+                    SHA-256 Digest: {quantumReceipt.digest_sha256}
+                  </p>
+                </div>
+              </div>
+              <span className="text-[10px] text-slate-400 font-mono shrink-0">
+                {new Date(quantumReceipt.timestamp).toLocaleTimeString()}
+              </span>
+            </div>
+          )}
+
+          {/* Metrics Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" /> Min-Entropy Score
+              </span>
+              <p className="text-2xl font-black text-cyan-300 font-mono">
+                {quantumEntropy?.min_entropy_bits_per_byte || 7.9998} / 8.0
+              </p>
+              <span className="text-[10px] text-emerald-400 font-semibold">NIST SP 800-90B Compliant</span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Zap className="w-3.5 h-3.5 text-blue-400" /> Harvesting Rate
+              </span>
+              <p className="text-2xl font-black text-white font-mono">
+                {quantumEntropy?.entropy_generation_rate_gbps || 12.8} Gbps
+              </p>
+              <span className="text-[10px] text-slate-400 font-mono">Continuous Photonic Sampling</span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Layers className="w-3.5 h-3.5 text-purple-400" /> Buffered Entropy Pool
+              </span>
+              <p className="text-2xl font-black text-purple-300 font-mono">
+                {((quantumEntropy?.buffered_entropy_bytes || 1073741824) / 1024 / 1024).toFixed(0)} MB
+              </p>
+              <span className="text-[10px] text-emerald-400 font-semibold">Instant Sub-ns Dispatch</span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Cpu className="w-3.5 h-3.5 text-teal-400" /> Hardware QRNG Fleet
+              </span>
+              <p className="text-2xl font-black text-teal-300 font-mono">
+                {quantumEntropy?.active_devices || 4} Nodes
+              </p>
+              <span className="text-[10px] text-emerald-400 font-semibold">100% Operational Health</span>
+            </div>
+          </div>
+
+          {/* Consumer Allocation Table */}
+          <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <Shield className="w-4 h-4 text-cyan-400" />
+                Active Cryptographic Consumers &amp; Post-Quantum Dispatch Streams
+              </h3>
+              <span className="text-xs text-slate-400 font-mono">
+                {quantumEntropy?.consumers?.length || 4} Active Streams
+              </span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs text-slate-300">
+                <thead>
+                  <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                    <th className="pb-3 px-3">Cryptographic Service</th>
+                    <th className="pb-3 px-3">Consumption Rate</th>
+                    <th className="pb-3 px-3">Standard / Specification</th>
+                    <th className="pb-3 px-3 text-right">Drain State</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60 font-mono">
+                  {quantumEntropy?.consumers?.map((c, idx) => (
+                    <tr key={idx} className="hover:bg-slate-800/30 transition">
+                      <td className="py-3 px-3 text-white font-bold font-sans text-xs">{c.service}</td>
+                      <td className="py-3 px-3 text-cyan-300 font-bold">{c.consumption_rate_mbps} Mbps</td>
+                      <td className="py-3 px-3 text-slate-400">{c.entropy_standard}</td>
+                      <td className="py-3 px-3 text-right">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">
+                          STREAMING
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Hardware Device Grid Table */}
+          <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <Cpu className="w-4 h-4 text-cyan-400" />
+                Global Photonic QRNG Hardware Nodes
+              </h3>
+              <span className="text-xs text-slate-400 font-mono">
+                {quantumDevices.length} Hardware Accelerators
+              </span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs text-slate-300">
+                <thead>
+                  <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                    <th className="pb-3 px-3">Device ID</th>
+                    <th className="pb-3 px-3">Model</th>
+                    <th className="pb-3 px-3">Physical Source</th>
+                    <th className="pb-3 px-3">Sampling / Output</th>
+                    <th className="pb-3 px-3">Location</th>
+                    <th className="pb-3 px-3 text-right">Health</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60 font-mono">
+                  {quantumDevices.map((dev) => (
+                    <tr key={dev.device_id} className="hover:bg-slate-800/30 transition">
+                      <td className="py-3 px-3 text-white font-bold">{dev.device_id}</td>
+                      <td className="py-3 px-3 text-slate-300 font-sans text-[11px]">{dev.model}</td>
+                      <td className="py-3 px-3 text-cyan-400 text-[11px]">{dev.source_physics}</td>
+                      <td className="py-3 px-3 text-slate-300">{dev.sampling_rate_ghz} GHz | {dev.entropy_rate_gbps} Gbps</td>
+                      <td className="py-3 px-3 text-slate-400 text-[11px] font-sans">{dev.location}</td>
+                      <td className="py-3 px-3 text-right">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                          {dev.health_state}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 35: Subsea & Liquid Immersion Datacenter Thermal Governor */}
+      {activeTab === "datacenter_thermal" && (
+        <div className="space-y-6">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-slate-900/80 via-teal-950/40 to-slate-900/80 border border-teal-500/20 backdrop-blur-xl">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-teal-500/20 text-teal-300 border border-teal-500/30 uppercase tracking-wider">
+                  Closed-Loop Dielectric Immersion
+                </span>
+                <span className="text-xs text-slate-400 font-mono">
+                  Fleet: {thermalTelemetry?.fleet_id || "dc-hyperscale-thermal-mesh"}
+                </span>
+              </div>
+              <h2 className="text-xl font-black text-white tracking-tight flex items-center gap-2">
+                <Flame className="w-5 h-5 text-teal-400" />
+                Subsea &amp; Liquid Immersion Datacenter Thermal Power Governor
+              </h2>
+              <p className="text-xs text-slate-400 max-w-2xl">
+                Autonomous two-phase liquid immersion and subsea capsule thermal regulation achieving 1.028 aggregate PUE with zero evaporative freshwater consumption and geothermal microgrid load shedding.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              data-testid="optimize-cooling-btn"
+              onClick={() => handleOptimizeCooling()}
+              disabled={optimizingCooling}
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-teal-500 to-emerald-600 hover:from-teal-400 hover:to-emerald-500 text-white shadow-lg shadow-teal-500/25 transition disabled:opacity-50 whitespace-nowrap"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${optimizingCooling ? "animate-spin" : ""}`} />
+              {optimizingCooling ? "Balancing Pumps..." : "Optimize Cooling Loops (+15% Flow)"}
+            </button>
+          </div>
+
+          {/* Receipt Banner */}
+          {coolingReceipt && (
+            <div
+              data-testid="cooling-receipt"
+              className="p-4 rounded-xl bg-teal-950/40 border border-teal-500/30 flex items-start justify-between gap-4"
+            >
+              <div className="flex items-center gap-3">
+                <CheckCircle2 className="w-5 h-5 text-teal-400 shrink-0" />
+                <div className="space-y-0.5">
+                  <div className="flex items-center gap-2 font-mono text-xs">
+                    <span className="font-bold text-white">{coolingReceipt.opt_id}</span>
+                    <span className="text-teal-400 font-semibold">{coolingReceipt.status}</span>
+                  </div>
+                  <p className="text-xs text-slate-300">
+                    Optimized {coolingReceipt.target_pod}: PUE reduced from {coolingReceipt.previous_pue.toFixed(3)} to {coolingReceipt.optimized_pue.toFixed(3)} (Fluid Temp: {coolingReceipt.new_fluid_temp_c}°C).
+                  </p>
+                  <p className="text-[10px] text-slate-500 font-mono">
+                    Fleet Aggregate PUE: {coolingReceipt.fleet_aggregate_pue.toFixed(3)}
+                  </p>
+                </div>
+              </div>
+              <span className="text-[10px] text-slate-400 font-mono shrink-0">
+                Just now
+              </span>
+            </div>
+          )}
+
+          {/* Metrics Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Flame className="w-3.5 h-3.5 text-teal-400" /> Aggregate Fleet PUE
+              </span>
+              <p className="text-2xl font-black text-teal-300 font-mono">
+                {thermalTelemetry?.aggregate_pue?.toFixed(3) || "1.028"}
+              </p>
+              <span className="text-[10px] text-emerald-400 font-semibold">Target: 1.025 PUE</span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Activity className="w-3.5 h-3.5 text-cyan-400" /> Mean Fluid Temp
+              </span>
+              <p className="text-2xl font-black text-white font-mono">
+                {thermalTelemetry?.average_fluid_temp_c || 38.4}°C
+              </p>
+              <span className="text-[10px] text-slate-400 font-mono">Dielectric Fluorochemical</span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Zap className="w-3.5 h-3.5 text-emerald-400" /> Renewable Microgrid
+              </span>
+              <p className="text-2xl font-black text-emerald-300 font-mono">
+                {thermalTelemetry?.renewable_mix_percentage || 96.4}%
+              </p>
+              <span className="text-[10px] text-emerald-400 font-semibold">Geothermal + Subsea Hydro</span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Server className="w-3.5 h-3.5 text-blue-400" /> Hyperscale Fleet Servers
+              </span>
+              <p className="text-2xl font-black text-blue-300 font-mono">
+                {(thermalTelemetry?.total_subsea_servers || 10000).toLocaleString()}
+              </p>
+              <span className="text-[10px] text-slate-400 font-mono">4 Subsea &amp; Immersion Pods</span>
+            </div>
+          </div>
+
+          {/* Pods Table */}
+          <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <Server className="w-4 h-4 text-teal-400" />
+                Active Hyperscale Immersion &amp; Subsea Pod Nodes
+              </h3>
+              <span className="text-xs text-slate-400 font-mono">
+                {immersionPods.length} Thermal Pods
+              </span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs text-slate-300">
+                <thead>
+                  <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                    <th className="pb-3 px-3">Pod ID &amp; Name</th>
+                    <th className="pb-3 px-3">Location &amp; Cooling Type</th>
+                    <th className="pb-3 px-3">Servers</th>
+                    <th className="pb-3 px-3">Power</th>
+                    <th className="pb-3 px-3">Fluid Temp</th>
+                    <th className="pb-3 px-3">PUE</th>
+                    <th className="pb-3 px-3 text-right">Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60 font-mono">
+                  {immersionPods.map((pod) => (
+                    <tr key={pod.pod_id} className="hover:bg-slate-800/30 transition">
+                      <td className="py-3 px-3">
+                        <span className="text-white font-bold">{pod.name}</span>
+                        <p className="text-[10px] text-slate-500">{pod.pod_id}</p>
+                      </td>
+                      <td className="py-3 px-3 text-slate-300 font-sans text-[11px]">
+                        {pod.location}
+                        <p className="text-[10px] text-teal-400">{pod.cooling_technology}</p>
+                      </td>
+                      <td className="py-3 px-3 text-white">{pod.server_count.toLocaleString()}</td>
+                      <td className="py-3 px-3 text-slate-300">{pod.power_draw_mw} MW</td>
+                      <td className="py-3 px-3 text-teal-300 font-bold">{pod.fluid_temp_c}°C</td>
+                      <td className="py-3 px-3 text-emerald-400 font-bold">{pod.pue.toFixed(3)}</td>
+                      <td className="py-3 px-3 text-right">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                          {pod.status}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 36: Institutional ATS Dark Pool Secondary Crossing */}
+      {activeTab === "secondary_exchange" && (
+        <div className="space-y-6">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-slate-900/80 via-emerald-950/40 to-slate-900/80 border border-emerald-500/20 backdrop-blur-xl">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 uppercase tracking-wider">
+                  SEC Rule 301 Reg ATS &amp; Rule 144 Compliant
+                </span>
+                <span className="text-xs text-slate-400 font-mono">
+                  CRD: {exchangeMarket?.sec_crd_number || "318492"}
+                </span>
+              </div>
+              <h2 className="text-xl font-black text-white tracking-tight flex items-center gap-2">
+                <ArrowRightLeft className="w-5 h-5 text-emerald-400" />
+                Institutional ATS Dark Pool, Cap Table Crossing &amp; Secondary Liquidity
+              </h2>
+              <p className="text-xs text-slate-400 max-w-2xl">
+                Algorithmic zero-market-impact midpoint crossing engine enabling sovereign funds, employees, and venture syndicates to execute secondary block transfers with instant Merkle cap table settlement.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              data-testid="cross-auction-btn"
+              onClick={() => handleExecuteCrossAuction()}
+              disabled={executingCross}
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white shadow-lg shadow-emerald-500/25 transition disabled:opacity-50 whitespace-nowrap"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${executingCross ? "animate-spin" : ""}`} />
+              {executingCross ? "Clearing Auction..." : "Execute Midpoint Cross Auction"}
+            </button>
+          </div>
+
+          {/* Receipt Banner */}
+          {exchangeReceipt && (
+            <div
+              data-testid="cross-receipt"
+              className="p-4 rounded-xl bg-emerald-950/40 border border-emerald-500/30 flex items-start justify-between gap-4"
+            >
+              <div className="flex items-center gap-3">
+                <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
+                <div className="space-y-0.5">
+                  <div className="flex items-center gap-2 font-mono text-xs">
+                    <span className="font-bold text-white">{exchangeReceipt.cross_id}</span>
+                    <span className="text-emerald-400 font-semibold">{exchangeReceipt.settlement_status}</span>
+                  </div>
+                  <p className="text-xs text-slate-300">
+                    Crossed {exchangeReceipt.shares_cleared.toLocaleString()} shares @ ${exchangeReceipt.clearing_price_usd.toFixed(2)} (Gross Notional: ${exchangeReceipt.gross_notional_usd.toLocaleString()}).
+                  </p>
+                  <p className="text-[10px] text-slate-500 font-mono">
+                    Merkle Cap Table Root: {exchangeReceipt.merkle_root}
+                  </p>
+                </div>
+              </div>
+              <span className="text-[10px] text-slate-400 font-mono shrink-0">
+                {new Date(exchangeReceipt.timestamp).toLocaleTimeString()}
+              </span>
+            </div>
+          )}
+
+          {/* Metrics Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <DollarSign className="w-3.5 h-3.5 text-emerald-400" /> Crossed Volume (USD)
+              </span>
+              <p className="text-2xl font-black text-emerald-300 font-mono">
+                ${((exchangeMarket?.total_notional_volume_crossed_usd || 68450000) / 1e6).toFixed(2)}M
+              </p>
+              <span className="text-[10px] text-slate-400 font-mono">
+                {exchangeMarket?.settled_blocks_count || 42} Settled Blocks
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <TrendingUp className="w-3.5 h-3.5 text-blue-400" /> Midpoint Reference Price
+              </span>
+              <p className="text-2xl font-black text-white font-mono">
+                ${exchangeMarket?.midpoint_reference_price_usd?.toFixed(2) || "31.25"}
+              </p>
+              <span className="text-[10px] text-emerald-400 font-semibold">0.0 bps Spread (Zero Impact)</span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Zap className="w-3.5 h-3.5 text-purple-400" /> Settlement Latency
+              </span>
+              <p className="text-2xl font-black text-purple-300 font-mono">
+                {exchangeMarket?.clearing_latency_ms || 1.45} ms
+              </p>
+              <span className="text-[10px] text-emerald-400 font-semibold">Merkle Cap Table Lock</span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Users className="w-3.5 h-3.5 text-teal-400" /> Market Depth Ratio
+              </span>
+              <p className="text-2xl font-black text-teal-300 font-mono">
+                {((exchangeMarket?.market_depth_match_ratio || 0.808) * 100).toFixed(1)}%
+              </p>
+              <span className="text-[10px] text-slate-400 font-mono">
+                ${((exchangeMarket?.total_buy_interest_usd || 24500000) / 1e6).toFixed(1)}M Buy / ${((exchangeMarket?.total_sell_interest_usd || 19800000) / 1e6).toFixed(1)}M Sell
+              </span>
+            </div>
+          </div>
+
+          {/* Institutional Order Book */}
+          <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <DollarSign className="w-4 h-4 text-emerald-400" />
+                Institutional ATS Dark Pool Order Book
+              </h3>
+              <span className="text-xs text-slate-400 font-mono">
+                {exchangeOrders.length} Resting Block Orders
+              </span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs text-slate-300">
+                <thead>
+                  <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                    <th className="pb-3 px-3">Order ID</th>
+                    <th className="pb-3 px-3">Side</th>
+                    <th className="pb-3 px-3">Participant Type</th>
+                    <th className="pb-3 px-3">Shares</th>
+                    <th className="pb-3 px-3">Price Limit</th>
+                    <th className="pb-3 px-3">Notional USD</th>
+                    <th className="pb-3 px-3 text-right">Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60 font-mono">
+                  {exchangeOrders.map((ord) => (
+                    <tr key={ord.order_id} className="hover:bg-slate-800/30 transition">
+                      <td className="py-3 px-3 text-white font-bold">{ord.order_id}</td>
+                      <td className="py-3 px-3">
+                        <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                          ord.side === "BUY" ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30" : "bg-rose-500/20 text-rose-300 border border-rose-500/30"
+                        }`}>
+                          {ord.side}
+                        </span>
+                      </td>
+                      <td className="py-3 px-3 text-slate-300 font-sans text-[11px]">{ord.participant_type}</td>
+                      <td className="py-3 px-3 text-white">{ord.shares.toLocaleString()}</td>
+                      <td className="py-3 px-3 text-slate-300">${ord.price_limit_usd.toFixed(2)}</td>
+                      <td className="py-3 px-3 text-emerald-300 font-bold">${ord.notional_usd.toLocaleString()}</td>
                       <td className="py-3 px-3 text-right">
                         <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                           {ord.status}

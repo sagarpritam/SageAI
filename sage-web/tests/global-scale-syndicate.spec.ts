@@ -1048,6 +1048,76 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     expect(execData.sec_rule_10b18_compliant).toBe(true);
   });
 
+  test('GET /api/security/quantum-rng and POST /reseed-pool verifies Quantum Hardware RNG', async ({
+    request,
+  }) => {
+    const entRes = await request.get('/api/security/quantum-rng/entropy');
+    expect(entRes.status()).toBe(200);
+    const entropy = await entRes.json();
+    expect(entropy.min_entropy_bits_per_byte).toBeGreaterThanOrEqual(7.99);
+    expect(entropy.nist_sp800_90b_compliant).toBe(true);
+
+    const devRes = await request.get('/api/security/quantum-rng/devices');
+    expect(devRes.status()).toBe(200);
+    const devices = await devRes.json();
+    expect(devices.length).toBeGreaterThanOrEqual(4);
+
+    const resRes = await request.post('/api/security/quantum-rng/reseed-pool', {
+      data: { source_device_id: 'qrng-hw-us-east-1', bytes_to_inject: 134217728 },
+    });
+    expect(resRes.status()).toBe(200);
+    const resData = await resRes.json();
+    expect(resData.success).toBe(true);
+    expect(resData.pool_status).toBe('OPTIMAL_RESEEDED');
+  });
+
+  test('GET /api/infrastructure/datacenter-thermal and POST /optimize-cooling verifies Datacenter Thermal Governor', async ({
+    request,
+  }) => {
+    const telRes = await request.get('/api/infrastructure/datacenter-thermal/telemetry');
+    expect(telRes.status()).toBe(200);
+    const telemetry = await telRes.json();
+    expect(telemetry.aggregate_pue).toBeLessThan(1.05);
+    expect(telemetry.total_cooling_capacity_mw).toBeGreaterThan(100.0);
+
+    const podRes = await request.get('/api/infrastructure/datacenter-thermal/pods');
+    expect(podRes.status()).toBe(200);
+    const pods = await podRes.json();
+    expect(pods.length).toBeGreaterThanOrEqual(4);
+
+    const optRes = await request.post('/api/infrastructure/datacenter-thermal/optimize-cooling', {
+      data: { pod_id: 'pod-04-alpine-hydro', flow_boost_pct: 20 },
+    });
+    expect(optRes.status()).toBe(200);
+    const optData = await optRes.json();
+    expect(optData.success).toBe(true);
+    expect(optData.status).toBe('COOLING_LOOP_OPTIMIZED');
+  });
+
+  test('GET /api/finance/secondary-exchange and POST /cross-auction verifies ATS Dark Pool Crossing', async ({
+    request,
+  }) => {
+    const mktRes = await request.get('/api/finance/secondary-exchange/market');
+    expect(mktRes.status()).toBe(200);
+    const market = await mktRes.json();
+    expect(market.total_notional_volume_crossed_usd).toBeGreaterThan(0);
+    expect(market.crossing_spread_bps).toBe(0.0);
+
+    const ordRes = await request.get('/api/finance/secondary-exchange/orders');
+    expect(ordRes.status()).toBe(200);
+    const orders = await ordRes.json();
+    expect(orders.length).toBeGreaterThanOrEqual(4);
+
+    const crsRes = await request.post('/api/finance/secondary-exchange/cross-auction', {
+      data: { target_midpoint_price: 31.25 },
+    });
+    expect(crsRes.status()).toBe(200);
+    const crsData = await crsRes.json();
+    expect(crsData.success).toBe(true);
+    expect(crsData.shares_cleared).toBeGreaterThan(0);
+    expect(crsData.settlement_status).toBe('INSTANT_SETTLED_MERKLE_LOCKED');
+  });
+
   test('Dashboard loads Global Scale Syndicate tab and verifies all 5 interactive workflows', async ({
     browser,
   }) => {
@@ -1596,6 +1666,48 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     await executeBuybackBtn.click();
     await expect(page.locator('[data-testid="buyback-receipt"]')).toBeVisible({ timeout: 10000 });
     await expect(page.locator('text=Share Buyback Executed & Retired:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 34: Quantum Hardware RNG
+    const quantumTab = page.locator('[data-testid="quantum-rng-tab"]');
+    await expect(quantumTab).toBeVisible();
+    await quantumTab.click();
+
+    await expect(page.locator('text=Quantum Hardware Random Number Generator (QRNG) & True Entropy Sentinel')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Active Cryptographic Consumers & Post-Quantum Dispatch Streams')).toBeVisible({ timeout: 10000 });
+
+    const reseedBtn = page.locator('[data-testid="reseed-entropy-btn"]');
+    await expect(reseedBtn).toBeVisible({ timeout: 10000 });
+    await reseedBtn.click();
+    await expect(page.locator('[data-testid="reseed-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Injected').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 35: Subsea Datacenter Thermal Governor
+    const thermalTab = page.locator('[data-testid="datacenter-thermal-tab"]');
+    await expect(thermalTab).toBeVisible();
+    await thermalTab.click();
+
+    await expect(page.locator('text=Subsea & Liquid Immersion Datacenter Thermal Power Governor')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Active Hyperscale Immersion & Subsea Pod Nodes')).toBeVisible({ timeout: 10000 });
+
+    const optimizeCoolingBtn = page.locator('[data-testid="optimize-cooling-btn"]');
+    await expect(optimizeCoolingBtn).toBeVisible({ timeout: 10000 });
+    await optimizeCoolingBtn.click();
+    await expect(page.locator('[data-testid="cooling-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Optimized').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 36: Institutional ATS Dark Pool
+    const exchangeTab = page.locator('[data-testid="secondary-exchange-tab"]');
+    await expect(exchangeTab).toBeVisible();
+    await exchangeTab.click();
+
+    await expect(page.locator('text=Institutional ATS Dark Pool, Cap Table Crossing & Secondary Liquidity')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Institutional ATS Dark Pool Order Book')).toBeVisible({ timeout: 10000 });
+
+    const crossBtn = page.locator('[data-testid="cross-auction-btn"]');
+    await expect(crossBtn).toBeVisible({ timeout: 10000 });
+    await crossBtn.click();
+    await expect(page.locator('[data-testid="cross-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Crossed').first()).toBeVisible({ timeout: 10000 });
 
     await context.close();
   });
