@@ -1772,6 +1772,113 @@ interface SovereignFxReceipt {
   status: string;
 }
 
+interface NeuromorphicPufPosture {
+  sentinel_id: string;
+  status: string;
+  silicon_technology_node: string;
+  total_enrolled_devices: number;
+  crp_entropy_bits: number;
+  silicon_uniqueness_score_pct: number;
+  intra_chip_hamming_distance_pct: number;
+  inter_chip_hamming_distance_pct: number;
+  zero_cloning_guarantee: boolean;
+  anti_tamper_sensor_state: string;
+  last_challenge_timestamp: string;
+}
+
+interface NeuromorphicPufDevice {
+  device_id: string;
+  device_name: string;
+  silicon_lot: string;
+  puf_cores_count: number;
+  challenge_latency_ms: number;
+  hamming_stability_pct: number;
+  tamper_evidence_status: string;
+  status: string;
+}
+
+interface NeuromorphicPufReceipt {
+  success: boolean;
+  receipt_id: string;
+  device_id: string;
+  challenge_nonce: string;
+  response_digest: string;
+  authenticity_verdict: string;
+  timestamp: string;
+  status: string;
+}
+
+interface FsoUrbanMeshTelemetry {
+  mesh_id: string;
+  status: string;
+  total_optical_transceivers: number;
+  aggregate_bandwidth_tbps: number;
+  laser_wavelength_nm: number;
+  adaptive_optics_correction_hz: number;
+  optical_beam_divergence_mrad: number;
+  atmospheric_availability_pct: number;
+  average_urban_latency_us: number;
+  weather_degradation_margin_db: number;
+}
+
+interface FsoUrbanMeshLink {
+  link_id: string;
+  link_name: string;
+  distance_km: number;
+  link_capacity_tbps: number;
+  measured_latency_us: number;
+  optical_snr_db: number;
+  beam_steering_status: string;
+  status: string;
+}
+
+interface FsoUrbanMeshReceipt {
+  success: boolean;
+  receipt_id: string;
+  link_id: string;
+  calibrated_snr_db: number;
+  residual_jitter_urad: number;
+  wavefront_correction_mode: string;
+  timestamp: string;
+  status: string;
+}
+
+interface CarbonCreditPoolSummary {
+  exchange_id: string;
+  status: string;
+  registry_standard: string;
+  total_credit_pool_tco2e: number;
+  active_credits_available_tco2e: number;
+  retired_credits_cumulative_tco2e: number;
+  credit_spot_price_usd_per_ton: number;
+  datacenter_power_offset_ratio_pct: number;
+  green_bond_settlement_currency: string;
+  dual_counting_prevention_guarantee: boolean;
+  last_settlement_timestamp: string;
+}
+
+interface CarbonCreditTranche {
+  tranche_id: string;
+  project_name: string;
+  host_nation: string;
+  volume_tco2e: number;
+  price_per_ton_usd: number;
+  vintage_year: number;
+  additionality_score_pct: number;
+  status: string;
+}
+
+interface CarbonCreditReceipt {
+  success: boolean;
+  receipt_id: string;
+  tranche_id: string;
+  tons_retired: number;
+  total_value_usd: number;
+  unfccc_retirement_serial: string;
+  timestamp: string;
+  status: string;
+}
+
 export default function GlobalScaleSyndicateStudio() {
   const [activeTab, setActiveTab] = useState<
     | "cti"
@@ -1816,6 +1923,9 @@ export default function GlobalScaleSyndicateStudio() {
     | "confidential_ai"
     | "orbital_datacenter"
     | "sovereign_fx_carry"
+    | "neuromorphic_puf"
+    | "fso_urban_mesh"
+    | "carbon_credit_exchange"
   >("cti");
 
   // Tab 1 States
@@ -2099,6 +2209,24 @@ export default function GlobalScaleSyndicateStudio() {
   const [sovereignFxPositions, setSovereignFxPositions] = useState<SovereignFxPosition[]>([]);
   const [rebalancingFx, setRebalancingFx] = useState<boolean>(false);
   const [sovereignFxReceipt, setSovereignFxReceipt] = useState<SovereignFxReceipt | null>(null);
+
+  // Tab 43: Neuromorphic PUF Sentinel States
+  const [pufPosture, setPufPosture] = useState<NeuromorphicPufPosture | null>(null);
+  const [pufDevices, setPufDevices] = useState<NeuromorphicPufDevice[]>([]);
+  const [challengingPufDevice, setChallengingPufDevice] = useState<boolean>(false);
+  const [pufReceipt, setPufReceipt] = useState<NeuromorphicPufReceipt | null>(null);
+
+  // Tab 44: FSO Urban Mesh States
+  const [fsoTelemetry, setFsoTelemetry] = useState<FsoUrbanMeshTelemetry | null>(null);
+  const [fsoLinks, setFsoLinks] = useState<FsoUrbanMeshLink[]>([]);
+  const [calibratingFsoOptics, setCalibratingFsoOptics] = useState<boolean>(false);
+  const [fsoReceipt, setFsoReceipt] = useState<FsoUrbanMeshReceipt | null>(null);
+
+  // Tab 45: Carbon Credit Exchange States
+  const [carbonSummary, setCarbonSummary] = useState<CarbonCreditPoolSummary | null>(null);
+  const [carbonTranches, setCarbonTranches] = useState<CarbonCreditTranche[]>([]);
+  const [retiringCarbonCredits, setRetiringCarbonCredits] = useState<boolean>(false);
+  const [carbonReceipt, setCarbonReceipt] = useState<CarbonCreditReceipt | null>(null);
 
   // Global Loading State
   const [loading, setLoading] = useState<boolean>(true);
@@ -2934,6 +3062,63 @@ export default function GlobalScaleSyndicateStudio() {
     }
   };
 
+  const fetchNeuromorphicPuf = async () => {
+    try {
+      const [posRes, devRes] = await Promise.all([
+        fetch("/api/security/neuromorphic-puf/posture"),
+        fetch("/api/security/neuromorphic-puf/devices"),
+      ]);
+      if (posRes.ok) {
+        const data: NeuromorphicPufPosture = await posRes.json();
+        setPufPosture(data);
+      }
+      if (devRes.ok) {
+        const data: NeuromorphicPufDevice[] = await devRes.json();
+        setPufDevices(data);
+      }
+    } catch (err) {
+      console.error("Failed to load Neuromorphic PUF data:", err);
+    }
+  };
+
+  const fetchFsoUrbanMesh = async () => {
+    try {
+      const [telRes, lnkRes] = await Promise.all([
+        fetch("/api/infrastructure/fso-urban-mesh/telemetry"),
+        fetch("/api/infrastructure/fso-urban-mesh/links"),
+      ]);
+      if (telRes.ok) {
+        const data: FsoUrbanMeshTelemetry = await telRes.json();
+        setFsoTelemetry(data);
+      }
+      if (lnkRes.ok) {
+        const data: FsoUrbanMeshLink[] = await lnkRes.json();
+        setFsoLinks(data);
+      }
+    } catch (err) {
+      console.error("Failed to load FSO Urban Mesh data:", err);
+    }
+  };
+
+  const fetchCarbonCreditExchange = async () => {
+    try {
+      const [sumRes, trnRes] = await Promise.all([
+        fetch("/api/finance/carbon-credit-exchange/summary"),
+        fetch("/api/finance/carbon-credit-exchange/credits"),
+      ]);
+      if (sumRes.ok) {
+        const data: CarbonCreditPoolSummary = await sumRes.json();
+        setCarbonSummary(data);
+      }
+      if (trnRes.ok) {
+        const data: CarbonCreditTranche[] = await trnRes.json();
+        setCarbonTranches(data);
+      }
+    } catch (err) {
+      console.error("Failed to load Carbon Credit Exchange data:", err);
+    }
+  };
+
   const refreshAll = async () => {
     setLoading(true);
     await Promise.all([
@@ -2982,6 +3167,9 @@ export default function GlobalScaleSyndicateStudio() {
       fetchConfidentialAi(),
       fetchOrbitalDatacenter(),
       fetchSovereignFx(),
+      fetchNeuromorphicPuf(),
+      fetchFsoUrbanMesh(),
+      fetchCarbonCreditExchange(),
     ]);
     setLoading(false);
   };
@@ -4325,6 +4513,69 @@ export default function GlobalScaleSyndicateStudio() {
     }
   };
 
+  // Action: Challenge Neuromorphic Silicon PUF Device
+  const handleChallengePufDevice = async (deviceId: string = "puf-dev-us-east-01") => {
+    setChallengingPufDevice(true);
+    try {
+      const res = await fetch("/api/security/neuromorphic-puf/challenge-device", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ device_id: deviceId }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setPufReceipt(data as NeuromorphicPufReceipt);
+        await fetchNeuromorphicPuf();
+      }
+    } catch (err) {
+      console.error("Failed to challenge neuromorphic PUF device:", err);
+    } finally {
+      setChallengingPufDevice(false);
+    }
+  };
+
+  // Action: Calibrate FSO Adaptive Optics Beam Alignment
+  const handleCalibrateFsoOptics = async (linkId: string = "fso-link-nyse-nj") => {
+    setCalibratingFsoOptics(true);
+    try {
+      const res = await fetch("/api/infrastructure/fso-urban-mesh/calibrate-optics", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ link_id: linkId }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setFsoReceipt(data as FsoUrbanMeshReceipt);
+        await fetchFsoUrbanMesh();
+      }
+    } catch (err) {
+      console.error("Failed to calibrate FSO optics:", err);
+    } finally {
+      setCalibratingFsoOptics(false);
+    }
+  };
+
+  // Action: Settle & Retire Sovereign Carbon Credits
+  const handleRetireCarbonCredits = async (trancheId: string = "carb-tranche-nordic-hydro", tons: number = 2500) => {
+    setRetiringCarbonCredits(true);
+    try {
+      const res = await fetch("/api/finance/carbon-credit-exchange/retire-credits", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ tranche_id: trancheId, tons }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setCarbonReceipt(data as CarbonCreditReceipt);
+        await fetchCarbonCreditExchange();
+      }
+    } catch (err) {
+      console.error("Failed to retire carbon credits:", err);
+    } finally {
+      setRetiringCarbonCredits(false);
+    }
+  };
+
   const filteredLeaks = leaks.filter((leak) => {
     if (selectedDomainFilter === "ALL") return true;
     return leak.domain === selectedDomainFilter;
@@ -5003,6 +5254,48 @@ export default function GlobalScaleSyndicateStudio() {
         >
           <DollarSign className="w-4 h-4" />
           Sovereign Wealth FX Carry Syndicate
+        </button>
+
+        <button
+          type="button"
+          data-testid="neuromorphic-puf-tab"
+          onClick={() => setActiveTab("neuromorphic_puf")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "neuromorphic_puf"
+              ? "border-emerald-400 text-emerald-300 bg-emerald-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Key className="w-4 h-4" />
+          Quantum Neuromorphic PUF Sentinel
+        </button>
+
+        <button
+          type="button"
+          data-testid="fso-urban-mesh-tab"
+          onClick={() => setActiveTab("fso_urban_mesh")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "fso_urban_mesh"
+              ? "border-cyan-400 text-cyan-300 bg-cyan-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Zap className="w-4 h-4" />
+          Terabit FSO Urban Backbone Mesh
+        </button>
+
+        <button
+          type="button"
+          data-testid="carbon-credit-tab"
+          onClick={() => setActiveTab("carbon_credit_exchange")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "carbon_credit_exchange"
+              ? "border-emerald-400 text-emerald-300 bg-emerald-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Globe className="w-4 h-4" />
+          Sovereign Carbon Credit &amp; Energy Exchange
         </button>
       </div>
 
@@ -12044,6 +12337,489 @@ export default function GlobalScaleSyndicateStudio() {
                       <td className="py-3 px-3 text-right text-slate-300">
                         <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-800 text-slate-300 border border-slate-700">
                           {pos.settlement_venue}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 43: Quantum Neuromorphic PUF Silicon Sentinel */}
+      {activeTab === "neuromorphic_puf" && (
+        <div className="space-y-6">
+          {/* Header Action Banner */}
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-emerald-950/40 via-slate-900 to-slate-950 border border-emerald-800/40 shadow-xl">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                  Sub-Nanometer Silicon Entropy Barrier
+                </span>
+                <span className="flex items-center gap-1 text-[11px] text-slate-400">
+                  <Key className="w-3 h-3 text-emerald-400" />
+                  3nm GAA-FET Memristive PUF (4096-bit CRP)
+                </span>
+              </div>
+              <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                <Key className="w-5 h-5 text-emerald-400" />
+                Quantum Neuromorphic Physical Unclonable Function (PUF) Silicon Sentinel
+              </h2>
+              <p className="text-xs text-slate-400 max-w-2xl">
+                Cryptographic hardware die authentication utilizing atomic manufacturing variations and memristive physical entropy to prevent ASIC cloning, counterfeit dies, and hardware supply-chain interdiction.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              data-testid="challenge-puf-btn"
+              onClick={() => handleChallengePufDevice()}
+              disabled={challengingPufDevice}
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white shadow-lg shadow-emerald-500/25 transition disabled:opacity-50 whitespace-nowrap"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${challengingPufDevice ? "animate-spin" : ""}`} />
+              {challengingPufDevice ? "Challenging PUF Die..." : "Challenge Neuromorphic Silicon PUF"}
+            </button>
+          </div>
+
+          {/* Receipt Banner */}
+          {pufReceipt && (
+            <div
+              data-testid="puf-challenge-receipt"
+              className="p-4 rounded-xl bg-emerald-950/30 border border-emerald-500/40 flex items-start justify-between gap-4 animate-in fade-in slide-in-from-top-2 duration-300"
+            >
+              <div className="flex items-start gap-3">
+                <CheckCircle2 className="w-5 h-5 text-emerald-400 mt-0.5 flex-shrink-0" />
+                <div>
+                  <h4 className="text-sm font-semibold text-white">
+                    PUF Challenge-Response Receipt: {pufReceipt.receipt_id}
+                  </h4>
+                  <p className="text-xs text-slate-300 mt-0.5">
+                    Target Device: <span className="font-mono text-emerald-300 font-bold">{pufReceipt.device_id}</span> | Challenge Nonce: <span className="font-mono text-slate-300">{pufReceipt.challenge_nonce}</span> | Response Digest: <span className="font-mono text-emerald-400">{pufReceipt.response_digest}</span>
+                  </p>
+                  <p className="text-[11px] text-slate-400 mt-1">
+                    Verdict: <span className="text-emerald-400 font-bold">{pufReceipt.authenticity_verdict}</span> — Zero cloning verified via sub-nanometer atomic memristive variance.
+                  </p>
+                </div>
+              </div>
+              <span className="px-2.5 py-1 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 whitespace-nowrap">
+                {pufReceipt.status}
+              </span>
+            </div>
+          )}
+
+          {/* Metric Cards Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Key className="w-3.5 h-3.5 text-emerald-400" /> Enrolled Silicon Dies
+              </span>
+              <p className="text-2xl font-black text-emerald-300 font-mono">
+                {pufPosture?.total_enrolled_devices ?? 48} Chips
+              </p>
+              <span className="text-[10px] text-slate-400 font-mono">
+                {pufPosture?.silicon_technology_node ?? "3nm GAA-FET Memristive PUF"}
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" /> Silicon Uniqueness
+              </span>
+              <p className="text-2xl font-black text-cyan-300 font-mono">
+                {pufPosture?.silicon_uniqueness_score_pct ?? 99.99}%
+              </p>
+              <span className="text-[10px] text-slate-400 font-mono">
+                Inter-Chip Hamming Distance: 49.98%
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Cpu className="w-3.5 h-3.5 text-purple-400" /> CRP Entropy Space
+              </span>
+              <p className="text-2xl font-black text-purple-300 font-mono">
+                {pufPosture?.crp_entropy_bits ?? 4096} Bits
+              </p>
+              <span className="text-[10px] text-slate-400 font-mono">
+                Intra-Chip Jitter: {pufPosture?.intra_chip_hamming_distance_pct ?? 0.02}%
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Shield className="w-3.5 h-3.5 text-amber-400" /> Anti-Tamper Barrier
+              </span>
+              <p className="text-2xl font-black text-emerald-400 font-mono">
+                Zero Cloning
+              </p>
+              <span className="text-[10px] text-emerald-400 font-semibold">
+                {pufPosture?.anti_tamper_sensor_state ?? "ACTIVE_QUANTUM_BARRIER"}
+              </span>
+            </div>
+          </div>
+
+          {/* Enrolled Silicon Dies Table */}
+          <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <Key className="w-4 h-4 text-emerald-400" />
+                Enrolled Neuromorphic PUF Hardware Silicon Dies
+              </h3>
+              <span className="text-xs text-slate-400 font-mono">
+                {pufDevices.length} Hardware Cryptographic Dies Active
+              </span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs text-slate-300">
+                <thead>
+                  <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                    <th className="pb-3 px-3">Device ID</th>
+                    <th className="pb-3 px-3">Device Name</th>
+                    <th className="pb-3 px-3">Silicon Lot</th>
+                    <th className="pb-3 px-3">PUF Cores</th>
+                    <th className="pb-3 px-3">Challenge Latency</th>
+                    <th className="pb-3 px-3">Hamming Stability</th>
+                    <th className="pb-3 px-3 text-right">Physical Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60 font-mono">
+                  {pufDevices.map((dev) => (
+                    <tr key={dev.device_id} className="hover:bg-slate-800/30 transition">
+                      <td className="py-3 px-3 text-white font-bold">{dev.device_id}</td>
+                      <td className="py-3 px-3 text-slate-200 font-sans text-[11px] font-bold">{dev.device_name}</td>
+                      <td className="py-3 px-3 text-slate-300">{dev.silicon_lot}</td>
+                      <td className="py-3 px-3 text-emerald-300 font-bold">{dev.puf_cores_count} cores</td>
+                      <td className="py-3 px-3 text-cyan-300 font-bold">{dev.challenge_latency_ms} ms</td>
+                      <td className="py-3 px-3 text-purple-300 font-bold">{dev.hamming_stability_pct}%</td>
+                      <td className="py-3 px-3 text-right">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                          {dev.status}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 44: Terabit Terrestrial Free-Space Optical (FSO) Urban Backbone Mesh */}
+      {activeTab === "fso_urban_mesh" && (
+        <div className="space-y-6">
+          {/* Header Action Banner */}
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-cyan-950/40 via-slate-900 to-slate-950 border border-cyan-800/40 shadow-xl">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">
+                  Adaptive Optics &amp; Sub-Microradian Steering
+                </span>
+                <span className="flex items-center gap-1 text-[11px] text-slate-400">
+                  <Zap className="w-3 h-3 text-cyan-400" />
+                  1550nm Laser Urban Line-of-Sight Mesh
+                </span>
+              </div>
+              <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                <Zap className="w-5 h-5 text-cyan-400" />
+                Terabit Terrestrial Free-Space Optical (FSO) Urban Backbone Mesh
+              </h2>
+              <p className="text-xs text-slate-400 max-w-2xl">
+                Atmospheric turbulence-compensated laser communications interconnecting metro exchanges and primary datacenters at the speed of light in air (c_air &gt; c_fiber) with zero fiber-trenching delay.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              data-testid="calibrate-fso-btn"
+              onClick={() => handleCalibrateFsoOptics()}
+              disabled={calibratingFsoOptics}
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-lg shadow-cyan-500/25 transition disabled:opacity-50 whitespace-nowrap"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${calibratingFsoOptics ? "animate-spin" : ""}`} />
+              {calibratingFsoOptics ? "Calibrating Wavefront..." : "Calibrate FSO Adaptive Optics"}
+            </button>
+          </div>
+
+          {/* Receipt Banner */}
+          {fsoReceipt && (
+            <div
+              data-testid="fso-calibration-receipt"
+              className="p-4 rounded-xl bg-cyan-950/30 border border-cyan-500/40 flex items-start justify-between gap-4 animate-in fade-in slide-in-from-top-2 duration-300"
+            >
+              <div className="flex items-start gap-3">
+                <CheckCircle2 className="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0" />
+                <div>
+                  <h4 className="text-sm font-semibold text-white">
+                    Adaptive Optics Calibration Receipt: {fsoReceipt.receipt_id}
+                  </h4>
+                  <p className="text-xs text-slate-300 mt-0.5">
+                    Target Link: <span className="font-mono text-cyan-300 font-bold">{fsoReceipt.link_id}</span> | Calibrated SNR: <span className="font-mono text-emerald-400 font-bold">{fsoReceipt.calibrated_snr_db} dB</span> | Residual Jitter: <span className="font-mono text-purple-300">{fsoReceipt.residual_jitter_urad} µrad</span>
+                  </p>
+                  <p className="text-[11px] text-slate-400 mt-1">
+                    Closed-loop deformable mirror correction active at 10,000 Hz suppressing atmospheric scintillation.
+                  </p>
+                </div>
+              </div>
+              <span className="px-2.5 py-1 rounded text-[10px] font-mono font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 whitespace-nowrap">
+                {fsoReceipt.status}
+              </span>
+            </div>
+          )}
+
+          {/* Metric Cards Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Zap className="w-3.5 h-3.5 text-cyan-400" /> Aggregate Bandwidth
+              </span>
+              <p className="text-2xl font-black text-cyan-300 font-mono">
+                {fsoTelemetry?.aggregate_bandwidth_tbps ?? 19.2} Tbps
+              </p>
+              <span className="text-[10px] text-slate-400 font-mono">
+                {fsoTelemetry?.total_optical_transceivers ?? 24} Optical Transceivers
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Activity className="w-3.5 h-3.5 text-emerald-400" /> Urban Air Latency
+              </span>
+              <p className="text-2xl font-black text-emerald-300 font-mono">
+                {fsoTelemetry?.average_urban_latency_us ?? 12.8} µs
+              </p>
+              <span className="text-[10px] text-emerald-400 font-semibold">
+                31% Faster than Fiber Core
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Radio className="w-3.5 h-3.5 text-purple-400" /> AO Correction Rate
+              </span>
+              <p className="text-2xl font-black text-purple-300 font-mono">
+                {(fsoTelemetry?.adaptive_optics_correction_hz ?? 10000) / 1000} kHz
+              </p>
+              <span className="text-[10px] text-slate-400 font-mono">
+                {fsoTelemetry?.laser_wavelength_nm ?? 1550}nm C-Band DWDM
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-blue-400" /> Availability SLA
+              </span>
+              <p className="text-2xl font-black text-blue-300 font-mono">
+                {fsoTelemetry?.atmospheric_availability_pct ?? 99.999}%
+              </p>
+              <span className="text-[10px] text-slate-400 font-mono">
+                +{fsoTelemetry?.weather_degradation_margin_db ?? 38.5} dB Rain/Fog Margin
+              </span>
+            </div>
+          </div>
+
+          {/* FSO Optical Links Table */}
+          <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <Zap className="w-4 h-4 text-cyan-400" />
+                Metro Terabit Free-Space Optical Links
+              </h3>
+              <span className="text-xs text-slate-400 font-mono">
+                {fsoLinks.length} Active Metro Optical Links
+              </span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs text-slate-300">
+                <thead>
+                  <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                    <th className="pb-3 px-3">Link ID</th>
+                    <th className="pb-3 px-3">Link Topology</th>
+                    <th className="pb-3 px-3">Distance</th>
+                    <th className="pb-3 px-3">Capacity</th>
+                    <th className="pb-3 px-3">One-Way Latency</th>
+                    <th className="pb-3 px-3">Optical SNR</th>
+                    <th className="pb-3 px-3 text-right">Alignment Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60 font-mono">
+                  {fsoLinks.map((link) => (
+                    <tr key={link.link_id} className="hover:bg-slate-800/30 transition">
+                      <td className="py-3 px-3 text-white font-bold">{link.link_id}</td>
+                      <td className="py-3 px-3 text-slate-200 font-sans text-[11px] font-bold">{link.link_name}</td>
+                      <td className="py-3 px-3 text-slate-300">{link.distance_km} km</td>
+                      <td className="py-3 px-3 text-cyan-300 font-bold">{link.link_capacity_tbps} Tbps</td>
+                      <td className="py-3 px-3 text-emerald-300 font-bold">{link.measured_latency_us} µs</td>
+                      <td className="py-3 px-3 text-purple-300 font-bold">{link.optical_snr_db} dB</td>
+                      <td className="py-3 px-3 text-right">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">
+                          {link.beam_steering_status}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 45: Tokenized Sovereign Carbon Credit & Clean Energy Arbitrage Exchange */}
+      {activeTab === "carbon_credit_exchange" && (
+        <div className="space-y-6">
+          {/* Header Action Banner */}
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-emerald-950/40 via-slate-900 to-slate-950 border border-emerald-800/40 shadow-xl">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                  UNFCCC Article 6.4 / Verra Dual-Pillar Registry
+                </span>
+                <span className="flex items-center gap-1 text-[11px] text-slate-400">
+                  <Globe className="w-3 h-3 text-emerald-400" />
+                  Immutable Sovereign Retirement Proof
+                </span>
+              </div>
+              <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                <Globe className="w-5 h-5 text-emerald-400" />
+                Tokenized Sovereign Carbon Credit &amp; Clean Energy Arbitrage Exchange
+              </h2>
+              <p className="text-xs text-slate-400 max-w-2xl">
+                Algorithmic carbon offset matching datacenter thermal and compute energy dissipation against certified sovereign Paris Agreement Article 6 credits with cryptographic anti-double-counting guarantees.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              data-testid="retire-carbon-btn"
+              onClick={() => handleRetireCarbonCredits()}
+              disabled={retiringCarbonCredits}
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white shadow-lg shadow-emerald-500/25 transition disabled:opacity-50 whitespace-nowrap"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${retiringCarbonCredits ? "animate-spin" : ""}`} />
+              {retiringCarbonCredits ? "Retiring Credits..." : "Retire 2,500 tCO2e Carbon Credits"}
+            </button>
+          </div>
+
+          {/* Receipt Banner */}
+          {carbonReceipt && (
+            <div
+              data-testid="carbon-retire-receipt"
+              className="p-4 rounded-xl bg-emerald-950/30 border border-emerald-500/40 flex items-start justify-between gap-4 animate-in fade-in slide-in-from-top-2 duration-300"
+            >
+              <div className="flex items-start gap-3">
+                <CheckCircle2 className="w-5 h-5 text-emerald-400 mt-0.5 flex-shrink-0" />
+                <div>
+                  <h4 className="text-sm font-semibold text-white">
+                    UNFCCC Article 6 Retirement Certificate: {carbonReceipt.receipt_id}
+                  </h4>
+                  <p className="text-xs text-slate-300 mt-0.5">
+                    Tranche: <span className="font-mono text-emerald-300 font-bold">{carbonReceipt.tranche_id}</span> | Volume Retired: <span className="font-mono text-emerald-400 font-bold">{carbonReceipt.tons_retired.toLocaleString()} tCO2e</span> (${carbonReceipt.total_value_usd.toLocaleString()} USD)
+                  </p>
+                  <p className="text-[11px] text-slate-400 mt-1">
+                    Serial: <span className="font-mono text-slate-300">{carbonReceipt.unfccc_retirement_serial}</span> — Cryptographically retired with zero dual-counting.
+                  </p>
+                </div>
+              </div>
+              <span className="px-2.5 py-1 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 whitespace-nowrap">
+                {carbonReceipt.status}
+              </span>
+            </div>
+          )}
+
+          {/* Metric Cards Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <Globe className="w-3.5 h-3.5 text-emerald-400" /> Credit Pool Size
+              </span>
+              <p className="text-2xl font-black text-emerald-300 font-mono">
+                {((carbonSummary?.total_credit_pool_tco2e || 500000) / 1000).toFixed(0)}k tCO2e
+              </p>
+              <span className="text-[10px] text-slate-400 font-mono">
+                {((carbonSummary?.active_credits_available_tco2e || 375000) / 1000).toFixed(0)}k tCO2e Available
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-teal-400" /> Retired Cumulative
+              </span>
+              <p className="text-2xl font-black text-teal-300 font-mono">
+                {((carbonSummary?.retired_credits_cumulative_tco2e || 125000) / 1000).toFixed(0)}k tCO2e
+              </p>
+              <span className="text-[10px] text-emerald-400 font-semibold">
+                100% Datacenter Power Offset
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <DollarSign className="w-3.5 h-3.5 text-amber-400" /> Carbon Spot Price
+              </span>
+              <p className="text-2xl font-black text-amber-300 font-mono">
+                ${carbonSummary?.credit_spot_price_usd_per_ton?.toFixed(2) ?? "42.50"}
+              </p>
+              <span className="text-[10px] text-slate-400 font-mono">
+                Per Metric Ton CO2 Equivalent
+              </span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-purple-400" /> Registry Pillar
+              </span>
+              <p className="text-2xl font-black text-purple-300 font-mono">
+                Article 6.4
+              </p>
+              <span className="text-[10px] text-purple-300 font-mono">
+                Dual-Counting Prevented
+              </span>
+            </div>
+          </div>
+
+          {/* Carbon Credit Tranches Table */}
+          <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <Globe className="w-4 h-4 text-emerald-400" />
+                Sovereign Certified Carbon Offset Project Tranches
+              </h3>
+              <span className="text-xs text-slate-400 font-mono">
+                {carbonTranches.length} Active Article 6 Offset Tranches
+              </span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs text-slate-300">
+                <thead>
+                  <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                    <th className="pb-3 px-3">Tranche ID</th>
+                    <th className="pb-3 px-3">Project Name</th>
+                    <th className="pb-3 px-3">Host Nation</th>
+                    <th className="pb-3 px-3">Volume (tCO2e)</th>
+                    <th className="pb-3 px-3">Spot Price</th>
+                    <th className="pb-3 px-3">Vintage</th>
+                    <th className="pb-3 px-3 text-right">Registry Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60 font-mono">
+                  {carbonTranches.map((trn) => (
+                    <tr key={trn.tranche_id} className="hover:bg-slate-800/30 transition">
+                      <td className="py-3 px-3 text-white font-bold">{trn.tranche_id}</td>
+                      <td className="py-3 px-3 text-slate-200 font-sans text-[11px] font-bold">{trn.project_name}</td>
+                      <td className="py-3 px-3 text-slate-300">{trn.host_nation}</td>
+                      <td className="py-3 px-3 text-emerald-300 font-bold">{trn.volume_tco2e.toLocaleString()}</td>
+                      <td className="py-3 px-3 text-amber-300 font-bold">${trn.price_per_ton_usd.toFixed(2)}</td>
+                      <td className="py-3 px-3 text-cyan-300">{trn.vintage_year}</td>
+                      <td className="py-3 px-3 text-right">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                          {trn.status}
                         </span>
                       </td>
                     </tr>

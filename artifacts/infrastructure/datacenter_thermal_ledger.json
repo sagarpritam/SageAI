@@ -60,15 +60,24 @@
       "cooling_technology": "Glacial Meltwater Micro-Hydro Heat Recovery",
       "server_count": 2200,
       "power_draw_mw": 20.5,
-      "fluid_temp_c": 32.2,
+      "fluid_temp_c": 32.0,
       "target_temp_c": 39.5,
       "pue": 1.015,
-      "coolant_flow_lpm": 1939,
+      "coolant_flow_lpm": 2326,
       "status": "OPTIMAL",
-      "last_telemetry": "2026-11-17T17:31:31.564048+00:00"
+      "last_telemetry": "2026-11-17T22:28:39.067637+00:00"
     }
   ],
   "optimizations": [
+    {
+      "opt_id": "OPT-THERM-1794954519",
+      "timestamp": "2026-11-17T22:28:39.067637+00:00",
+      "target_pod": "pod-04-alpine-hydro",
+      "action": "Modulated Dielectric Coolant Pump (+20% flow rate)",
+      "pue_delta": 0.0,
+      "energy_saved_kwh": 3850,
+      "status": "COMPLETED"
+    },
     {
       "opt_id": "OPT-THERM-1794936691",
       "timestamp": "2026-11-17T17:31:31.564048+00:00",

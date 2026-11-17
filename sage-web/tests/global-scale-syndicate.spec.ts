@@ -1257,6 +1257,75 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     expect(rebData.status).toBe('REBALANCE_SETTLED_ZERO_DELTA');
   });
 
+  test('GET /api/security/neuromorphic-puf and POST /challenge-device verifies Neuromorphic PUF Sentinel', async ({
+    request,
+  }) => {
+    const posRes = await request.get('/api/security/neuromorphic-puf/posture');
+    expect(posRes.status()).toBe(200);
+    const posture = await posRes.json();
+    expect(posture.total_enrolled_devices).toBeGreaterThan(0);
+    expect(posture.silicon_uniqueness_score_pct).toBeGreaterThan(99.0);
+
+    const devRes = await request.get('/api/security/neuromorphic-puf/devices');
+    expect(devRes.status()).toBe(200);
+    const devices = await devRes.json();
+    expect(devices.length).toBeGreaterThanOrEqual(4);
+
+    const chgRes = await request.post('/api/security/neuromorphic-puf/challenge-device', {
+      data: { device_id: 'puf-dev-us-east-01' },
+    });
+    expect(chgRes.status()).toBe(200);
+    const chgData = await chgRes.json();
+    expect(chgData.success).toBe(true);
+    expect(chgData.authenticity_verdict).toBe('GENUINE_SILICON_ORIGIN_VERIFIED');
+  });
+
+  test('GET /api/infrastructure/fso-urban-mesh and POST /calibrate-optics verifies FSO Urban Mesh', async ({
+    request,
+  }) => {
+    const telRes = await request.get('/api/infrastructure/fso-urban-mesh/telemetry');
+    expect(telRes.status()).toBe(200);
+    const telemetry = await telRes.json();
+    expect(telemetry.aggregate_bandwidth_tbps).toBeGreaterThan(0);
+    expect(telemetry.atmospheric_availability_pct).toBeGreaterThan(99.0);
+
+    const lnkRes = await request.get('/api/infrastructure/fso-urban-mesh/links');
+    expect(lnkRes.status()).toBe(200);
+    const links = await lnkRes.json();
+    expect(links.length).toBeGreaterThanOrEqual(4);
+
+    const calRes = await request.post('/api/infrastructure/fso-urban-mesh/calibrate-optics', {
+      data: { link_id: 'fso-link-nyse-nj' },
+    });
+    expect(calRes.status()).toBe(200);
+    const calData = await calRes.json();
+    expect(calData.success).toBe(true);
+    expect(calData.status).toBe('ADAPTIVE_OPTICS_LOCKED');
+  });
+
+  test('GET /api/finance/carbon-credit-exchange and POST /retire-credits verifies Carbon Credit Exchange', async ({
+    request,
+  }) => {
+    const sumRes = await request.get('/api/finance/carbon-credit-exchange/summary');
+    expect(sumRes.status()).toBe(200);
+    const summary = await sumRes.json();
+    expect(summary.total_credit_pool_tco2e).toBeGreaterThan(0);
+    expect(summary.datacenter_power_offset_ratio_pct).toBe(100.0);
+
+    const trnRes = await request.get('/api/finance/carbon-credit-exchange/credits');
+    expect(trnRes.status()).toBe(200);
+    const tranches = await trnRes.json();
+    expect(tranches.length).toBeGreaterThanOrEqual(4);
+
+    const retRes = await request.post('/api/finance/carbon-credit-exchange/retire-credits', {
+      data: { tranche_id: 'carb-tranche-nordic-hydro', tons: 2500 },
+    });
+    expect(retRes.status()).toBe(200);
+    const retData = await retRes.json();
+    expect(retData.success).toBe(true);
+    expect(retData.status).toBe('RETIRED_ON_CHAIN_IMMUTABLE');
+  });
+
   test('Dashboard loads Global Scale Syndicate tab and verifies all 5 interactive workflows', async ({
     browser,
   }) => {
@@ -1931,6 +2000,48 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     await rebalanceFxBtn.click();
     await expect(page.locator('[data-testid="fx-rebalance-receipt"]')).toBeVisible({ timeout: 10000 });
     await expect(page.locator('text=FX Carry Rebalance Receipt:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 43: Quantum Neuromorphic PUF Sentinel
+    const pufTab = page.locator('[data-testid="neuromorphic-puf-tab"]');
+    await expect(pufTab).toBeVisible();
+    await pufTab.click();
+
+    await expect(page.locator('text=Quantum Neuromorphic Physical Unclonable Function (PUF) Silicon Sentinel')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Enrolled Neuromorphic PUF Hardware Silicon Dies')).toBeVisible({ timeout: 10000 });
+
+    const challengePufBtn = page.locator('[data-testid="challenge-puf-btn"]');
+    await expect(challengePufBtn).toBeVisible({ timeout: 10000 });
+    await challengePufBtn.click();
+    await expect(page.locator('[data-testid="puf-challenge-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=PUF Challenge-Response Receipt:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 44: Terabit FSO Urban Backbone Mesh
+    const fsoTab = page.locator('[data-testid="fso-urban-mesh-tab"]');
+    await expect(fsoTab).toBeVisible();
+    await fsoTab.click();
+
+    await expect(page.locator('text=Terabit Terrestrial Free-Space Optical (FSO) Urban Backbone Mesh')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Metro Terabit Free-Space Optical Links')).toBeVisible({ timeout: 10000 });
+
+    const calibrateFsoBtn = page.locator('[data-testid="calibrate-fso-btn"]');
+    await expect(calibrateFsoBtn).toBeVisible({ timeout: 10000 });
+    await calibrateFsoBtn.click();
+    await expect(page.locator('[data-testid="fso-calibration-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Adaptive Optics Calibration Receipt:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 45: Sovereign Carbon Credit & Energy Exchange
+    const carbonTab = page.locator('[data-testid="carbon-credit-tab"]');
+    await expect(carbonTab).toBeVisible();
+    await carbonTab.click();
+
+    await expect(page.locator('text=Tokenized Sovereign Carbon Credit & Clean Energy Arbitrage Exchange')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Sovereign Certified Carbon Offset Project Tranches')).toBeVisible({ timeout: 10000 });
+
+    const retireCarbonBtn = page.locator('[data-testid="retire-carbon-btn"]');
+    await expect(retireCarbonBtn).toBeVisible({ timeout: 10000 });
+    await retireCarbonBtn.click();
+    await expect(page.locator('[data-testid="carbon-retire-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=UNFCCC Article 6 Retirement Certificate:').first()).toBeVisible({ timeout: 10000 });
 
     await context.close();
   });

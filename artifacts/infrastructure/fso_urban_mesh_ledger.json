@@ -1,0 +1,76 @@
+{
+  "mesh_id": "fso-metro-terabit-mesh-01",
+  "status": "TURBULENCE_COMPENSATED_ACTIVE",
+  "total_optical_transceivers": 24,
+  "aggregate_bandwidth_tbps": 19.2,
+  "laser_wavelength_nm": 1550,
+  "adaptive_optics_correction_hz": 10000,
+  "optical_beam_divergence_mrad": 0.15,
+  "atmospheric_availability_pct": 99.999,
+  "average_urban_latency_us": 12.8,
+  "weather_degradation_margin_db": 38.5,
+  "links": [
+    {
+      "link_id": "fso-link-nyse-nj",
+      "link_name": "NYC Financial District (11 Wall St) -> Secaucus NY4",
+      "distance_km": 14.2,
+      "link_capacity_tbps": 4.8,
+      "measured_latency_us": 47.3,
+      "optical_snr_db": 34.7,
+      "beam_steering_status": "LOCKED_SUB_MICRORADIAN",
+      "status": "OPERATIONAL_ULTRA_LOW_LATENCY"
+    },
+    {
+      "link_id": "fso-link-ldn-slough",
+      "link_name": "City of London (Bishopsgate) -> Slough LD4 Equinix",
+      "distance_km": 32.5,
+      "link_capacity_tbps": 2.4,
+      "measured_latency_us": 108.4,
+      "optical_snr_db": 31.8,
+      "beam_steering_status": "LOCKED_SUB_MICRORADIAN",
+      "status": "OPERATIONAL_ULTRA_LOW_LATENCY"
+    },
+    {
+      "link_id": "fso-link-fra-hanau",
+      "link_name": "Frankfurt Banking Metro -> Hanau HyperCore Datacenter",
+      "distance_km": 18.7,
+      "link_capacity_tbps": 4.8,
+      "measured_latency_us": 62.3,
+      "optical_snr_db": 35.1,
+      "beam_steering_status": "LOCKED_SUB_MICRORADIAN",
+      "status": "OPERATIONAL_ULTRA_LOW_LATENCY"
+    },
+    {
+      "link_id": "fso-link-tyo-chiba",
+      "link_name": "Tokyo Otemachi Financial -> Chiba Inzai Datacenter Hub",
+      "distance_km": 28.1,
+      "link_capacity_tbps": 2.4,
+      "measured_latency_us": 93.7,
+      "optical_snr_db": 32.5,
+      "beam_steering_status": "LOCKED_SUB_MICRORADIAN",
+      "status": "OPERATIONAL_ULTRA_LOW_LATENCY"
+    }
+  ],
+  "calibration_records": [
+    {
+      "receipt_id": "FSO-CALIB-1794954519",
+      "link_id": "fso-link-nyse-nj",
+      "wavefront_correction_mode": "DEFORMABLE_MIRROR_CLOSED_LOOP",
+      "residual_jitter_urad": 0.06,
+      "packet_loss_rate": "1e-12",
+      "calibrated_snr_db": 34.7,
+      "timestamp": "2026-11-17T22:28:39.087483+00:00",
+      "status": "ADAPTIVE_OPTICS_LOCKED"
+    },
+    {
+      "receipt_id": "FSO-CALIB-8812401",
+      "link_id": "fso-link-nyse-nj",
+      "wavefront_correction_mode": "DEFORMABLE_MIRROR_CLOSED_LOOP",
+      "residual_jitter_urad": 0.08,
+      "packet_loss_rate": "1e-12",
+      "calibrated_snr_db": 34.2,
+      "timestamp": "2026-11-18T03:55:00Z",
+      "status": "ADAPTIVE_OPTICS_LOCKED"
+    }
+  ]
+}
