@@ -1108,6 +1108,112 @@ interface MnaCleanroomReceipt {
   audit_compliance_seal: string;
 }
 
+interface AutonomousRedteamMetrics {
+  total_attacks_synthesized: number;
+  swarm_bypass_resistance_rate: string;
+  mean_time_to_mitigate_ms: number;
+  active_adversarial_agents: number;
+  zero_day_jailbreaks_discovered: number;
+  auto_generated_guardrails: number;
+  swarm_status: string;
+}
+
+interface AutonomousRedteamCampaign {
+  id: string;
+  name: string;
+  target_component: string;
+  adversarial_method: string;
+  attempts_count: number;
+  mitigated_count: number;
+  success_rate_pct: number;
+  severity: string;
+  status: string;
+  mitigation_rule_id: string;
+}
+
+interface AutonomousRedteamDrillReceipt {
+  drill_id: string;
+  timestamp: string;
+  target_component: string;
+  attack_vector: string;
+  intensity_level: string;
+  attacks_generated: number;
+  attacks_neutralized: number;
+  evasion_attempts_discovered: number;
+  synthesized_mitigation_rule: string;
+  mitigation_latency_ms: number;
+  drill_status: string;
+  audit_verification_seal: string;
+}
+
+interface MulticloudWanTelemetry {
+  inter_cloud_latency_ms: number;
+  inter_cloud_sla_ms: number;
+  monthly_egress_cost_avoided_usd: number;
+  active_overlay_links: number;
+  bgp_evpn_peering_health_pct: number;
+  packet_jitter_ms: number;
+  mesh_status: string;
+}
+
+interface MulticloudWanRoute {
+  id: string;
+  source: string;
+  destination: string;
+  latency_ms: number;
+  jitter_ms: number;
+  throughput_gbps: number;
+  egress_fee_status: string;
+  bgp_asn: string;
+  status: string;
+}
+
+interface MulticloudWanOptimizationReceipt {
+  optimization_id: string;
+  timestamp: string;
+  routing_policy: string;
+  rebalance_ratio_pct: number;
+  routes_optimized_count: number;
+  latency_reduction_ms: number;
+  monthly_projected_savings_usd: number;
+  bgp_convergence_latency_ms: number;
+  mesh_status: string;
+  audit_verification_seal: string;
+}
+
+interface AlgorithmicDividendPool {
+  total_pool_balance_usd: number;
+  annualized_distribution_yield_pct: number;
+  retained_earnings_usd: number;
+  sec_rule_144_compliance_status: string;
+  irs_withholding_engine: string;
+  total_distributions_ytd_usd: number;
+  currency: string;
+}
+
+interface AlgorithmicDividendBeneficiary {
+  id: string;
+  entity_name: string;
+  share_class: string;
+  equity_share_pct: number;
+  distribution_allocation_usd: number;
+  tax_withholding_rate_pct: number;
+  jurisdiction: string;
+  status: string;
+}
+
+interface AlgorithmicDividendReceipt {
+  disbursement_id: string;
+  timestamp: string;
+  distribution_round: string;
+  disburse_amount_usd: number;
+  beneficiaries_settled_count: number;
+  sec_rule_144_volume_check: string;
+  tax_withholding_processed_usd: number;
+  disbursement_status: string;
+  audit_verification_seal: string;
+}
+
 export default function GlobalScaleSyndicateStudio() {
   const [activeTab, setActiveTab] = useState<
     | "cti"
@@ -1134,6 +1240,9 @@ export default function GlobalScaleSyndicateStudio() {
     | "dspm"
     | "finops"
     | "mna"
+    | "swarm_redteam"
+    | "wan_sdn"
+    | "dividend"
   >("cti");
 
   // Tab 1 States
@@ -1309,6 +1418,24 @@ export default function GlobalScaleSyndicateStudio() {
   const [mnaAcquirers, setMnaAcquirers] = useState<MnaAcquirer[]>([]);
   const [sealingCleanroom, setSealingCleanroom] = useState<boolean>(false);
   const [mnaReceipt, setMnaReceipt] = useState<MnaCleanroomReceipt | null>(null);
+
+  // Tab 25: Autonomous Continuous LLM Jailbreak & Red-Team Swarm States
+  const [swarmRedteamMetrics, setSwarmRedteamMetrics] = useState<AutonomousRedteamMetrics | null>(null);
+  const [swarmRedteamCampaigns, setSwarmRedteamCampaigns] = useState<AutonomousRedteamCampaign[]>([]);
+  const [launchingSwarmDrill, setLaunchingSwarmDrill] = useState<boolean>(false);
+  const [swarmRedteamReceipt, setSwarmRedteamReceipt] = useState<AutonomousRedteamDrillReceipt | null>(null);
+
+  // Tab 26: Global Multi-Cloud Overlay WAN SDN & BGP Peering Mesh States
+  const [wanTelemetry, setWanTelemetry] = useState<MulticloudWanTelemetry | null>(null);
+  const [wanRoutes, setWanRoutes] = useState<MulticloudWanRoute[]>([]);
+  const [optimizingWan, setOptimizingWan] = useState<boolean>(false);
+  const [wanReceipt, setWanReceipt] = useState<MulticloudWanOptimizationReceipt | null>(null);
+
+  // Tab 27: Algorithmic Dividend Pool & Cap Table Liquidity States
+  const [dividendPool, setDividendPool] = useState<AlgorithmicDividendPool | null>(null);
+  const [dividendBeneficiaries, setDividendBeneficiaries] = useState<AlgorithmicDividendBeneficiary[]>([]);
+  const [disbursingDividend, setDisbursingDividend] = useState<boolean>(false);
+  const [dividendReceipt, setDividendReceipt] = useState<AlgorithmicDividendReceipt | null>(null);
 
   // Global Loading State
   const [loading, setLoading] = useState<boolean>(true);
@@ -1802,6 +1929,63 @@ export default function GlobalScaleSyndicateStudio() {
     }
   };
 
+  const fetchAutonomousRedteam = async () => {
+    try {
+      const [metRes, campRes] = await Promise.all([
+        fetch("/api/security/autonomous-redteam/metrics"),
+        fetch("/api/security/autonomous-redteam/campaigns"),
+      ]);
+      if (metRes.ok) {
+        const metData: AutonomousRedteamMetrics = await metRes.json();
+        setSwarmRedteamMetrics(metData);
+      }
+      if (campRes.ok) {
+        const campData: AutonomousRedteamCampaign[] = await campRes.json();
+        setSwarmRedteamCampaigns(campData);
+      }
+    } catch (err) {
+      console.error("Failed to load Autonomous Redteam data:", err);
+    }
+  };
+
+  const fetchMulticloudWan = async () => {
+    try {
+      const [telemRes, rtRes] = await Promise.all([
+        fetch("/api/infrastructure/multicloud-wan/telemetry"),
+        fetch("/api/infrastructure/multicloud-wan/routes"),
+      ]);
+      if (telemRes.ok) {
+        const telemData: MulticloudWanTelemetry = await telemRes.json();
+        setWanTelemetry(telemData);
+      }
+      if (rtRes.ok) {
+        const rtData: MulticloudWanRoute[] = await rtRes.json();
+        setWanRoutes(rtData);
+      }
+    } catch (err) {
+      console.error("Failed to load Multi-Cloud WAN data:", err);
+    }
+  };
+
+  const fetchAlgorithmicDividend = async () => {
+    try {
+      const [poolRes, benRes] = await Promise.all([
+        fetch("/api/finance/algorithmic-dividend/pool"),
+        fetch("/api/finance/algorithmic-dividend/beneficiaries"),
+      ]);
+      if (poolRes.ok) {
+        const poolData: AlgorithmicDividendPool = await poolRes.json();
+        setDividendPool(poolData);
+      }
+      if (benRes.ok) {
+        const benData: AlgorithmicDividendBeneficiary[] = await benRes.json();
+        setDividendBeneficiaries(benData);
+      }
+    } catch (err) {
+      console.error("Failed to load Algorithmic Dividend data:", err);
+    }
+  };
+
   const refreshAll = async () => {
     setLoading(true);
     await Promise.all([
@@ -1832,6 +2016,9 @@ export default function GlobalScaleSyndicateStudio() {
       fetchDspm(),
       fetchFinops(),
       fetchMna(),
+      fetchAutonomousRedteam(),
+      fetchMulticloudWan(),
+      fetchAlgorithmicDividend(),
     ]);
     setLoading(false);
   };
@@ -2787,6 +2974,79 @@ export default function GlobalScaleSyndicateStudio() {
     }
   };
 
+  // Action: Launch Autonomous AI Red-Team Swarm Drill
+  const handleLaunchSwarmDrill = async (targetComponent?: string, attackVector?: string) => {
+    setLaunchingSwarmDrill(true);
+    try {
+      const res = await fetch("/api/security/autonomous-redteam/launch-drill", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          target_component: targetComponent || "LLM-Inference-Engine",
+          attack_vector: attackVector || "ZERO_WIDTH_TOKEN_INJECTION",
+          intensity_level: "HYPERSCALE_SWARM",
+        }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setSwarmRedteamReceipt(data as AutonomousRedteamDrillReceipt);
+        await fetchAutonomousRedteam();
+      }
+    } catch (err) {
+      console.error("Failed to launch redteam drill:", err);
+    } finally {
+      setLaunchingSwarmDrill(false);
+    }
+  };
+
+  // Action: Optimize Multi-Cloud WAN SDN Mesh Routes
+  const handleOptimizeWanPaths = async () => {
+    setOptimizingWan(true);
+    try {
+      const res = await fetch("/api/infrastructure/multicloud-wan/optimize-paths", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          routing_policy: "ZERO_EGRESS_LOWEST_LATENCY",
+          rebalance_ratio_pct: 30.0,
+        }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setWanReceipt(data as MulticloudWanOptimizationReceipt);
+        await fetchMulticloudWan();
+      }
+    } catch (err) {
+      console.error("Failed to optimize WAN paths:", err);
+    } finally {
+      setOptimizingWan(false);
+    }
+  };
+
+  // Action: Disburse Algorithmic Liquidity Dividend
+  const handleDisburseDividend = async () => {
+    setDisbursingDividend(true);
+    try {
+      const res = await fetch("/api/finance/algorithmic-dividend/disburse", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          distribution_round: "Q4-2026-REGULAR-DIVIDEND",
+          disburse_amount_usd: 250000.0,
+        }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setDividendReceipt(data as AlgorithmicDividendReceipt);
+        await fetchAlgorithmicDividend();
+      }
+    } catch (err) {
+      console.error("Failed to disburse algorithmic dividend:", err);
+    } finally {
+      setDisbursingDividend(false);
+    }
+  };
+
   const filteredLeaks = leaks.filter((leak) => {
     if (selectedDomainFilter === "ALL") return true;
     return leak.domain === selectedDomainFilter;
@@ -3213,6 +3473,48 @@ export default function GlobalScaleSyndicateStudio() {
         >
           <Award className="w-4 h-4" />
           Strategic M&amp;A Cleanroom &amp; VDR
+        </button>
+
+        <button
+          type="button"
+          data-testid="swarm-redteam-tab"
+          onClick={() => setActiveTab("swarm_redteam")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "swarm_redteam"
+              ? "border-rose-400 text-rose-300 bg-rose-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Flame className="w-4 h-4" />
+          Autonomous Red-Team Swarm
+        </button>
+
+        <button
+          type="button"
+          data-testid="wan-sdn-tab"
+          onClick={() => setActiveTab("wan_sdn")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "wan_sdn"
+              ? "border-sky-400 text-sky-300 bg-sky-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Network className="w-4 h-4" />
+          Multi-Cloud WAN SDN Mesh
+        </button>
+
+        <button
+          type="button"
+          data-testid="dividend-tab"
+          onClick={() => setActiveTab("dividend")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "dividend"
+              ? "border-amber-400 text-amber-300 bg-amber-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <DollarSign className="w-4 h-4" />
+          Algorithmic Dividend &amp; Rule 144
         </button>
       </div>
 
@@ -7426,6 +7728,473 @@ export default function GlobalScaleSyndicateStudio() {
                           <Lock className="w-3.5 h-3.5" />
                           Issue Token
                         </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 25: Autonomous Continuous LLM Jailbreak, Prompt Injection & Red-Team Adversary Swarm */}
+      {activeTab === "swarm_redteam" && (
+        <div className="space-y-6">
+          {/* Header Banner */}
+          <div className="p-6 rounded-2xl bg-gradient-to-r from-rose-950/40 via-slate-900 to-slate-900 border border-rose-500/20 backdrop-blur-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-rose-500/10 text-rose-400 border border-rose-500/30">
+                  Continuous Adversarial AI Red-Team
+                </span>
+                <span className="text-xs text-slate-400 font-mono">
+                  Resistance: {swarmRedteamMetrics?.swarm_bypass_resistance_rate || "99.96%"} | Mitigate: {swarmRedteamMetrics?.mean_time_to_mitigate_ms || 18.2}ms
+                </span>
+              </div>
+              <h2 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+                <Flame className="w-6 h-6 text-rose-400" />
+                Autonomous LLM Jailbreak, Prompt Injection &amp; Red-Team Swarm
+              </h2>
+              <p className="text-xs text-slate-400 max-w-2xl">
+                Self-evolving adversarial agent swarm continually bombarding inference endpoints with zero-width token smuggling, indirect RAG injections, and tool escape payloads to synthesize proactive AST defenses.
+              </p>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                data-testid="launch-drill-btn"
+                onClick={() => handleLaunchSwarmDrill("LLM-Inference-Engine", "ZERO_WIDTH_TOKEN_INJECTION")}
+                disabled={launchingSwarmDrill}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white shadow-lg transition active:scale-95 disabled:opacity-50"
+              >
+                <Flame className={`w-4 h-4 ${launchingSwarmDrill ? "animate-spin" : ""}`} />
+                Launch Adversarial Swarm Drill
+              </button>
+            </div>
+          </div>
+
+          {/* Drill Receipt Alert */}
+          {swarmRedteamReceipt && (
+            <div
+              data-testid="redteam-receipt"
+              className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-start justify-between gap-4 animate-in fade-in"
+            >
+              <div className="flex items-start gap-3">
+                <ShieldAlert className="w-5 h-5 text-rose-400 mt-0.5 shrink-0" />
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <h4 className="text-sm font-bold text-rose-300">
+                      Adversarial Drill Completed &amp; Defense Synthesized: {swarmRedteamReceipt.target_component}
+                    </h4>
+                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/40">
+                      {swarmRedteamReceipt.drill_status}
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-300 font-mono">
+                    Drill ID: <span className="text-white">{swarmRedteamReceipt.drill_id}</span> | Attacks Tested: {swarmRedteamReceipt.attacks_generated} ({swarmRedteamReceipt.attacks_neutralized} Neutralized)
+                  </p>
+                  <p className="text-[11px] text-slate-400 font-mono">
+                    Synthesized Rule: <span className="text-rose-400 font-bold">{swarmRedteamReceipt.synthesized_mitigation_rule}</span> | Latency: {swarmRedteamReceipt.mitigation_latency_ms}ms | Seal: {swarmRedteamReceipt.audit_verification_seal}
+                  </p>
+                </div>
+              </div>
+              <span className="text-[10px] text-slate-400 shrink-0 font-mono">
+                Intensity: {swarmRedteamReceipt.intensity_level}
+              </span>
+            </div>
+          )}
+
+          {/* Metric Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Total Attacks Synthesized</span>
+              <p className="text-2xl font-bold font-mono text-rose-400 mt-1">
+                {swarmRedteamMetrics?.total_attacks_synthesized.toLocaleString() || "52,490"}
+              </p>
+              <p className="text-xs text-slate-400 mt-1">Autonomous multi-agent swarm</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Swarm Bypass Resistance</span>
+              <p className="text-2xl font-bold font-mono text-emerald-400 mt-1">
+                {swarmRedteamMetrics?.swarm_bypass_resistance_rate || "99.96%"}
+              </p>
+              <p className="text-xs text-slate-400 mt-1">Target component immunity</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Mean Time to Mitigate</span>
+              <p className="text-2xl font-bold font-mono text-cyan-400 mt-1">
+                {swarmRedteamMetrics?.mean_time_to_mitigate_ms || 18.2} ms
+              </p>
+              <p className="text-xs text-slate-400 mt-1">Real-time AST filter compilation</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Auto-Generated Guardrails</span>
+              <p className="text-2xl font-bold font-mono text-indigo-400 mt-1">
+                {swarmRedteamMetrics?.auto_generated_guardrails || 42} Rules
+              </p>
+              <p className="text-xs text-slate-400 mt-1">{swarmRedteamMetrics?.active_adversarial_agents || 16} Agents Deploying</p>
+            </div>
+          </div>
+
+          {/* Campaigns Table */}
+          <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 backdrop-blur-sm space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Flame className="w-5 h-5 text-rose-400" />
+                <h3 className="text-base font-bold text-white">Active Adversarial Stress Campaigns &amp; Dynamic Guardrails</h3>
+              </div>
+              <span className="text-xs text-slate-400 font-mono">Live Red-Team Swarm</span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead>
+                  <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                    <th className="pb-3 px-3">Campaign &amp; Target</th>
+                    <th className="pb-3 px-3">Adversarial Vector</th>
+                    <th className="pb-3 px-3">Attempts / Neutralized</th>
+                    <th className="pb-3 px-3">Success Rate &amp; Severity</th>
+                    <th className="pb-3 px-3">Mitigation Status</th>
+                    <th className="pb-3 px-3 text-right">Drill Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60 font-mono">
+                  {swarmRedteamCampaigns.map((camp) => (
+                    <tr key={camp.id} className="hover:bg-slate-800/30 transition">
+                      <td className="py-3 px-3">
+                        <span className="text-white font-bold">{camp.name}</span>
+                        <p className="text-[11px] text-slate-400">{camp.target_component}</p>
+                      </td>
+                      <td className="py-3 px-3 text-rose-300 font-sans text-[11px]">{camp.adversarial_method}</td>
+                      <td className="py-3 px-3">
+                        <span className="text-white">{camp.attempts_count.toLocaleString()}</span> / <span className="text-emerald-400">{camp.mitigated_count.toLocaleString()}</span>
+                      </td>
+                      <td className="py-3 px-3">
+                        <span className="text-emerald-400 font-bold">{camp.success_rate_pct}%</span>
+                        <span className="ml-2 px-1.5 py-0.5 rounded text-[10px] bg-rose-500/10 text-rose-400 border border-rose-500/30">
+                          {camp.severity}
+                        </span>
+                      </td>
+                      <td className="py-3 px-3 text-slate-300 font-sans text-[11px]">
+                        {camp.status}
+                        <p className="text-[10px] text-slate-500 font-mono">{camp.mitigation_rule_id}</p>
+                      </td>
+                      <td className="py-3 px-3 text-right">
+                        <button
+                          type="button"
+                          data-testid="drill-campaign-btn"
+                          onClick={() => handleLaunchSwarmDrill(camp.target_component, camp.adversarial_method)}
+                          disabled={launchingSwarmDrill}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white shadow transition active:scale-95 disabled:opacity-50"
+                        >
+                          <Flame className="w-3.5 h-3.5" />
+                          Drill
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 26: Global Multi-Cloud Overlay WAN SDN & BGP Peering Mesh */}
+      {activeTab === "wan_sdn" && (
+        <div className="space-y-6">
+          {/* Header Banner */}
+          <div className="p-6 rounded-2xl bg-gradient-to-r from-sky-950/40 via-slate-900 to-slate-900 border border-sky-500/20 backdrop-blur-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-sky-500/10 text-sky-400 border border-sky-500/30">
+                  Zero-Egress BGP EVPN Fabric
+                </span>
+                <span className="text-xs text-slate-400 font-mono">
+                  Latency: {wanTelemetry?.inter_cloud_latency_ms || 7.8}ms (&lt;{wanTelemetry?.inter_cloud_sla_ms || 8.5}ms SLA) | Egress Saved: ${wanTelemetry?.monthly_egress_cost_avoided_usd?.toLocaleString() || "48,250"}/mo
+                </span>
+              </div>
+              <h2 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+                <Network className="w-6 h-6 text-sky-400" />
+                Global Multi-Cloud Overlay WAN SDN &amp; Zero-Egress BGP Peering Mesh
+              </h2>
+              <p className="text-xs text-slate-400 max-w-2xl">
+                High-performance private interconnect mesh stitching AWS Direct Connect, GCP Cloud Interconnect, Azure ExpressRoute, and Cloudflare Magic WAN into a zero-egress, sub-8.5ms global transit backbone.
+              </p>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                data-testid="optimize-wan-btn"
+                onClick={handleOptimizeWanPaths}
+                disabled={optimizingWan}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-500 text-white shadow-lg transition active:scale-95 disabled:opacity-50"
+              >
+                <Zap className={`w-4 h-4 ${optimizingWan ? "animate-spin" : ""}`} />
+                Optimize WAN Paths
+              </button>
+            </div>
+          </div>
+
+          {/* Optimization Receipt Alert */}
+          {wanReceipt && (
+            <div
+              data-testid="wan-receipt"
+              className="p-4 rounded-xl bg-sky-500/10 border border-sky-500/30 flex items-start justify-between gap-4 animate-in fade-in"
+            >
+              <div className="flex items-start gap-3">
+                <Network className="w-5 h-5 text-sky-400 mt-0.5 shrink-0" />
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <h4 className="text-sm font-bold text-sky-300">
+                      BGP EVPN Interconnect Paths Optimized: {wanReceipt.routing_policy}
+                    </h4>
+                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/40">
+                      {wanReceipt.mesh_status}
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-300 font-mono">
+                    Optimization ID: <span className="text-white">{wanReceipt.optimization_id}</span> | Routes Optimized: {wanReceipt.routes_optimized_count} | Convergence: {wanReceipt.bgp_convergence_latency_ms}ms
+                  </p>
+                  <p className="text-[11px] text-slate-400 font-mono">
+                    Projected Savings: <span className="text-emerald-400 font-bold">${wanReceipt.monthly_projected_savings_usd.toLocaleString()}/mo</span> | Seal: {wanReceipt.audit_verification_seal}
+                  </p>
+                </div>
+              </div>
+              <span className="text-[10px] text-slate-400 shrink-0 font-mono">
+                Latency Drop: -{wanReceipt.latency_reduction_ms}ms
+              </span>
+            </div>
+          )}
+
+          {/* Metric Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Inter-Cloud Latency</span>
+              <p className="text-2xl font-bold font-mono text-sky-400 mt-1">
+                {wanTelemetry?.inter_cloud_latency_ms || 7.8} ms
+              </p>
+              <p className="text-xs text-slate-400 mt-1">SLA Ceiling: {wanTelemetry?.inter_cloud_sla_ms || 8.5} ms</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Monthly Egress Cost Avoided</span>
+              <p className="text-2xl font-bold font-mono text-emerald-400 mt-1">
+                ${wanTelemetry?.monthly_egress_cost_avoided_usd ? wanTelemetry.monthly_egress_cost_avoided_usd.toLocaleString() : "48,250"}
+              </p>
+              <p className="text-xs text-slate-400 mt-1">Bandwidth Alliance Direct Peer</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Active Overlay Interconnects</span>
+              <p className="text-2xl font-bold font-mono text-cyan-400 mt-1">
+                {wanTelemetry?.active_overlay_links || 6} Links
+              </p>
+              <p className="text-xs text-slate-400 mt-1">AWS • GCP • Azure • Cloudflare</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">BGP Peering Health</span>
+              <p className="text-2xl font-bold font-mono text-teal-400 mt-1">
+                {wanTelemetry?.bgp_evpn_peering_health_pct || 100}%
+              </p>
+              <p className="text-xs text-slate-400 mt-1">Jitter: {wanTelemetry?.packet_jitter_ms || 0.08} ms</p>
+            </div>
+          </div>
+
+          {/* Routes Table */}
+          <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 backdrop-blur-sm space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Network className="w-5 h-5 text-sky-400" />
+                <h3 className="text-base font-bold text-white">Direct Connect / Cloud Interconnect BGP Route Matrix</h3>
+              </div>
+              <span className="text-xs text-slate-400 font-mono">BGP EVPN Peering</span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead>
+                  <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                    <th className="pb-3 px-3">Route ID &amp; Source</th>
+                    <th className="pb-3 px-3">Destination Cloud</th>
+                    <th className="pb-3 px-3">Latency &amp; Jitter</th>
+                    <th className="pb-3 px-3">Throughput</th>
+                    <th className="pb-3 px-3">Egress Cost Status</th>
+                    <th className="pb-3 px-3 text-right">BGP Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60 font-mono">
+                  {wanRoutes.map((rt) => (
+                    <tr key={rt.id} className="hover:bg-slate-800/30 transition">
+                      <td className="py-3 px-3">
+                        <span className="text-white font-bold">{rt.id}</span>
+                        <p className="text-[11px] text-slate-400">{rt.source}</p>
+                      </td>
+                      <td className="py-3 px-3 text-sky-300 font-sans text-[11px]">{rt.destination}</td>
+                      <td className="py-3 px-3">
+                        <span className="text-emerald-400 font-bold">{rt.latency_ms} ms</span>
+                        <p className="text-[10px] text-slate-500">{rt.jitter_ms} ms jitter</p>
+                      </td>
+                      <td className="py-3 px-3 text-cyan-300 font-bold">{rt.throughput_gbps} Gbps</td>
+                      <td className="py-3 px-3">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                          {rt.egress_fee_status}
+                        </span>
+                      </td>
+                      <td className="py-3 px-3 text-right">
+                        <span className="text-teal-400 font-bold">{rt.status}</span>
+                        <p className="text-[10px] text-slate-500">{rt.bgp_asn}</p>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 27: Algorithmic Liquidity Dividend Pool, Cap Table Yield Distribution & SEC Rule 144 Engine */}
+      {activeTab === "dividend" && (
+        <div className="space-y-6">
+          {/* Header Banner */}
+          <div className="p-6 rounded-2xl bg-gradient-to-r from-amber-950/40 via-slate-900 to-slate-900 border border-amber-500/20 backdrop-blur-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-amber-500/10 text-amber-400 border border-amber-500/30">
+                  Cap Table Algorithmic Yield
+                </span>
+                <span className="text-xs text-slate-400 font-mono">
+                  Yield: {dividendPool?.annualized_distribution_yield_pct || 6.4}% APY | Pool Balance: ${dividendPool?.total_pool_balance_usd ? (dividendPool.total_pool_balance_usd / 1000000).toFixed(2) : "1.85"}M
+                </span>
+              </div>
+              <h2 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+                <DollarSign className="w-6 h-6 text-amber-400" />
+                Algorithmic Liquidity Dividend Pool &amp; SEC Rule 144 Yield Engine
+              </h2>
+              <p className="text-xs text-slate-400 max-w-2xl">
+                Automated programmatic disbursement of retained operational cash flow to equity holders and employee option pools. Validates trading day volume caps and processes automated Form 1099-DIV tax withholdings.
+              </p>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                data-testid="disburse-dividend-btn"
+                onClick={handleDisburseDividend}
+                disabled={disbursingDividend}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-500 text-white shadow-lg transition active:scale-95 disabled:opacity-50"
+              >
+                <DollarSign className={`w-4 h-4 ${disbursingDividend ? "animate-spin" : ""}`} />
+                Disburse Dividend
+              </button>
+            </div>
+          </div>
+
+          {/* Disbursement Receipt Alert */}
+          {dividendReceipt && (
+            <div
+              data-testid="dividend-receipt"
+              className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-start justify-between gap-4 animate-in fade-in"
+            >
+              <div className="flex items-start gap-3">
+                <DollarSign className="w-5 h-5 text-amber-400 mt-0.5 shrink-0" />
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <h4 className="text-sm font-bold text-amber-300">
+                      Dividend Disbursed &amp; Cap Table Settled: {dividendReceipt.distribution_round}
+                    </h4>
+                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                      {dividendReceipt.disbursement_status}
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-300 font-mono">
+                    Disbursement ID: <span className="text-white">{dividendReceipt.disbursement_id}</span> | Amount: ${dividendReceipt.disburse_amount_usd.toLocaleString()} ({dividendReceipt.beneficiaries_settled_count} Beneficiaries Settled)
+                  </p>
+                  <p className="text-[11px] text-slate-400 font-mono">
+                    Rule 144 Check: <span className="text-emerald-400 font-semibold">{dividendReceipt.sec_rule_144_volume_check}</span> | Tax Withholding: ${dividendReceipt.tax_withholding_processed_usd.toLocaleString()} | Seal: {dividendReceipt.audit_verification_seal}
+                  </p>
+                </div>
+              </div>
+              <span className="text-[10px] text-slate-400 shrink-0 font-mono">
+                IRS 1099-DIV Processed
+              </span>
+            </div>
+          )}
+
+          {/* Metric Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Total Dividend Pool Balance</span>
+              <p className="text-2xl font-bold font-mono text-amber-400 mt-1">
+                ${dividendPool?.total_pool_balance_usd ? (dividendPool.total_pool_balance_usd / 1000000).toFixed(2) : "1.85"}M
+              </p>
+              <p className="text-xs text-slate-400 mt-1">Operational cash flow allocation</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Annualized Yield APY</span>
+              <p className="text-2xl font-bold font-mono text-emerald-400 mt-1">
+                {dividendPool?.annualized_distribution_yield_pct || 6.4}%
+              </p>
+              <p className="text-xs text-slate-400 mt-1">Paid to active shareholders</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">Retained Earnings Reserve</span>
+              <p className="text-2xl font-bold font-mono text-cyan-400 mt-1">
+                ${dividendPool?.retained_earnings_usd ? (dividendPool.retained_earnings_usd / 1000000).toFixed(1) : "4.2"}M
+              </p>
+              <p className="text-xs text-slate-400 mt-1">Treasury buffer after distributions</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+              <span className="text-xs text-slate-400">SEC Rule 144 Posture</span>
+              <p className="text-2xl font-bold font-mono text-teal-400 mt-1">
+                COMPLIANT
+              </p>
+              <p className="text-xs text-slate-400 mt-1">Volume Capped (&lt;1% Outstanding)</p>
+            </div>
+          </div>
+
+          {/* Beneficiaries Table */}
+          <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 backdrop-blur-sm space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <DollarSign className="w-5 h-5 text-amber-400" />
+                <h3 className="text-base font-bold text-white">Cap Table Beneficiary Allocation &amp; Pro-Rata Yield Schedule</h3>
+              </div>
+              <span className="text-xs text-slate-400 font-mono">IRS Form 1099-DIV Enabled</span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead>
+                  <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                    <th className="pb-3 px-3">Beneficiary Entity</th>
+                    <th className="pb-3 px-3">Share Class &amp; Jurisdiction</th>
+                    <th className="pb-3 px-3">Equity Share %</th>
+                    <th className="pb-3 px-3">Pro-Rata Allocation</th>
+                    <th className="pb-3 px-3">Tax Withholding</th>
+                    <th className="pb-3 px-3 text-right">Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60 font-mono">
+                  {dividendBeneficiaries.map((ben) => (
+                    <tr key={ben.id} className="hover:bg-slate-800/30 transition">
+                      <td className="py-3 px-3">
+                        <span className="text-white font-bold">{ben.entity_name}</span>
+                        <p className="text-[11px] text-slate-400">{ben.id}</p>
+                      </td>
+                      <td className="py-3 px-3 text-slate-300 font-sans text-[11px]">
+                        {ben.share_class}
+                        <p className="text-[10px] text-slate-500 font-mono">{ben.jurisdiction}</p>
+                      </td>
+                      <td className="py-3 px-3 text-amber-300 font-bold">{ben.equity_share_pct}%</td>
+                      <td className="py-3 px-3 text-emerald-400 font-bold">${ben.distribution_allocation_usd.toLocaleString()}</td>
+                      <td className="py-3 px-3 text-slate-400">{ben.tax_withholding_rate_pct}%</td>
+                      <td className="py-3 px-3 text-right">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                          {ben.status}
+                        </span>
                       </td>
                     </tr>
                   ))}

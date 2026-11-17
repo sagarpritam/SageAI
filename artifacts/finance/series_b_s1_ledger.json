@@ -56,6 +56,84 @@
   },
   "prospectus_history": [
     {
+      "prospectus_id": "SEC-S1-97631",
+      "filing_entity": "SageAI, Inc.",
+      "sec_form": "Form S-1 Registration Statement",
+      "regulatory_framework": "SEC Regulation S-K & Securities Act of 1933",
+      "arr_audited_usd": 14800000,
+      "shares_registered_offering": "Common Stock ($0.0001 Par Value)",
+      "edgar_submission_seal": "EDGAR-19768B6B11050F9F7D1139E14121DC67",
+      "sections_compiled": 5,
+      "sections": [
+        {
+          "item_code": "ITEM_101",
+          "title": "Item 101 - Description of Business",
+          "summary": "Autonomous cyber warfare containment, eBPF line-rate microsegmentation, and institutional LP governance platform."
+        },
+        {
+          "item_code": "ITEM_105",
+          "title": "Item 105 - Risk Factors",
+          "summary": "Geopolitical state-sponsored cyber warfare escalation, multi-cloud outage contingencies, and LLM zero-day vulnerability threats."
+        },
+        {
+          "item_code": "ITEM_301",
+          "title": "Item 301 - Selected Financial Data",
+          "summary": "$14.8M ARR, 142% Net Revenue Retention, 82.5% Gross Margin, Rule of 40 score 58%."
+        },
+        {
+          "item_code": "ITEM_303",
+          "title": "Item 303 - Management's Discussion and Analysis (MD&A)",
+          "summary": "Sustained high-velocity enterprise pipeline expansion and cash-flow breakeven trajectory across global POP regions."
+        },
+        {
+          "item_code": "ITEM_402",
+          "title": "Item 402 - Executive Compensation & DGCL Option Grants",
+          "summary": "Delaware General Corporation Law \u00a7 141(f) ratified ESOP secondary tender liquidity protocols."
+        }
+      ],
+      "timestamp": 1794930097,
+      "status": "REGISTRATION_DRAFT_SEALED"
+    },
+    {
+      "prospectus_id": "SEC-S1-576842",
+      "filing_entity": "SageAI, Inc.",
+      "sec_form": "Form S-1 Registration Statement",
+      "regulatory_framework": "SEC Regulation S-K & Securities Act of 1933",
+      "arr_audited_usd": 14800000,
+      "shares_registered_offering": "Common Stock ($0.0001 Par Value)",
+      "edgar_submission_seal": "EDGAR-28EBAA2106A19819C661B64A3428DFE1",
+      "sections_compiled": 5,
+      "sections": [
+        {
+          "item_code": "ITEM_101",
+          "title": "Item 101 - Description of Business",
+          "summary": "Autonomous cyber warfare containment, eBPF line-rate microsegmentation, and institutional LP governance platform."
+        },
+        {
+          "item_code": "ITEM_105",
+          "title": "Item 105 - Risk Factors",
+          "summary": "Geopolitical state-sponsored cyber warfare escalation, multi-cloud outage contingencies, and LLM zero-day vulnerability threats."
+        },
+        {
+          "item_code": "ITEM_301",
+          "title": "Item 301 - Selected Financial Data",
+          "summary": "$14.8M ARR, 142% Net Revenue Retention, 82.5% Gross Margin, Rule of 40 score 58%."
+        },
+        {
+          "item_code": "ITEM_303",
+          "title": "Item 303 - Management's Discussion and Analysis (MD&A)",
+          "summary": "Sustained high-velocity enterprise pipeline expansion and cash-flow breakeven trajectory across global POP regions."
+        },
+        {
+          "item_code": "ITEM_402",
+          "title": "Item 402 - Executive Compensation & DGCL Option Grants",
+          "summary": "Delaware General Corporation Law \u00a7 141(f) ratified ESOP secondary tender liquidity protocols."
+        }
+      ],
+      "timestamp": 1794929576,
+      "status": "REGISTRATION_DRAFT_SEALED"
+    },
+    {
       "prospectus_id": "SEC-S1-372371",
       "filing_entity": "SageAI, Inc.",
       "sec_form": "Form S-1 Registration Statement",

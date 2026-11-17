@@ -833,6 +833,85 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     expect(sealData.audit_compliance_seal).toContain('SEAL-MNA-');
   });
 
+  test('GET /api/security/autonomous-redteam and POST /launch-drill verifies Red-Team Swarm', async ({
+    request,
+  }) => {
+    const metRes = await request.get('/api/security/autonomous-redteam/metrics');
+    expect(metRes.status()).toBe(200);
+    const metrics = await metRes.json();
+    expect(metrics.total_attacks_synthesized).toBeGreaterThan(50000);
+    expect(metrics.swarm_bypass_resistance_rate).toBe('99.96%');
+
+    const campRes = await request.get('/api/security/autonomous-redteam/campaigns');
+    expect(campRes.status()).toBe(200);
+    const campaigns = await campRes.json();
+    expect(campaigns.length).toBeGreaterThanOrEqual(4);
+
+    const drillRes = await request.post('/api/security/autonomous-redteam/launch-drill', {
+      data: {
+        target_component: 'LLM-Inference-Engine',
+        attack_vector: 'ZERO_WIDTH_TOKEN_INJECTION',
+        intensity_level: 'HYPERSCALE_SWARM',
+      },
+    });
+    expect(drillRes.status()).toBe(200);
+    const drillData = await drillRes.json();
+    expect(drillData.drill_status).toBe('SWARM_DRILL_COMPLETED_DEFENSE_LOCKED');
+    expect(drillData.audit_verification_seal).toContain('SEAL-REDTEAM-');
+  });
+
+  test('GET /api/infrastructure/multicloud-wan and POST /optimize-paths verifies WAN SDN Mesh', async ({
+    request,
+  }) => {
+    const telemRes = await request.get('/api/infrastructure/multicloud-wan/telemetry');
+    expect(telemRes.status()).toBe(200);
+    const telemetry = await telemRes.json();
+    expect(telemetry.inter_cloud_latency_ms).toBeLessThan(8.5);
+    expect(telemetry.monthly_egress_cost_avoided_usd).toBeGreaterThan(40000);
+
+    const rtRes = await request.get('/api/infrastructure/multicloud-wan/routes');
+    expect(rtRes.status()).toBe(200);
+    const routes = await rtRes.json();
+    expect(routes.length).toBeGreaterThanOrEqual(4);
+
+    const optRes = await request.post('/api/infrastructure/multicloud-wan/optimize-paths', {
+      data: {
+        routing_policy: 'ZERO_EGRESS_LOWEST_LATENCY',
+        rebalance_ratio_pct: 30.0,
+      },
+    });
+    expect(optRes.status()).toBe(200);
+    const optData = await optRes.json();
+    expect(optData.mesh_status).toBe('BGP_EVPN_PATHS_CONVERGED_ZERO_EGRESS');
+    expect(optData.audit_verification_seal).toContain('SEAL-WAN-');
+  });
+
+  test('GET /api/finance/algorithmic-dividend and POST /disburse verifies Liquidity Dividend Pool', async ({
+    request,
+  }) => {
+    const poolRes = await request.get('/api/finance/algorithmic-dividend/pool');
+    expect(poolRes.status()).toBe(200);
+    const pool = await poolRes.json();
+    expect(pool.total_pool_balance_usd).toBeGreaterThanOrEqual(1000000);
+    expect(pool.sec_rule_144_compliance_status).toBe('COMPLIANT_VOLUME_CAPPED');
+
+    const benRes = await request.get('/api/finance/algorithmic-dividend/beneficiaries');
+    expect(benRes.status()).toBe(200);
+    const beneficiaries = await benRes.json();
+    expect(beneficiaries.length).toBeGreaterThanOrEqual(4);
+
+    const disbRes = await request.post('/api/finance/algorithmic-dividend/disburse', {
+      data: {
+        distribution_round: 'Q4-2026-REGULAR-DIVIDEND',
+        disburse_amount_usd: 250000.0,
+      },
+    });
+    expect(disbRes.status()).toBe(200);
+    const disbData = await disbRes.json();
+    expect(disbData.disbursement_status).toBe('DIVIDEND_WIRES_EXECUTED_CAP_TABLE_SETTLED');
+    expect(disbData.audit_verification_seal).toContain('SEAL-DIV-');
+  });
+
   test('Dashboard loads Global Scale Syndicate tab and verifies all 5 interactive workflows', async ({
     browser,
   }) => {
@@ -1255,6 +1334,48 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     await sealCleanroomBtn.click();
     await expect(page.locator('[data-testid="mna-receipt"]')).toBeVisible({ timeout: 10000 });
     await expect(page.locator('text=Clean-Room Ephemeral Token Issued:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 25: Autonomous Red-Team Swarm
+    const swarmRedteamTab = page.locator('[data-testid="swarm-redteam-tab"]');
+    await expect(swarmRedteamTab).toBeVisible();
+    await swarmRedteamTab.click();
+
+    await expect(page.locator('text=Autonomous LLM Jailbreak, Prompt Injection & Red-Team Swarm')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Active Adversarial Stress Campaigns & Dynamic Guardrails')).toBeVisible({ timeout: 10000 });
+
+    const launchSwarmDrillBtn = page.locator('[data-testid="launch-drill-btn"]');
+    await expect(launchSwarmDrillBtn).toBeVisible({ timeout: 10000 });
+    await launchSwarmDrillBtn.click();
+    await expect(page.locator('[data-testid="redteam-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Adversarial Drill Completed & Defense Synthesized:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 26: Multi-Cloud WAN SDN Mesh
+    const wanTab = page.locator('[data-testid="wan-sdn-tab"]');
+    await expect(wanTab).toBeVisible();
+    await wanTab.click();
+
+    await expect(page.locator('text=Global Multi-Cloud Overlay WAN SDN & Zero-Egress BGP Peering Mesh')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Direct Connect / Cloud Interconnect BGP Route Matrix')).toBeVisible({ timeout: 10000 });
+
+    const optimizeWanBtn = page.locator('[data-testid="optimize-wan-btn"]');
+    await expect(optimizeWanBtn).toBeVisible({ timeout: 10000 });
+    await optimizeWanBtn.click();
+    await expect(page.locator('[data-testid="wan-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=BGP EVPN Interconnect Paths Optimized:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 27: Algorithmic Dividend & Rule 144
+    const dividendTab = page.locator('[data-testid="dividend-tab"]');
+    await expect(dividendTab).toBeVisible();
+    await dividendTab.click();
+
+    await expect(page.locator('text=Algorithmic Liquidity Dividend Pool & SEC Rule 144 Yield Engine')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Cap Table Beneficiary Allocation & Pro-Rata Yield Schedule')).toBeVisible({ timeout: 10000 });
+
+    const disburseDividendBtn = page.locator('[data-testid="disburse-dividend-btn"]');
+    await expect(disburseDividendBtn).toBeVisible({ timeout: 10000 });
+    await disburseDividendBtn.click();
+    await expect(page.locator('[data-testid="dividend-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Dividend Disbursed & Cap Table Settled:').first()).toBeVisible({ timeout: 10000 });
 
     await context.close();
   });

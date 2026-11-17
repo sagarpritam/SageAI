@@ -1,0 +1,54 @@
+{
+  "pool": {
+    "total_pool_balance_usd": 1850000.0,
+    "annualized_distribution_yield_pct": 6.4,
+    "retained_earnings_usd": 4200000.0,
+    "sec_rule_144_compliance_status": "COMPLIANT_VOLUME_CAPPED",
+    "irs_withholding_engine": "AUTOMATED_FORM_1099_DIV_ACTIVE",
+    "total_distributions_ytd_usd": 750000.0,
+    "currency": "USD"
+  },
+  "beneficiaries": [
+    {
+      "id": "BENEFICIARY-APEX-VENTURES",
+      "entity_name": "Apex Global Securities Growth Fund",
+      "share_class": "Series A Preferred",
+      "equity_share_pct": 28.5,
+      "distribution_allocation_usd": 527250.0,
+      "tax_withholding_rate_pct": 0.0,
+      "jurisdiction": "Delaware, US",
+      "status": "APPROVED_FOR_DISBURSEMENT"
+    },
+    {
+      "id": "BENEFICIARY-FOUNDERS-SYNDICATE",
+      "entity_name": "Founders Syndicate Common Trust",
+      "share_class": "Founder Common",
+      "equity_share_pct": 36.0,
+      "distribution_allocation_usd": 666000.0,
+      "tax_withholding_rate_pct": 20.0,
+      "jurisdiction": "California, US",
+      "status": "APPROVED_FOR_DISBURSEMENT"
+    },
+    {
+      "id": "BENEFICIARY-EMPLOYEE-ESOP-TRUST",
+      "entity_name": "SageAI Employee ESOP Liquidity Trust",
+      "share_class": "Vested Common",
+      "equity_share_pct": 15.5,
+      "distribution_allocation_usd": 286750.0,
+      "tax_withholding_rate_pct": 22.0,
+      "jurisdiction": "Delaware, US",
+      "status": "APPROVED_FOR_DISBURSEMENT"
+    },
+    {
+      "id": "BENEFICIARY-SERIES-B-LEAD",
+      "entity_name": "Institutional Series B Syndicate",
+      "share_class": "Series B Preferred",
+      "equity_share_pct": 20.0,
+      "distribution_allocation_usd": 370000.0,
+      "tax_withholding_rate_pct": 0.0,
+      "jurisdiction": "New York, US",
+      "status": "APPROVED_FOR_DISBURSEMENT"
+    }
+  ],
+  "disbursement_history": []
+}
