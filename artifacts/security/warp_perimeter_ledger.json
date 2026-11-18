@@ -1,0 +1,64 @@
+{
+  "perimeter_id": "warp-perimeter-guard-01",
+  "status": "METRIC_DISTORTION_DETECTION_ACTIVE",
+  "sensor_architecture": "Alcubierre Negative Energy Tensor Curvature Interferometer Mesh",
+  "spatial_curvature_resolution_planck": 1.2e-35,
+  "negative_energy_density_threshold_j_m3": -1e-12,
+  "active_graviton_interferometers": 64,
+  "perimeter_radius_km": 850000.0,
+  "cloaked_singularity_detection_ratio": 0.9994,
+  "metric_strain_sensitivity_h": 1.4e-23,
+  "last_distortion_scan_timestamp": "2026-11-19T02:27:00Z",
+  "sensors": [
+    {
+      "sensor_id": "sensor-lagrange-l1-01",
+      "name": "L1 Sol-Earth Graviton Interferometer",
+      "location": "Lagrange L1 Point (1.5M km Sunward)",
+      "baseline_length_km": 150000.0,
+      "strain_sensitivity_h": 1.4e-23,
+      "curvature_tensor_ricci": 0.0000042,
+      "status": "TENSOR_LOCKED"
+    },
+    {
+      "sensor_id": "sensor-lagrange-l2-02",
+      "name": "L2 Deep Shadow Metric Sentinel",
+      "location": "Lagrange L2 Point (1.5M km Anti-Sunward)",
+      "baseline_length_km": 180000.0,
+      "strain_sensitivity_h": 1.2e-23,
+      "curvature_tensor_ricci": 0.0000038,
+      "status": "TENSOR_LOCKED"
+    },
+    {
+      "sensor_id": "sensor-lunar-orbit-03",
+      "name": "Selenocentric Polar Sagnac Array",
+      "location": "Lunar Polar Orbit (384,000 km)",
+      "baseline_length_km": 85000.0,
+      "strain_sensitivity_h": 1.5e-23,
+      "curvature_tensor_ricci": 0.0000051,
+      "status": "TENSOR_LOCKED"
+    },
+    {
+      "sensor_id": "sensor-geo-equatorial-04",
+      "name": "Geostationary Ring Quadrant Delta",
+      "location": "GEO Slot 120°E (35,786 km)",
+      "baseline_length_km": 42000.0,
+      "strain_sensitivity_h": 1.6e-23,
+      "curvature_tensor_ricci": 0.0000049,
+      "status": "TENSOR_LOCKED"
+    }
+  ],
+  "distortion_events": [
+    {
+      "scan_id": "warp-scan-2026-9701",
+      "sensor_id": "sensor-lagrange-l1-01",
+      "sensor_name": "L1 Sol-Earth Graviton Interferometer",
+      "metric_gradient_c2_m": 3.4e-18,
+      "negative_energy_density_j_m3": -2.85e-13,
+      "detected_warp_factor": 1.04,
+      "curvature_strain_h": 1.35e-23,
+      "anomaly_confidence_pct": 99.98,
+      "timestamp": "2026-11-19T02:22:00Z",
+      "status": "WARP_METRIC_DISTORTION_SCANNED"
+    }
+  ]
+}

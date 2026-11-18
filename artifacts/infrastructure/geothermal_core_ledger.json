@@ -1,0 +1,68 @@
+{
+  "ring_system_id": "geothermal-core-ring-01",
+  "status": "MANTLE_THERMOELECTRIC_INDUCTION_ACTIVE",
+  "induction_topology": "Superconducting Moho Boundary Seebeck Super-Ring Arrays",
+  "operating_depth_km": 35.0,
+  "core_heat_flux_temperature_celsius": 2450.0,
+  "extracted_thermal_power_terawatts": 45.0,
+  "thermoelectric_efficiency_pct": 68.4,
+  "active_superconducting_moho_rings": 12,
+  "mantle_borehole_cooling_cop": 14.8,
+  "baseload_grid_injection_terawatts": 30.78,
+  "last_core_harvest_timestamp": "2026-11-19T02:27:00Z",
+  "rings": [
+    {
+      "ring_id": "ring-moho-pacific-01",
+      "name": "Pacific Rim Moho Induction Ring",
+      "location": "Mariana Trench Abyssal Borehole",
+      "depth_km": 38.0,
+      "thermal_output_terawatts": 12.5,
+      "operating_temp_celsius": 2550.0,
+      "seebeck_coefficient_uv_k": 480.0,
+      "status": "HARVESTING_CONTINUOUS"
+    },
+    {
+      "ring_id": "ring-moho-atlantic-02",
+      "name": "Mid-Atlantic Ridge Thermal Nexus",
+      "location": "Azores Fracture Zone Borehole",
+      "depth_km": 32.0,
+      "thermal_output_terawatts": 11.0,
+      "operating_temp_celsius": 2400.0,
+      "seebeck_coefficient_uv_k": 465.0,
+      "status": "HARVESTING_CONTINUOUS"
+    },
+    {
+      "ring_id": "ring-moho-iceland-03",
+      "name": "Iceland Hotspot Supercritical Ring",
+      "location": "Reykjanes Ridge Borehole",
+      "depth_km": 34.0,
+      "thermal_output_terawatts": 11.5,
+      "operating_temp_celsius": 2480.0,
+      "seebeck_coefficient_uv_k": 475.0,
+      "status": "HARVESTING_CONTINUOUS"
+    },
+    {
+      "ring_id": "ring-moho-african-04",
+      "name": "East African Rift Mantle Conduit",
+      "location": "Afar Depression Deep Well",
+      "depth_km": 36.0,
+      "thermal_output_terawatts": 10.0,
+      "operating_temp_celsius": 2380.0,
+      "seebeck_coefficient_uv_k": 455.0,
+      "status": "HARVESTING_CONTINUOUS"
+    }
+  ],
+  "harvest_events": [
+    {
+      "harvest_id": "core-harv-2026-9801",
+      "ring_id": "ring-moho-pacific-01",
+      "ring_name": "Pacific Rim Moho Induction Ring",
+      "thermal_output_terawatts": 12.5,
+      "energy_harvested_terajoules": 150000.0,
+      "thermal_gradient_celsius_km": 72.0,
+      "cooling_cop": 15.2,
+      "timestamp": "2026-11-19T02:24:00Z",
+      "status": "CORE_GEOTHERMAL_ENERGY_HARVESTED"
+    }
+  ]
+}

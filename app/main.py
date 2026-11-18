@@ -337,6 +337,9 @@ from app.routers import (
     tachyon_telemetry_routes,
     dyson_swarm_routes,
     interstellar_currency_routes,
+    warp_metric_perimeter_routes,
+    planetary_core_thermoelectric_routes,
+    kardashev_futures_exchange_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -597,6 +600,9 @@ app.include_router(interplanetary_bond_routes.router)
 app.include_router(tachyon_telemetry_routes.router)
 app.include_router(dyson_swarm_routes.router)
 app.include_router(interstellar_currency_routes.router)
+app.include_router(warp_metric_perimeter_routes.router)
+app.include_router(planetary_core_thermoelectric_routes.router)
+app.include_router(kardashev_futures_exchange_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)
