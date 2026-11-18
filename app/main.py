@@ -325,6 +325,9 @@ from app.routers import (
     hfgw_cryptographic_routes,
     hypersonic_waverider_routes,
     sovereign_lunar_ice_routes,
+    antimatter_graser_routes,
+    laser_thermal_propulsion_routes,
+    sovereign_asteroid_clearing_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -573,6 +576,9 @@ app.include_router(sovereign_platinum_iridium_depository_routes.router)
 app.include_router(hfgw_cryptographic_routes.router)
 app.include_router(hypersonic_waverider_routes.router)
 app.include_router(sovereign_lunar_ice_routes.router)
+app.include_router(antimatter_graser_routes.router)
+app.include_router(laser_thermal_propulsion_routes.router)
+app.include_router(sovereign_asteroid_clearing_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)
