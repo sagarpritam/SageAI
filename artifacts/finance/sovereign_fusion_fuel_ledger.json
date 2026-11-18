@@ -1,0 +1,69 @@
+{
+  "clearinghouse_id": "fusion-fuel-clearinghouse-01",
+  "status": "BASEL_III_FUSION_RESERVE_ACTIVE",
+  "regulatory_framework": "Basel III Extra-Planetary Sovereign Fuel Accord",
+  "total_custodial_deuterium_kg": 18000.0,
+  "total_custodial_helium3_kg": 7000.0,
+  "aggregate_thermal_energy_petajoules": 18500.0,
+  "clearinghouse_valuation_usd": 6800000000.0,
+  "cleared_power_purchase_hedging_usd": 2450000000.0,
+  "deuterium_purity_pct": 99.995,
+  "helium3_purity_pct": 99.999,
+  "participating_fusion_giga_reactors": 22,
+  "last_custodial_assay_timestamp": "2026-11-19T00:46:00Z",
+  "vaults": [
+    {
+      "vault_id": "fusion-vault-cadarache-01",
+      "name": "Cadarache High-Security Tokamak Reserve 01",
+      "jurisdiction": "European Union (ITER Special Zone)",
+      "deuterium_kg": 6500.0,
+      "helium3_kg": 2500.0,
+      "valuation_usd": 2450000000.0,
+      "containment_type": "Supercritical Cryogenic Magnetic Suspension",
+      "status": "CUSTODIAL_ALLOCATED_PHYSICAL"
+    },
+    {
+      "vault_id": "fusion-vault-naka-02",
+      "name": "Naka Fusion Energy Settle Depot 02",
+      "jurisdiction": "Japan (QST Fusion Center)",
+      "deuterium_kg": 4500.0,
+      "helium3_kg": 1800.0,
+      "valuation_usd": 1750000000.0,
+      "containment_type": "Supercritical Cryogenic Magnetic Suspension",
+      "status": "CUSTODIAL_ALLOCATED_PHYSICAL"
+    },
+    {
+      "vault_id": "fusion-vault-princeton-03",
+      "name": "Princeton Plasma Physics Custody Vault 03",
+      "jurisdiction": "United States (PPPL High-Security Core)",
+      "deuterium_kg": 4200.0,
+      "helium3_kg": 1600.0,
+      "valuation_usd": 1550000000.0,
+      "containment_type": "Supercritical Cryogenic Magnetic Suspension",
+      "status": "CUSTODIAL_ALLOCATED_PHYSICAL"
+    },
+    {
+      "vault_id": "fusion-vault-hefei-04",
+      "name": "Hefei Superconducting Tokamak Fuel Silo 04",
+      "jurisdiction": "China (EAST Advanced Energy Hub)",
+      "deuterium_kg": 2800.0,
+      "helium3_kg": 1100.0,
+      "valuation_usd": 1050000000.0,
+      "containment_type": "Supercritical Cryogenic Magnetic Suspension",
+      "status": "CUSTODIAL_ALLOCATED_PHYSICAL"
+    }
+  ],
+  "clearing_events": [
+    {
+      "receipt_id": "FUS-CLR-INIT-001",
+      "vault_id": "fusion-vault-cadarache-01",
+      "vault_name": "Cadarache High-Security Tokamak Reserve 01",
+      "settlement_usd": 65000000.0,
+      "deuterium_kg_allocated": 120.0,
+      "helium3_kg_allocated": 45.0,
+      "counterparty_giga_grid": "Western European 15 GW Magnetically Confined Fusion Grid",
+      "status": "FUSION_FUEL_FORWARD_SETTLED",
+      "timestamp": "2026-11-19T00:46:00Z"
+    }
+  ]
+}

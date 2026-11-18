@@ -328,6 +328,9 @@ from app.routers import (
     antimatter_graser_routes,
     laser_thermal_propulsion_routes,
     sovereign_asteroid_clearing_routes,
+    casimir_vacuum_entropy_routes,
+    planetary_magnetosphere_routes,
+    sovereign_fusion_fuel_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -579,6 +582,9 @@ app.include_router(sovereign_lunar_ice_routes.router)
 app.include_router(antimatter_graser_routes.router)
 app.include_router(laser_thermal_propulsion_routes.router)
 app.include_router(sovereign_asteroid_clearing_routes.router)
+app.include_router(casimir_vacuum_entropy_routes.router)
+app.include_router(planetary_magnetosphere_routes.router)
+app.include_router(sovereign_fusion_fuel_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)
