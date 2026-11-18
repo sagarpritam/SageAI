@@ -347,6 +347,9 @@ from app.routers import (
     matrioshka_brain_routes,
     galactic_qkd_routes,
     interstellar_entropy_dao_routes,
+    galactic_core_hypergrid_routes,
+    tachyonic_causal_perimeter_routes,
+    trans_galactic_wealth_fund_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -617,6 +620,9 @@ app.include_router(wormhole_transit_routes.router)
 app.include_router(matrioshka_brain_routes.router)
 app.include_router(galactic_qkd_routes.router)
 app.include_router(interstellar_entropy_dao_routes.router)
+app.include_router(galactic_core_hypergrid_routes.router)
+app.include_router(tachyonic_causal_perimeter_routes.router)
+app.include_router(trans_galactic_wealth_fund_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)

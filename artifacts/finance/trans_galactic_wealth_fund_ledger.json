@@ -1,0 +1,77 @@
+{
+  "fund_id": "TGWF-RESERVE-SOV-01",
+  "aum_quadrillion_usd": 49.3,
+  "sovereign_governance": "Intergalactic Monetary Union (IMU)",
+  "relativistic_arbitrage_yield_apy": 14.85,
+  "time_dilation_hedging_ratio": 1.95,
+  "multiverse_synthetic_reserves_pct": 38.4,
+  "active_sovereign_tranches": 4,
+  "last_rebalance_timestamp": "2026-11-18T21:48:57.253379+00:00",
+  "sovereign_tranches": [
+    {
+      "tranche_id": "TGWF-CORE-01",
+      "tranche_name": "Galactic Core High-Spin Energy Debentures",
+      "allocation_quadrillion_usd": 20.0,
+      "relativistic_beta": 0.45,
+      "yield_apy": 16.2,
+      "jurisdiction": "Sagittarius Central Clearinghouse",
+      "status": "ACTIVE_ACCRETING"
+    },
+    {
+      "tranche_id": "TGWF-ORION-02",
+      "tranche_name": "Orion-Cygnus Compute Infrastructure Bonds",
+      "allocation_quadrillion_usd": 12.8,
+      "relativistic_beta": 0.62,
+      "yield_apy": 13.9,
+      "jurisdiction": "Sol-Centauri Accord",
+      "status": "ACTIVE_ACCRETING"
+    },
+    {
+      "tranche_id": "TGWF-WORM-03",
+      "tranche_name": "Traversable Wormhole Transit Securitization",
+      "allocation_quadrillion_usd": 9.5,
+      "relativistic_beta": 0.88,
+      "yield_apy": 15.4,
+      "jurisdiction": "Basel VI Multi-Stellar Registry",
+      "status": "ACTIVE_ACCRETING"
+    },
+    {
+      "tranche_id": "TGWF-ENTROPY-04",
+      "tranche_name": "Multiverse Thermodynamic Entropy Notes",
+      "allocation_quadrillion_usd": 7.0,
+      "relativistic_beta": 0.31,
+      "yield_apy": 12.8,
+      "jurisdiction": "Kardashev Basel VII S-DAO",
+      "status": "ACTIVE_ACCRETING"
+    }
+  ],
+  "rebalance_ledger": [
+    {
+      "rebalance_id": "REB-TGWF-501",
+      "target_tranche_id": "TGWF-CORE-01",
+      "rebalance_capital_quadrillion_usd": 1.25,
+      "target_arbitrage_yield_apy": 16.2,
+      "resulting_aum_quadrillion_usd": 47.05,
+      "status": "EXECUTED_CONFIRMED",
+      "timestamp": "2026-11-19T02:40:00Z"
+    },
+    {
+      "rebalance_id": "REB-TGWF-102",
+      "target_tranche_id": "TGWF-CORE-01",
+      "rebalance_capital_quadrillion_usd": 1.5,
+      "target_arbitrage_yield_apy": 16.2,
+      "resulting_aum_quadrillion_usd": 47.3,
+      "status": "EXECUTED_CONFIRMED",
+      "timestamp": "2026-11-18T21:48:57.241537+00:00"
+    },
+    {
+      "rebalance_id": "REB-TGWF-103",
+      "target_tranche_id": "TGWF-CORE-01",
+      "rebalance_capital_quadrillion_usd": 2.0,
+      "target_arbitrage_yield_apy": 16.2,
+      "resulting_aum_quadrillion_usd": 49.3,
+      "status": "EXECUTED_CONFIRMED",
+      "timestamp": "2026-11-18T21:48:57.253379+00:00"
+    }
+  ]
+}
