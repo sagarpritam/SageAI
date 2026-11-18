@@ -1,0 +1,83 @@
+{
+  "depository_id": "lunar-helium3-clearinghouse-01",
+  "status": "LUNAR_REGOLITH_HE3_CUSTODY_ACTIVE",
+  "total_allocated_he3_kg": 2500.0,
+  "fusion_energy_equivalent_petajoules": 2150.0,
+  "depository_valuation_usd": 25000000000.0,
+  "cleared_fusion_futures_volume_usd": 6450000000.0,
+  "isotopic_purity_pct": 99.9995,
+  "lunar_mining_surface_concessions": 6,
+  "participating_sovereign_fusion_grids": 16,
+  "last_depository_audit_timestamp": "2026-11-18T17:33:37.559380+00:00",
+  "vaults": [
+    {
+      "vault_id": "he3-vault-shackleton-01",
+      "name": "Shackleton Lunar South Pole Depository 01",
+      "location": "Moon South Pole Base",
+      "allocated_kg": 850.0,
+      "cryo_temp_k": 2.1,
+      "canister_serial_count": 85,
+      "audit_status": "CRYOGENIC_MASS_SPECTROMETRY_VERIFIED",
+      "status": "PHYSICAL_CUSTODY_LOCKED"
+    },
+    {
+      "vault_id": "he3-vault-mare-tranquillitatis-02",
+      "name": "Mare Tranquillitatis Regolith Extraction Vault 02",
+      "location": "Lunar Nearside Equator",
+      "allocated_kg": 720.0,
+      "cryo_temp_k": 2.1,
+      "canister_serial_count": 72,
+      "audit_status": "CRYOGENIC_MASS_SPECTROMETRY_VERIFIED",
+      "status": "PHYSICAL_CUSTODY_LOCKED"
+    },
+    {
+      "vault_id": "he3-vault-kennedy-cryo-03",
+      "name": "Cape Canaveral Terrestrial Receiving Vault 03",
+      "location": "Florida, USA",
+      "allocated_kg": 510.0,
+      "cryo_temp_k": 2.1,
+      "canister_serial_count": 51,
+      "audit_status": "IAEA_SAFEGUARDS_CROSS_ATTESTED",
+      "status": "PHYSICAL_CUSTODY_LOCKED"
+    },
+    {
+      "vault_id": "he3-vault-kourou-esa-04",
+      "name": "Guiana Space Centre Deep Cryo Depository 04",
+      "location": "Kourou, French Guiana",
+      "allocated_kg": 420.0,
+      "cryo_temp_k": 2.1,
+      "canister_serial_count": 42,
+      "audit_status": "ESA_EURATOM_VERIFIED",
+      "status": "PHYSICAL_CUSTODY_LOCKED"
+    }
+  ],
+  "clearing_events": [
+    {
+      "event_id": "HE3-CLR-INITIAL",
+      "vault_id": "he3-vault-shackleton-01",
+      "vault_name": "Shackleton Lunar South Pole Depository 01",
+      "settlement_usd": 100000000.0,
+      "he3_kg_allocated": 10.0,
+      "timestamp": "2026-11-18T16:55:00.000000+00:00",
+      "status": "HELIUM3_FUSION_FORWARD_SETTLED"
+    },
+    {
+      "event_id": "HE3-CLR-D1605A05",
+      "vault_id": "he3-vault-shackleton-01",
+      "vault_name": "Shackleton Lunar South Pole Depository 01",
+      "settlement_usd": 100000000.0,
+      "he3_kg_allocated": 10.0,
+      "timestamp": "2026-11-18T17:27:31.338461+00:00",
+      "status": "HELIUM3_FUSION_FORWARD_SETTLED"
+    },
+    {
+      "event_id": "HE3-CLR-6AC32CE0",
+      "vault_id": "he3-vault-shackleton-01",
+      "vault_name": "Shackleton Lunar South Pole Depository 01",
+      "settlement_usd": 100000000.0,
+      "he3_kg_allocated": 10.0,
+      "timestamp": "2026-11-18T17:33:37.559380+00:00",
+      "status": "HELIUM3_FUSION_FORWARD_SETTLED"
+    }
+  ]
+}

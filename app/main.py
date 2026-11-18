@@ -310,6 +310,9 @@ from app.routers import (
     dark_fiber_soliton_routes,
     magnetocaloric_cryo_routes,
     sovereign_lithium_reserve_routes,
+    gravitational_gradient_radar_routes,
+    micro_hydro_pumped_storage_routes,
+    sovereign_helium3_depository_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -543,6 +546,9 @@ app.include_router(sovereign_gold_tokenization_routes.router)
 app.include_router(dark_fiber_soliton_routes.router)
 app.include_router(magnetocaloric_cryo_routes.router)
 app.include_router(sovereign_lithium_reserve_routes.router)
+app.include_router(gravitational_gradient_radar_routes.router)
+app.include_router(micro_hydro_pumped_storage_routes.router)
+app.include_router(sovereign_helium3_depository_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)

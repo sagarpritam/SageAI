@@ -1,0 +1,82 @@
+{
+  "system_id": "deep-space-grav-interferometer-01",
+  "status": "GRAVITATIONAL_INTERFEROMETRIC_SURVEILLANCE_ACTIVE",
+  "interferometer_arm_length_km": 100000.0,
+  "strain_sensitivity_h_per_sqrt_hz": 1.2e-21,
+  "laser_wavelength_nm": 1064.0,
+  "mass_gradient_resolution_eotvos": 0.0014,
+  "tracked_stealth_mass_vectors": 66,
+  "active_interferometer_constellations": 3,
+  "inertial_navigation_drift_arcsec_yr": 0.0004,
+  "last_gradient_sweep_timestamp": "2026-11-18T17:33:37.525290+00:00",
+  "apertures": [
+    {
+      "aperture_id": "grav-sat-lagrange-l1",
+      "name": "Deep-Space Interferometer Core L1-Alpha",
+      "position": "Sun-Earth L1 Halo",
+      "baseline_km": 100000.0,
+      "laser_power_w": 12.0,
+      "strain_floor": 1.2e-21,
+      "status": "PHASE_LOCKED"
+    },
+    {
+      "aperture_id": "grav-sat-lagrange-l2",
+      "name": "Gravitational Sentry Node L2-Beta",
+      "position": "Sun-Earth L2 Halo",
+      "baseline_km": 100000.0,
+      "laser_power_w": 12.0,
+      "strain_floor": 1.1e-21,
+      "status": "PHASE_LOCKED"
+    },
+    {
+      "aperture_id": "grav-sat-lunar-gateway-l3",
+      "name": "Cislunar Grav-Gradient Anchor L3-Gamma",
+      "position": "Earth-Moon L4 Stable Point",
+      "baseline_km": 85000.0,
+      "laser_power_w": 10.0,
+      "strain_floor": 1.4e-21,
+      "status": "PHASE_LOCKED"
+    },
+    {
+      "aperture_id": "grav-sat-heliocentric-delta",
+      "name": "Heliocentric Trailing Aperture Delta",
+      "position": "Earth-Trailing 0.05 AU",
+      "baseline_km": 120000.0,
+      "laser_power_w": 15.0,
+      "strain_floor": 9.5e-22,
+      "status": "PHASE_LOCKED"
+    }
+  ],
+  "gradient_events": [
+    {
+      "event_id": "GRAV-SWEEP-INITIAL",
+      "aperture_id": "grav-sat-lagrange-l1",
+      "aperture_name": "Deep-Space Interferometer Core L1-Alpha",
+      "sector": "Cislunar High-Mass Transit Vector",
+      "mass_signatures_resolved": 4,
+      "gradient_resolution_eotvos": 0.0014,
+      "timestamp": "2026-11-18T16:55:00.000000+00:00",
+      "status": "GRAVITATIONAL_ANOMALY_RESOLVED"
+    },
+    {
+      "event_id": "GRAV-SWEEP-61B563F9",
+      "aperture_id": "grav-sat-lagrange-l1",
+      "aperture_name": "Deep-Space Interferometer Core L1-Alpha",
+      "sector": "Cislunar High-Mass Transit Vector",
+      "mass_signatures_resolved": 4,
+      "gradient_resolution_eotvos": 0.0014,
+      "timestamp": "2026-11-18T17:27:31.317969+00:00",
+      "status": "GRAVITATIONAL_ANOMALY_RESOLVED"
+    },
+    {
+      "event_id": "GRAV-SWEEP-C25F9625",
+      "aperture_id": "grav-sat-lagrange-l1",
+      "aperture_name": "Deep-Space Interferometer Core L1-Alpha",
+      "sector": "Cislunar High-Mass Transit Vector",
+      "mass_signatures_resolved": 4,
+      "gradient_resolution_eotvos": 0.0014,
+      "timestamp": "2026-11-18T17:33:37.525290+00:00",
+      "status": "GRAVITATIONAL_ANOMALY_RESOLVED"
+    }
+  ]
+}
