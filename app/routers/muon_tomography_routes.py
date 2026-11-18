@@ -1,40 +1,30 @@
-from typing import Any, Dict, List
-
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter
 from pydantic import BaseModel, Field
+from typing import Dict, Any, List, Optional
+from app.services.security.muon_tomography_network import MuonTomographyService
 
-from app.services.muon_tomography import subsurface_muon_tomography
-
-router = APIRouter(
-    prefix="/api/muon-tomography", tags=["Subsurface Muon Tomography (Cap 75)"]
-)
-
-
-class TomographicScanRequest(BaseModel):
-    station_id: str = Field(..., examples=["MUON-TEL-ALPS-GRANITE"])
-    target_zone: str = Field(..., examples=["Mont Blanc Deep Shaft Adit-4"])
-    target_depth_meters: float = Field(default=450.0, ge=10.0, le=2500.0)
-    exposure_time_hours: float = Field(default=12.0, ge=0.5, le=168.0)
+router = APIRouter(prefix="/api/security/muon-tomography", tags=["Relativistic Muon Tomography Network"])
+service = MuonTomographyService()
 
 
-@router.get("/stations")
-async def get_stations() -> List[Dict[str, Any]]:
-    return subsurface_muon_tomography.list_stations()
+class MantleScanRequest(BaseModel):
+    detector_id: Optional[str] = Field("detector-cerro-tololo-01", description="Detector array ID")
+    depth_km: Optional[float] = Field(38.5, description="Target penetration depth in kilometers")
 
 
-@router.post("/execute-scan")
-async def execute_scan(req: TomographicScanRequest) -> Dict[str, Any]:
-    try:
-        return subsurface_muon_tomography.execute_tomographic_inversion(
-            station_id=req.station_id,
-            target_zone=req.target_zone,
-            target_depth_meters=req.target_depth_meters,
-            exposure_time_hours=req.exposure_time_hours,
-        )
-    except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+@router.get("/posture")
+def get_posture() -> Dict[str, Any]:
+    return service.get_posture()
 
 
-@router.get("/metrics")
-async def get_metrics() -> Dict[str, Any]:
-    return subsurface_muon_tomography.get_mesh_metrics()
+@router.get("/detectors")
+def list_detectors() -> List[Dict[str, Any]]:
+    return service.list_detectors()
+
+
+@router.post("/scan-mantle")
+def scan_mantle(payload: MantleScanRequest) -> Dict[str, Any]:
+    return service.scan_mantle(
+        detector_id=payload.detector_id or "detector-cerro-tololo-01",
+        depth_km=payload.depth_km if payload.depth_km is not None else 38.5,
+    )

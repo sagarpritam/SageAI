@@ -1,0 +1,68 @@
+{
+  "network_id": "muon-tomography-network-01",
+  "status": "INELASTIC_MUON_SCATTERING_ACTIVE",
+  "accelerator_topology": "Relativistic Tera-Electronvolt Storage Ring Collider Arrays",
+  "muon_beam_energy_gev": 1500.0,
+  "flux_intensity_muons_per_cm2_sec": 42000000.0,
+  "spatial_resolution_femtometers": 0.85,
+  "scanned_mantle_depth_km": 42.5,
+  "active_detector_clusters": 36,
+  "tomographic_snr_db": 91.4,
+  "last_mantle_scan_timestamp": "2026-11-19T01:45:00Z",
+  "detectors": [
+    {
+      "detector_id": "detector-cerro-tololo-01",
+      "name": "Cerro Tololo Sub-Surface Array",
+      "location": "Atacama Trench, Chile",
+      "beam_energy_gev": 1500.0,
+      "detection_plane_m2": 850.0,
+      "penetration_depth_km": 42.5,
+      "resolution_femtometers": 0.85,
+      "status": "CALIBRATED_ACTIVE"
+    },
+    {
+      "detector_id": "detector-gran-sasso-02",
+      "name": "Gran Sasso Deep Mountain Rig",
+      "location": "Apennines, Italy",
+      "beam_energy_gev": 1450.0,
+      "detection_plane_m2": 1200.0,
+      "penetration_depth_km": 38.0,
+      "resolution_femtometers": 0.88,
+      "status": "CALIBRATED_ACTIVE"
+    },
+    {
+      "detector_id": "detector-kamioka-03",
+      "name": "Kamioka Deep Cavity Array",
+      "location": "Hida Mountains, Japan",
+      "beam_energy_gev": 1550.0,
+      "detection_plane_m2": 980.0,
+      "penetration_depth_km": 45.0,
+      "resolution_femtometers": 0.82,
+      "status": "CALIBRATED_ACTIVE"
+    },
+    {
+      "detector_id": "detector-soudan-04",
+      "name": "Soudan Iron Ore Deep Basin Array",
+      "location": "Minnesota, USA",
+      "beam_energy_gev": 1500.0,
+      "detection_plane_m2": 740.0,
+      "penetration_depth_km": 40.5,
+      "resolution_femtometers": 0.86,
+      "status": "CALIBRATED_ACTIVE"
+    }
+  ],
+  "scan_events": [
+    {
+      "scan_id": "muon-scan-2026-9101",
+      "detector_id": "detector-cerro-tololo-01",
+      "detector_name": "Cerro Tololo Sub-Surface Array",
+      "target_depth_km": 38.2,
+      "beam_energy_gev": 1500.0,
+      "scattering_angle_milliradians": 2.45,
+      "density_anomaly_sigma": 6.4,
+      "cavity_volume_m3": 450000.0,
+      "timestamp": "2026-11-19T01:40:00Z",
+      "status": "MUON_MANTLE_SCANNED"
+    }
+  ]
+}

@@ -331,6 +331,9 @@ from app.routers import (
     casimir_vacuum_entropy_routes,
     planetary_magnetosphere_routes,
     sovereign_fusion_fuel_routes,
+    muon_tomography_routes,
+    oneill_cylinder_routes,
+    interplanetary_bond_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -585,6 +588,9 @@ app.include_router(sovereign_asteroid_clearing_routes.router)
 app.include_router(casimir_vacuum_entropy_routes.router)
 app.include_router(planetary_magnetosphere_routes.router)
 app.include_router(sovereign_fusion_fuel_routes.router)
+app.include_router(muon_tomography_routes.router)
+app.include_router(oneill_cylinder_routes.router)
+app.include_router(interplanetary_bond_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)

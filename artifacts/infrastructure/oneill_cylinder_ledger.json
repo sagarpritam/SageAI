@@ -1,0 +1,69 @@
+{
+  "biome_system_id": "oneill-cylinder-biome-01",
+  "status": "CENTRIFUGAL_BIOME_STABILIZED",
+  "habitat_architecture": "Twin Counter-Rotating O'Neill Island Three Cylinders",
+  "cylinder_length_km": 32.0,
+  "cylinder_radius_km": 4.0,
+  "centrifugal_gravity_g": 1.002,
+  "atmospheric_pressure_kpa": 101.3,
+  "biome_vegetation_coverage_pct": 68.5,
+  "mhd_precipitation_cycle_hours": 24.0,
+  "nitrogen_buffer_reserve_tons": 450000.0,
+  "radiation_shadow_attenuation_db": 72.8,
+  "last_atmospheric_cycle_timestamp": "2026-11-19T01:45:00Z",
+  "habitats": [
+    {
+      "habitat_id": "oneill-habitat-alpha-01",
+      "name": "Cylinder Alpha: Arcadia Valley",
+      "location": "Earth-Moon Lagrange Point L5",
+      "cylinder_radius_km": 4.0,
+      "population_capacity": 250000,
+      "oxygen_partial_pressure_pct": 21.0,
+      "humidity_pct": 52.4,
+      "status": "LIFE_SUPPORT_NOMINAL"
+    },
+    {
+      "habitat_id": "oneill-habitat-beta-02",
+      "name": "Cylinder Beta: Borealis Basin",
+      "location": "Earth-Moon Lagrange Point L5",
+      "cylinder_radius_km": 4.0,
+      "population_capacity": 250000,
+      "oxygen_partial_pressure_pct": 20.9,
+      "humidity_pct": 54.1,
+      "status": "LIFE_SUPPORT_NOMINAL"
+    },
+    {
+      "habitat_id": "oneill-habitat-gamma-03",
+      "name": "Cylinder Gamma: Elysium Grove",
+      "location": "Sun-Earth Lagrange Point L4",
+      "cylinder_radius_km": 4.2,
+      "population_capacity": 280000,
+      "oxygen_partial_pressure_pct": 21.1,
+      "humidity_pct": 51.8,
+      "status": "LIFE_SUPPORT_NOMINAL"
+    },
+    {
+      "habitat_id": "oneill-habitat-delta-04",
+      "name": "Cylinder Delta: Solaria Rim",
+      "location": "Sun-Earth Lagrange Point L4",
+      "cylinder_radius_km": 4.2,
+      "population_capacity": 280000,
+      "oxygen_partial_pressure_pct": 21.0,
+      "humidity_pct": 53.0,
+      "status": "LIFE_SUPPORT_NOMINAL"
+    }
+  ],
+  "atmospheric_events": [
+    {
+      "cycle_id": "biome-cycle-2026-9201",
+      "habitat_id": "oneill-habitat-alpha-01",
+      "habitat_name": "Cylinder Alpha: Arcadia Valley",
+      "delta_humidity_pct": -3.5,
+      "precipitation_volume_m3": 125000.0,
+      "mhd_plasma_scrubbing_efficiency_pct": 99.85,
+      "nitrogen_refreshed_tons": 450.0,
+      "timestamp": "2026-11-19T01:42:00Z",
+      "status": "BIOME_ATMOSPHERE_CYCLED"
+    }
+  ]
+}
