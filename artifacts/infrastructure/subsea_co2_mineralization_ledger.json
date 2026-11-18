@@ -1,0 +1,84 @@
+{
+  "system_id": "subsea-basalt-mineralization-loop-01",
+  "status": "OFFSHORE_BASALT_MINERALIZATION_ACTIVE",
+  "total_annual_capacity_mt": 50.0,
+  "cumulative_mineralized_co2_mt": 12.4,
+  "reaction_kinetics_dissolution_months": 2.0,
+  "injection_pressure_bar": 280.0,
+  "seismic_integrity_index": 0.9998,
+  "active_offshore_wellheads": 16,
+  "subterranean_basalt_formation_km2": 4500.0,
+  "permanence_guarantee_years": 100000,
+  "last_injection_pulse_timestamp": "2026-11-18T17:43:23.083545+00:00",
+  "injection_wells": [
+    {
+      "well_id": "wellhead-reykjanes-ridge-01",
+      "name": "Reykjanes Ridge Offshore Basalt Well 01",
+      "location": "North Atlantic Mid-Ocean Ridge",
+      "depth_m": 2400,
+      "flow_rate_t_per_h": 650.0,
+      "mineralization_pct": 98.4,
+      "seismic_risk": "NEGLIGIBLE_MICROSEISMIC_STABLE",
+      "status": "INJECTION_ONLINE"
+    },
+    {
+      "well_id": "wellhead-juan-de-fuca-02",
+      "name": "Cascadia Subsea Basalt Complex 02",
+      "location": "Juan de Fuca Plate, Pacific Ocean",
+      "depth_m": 2800,
+      "flow_rate_t_per_h": 580.0,
+      "mineralization_pct": 97.9,
+      "seismic_risk": "NEGLIGIBLE_MICROSEISMIC_STABLE",
+      "status": "INJECTION_ONLINE"
+    },
+    {
+      "well_id": "wellhead-north-sea-viking-03",
+      "name": "Viking Graben Offshore Carbon Sink 03",
+      "location": "North Sea Basalt Horizon",
+      "depth_m": 2100,
+      "flow_rate_t_per_h": 490.0,
+      "mineralization_pct": 98.1,
+      "seismic_risk": "NEGLIGIBLE_MICROSEISMIC_STABLE",
+      "status": "INJECTION_ONLINE"
+    },
+    {
+      "well_id": "wellhead-tasman-basin-04",
+      "name": "Lord Howe Submarine Volcanic Plateau 04",
+      "location": "Tasman Sea Basin, Australia",
+      "depth_m": 2600,
+      "flow_rate_t_per_h": 420.0,
+      "mineralization_pct": 97.5,
+      "seismic_risk": "NEGLIGIBLE_MICROSEISMIC_STABLE",
+      "status": "INJECTION_ONLINE"
+    }
+  ],
+  "injection_events": [
+    {
+      "event_id": "CO2-INJ-INITIAL",
+      "well_id": "wellhead-reykjanes-ridge-01",
+      "well_name": "Reykjanes Ridge Offshore Basalt Well 01",
+      "injected_co2_metric_tons": 5000.0,
+      "mineralization_ratio_pct": 98.4,
+      "timestamp": "2026-11-18T16:55:00.000000+00:00",
+      "status": "BASALTIC_MINERALIZATION_SEALED"
+    },
+    {
+      "event_id": "CO2-INJ-AB23BAD0",
+      "well_id": "wellhead-reykjanes-ridge-01",
+      "well_name": "Reykjanes Ridge Offshore Basalt Well 01",
+      "injected_co2_metric_tons": 5000.0,
+      "mineralization_ratio_pct": 98.4,
+      "timestamp": "2026-11-18T17:39:31.103839+00:00",
+      "status": "BASALTIC_MINERALIZATION_SEALED"
+    },
+    {
+      "event_id": "CO2-INJ-91F9586D",
+      "well_id": "wellhead-reykjanes-ridge-01",
+      "well_name": "Reykjanes Ridge Offshore Basalt Well 01",
+      "injected_co2_metric_tons": 5000.0,
+      "mineralization_ratio_pct": 98.4,
+      "timestamp": "2026-11-18T17:43:23.083545+00:00",
+      "status": "BASALTIC_MINERALIZATION_SEALED"
+    }
+  ]
+}

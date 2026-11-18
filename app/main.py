@@ -313,6 +313,9 @@ from app.routers import (
     gravitational_gradient_radar_routes,
     micro_hydro_pumped_storage_routes,
     sovereign_helium3_depository_routes,
+    quantum_entangled_clock_routes,
+    subsea_co2_mineralization_routes,
+    sovereign_neodymium_depository_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -549,6 +552,9 @@ app.include_router(sovereign_lithium_reserve_routes.router)
 app.include_router(gravitational_gradient_radar_routes.router)
 app.include_router(micro_hydro_pumped_storage_routes.router)
 app.include_router(sovereign_helium3_depository_routes.router)
+app.include_router(quantum_entangled_clock_routes.router)
+app.include_router(subsea_co2_mineralization_routes.router)
+app.include_router(sovereign_neodymium_depository_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)

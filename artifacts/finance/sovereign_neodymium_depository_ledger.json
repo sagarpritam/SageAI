@@ -1,0 +1,84 @@
+{
+  "depository_id": "sovereign-neodymium-depository-01",
+  "status": "RARE_EARTH_PERMANENT_MAGNET_CUSTODY_ACTIVE",
+  "total_stock_ndfeb_metric_tons": 12000.0,
+  "depository_valuation_usd": 4800000000.0,
+  "allocated_forward_offtake_usd": 2090000000.0,
+  "dysprosium_terbium_heavy_fraction_pct": 14.5,
+  "licensed_strategic_vaults": 4,
+  "participating_turbine_defense_oems": 28,
+  "remanence_br_tesla": 1.48,
+  "coercivity_hcj_ka_per_m": 2400.0,
+  "last_depository_audit_timestamp": "2026-11-18T17:43:23.104873+00:00",
+  "vaults": [
+    {
+      "vault_id": "ndfeb-depot-rotterdam-01",
+      "name": "Port of Rotterdam Strategic Critical Minerals Vault 01",
+      "location": "Rotterdam, Netherlands",
+      "stock_metric_tons": 3800.0,
+      "grade": "N52SH (High-Temp Sintered)",
+      "offtake_coverage_pct": 82.5,
+      "audit_standard": "INERT_ATMOSPHERE_LASER_INTERFEROMETRIC_VERIFIED",
+      "status": "PHYSICAL_CUSTODY_LOCKED"
+    },
+    {
+      "vault_id": "ndfeb-depot-texas-freeport-02",
+      "name": "Gulf Coast Energy Transition Rare-Earth Depository 02",
+      "location": "Freeport, Texas, USA",
+      "stock_metric_tons": 3400.0,
+      "grade": "N50UH (Ultra-High Coercivity)",
+      "offtake_coverage_pct": 79.0,
+      "audit_standard": "US_DEFENSE_LOGISTICS_AGENCY_CROSS_ATTESTED",
+      "status": "PHYSICAL_CUSTODY_LOCKED"
+    },
+    {
+      "vault_id": "ndfeb-depot-singapore-jurong-03",
+      "name": "Jurong Island Deep Strategic Reserve 03",
+      "location": "Jurong Port, Singapore",
+      "stock_metric_tons": 2600.0,
+      "grade": "N54 (Max Magnetic Energy Product)",
+      "offtake_coverage_pct": 86.0,
+      "audit_standard": "INERT_ATMOSPHERE_LASER_INTERFEROMETRIC_VERIFIED",
+      "status": "PHYSICAL_CUSTODY_LOCKED"
+    },
+    {
+      "vault_id": "ndfeb-depot-kiruna-nordic-04",
+      "name": "Kiruna Subterranean Arctic Vault 04",
+      "location": "Norrbotten, Sweden",
+      "stock_metric_tons": 2200.0,
+      "grade": "N48EH (Extreme Thermal Aerospace)",
+      "offtake_coverage_pct": 88.5,
+      "audit_standard": "EU_CRITICAL_RAW_MATERIALS_ACT_COMPLIANT",
+      "status": "PHYSICAL_CUSTODY_LOCKED"
+    }
+  ],
+  "offtake_events": [
+    {
+      "event_id": "NDFEB-SETTLE-INITIAL",
+      "vault_id": "ndfeb-depot-rotterdam-01",
+      "vault_name": "Port of Rotterdam Strategic Critical Minerals Vault 01",
+      "settlement_usd": 85000000.0,
+      "ndfeb_metric_tons_allocated": 212.5,
+      "timestamp": "2026-11-18T16:55:00.000000+00:00",
+      "status": "PERMANENT_MAGNET_OFFTAKE_SETTLED"
+    },
+    {
+      "event_id": "NDFEB-SETTLE-87B6C24A",
+      "vault_id": "ndfeb-depot-rotterdam-01",
+      "vault_name": "Port of Rotterdam Strategic Critical Minerals Vault 01",
+      "settlement_usd": 85000000.0,
+      "ndfeb_metric_tons_allocated": 212.5,
+      "timestamp": "2026-11-18T17:39:31.125471+00:00",
+      "status": "PERMANENT_MAGNET_OFFTAKE_SETTLED"
+    },
+    {
+      "event_id": "NDFEB-SETTLE-BF7180DA",
+      "vault_id": "ndfeb-depot-rotterdam-01",
+      "vault_name": "Port of Rotterdam Strategic Critical Minerals Vault 01",
+      "settlement_usd": 85000000.0,
+      "ndfeb_metric_tons_allocated": 212.5,
+      "timestamp": "2026-11-18T17:43:23.104873+00:00",
+      "status": "PERMANENT_MAGNET_OFFTAKE_SETTLED"
+    }
+  ]
+}
