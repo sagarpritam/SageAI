@@ -1,0 +1,68 @@
+{
+  "hypergrid_id": "hypersonic-waverider-grid-01",
+  "status": "SUB_ORBITAL_CORRIDORS_CLEAR",
+  "fleet_class": "Trans-Atmospheric Scramjet WaveRider (Mach 14)",
+  "cruising_speed_mach": 14.2,
+  "service_ceiling_altitude_km": 42.0,
+  "max_point_to_point_transit_minutes": 42.5,
+  "active_waverider_airframes": 24,
+  "daily_payload_capacity_metric_tons": 380.0,
+  "thermal_protection_system": "Ultra-High Temperature Zirconium Diboride (ZrB2-SiC)",
+  "successful_orbital_reentry_rate_pct": 100.0,
+  "last_flight_dispatch_timestamp": "2026-11-19T00:26:00Z",
+  "corridors": [
+    {
+      "corridor_id": "waverider-corridor-tokyo-frankfurt-01",
+      "name": "Trans-Polar Hyper-Express 01",
+      "origin": "Tokyo Spaceport (Haneda Offshore)",
+      "destination": "Frankfurt Logistics Space Hub",
+      "distance_km": 9350.0,
+      "flight_time_minutes": 38.5,
+      "assigned_airframe": "WaveRider Valkyrie-01",
+      "status": "CORRIDOR_GREEN"
+    },
+    {
+      "corridor_id": "waverider-corridor-sanfrancisco-singapore-02",
+      "name": "Pacific Sub-Orbital Transceiver Line 02",
+      "origin": "Mojave Spaceport Base",
+      "destination": "Singapore Changi Space Gateway",
+      "distance_km": 13600.0,
+      "flight_time_minutes": 44.2,
+      "assigned_airframe": "WaveRider Hyperion-04",
+      "status": "CORRIDOR_GREEN"
+    },
+    {
+      "corridor_id": "waverider-corridor-london-sydney-03",
+      "name": "Great Circle Antipodal Conduit 03",
+      "origin": "SaxaVord Spaceport (Shetland)",
+      "destination": "Adelaide Orbital Terminal",
+      "distance_km": 16900.0,
+      "flight_time_minutes": 48.0,
+      "assigned_airframe": "WaveRider Zephyr-07",
+      "status": "CORRIDOR_GREEN"
+    },
+    {
+      "corridor_id": "waverider-corridor-dubai-saopaulo-04",
+      "name": "South Atlantic Hyper-Arc 04",
+      "origin": "Al Maktoum Space Logistics Port",
+      "destination": "Alcantara Launch Center (Brazil)",
+      "distance_km": 11800.0,
+      "flight_time_minutes": 41.0,
+      "assigned_airframe": "WaveRider Boreas-09",
+      "status": "CORRIDOR_GREEN"
+    }
+  ],
+  "dispatch_events": [
+    {
+      "event_id": "WAVERIDER-DSP-INIT-001",
+      "corridor_id": "waverider-corridor-tokyo-frankfurt-01",
+      "airframe_name": "WaveRider Valkyrie-01",
+      "payload_tons": 15.0,
+      "cargo_manifest": "High-Density Quantum Photonic ASICs & Organ Transplants",
+      "mach_velocity": 14.2,
+      "eta_minutes": 38.5,
+      "timestamp": "2026-11-19T00:26:00Z",
+      "status": "HYPERSONIC_PAYLOAD_DISPATCHED"
+    }
+  ]
+}
