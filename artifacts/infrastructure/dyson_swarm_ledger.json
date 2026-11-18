@@ -1,0 +1,69 @@
+{
+  "swarm_id": "dyson-swarm-mesh-01",
+  "status": "CIRCUMSOLAR_BEAMING_SYNCHRONIZED",
+  "swarm_architecture": "Circumsolar Concentrated Photovoltaic Swarm & Phased Gyrotron Rectenna Mesh",
+  "orbital_perihelion_au": 0.28,
+  "total_harvested_power_petawatts": 120.0,
+  "beamed_microwave_frequency_ghz": 140.0,
+  "rectenna_conversion_efficiency_pct": 94.6,
+  "active_collector_satellites": 1250000,
+  "target_planetary_rectennas": 16,
+  "orbital_pointing_accuracy_microrad": 0.015,
+  "last_energy_beam_timestamp": "2026-11-19T01:57:00Z",
+  "collectors": [
+    {
+      "collector_id": "swarm-ring-inner-01",
+      "name": "Inner Mercury Perihelion Ring Alpha",
+      "location": "0.28 AU Circumsolar Orbit",
+      "power_capacity_petawatts": 35.0,
+      "rectenna_target": "Sahara Desert Planetary Rectenna",
+      "frequency_ghz": 140.0,
+      "efficiency_pct": 95.1,
+      "status": "BEAMING_CONTINUOUS"
+    },
+    {
+      "collector_id": "swarm-ring-mid-02",
+      "name": "Mid-Sol Polar Arc Beta",
+      "location": "0.32 AU Inclined 45° Solar Arc",
+      "power_capacity_petawatts": 30.0,
+      "rectenna_target": "Atacama High Rectenna Grid",
+      "frequency_ghz": 140.0,
+      "efficiency_pct": 94.8,
+      "status": "BEAMING_CONTINUOUS"
+    },
+    {
+      "collector_id": "swarm-ring-outer-03",
+      "name": "Outer Venus Synchronous Arc Gamma",
+      "location": "0.38 AU Circumsolar Orbit",
+      "power_capacity_petawatts": 28.0,
+      "rectenna_target": "Lunar South Pole Cryo Rectenna",
+      "frequency_ghz": 140.0,
+      "efficiency_pct": 94.3,
+      "status": "BEAMING_CONTINUOUS"
+    },
+    {
+      "collector_id": "swarm-ring-polar-04",
+      "name": "Heliographic North Polar Ring Delta",
+      "location": "0.30 AU Solar Polar Retrograde",
+      "power_capacity_petawatts": 27.0,
+      "rectenna_target": "Orbital Habitat L5 Power Rectenna",
+      "frequency_ghz": 140.0,
+      "efficiency_pct": 94.2,
+      "status": "BEAMING_CONTINUOUS"
+    }
+  ],
+  "beaming_events": [
+    {
+      "beam_id": "beam-pulse-2026-9501",
+      "collector_id": "swarm-ring-inner-01",
+      "collector_name": "Inner Mercury Perihelion Ring Alpha",
+      "target_rectenna": "Sahara Desert Planetary Rectenna",
+      "beam_duration_seconds": 3600.0,
+      "power_output_petawatts": 35.0,
+      "energy_transferred_terajoules": 420000.0,
+      "gyrotron_thermal_margin_pct": 88.4,
+      "timestamp": "2026-11-19T01:54:00Z",
+      "status": "MICROWAVE_ENERGY_BEAMED"
+    }
+  ]
+}

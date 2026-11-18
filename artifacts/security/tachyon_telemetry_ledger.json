@@ -1,0 +1,67 @@
+{
+  "array_id": "tachyon-telemetry-array-01",
+  "status": "SUPERLUMINAL_TELEMETRY_ENTANGLED",
+  "quantum_channel_type": "Tachyonic Phase-Velocity Non-Local Teleportation",
+  "effective_propagation_velocity_c": 8500.0,
+  "entanglement_fidelity_pct": 99.9998,
+  "packet_loss_ratio": 1e-7,
+  "active_probe_beacons": 48,
+  "deep_space_range_au": 125.0,
+  "sub_planckian_jitter_as": 4.2,
+  "last_telemetry_verification_timestamp": "2026-11-19T01:57:00Z",
+  "nodes": [
+    {
+      "node_id": "node-voyager-nexus-01",
+      "name": "Voyager Nexus Deep Probe",
+      "location": "Heliopause Boundary (120 AU)",
+      "distance_au": 120.0,
+      "latency_ms": 0.012,
+      "fidelity_pct": 99.9997,
+      "throughput_tbps": 40.0,
+      "status": "ENTANGLED_NOMINAL"
+    },
+    {
+      "node_id": "node-oort-sentinel-02",
+      "name": "Oort Cloud Sentinel Alpha",
+      "location": "Inner Oort Cloud Edge (95 AU)",
+      "distance_au": 95.0,
+      "latency_ms": 0.01,
+      "fidelity_pct": 99.9999,
+      "throughput_tbps": 48.0,
+      "status": "ENTANGLED_NOMINAL"
+    },
+    {
+      "node_id": "node-kuiper-relay-03",
+      "name": "Kuiper Belt Relay Array",
+      "location": "Pluto-Charon Orbit (39 AU)",
+      "distance_au": 39.0,
+      "latency_ms": 0.005,
+      "fidelity_pct": 99.9998,
+      "throughput_tbps": 64.0,
+      "status": "ENTANGLED_NOMINAL"
+    },
+    {
+      "node_id": "node-jupiter-gateway-04",
+      "name": "Jovian Lagrange L2 Relay",
+      "location": "Jupiter Orbital System (5.2 AU)",
+      "distance_au": 5.2,
+      "latency_ms": 0.001,
+      "fidelity_pct": 100.0,
+      "throughput_tbps": 120.0,
+      "status": "ENTANGLED_NOMINAL"
+    }
+  ],
+  "telemetry_events": [
+    {
+      "verification_id": "tachyon-ver-2026-9401",
+      "node_id": "node-voyager-nexus-01",
+      "node_name": "Voyager Nexus Deep Probe",
+      "packets_verified": 65536,
+      "latency_picoseconds": 850.0,
+      "fidelity_pct": 99.9998,
+      "phase_shift_radians": 0.00012,
+      "timestamp": "2026-11-19T01:52:00Z",
+      "status": "TACHYON_LINK_VERIFIED"
+    }
+  ]
+}

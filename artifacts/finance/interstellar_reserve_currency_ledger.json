@@ -1,0 +1,64 @@
+{
+  "mint_id": "isrc-algorithmic-mint-01",
+  "status": "ENERGY_BACKED_ISRC_STANDARD_ACTIVE",
+  "monetary_standard": "Basel IV Solar Flux Kilowatt-Hour Accord (1 ISRC = 100 MWh)",
+  "total_circulating_isrc": 580000000.0,
+  "circulating_valuation_usd": 29000000000.0,
+  "backing_thermal_energy_petajoules": 208800.0,
+  "sol_flux_beaming_reserve_gw": 58000.0,
+  "interplanetary_clearing_liquidity_usd": 12500000000.0,
+  "algorithmic_peg_deviation_pct": 0.0002,
+  "participating_central_syndicate_banks": 24,
+  "last_minting_settlement_timestamp": "2026-11-19T01:57:00Z",
+  "reserves": [
+    {
+      "vault_id": "isrc-vault-sol-01",
+      "name": "Sol-Dyson Sovereign Energy Depository",
+      "location": "Orbital L1 Storage Nexus",
+      "energy_petajoules": 85000.0,
+      "minted_isrc": 236111111,
+      "backing_asset": "140 GHz Beamed Solar Microwave Offtake",
+      "status": "AUDITED_BACKED"
+    },
+    {
+      "vault_id": "isrc-vault-luna-02",
+      "name": "Lunar Polar Superconducting Energy Bank",
+      "location": "Shackleton Depository",
+      "energy_petajoules": 48000.0,
+      "minted_isrc": 133333333,
+      "backing_asset": "Cryogenic Superconducting Inductive Coils",
+      "status": "AUDITED_BACKED"
+    },
+    {
+      "vault_id": "isrc-vault-mars-03",
+      "name": "Martian Phobos Storage Syndicate",
+      "location": "Phobos Low Orbit",
+      "energy_petajoules": 42000.0,
+      "minted_isrc": 116666667,
+      "backing_asset": "Orbital Tether Flywheel Kinetic Storage",
+      "status": "AUDITED_BACKED"
+    },
+    {
+      "vault_id": "isrc-vault-lagrange-04",
+      "name": "Lagrange L5 Habitat Reserve Fund",
+      "location": "O'Neill L5 Banking Vault",
+      "energy_petajoules": 33800.0,
+      "minted_isrc": 93888889,
+      "backing_asset": "MHD Closed-Cycle Power Reserves",
+      "status": "AUDITED_BACKED"
+    }
+  ],
+  "mint_events": [
+    {
+      "mint_id": "mint-tx-2026-9601",
+      "vault_id": "isrc-vault-sol-01",
+      "vault_name": "Sol-Dyson Sovereign Energy Depository",
+      "minted_isrc": 5000000.0,
+      "energy_allocated_mwh": 500000000.0,
+      "settlement_usd": 250000000.0,
+      "peg_ratio": 50.0,
+      "timestamp": "2026-11-19T01:55:00Z",
+      "status": "ISRC_CURRENCY_MINTED"
+    }
+  ]
+}
