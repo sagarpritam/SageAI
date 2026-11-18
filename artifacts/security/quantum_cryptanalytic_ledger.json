@@ -8,7 +8,7 @@
   "kyber_lattice_dimension": 1024,
   "dilithium_security_level": "NIST_LEVEL_5",
   "automated_reratchet_interval_s": 300,
-  "last_reratchet_timestamp": "2026-11-18T16:06:41.082019+00:00",
+  "last_reratchet_timestamp": "2026-11-18T16:31:59.137827+00:00",
   "algorithms": [
     {
       "algorithm_id": "pqc-algo-kyber-1024",
@@ -76,6 +76,24 @@
       "ephemeral_key_seed": "0x4f8a12c9b63d7e108529aa",
       "epoch_rotation_index": 4411,
       "timestamp": "2026-11-18T16:06:41.082019+00:00",
+      "status": "POST_QUANTUM_KEYS_RATCHETED"
+    },
+    {
+      "event_id": "PQC-RATCHET-98262A",
+      "algorithm_id": "pqc-algo-kyber-1024",
+      "algorithm_name": "ML-KEM-1024 (CRYSTALS-Kyber Level 5)",
+      "ephemeral_key_seed": "0x4f8a12c9b63d7e108529aa",
+      "epoch_rotation_index": 4411,
+      "timestamp": "2026-11-18T16:21:44.756576+00:00",
+      "status": "POST_QUANTUM_KEYS_RATCHETED"
+    },
+    {
+      "event_id": "PQC-RATCHET-76D233",
+      "algorithm_id": "pqc-algo-kyber-1024",
+      "algorithm_name": "ML-KEM-1024 (CRYSTALS-Kyber Level 5)",
+      "ephemeral_key_seed": "0x4f8a12c9b63d7e108529aa",
+      "epoch_rotation_index": 4411,
+      "timestamp": "2026-11-18T16:31:59.137827+00:00",
       "status": "POST_QUANTUM_KEYS_RATCHETED"
     }
   ]

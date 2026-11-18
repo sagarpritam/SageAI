@@ -1671,6 +1671,75 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     expect(stlData.status).toBe('DAC_SYNFUEL_DELIVERY_CLEARED');
   });
 
+  test('GET /api/security/terahertz-stealth-radar and POST /scan-airspace verifies Terahertz Counter-Stealth Aperture', async ({
+    request,
+  }) => {
+    const posRes = await request.get('/api/security/terahertz-stealth-radar/posture');
+    expect(posRes.status()).toBe(200);
+    const posture = await posRes.json();
+    expect(posture.spatial_resolution_submillimeter_mm).toBeLessThanOrEqual(0.5);
+    expect(posture.stealth_ram_penetration_depth_cm).toBeGreaterThanOrEqual(4.0);
+
+    const apRes = await request.get('/api/security/terahertz-stealth-radar/apertures');
+    expect(apRes.status()).toBe(200);
+    const apertures = await apRes.json();
+    expect(apertures.length).toBeGreaterThanOrEqual(4);
+
+    const scnRes = await request.post('/api/security/terahertz-stealth-radar/scan-airspace', {
+      data: { aperture_id: 'thz-aperture-thule', scan_sector: 'Arctic High-Latitude Ingress Corridor' },
+    });
+    expect(scnRes.status()).toBe(200);
+    const scnData = await scnRes.json();
+    expect(scnData.success).toBe(true);
+    expect(scnData.status).toBe('COUNTER_STEALTH_APERTURE_ENGAGED');
+  });
+
+  test('GET /api/infrastructure/stellarator-hypergrid and POST /modulate-stellarator verifies Stellarator Fusion Mesh', async ({
+    request,
+  }) => {
+    const telRes = await request.get('/api/infrastructure/stellarator-hypergrid/telemetry');
+    expect(telRes.status()).toBe(200);
+    const telemetry = await telRes.json();
+    expect(telemetry.net_electrical_output_mw).toBeGreaterThanOrEqual(500.0);
+    expect(telemetry.direct_mhd_tap_efficiency_pct).toBeGreaterThanOrEqual(70.0);
+
+    const coilRes = await request.get('/api/infrastructure/stellarator-hypergrid/coils');
+    expect(coilRes.status()).toBe(200);
+    const coils = await coilRes.json();
+    expect(coils.length).toBeGreaterThanOrEqual(4);
+
+    const modRes = await request.post('/api/infrastructure/stellarator-hypergrid/modulate-stellarator', {
+      data: { coil_id: 'coil-modular-twist-alpha', shear_correction_pct: 2.4 },
+    });
+    expect(modRes.status()).toBe(200);
+    const modData = await modRes.json();
+    expect(modData.success).toBe(true);
+    expect(modData.status).toBe('STELLARATOR_ISODYNAMIC_OPTIMIZED');
+  });
+
+  test('GET /api/finance/programmable-carbon-repo and POST /execute-repo verifies Sovereign Carbon Repo Facility', async ({
+    request,
+  }) => {
+    const sumRes = await request.get('/api/finance/programmable-carbon-repo/summary');
+    expect(sumRes.status()).toBe(200);
+    const summary = await sumRes.json();
+    expect(summary.total_eligible_carbon_collateral_usd).toBeGreaterThan(1e10);
+    expect(summary.active_overnight_repo_volume_usd).toBeGreaterThan(1e9);
+
+    const facRes = await request.get('/api/finance/programmable-carbon-repo/facilities');
+    expect(facRes.status()).toBe(200);
+    const facilities = await facRes.json();
+    expect(facilities.length).toBeGreaterThanOrEqual(4);
+
+    const repRes = await request.post('/api/finance/programmable-carbon-repo/execute-repo', {
+      data: { facility_id: 'repo-gsib-overnight-a', repo_amount_usd: 75000000.0 },
+    });
+    expect(repRes.status()).toBe(200);
+    const repData = await repRes.json();
+    expect(repData.success).toBe(true);
+    expect(repData.status).toBe('CARBON_REPO_LIQUIDITY_DISBURSED');
+  });
+
   test('Dashboard loads Global Scale Syndicate tab and verifies all 5 interactive workflows', async ({
     browser,
   }) => {
@@ -2597,6 +2666,48 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     await settleFuelBtn.click();
     await expect(page.locator('[data-testid="fuel-settle-receipt"]')).toBeVisible({ timeout: 10000 });
     await expect(page.locator('text=DAC Synthetic Fuel Clearing Receipt:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 61: Terahertz Quantum Metamaterial Active Radar & Counter-Stealth Aperture
+    const thzRadarTab = page.locator('[data-testid="terahertz-stealth-radar-tab"]');
+    await expect(thzRadarTab).toBeVisible();
+    await thzRadarTab.click();
+
+    await expect(page.locator('text=Terahertz Quantum Metamaterial Active Radar & Counter-Stealth Aperture')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Terahertz Quantum Metamaterial Active Radar Apertures')).toBeVisible({ timeout: 10000 });
+
+    const scanThzBtn = page.locator('[data-testid="scan-thz-btn"]');
+    await expect(scanThzBtn).toBeVisible({ timeout: 10000 });
+    await scanThzBtn.click();
+    await expect(page.locator('[data-testid="thz-scan-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Terahertz Counter-Stealth Airspace Scan Receipt:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 62: Superconducting Stellarator Quasi-Isodynamic Reactor & Direct Magnetic Tap Mesh
+    const stellaratorTab = page.locator('[data-testid="stellarator-hypergrid-tab"]');
+    await expect(stellaratorTab).toBeVisible();
+    await stellaratorTab.click();
+
+    await expect(page.locator('text=Superconducting Stellarator Quasi-Isodynamic Reactor & Direct Magnetic Tap Mesh')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Superconducting 3D Modular Coil Field Confinement Modules')).toBeVisible({ timeout: 10000 });
+
+    const modulateStellaratorBtn = page.locator('[data-testid="modulate-stellarator-btn"]');
+    await expect(modulateStellaratorBtn).toBeVisible({ timeout: 10000 });
+    await modulateStellaratorBtn.click();
+    await expect(page.locator('[data-testid="stellarator-modulate-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Stellarator Magnetic Field Modulation Receipt:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 63: Programmable Carbon Removal Repurchase (Repo) Facility
+    const carbonRepoTab = page.locator('[data-testid="programmable-carbon-repo-tab"]');
+    await expect(carbonRepoTab).toBeVisible();
+    await carbonRepoTab.click();
+
+    await expect(page.locator('text=Programmable Carbon Removal Repurchase (Repo) Facility')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Eligible Geological Carbon Collateral Repo Facilities')).toBeVisible({ timeout: 10000 });
+
+    const executeRepoBtn = page.locator('[data-testid="execute-repo-btn"]');
+    await expect(executeRepoBtn).toBeVisible({ timeout: 10000 });
+    await executeRepoBtn.click();
+    await expect(page.locator('[data-testid="carbon-repo-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Carbon Repo Liquidity Disbursement Receipt:').first()).toBeVisible({ timeout: 10000 });
 
     await context.close();
   });

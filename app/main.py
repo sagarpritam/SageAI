@@ -301,6 +301,9 @@ from app.routers import (
     space_solar_rectenna_routes,
     quantum_cryptanalytic_routes,
     carbon_negative_fuel_routes,
+    terahertz_stealth_radar_routes,
+    stellarator_hypergrid_routes,
+    programmable_carbon_repo_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -525,6 +528,9 @@ app.include_router(sovereign_wealth_routes.router)
 app.include_router(space_solar_rectenna_routes.router)
 app.include_router(quantum_cryptanalytic_routes.router)
 app.include_router(carbon_negative_fuel_routes.router)
+app.include_router(terahertz_stealth_radar_routes.router)
+app.include_router(stellarator_hypergrid_routes.router)
+app.include_router(programmable_carbon_repo_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)

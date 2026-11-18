@@ -10,12 +10,12 @@
   "pulse_frequency_hz": 120.0,
   "net_power_efficiency_pct": 96.8,
   "cooling_temperature_kelvin": 0.015,
-  "last_microfusion_pulse_timestamp": "2026-11-18T16:06:41.066816+00:00",
+  "last_microfusion_pulse_timestamp": "2026-11-18T16:21:44.750500+00:00",
   "traps": [
     {
       "trap_id": "penning-trap-alpha-cern",
       "name": "CERN-Spec Ultra-High Vacuum Positron Reservoir",
-      "positron_inventory": 315500000000.0,
+      "positron_inventory": 314000000000.0,
       "magnetic_field_tesla": 10.2,
       "electrode_potential_volts": 1200.0,
       "cryo_temp_kelvin": 0.012,
@@ -87,6 +87,16 @@
       "microfusion_energy_joules": 850000000.0,
       "peak_power_gw": 2.45,
       "timestamp": "2026-11-18T16:06:41.066816+00:00",
+      "status": "MICROFUSION_TURBINE_PEAK_SHAVED"
+    },
+    {
+      "event_id": "ANTIMATTER-PULSE-D0476F",
+      "trap_id": "penning-trap-alpha-cern",
+      "trap_name": "CERN-Spec Ultra-High Vacuum Positron Reservoir",
+      "positrons_annihilated": 1500000000.0,
+      "microfusion_energy_joules": 850000000.0,
+      "peak_power_gw": 2.45,
+      "timestamp": "2026-11-18T16:21:44.750500+00:00",
       "status": "MICROFUSION_TURBINE_PEAK_SHAVED"
     }
   ]

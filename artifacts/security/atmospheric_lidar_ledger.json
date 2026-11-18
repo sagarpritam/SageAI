@@ -8,7 +8,7 @@
   "laser_power_kw": 45.0,
   "isoplanatic_angle_arcsec": 4.2,
   "bandwidth_khz": 2.8,
-  "last_beam_compensation_timestamp": "2026-11-18T16:06:41.064835+00:00",
+  "last_beam_compensation_timestamp": "2026-11-18T16:21:44.748423+00:00",
   "stations": [
     {
       "station_id": "lidar-station-maunakea",
@@ -85,6 +85,15 @@
       "deformable_mirror_actuators": 4096,
       "strehl_improvement_pct": 36.4,
       "timestamp": "2026-11-18T16:06:41.064835+00:00",
+      "status": "ATMOSPHERIC_TURBULENCE_SUPPRESSED"
+    },
+    {
+      "event_id": "LIDAR-COMP-15B715",
+      "station_id": "lidar-station-maunakea",
+      "station_name": "Mauna Kea High-Altitude Sodium Guide Star Observatory",
+      "deformable_mirror_actuators": 4096,
+      "strehl_improvement_pct": 36.4,
+      "timestamp": "2026-11-18T16:21:44.748423+00:00",
       "status": "ATMOSPHERIC_TURBULENCE_SUPPRESSED"
     }
   ]

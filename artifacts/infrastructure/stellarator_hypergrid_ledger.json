@@ -1,0 +1,89 @@
+{
+  "reactor_id": "stellarator-quasi-isodynamic-01",
+  "status": "DISRUPTION_FREE_STEADY_STATE_ACTIVE",
+  "magnetic_configuration": "Quasi-Isodynamic 3D Modular Coil Field",
+  "steady_state_plasma_runtime_hours": 1440.0,
+  "peak_magnetic_field_tesla": 16.2,
+  "fuel_mixture": "Hydrogen / Boron-11 Aneutronic (p-11B)",
+  "tritium_blanket_required": false,
+  "net_electrical_output_mw": 680.0,
+  "direct_mhd_tap_efficiency_pct": 72.4,
+  "datacenter_pue": 1.012,
+  "active_modular_coils": 50,
+  "last_modulation_timestamp": "2026-11-18T16:31:59.127169+00:00",
+  "coils": [
+    {
+      "coil_id": "coil-modular-twist-alpha",
+      "name": "Superconducting 3D Modular Twist Coil Alpha",
+      "current_density_ma_per_sq_m": 145.0,
+      "magnetic_field_tesla": 16.8,
+      "quench_margin_kelvin": 4.5,
+      "coolant": "Supercritical Liquid Helium (4.2K)",
+      "status": "SUPERCONDUCTING_LOCKED"
+    },
+    {
+      "coil_id": "coil-tf-trim-beta",
+      "name": "Toroidal Field Trimming Coil Beta",
+      "current_density_ma_per_sq_m": 138.0,
+      "magnetic_field_tesla": 15.9,
+      "quench_margin_kelvin": 4.8,
+      "coolant": "Supercritical Liquid Helium (4.2K)",
+      "status": "SUPERCONDUCTING_LOCKED"
+    },
+    {
+      "coil_id": "coil-divertor-shaping-gamma",
+      "name": "Poloidal Divertor Shaping Coil Gamma",
+      "current_density_ma_per_sq_m": 152.0,
+      "magnetic_field_tesla": 16.5,
+      "quench_margin_kelvin": 4.2,
+      "coolant": "Supercritical Liquid Helium (4.2K)",
+      "status": "SUPERCONDUCTING_LOCKED"
+    },
+    {
+      "coil_id": "coil-mirror-nonplanar-delta",
+      "name": "Cryogenic Non-Planar Mirror Coil Delta",
+      "current_density_ma_per_sq_m": 142.0,
+      "magnetic_field_tesla": 16.1,
+      "quench_margin_kelvin": 4.6,
+      "coolant": "Supercritical Liquid Helium (4.2K)",
+      "status": "SUPERCONDUCTING_LOCKED"
+    }
+  ],
+  "modulation_events": [
+    {
+      "event_id": "STEL-MOD-9941",
+      "coil_id": "coil-modular-twist-alpha",
+      "magnetic_shear_correction_pct": 2.4,
+      "mhd_tap_output_mw": 680.0,
+      "timestamp": "2026-11-18T21:47:00Z",
+      "status": "STELLARATOR_ISODYNAMIC_OPTIMIZED"
+    },
+    {
+      "event_id": "STEL-MOD-98DB3E",
+      "coil_id": "coil-modular-twist-alpha",
+      "coil_name": "Superconducting 3D Modular Twist Coil Alpha",
+      "magnetic_shear_correction_pct": 2.4,
+      "mhd_tap_output_mw": 680.0,
+      "timestamp": "2026-11-18T16:21:44.762795+00:00",
+      "status": "STELLARATOR_ISODYNAMIC_OPTIMIZED"
+    },
+    {
+      "event_id": "STEL-MOD-B274D0",
+      "coil_id": "coil-modular-twist-alpha",
+      "coil_name": "Superconducting 3D Modular Twist Coil Alpha",
+      "magnetic_shear_correction_pct": 2.4,
+      "mhd_tap_output_mw": 680.0,
+      "timestamp": "2026-11-18T16:23:47.663200+00:00",
+      "status": "STELLARATOR_ISODYNAMIC_OPTIMIZED"
+    },
+    {
+      "event_id": "STEL-MOD-A4C8F2",
+      "coil_id": "coil-modular-twist-alpha",
+      "coil_name": "Superconducting 3D Modular Twist Coil Alpha",
+      "magnetic_shear_correction_pct": 2.4,
+      "mhd_tap_output_mw": 680.0,
+      "timestamp": "2026-11-18T16:31:59.127169+00:00",
+      "status": "STELLARATOR_ISODYNAMIC_OPTIMIZED"
+    }
+  ]
+}

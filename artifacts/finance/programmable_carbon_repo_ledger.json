@@ -1,0 +1,95 @@
+{
+  "facility_id": "carbon-repo-liquidity-engine-01",
+  "status": "SOVEREIGN_CARBON_REPO_ACTIVE",
+  "total_eligible_carbon_collateral_usd": 12400000000.0,
+  "active_overnight_repo_volume_usd": 3850000000.0,
+  "overnight_repo_rate_pct": 4.12,
+  "haircut_pct": 2.5,
+  "participating_tier1_banks": 24,
+  "verified_geological_co2_certificates_tons": 15500000.0,
+  "sovereign_green_reserve_guarantee": "BANK_FOR_INTERNATIONAL_SETTLEMENTS_COMPLIANT",
+  "last_repo_settlement_timestamp": "2026-11-18T16:31:59.133326+00:00",
+  "facilities": [
+    {
+      "facility_id": "repo-gsib-overnight-a",
+      "name": "Global G-SIB Overnight Liquidity Tranche A",
+      "borrower_type": "Global Systemically Important Bank (G-SIB)",
+      "credit_limit_usd": 4000000000.0,
+      "utilized_amount_usd": 3100000000.0,
+      "collateral_coverage_pct": 105.0,
+      "settlement_tenor": "OVERNIGHT_T_PLUS_0",
+      "status": "COLLATERALIZED_ACTIVE"
+    },
+    {
+      "facility_id": "repo-central-bank-window-b",
+      "name": "Central Bank Carbon Standing Facility B",
+      "borrower_type": "Sovereign Monetary Authority Window",
+      "credit_limit_usd": 3500000000.0,
+      "utilized_amount_usd": 2800000000.0,
+      "collateral_coverage_pct": 108.0,
+      "settlement_tenor": "OVERNIGHT_T_PLUS_0",
+      "status": "COLLATERALIZED_ACTIVE"
+    },
+    {
+      "facility_id": "repo-green-reserve-c",
+      "name": "Sovereign Green Reserve Discount Line C",
+      "borrower_type": "National Strategic Climate Treasury",
+      "credit_limit_usd": 2500000000.0,
+      "utilized_amount_usd": 1950000000.0,
+      "collateral_coverage_pct": 110.0,
+      "settlement_tenor": "TERM_30_DAYS",
+      "status": "COLLATERALIZED_ACTIVE"
+    },
+    {
+      "facility_id": "repo-mdb-liquidity-d",
+      "name": "Multilateral Development Bank Liquidity Line D",
+      "borrower_type": "Supranational Infrastructure Bank",
+      "credit_limit_usd": 2400000000.0,
+      "utilized_amount_usd": 1800000000.0,
+      "collateral_coverage_pct": 112.0,
+      "settlement_tenor": "TERM_90_DAYS",
+      "status": "COLLATERALIZED_ACTIVE"
+    }
+  ],
+  "repo_events": [
+    {
+      "repo_id": "REPO-TX-7719",
+      "facility_id": "repo-gsib-overnight-a",
+      "repo_notional_usd": 75000000.0,
+      "carbon_certificates_pledged_tons": 937500.0,
+      "repo_rate_pct": 4.12,
+      "timestamp": "2026-11-18T21:46:00Z",
+      "status": "CARBON_REPO_LIQUIDITY_DISBURSED"
+    },
+    {
+      "repo_id": "REPO-TX-94CC05",
+      "facility_id": "repo-gsib-overnight-a",
+      "facility_name": "Global G-SIB Overnight Liquidity Tranche A",
+      "repo_notional_usd": 75000000.0,
+      "carbon_certificates_pledged_tons": 937500.0,
+      "repo_rate_pct": 4.12,
+      "timestamp": "2026-11-18T16:21:44.764768+00:00",
+      "status": "CARBON_REPO_LIQUIDITY_DISBURSED"
+    },
+    {
+      "repo_id": "REPO-TX-FA6417",
+      "facility_id": "repo-gsib-overnight-a",
+      "facility_name": "Global G-SIB Overnight Liquidity Tranche A",
+      "repo_notional_usd": 75000000.0,
+      "carbon_certificates_pledged_tons": 937500.0,
+      "repo_rate_pct": 4.12,
+      "timestamp": "2026-11-18T16:23:47.669618+00:00",
+      "status": "CARBON_REPO_LIQUIDITY_DISBURSED"
+    },
+    {
+      "repo_id": "REPO-TX-5D6B47",
+      "facility_id": "repo-gsib-overnight-a",
+      "facility_name": "Global G-SIB Overnight Liquidity Tranche A",
+      "repo_notional_usd": 75000000.0,
+      "carbon_certificates_pledged_tons": 937500.0,
+      "repo_rate_pct": 4.12,
+      "timestamp": "2026-11-18T16:31:59.133326+00:00",
+      "status": "CARBON_REPO_LIQUIDITY_DISBURSED"
+    }
+  ]
+}

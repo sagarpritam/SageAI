@@ -2405,6 +2405,117 @@ interface SynFuelReceipt {
   status: string;
 }
 
+// Directive 61: Terahertz Stealth Radar
+interface TerahertzPosture {
+  system_id: string;
+  status: string;
+  operating_frequency_band_thz: string;
+  spatial_resolution_submillimeter_mm: number;
+  quantum_entangled_photon_pairs_sec: number;
+  stealth_ram_penetration_depth_cm: number;
+  synthetic_aperture_scan_radius_km: number;
+  active_radar_apertures: number;
+  detected_low_observable_signatures: number;
+  last_airspace_scan_timestamp: string;
+}
+
+interface RadarAperture {
+  aperture_id: string;
+  name: string;
+  elevation_m: number;
+  frequency_thz: number;
+  resolution_mm: number;
+  stealth_targets_tracked: number;
+  quantum_snr_db: number;
+  status: string;
+}
+
+interface TerahertzScanReceipt {
+  success: boolean;
+  receipt_id: string;
+  aperture_id: string;
+  aperture_name: string;
+  scan_sector: string;
+  targets_de_cloaked: number;
+  timestamp: string;
+  status: string;
+}
+
+// Directive 62: Stellarator HyperGrid
+interface StellaratorTelemetry {
+  reactor_id: string;
+  status: string;
+  magnetic_configuration: string;
+  steady_state_plasma_runtime_hours: number;
+  peak_magnetic_field_tesla: number;
+  fuel_mixture: string;
+  tritium_blanket_required: boolean;
+  net_electrical_output_mw: number;
+  direct_mhd_tap_efficiency_pct: number;
+  datacenter_pue: number;
+  active_modular_coils: number;
+  last_modulation_timestamp: string;
+}
+
+interface ModularCoil {
+  coil_id: string;
+  name: string;
+  current_density_ma_per_sq_m: number;
+  magnetic_field_tesla: number;
+  quench_margin_kelvin: number;
+  coolant: string;
+  status: string;
+}
+
+interface StellaratorReceipt {
+  success: boolean;
+  receipt_id: string;
+  coil_id: string;
+  coil_name: string;
+  magnetic_shear_correction_pct: number;
+  mhd_tap_output_mw: number;
+  timestamp: string;
+  status: string;
+}
+
+// Directive 63: Programmable Carbon Repo
+interface CarbonRepoSummary {
+  facility_id: string;
+  status: string;
+  total_eligible_carbon_collateral_usd: number;
+  active_overnight_repo_volume_usd: number;
+  overnight_repo_rate_pct: number;
+  haircut_pct: number;
+  participating_tier1_banks: number;
+  verified_geological_co2_certificates_tons: number;
+  sovereign_green_reserve_guarantee: string;
+  last_repo_settlement_timestamp: string;
+}
+
+interface RepoFacility {
+  facility_id: string;
+  name: string;
+  borrower_type: string;
+  credit_limit_usd: number;
+  utilized_amount_usd: number;
+  collateral_coverage_pct: number;
+  settlement_tenor: string;
+  status: string;
+}
+
+interface CarbonRepoReceipt {
+  success: boolean;
+  receipt_id: string;
+  facility_id: string;
+  facility_name: string;
+  repo_notional_usd: number;
+  carbon_certificates_pledged_tons: number;
+  repo_rate_pct: number;
+  timestamp: string;
+  status: string;
+}
+
+
 
 
 export default function GlobalScaleSyndicateStudio() {
@@ -2469,6 +2580,9 @@ export default function GlobalScaleSyndicateStudio() {
     | "space_solar_rectenna"
     | "quantum_cryptanalytic"
     | "carbon_negative_fuel"
+    | "terahertz_stealth_radar"
+    | "stellarator_hypergrid"
+    | "programmable_carbon_repo"
   >("cti");
 
   // Tab 1 States
@@ -2860,6 +2974,24 @@ export default function GlobalScaleSyndicateStudio() {
   const [synFuelRefineries, setSynFuelRefineries] = useState<SynFuelRefinery[]>([]);
   const [settlingFuel, setSettlingFuel] = useState<boolean>(false);
   const [synFuelReceipt, setSynFuelReceipt] = useState<SynFuelReceipt | null>(null);
+
+  // Tab 61: Terahertz Stealth Radar States
+  const [thzPosture, setThzPosture] = useState<TerahertzPosture | null>(null);
+  const [thzApertures, setThzApertures] = useState<RadarAperture[]>([]);
+  const [scanningThz, setScanningThz] = useState<boolean>(false);
+  const [thzReceipt, setThzReceipt] = useState<TerahertzScanReceipt | null>(null);
+
+  // Tab 62: Stellarator HyperGrid States
+  const [stellaratorTelemetry, setStellaratorTelemetry] = useState<StellaratorTelemetry | null>(null);
+  const [modularCoils, setModularCoils] = useState<ModularCoil[]>([]);
+  const [modulatingStellarator, setModulatingStellarator] = useState<boolean>(false);
+  const [stellaratorReceipt, setStellaratorReceipt] = useState<StellaratorReceipt | null>(null);
+
+  // Tab 63: Programmable Carbon Repo States
+  const [carbonRepoSummary, setCarbonRepoSummary] = useState<CarbonRepoSummary | null>(null);
+  const [repoFacilities, setRepoFacilities] = useState<RepoFacility[]>([]);
+  const [executingRepo, setExecutingRepo] = useState<boolean>(false);
+  const [repoReceipt, setRepoReceipt] = useState<CarbonRepoReceipt | null>(null);
 
 
   // Global Loading State
@@ -3994,6 +4126,44 @@ export default function GlobalScaleSyndicateStudio() {
       if (fuelRefRes.ok) {
         const data: SynFuelRefinery[] = await fuelRefRes.json();
         setSynFuelRefineries(data);
+      }
+
+      // Fetch Phase XXI Directives 61, 62, 63
+      const [
+        thzPosRes, thzApRes,
+        stelTelRes, stelCoilRes,
+        repoSumRes, repoFacRes,
+      ] = await Promise.all([
+        fetch("/api/security/terahertz-stealth-radar/posture"),
+        fetch("/api/security/terahertz-stealth-radar/apertures"),
+        fetch("/api/infrastructure/stellarator-hypergrid/telemetry"),
+        fetch("/api/infrastructure/stellarator-hypergrid/coils"),
+        fetch("/api/finance/programmable-carbon-repo/summary"),
+        fetch("/api/finance/programmable-carbon-repo/facilities"),
+      ]);
+      if (thzPosRes.ok) {
+        const data: TerahertzPosture = await thzPosRes.json();
+        setThzPosture(data);
+      }
+      if (thzApRes.ok) {
+        const data: RadarAperture[] = await thzApRes.json();
+        setThzApertures(data);
+      }
+      if (stelTelRes.ok) {
+        const data: StellaratorTelemetry = await stelTelRes.json();
+        setStellaratorTelemetry(data);
+      }
+      if (stelCoilRes.ok) {
+        const data: ModularCoil[] = await stelCoilRes.json();
+        setModularCoils(data);
+      }
+      if (repoSumRes.ok) {
+        const data: CarbonRepoSummary = await repoSumRes.json();
+        setCarbonRepoSummary(data);
+      }
+      if (repoFacRes.ok) {
+        const data: RepoFacility[] = await repoFacRes.json();
+        setRepoFacilities(data);
       }
     } catch (err) {
       console.error("Failed to load CBDC Liquidity data:", err);
@@ -5776,6 +5946,66 @@ export default function GlobalScaleSyndicateStudio() {
     }
   };
 
+  // Action: Scan Terahertz Airspace
+  const handleScanTerahertzAirspace = async (apertureId: string = "thz-aperture-thule", sector: string = "Arctic High-Latitude Ingress Corridor") => {
+    setScanningThz(true);
+    try {
+      const res = await fetch("/api/security/terahertz-stealth-radar/scan-airspace", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ aperture_id: apertureId, scan_sector: sector }),
+      });
+      if (res.ok) {
+        const data: TerahertzScanReceipt = await res.json();
+        setThzReceipt(data);
+      }
+    } catch (err) {
+      console.error("Terahertz airspace scan failed", err);
+    } finally {
+      setScanningThz(false);
+    }
+  };
+
+  // Action: Modulate Stellarator 3D Coils
+  const handleModulateStellarator = async (coilId: string = "coil-modular-twist-alpha", shearCorrection: number = 2.4) => {
+    setModulatingStellarator(true);
+    try {
+      const res = await fetch("/api/infrastructure/stellarator-hypergrid/modulate-stellarator", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ coil_id: coilId, shear_correction_pct: shearCorrection }),
+      });
+      if (res.ok) {
+        const data: StellaratorReceipt = await res.json();
+        setStellaratorReceipt(data);
+      }
+    } catch (err) {
+      console.error("Stellarator modulation failed", err);
+    } finally {
+      setModulatingStellarator(false);
+    }
+  };
+
+  // Action: Execute Carbon Repo Liquidity Operation
+  const handleExecuteCarbonRepo = async (facilityId: string = "repo-gsib-overnight-a", amountUsd: number = 75000000.0) => {
+    setExecutingRepo(true);
+    try {
+      const res = await fetch("/api/finance/programmable-carbon-repo/execute-repo", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ facility_id: facilityId, repo_amount_usd: amountUsd }),
+      });
+      if (res.ok) {
+        const data: CarbonRepoReceipt = await res.json();
+        setRepoReceipt(data);
+      }
+    } catch (err) {
+      console.error("Carbon repo execution failed", err);
+    } finally {
+      setExecutingRepo(false);
+    }
+  };
+
 
   const filteredLeaks = leaks.filter((leak) => {
     if (selectedDomainFilter === "ALL") return true;
@@ -6707,6 +6937,48 @@ export default function GlobalScaleSyndicateStudio() {
         >
           <Flame className="w-4 h-4 text-teal-400" />
           DAC Carbon-Negative Synthetic Fuel Exchange
+        </button>
+
+        <button
+          type="button"
+          data-testid="terahertz-stealth-radar-tab"
+          onClick={() => setActiveTab("terahertz_stealth_radar")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "terahertz_stealth_radar"
+              ? "border-violet-400 text-violet-300 bg-violet-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Radio className="w-4 h-4 text-violet-400" />
+          Terahertz Counter-Stealth Radar Aperture
+        </button>
+
+        <button
+          type="button"
+          data-testid="stellarator-hypergrid-tab"
+          onClick={() => setActiveTab("stellarator_hypergrid")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "stellarator_hypergrid"
+              ? "border-amber-400 text-amber-300 bg-amber-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Zap className="w-4 h-4 text-amber-400" />
+          Superconducting Stellarator HyperGrid Reactor
+        </button>
+
+        <button
+          type="button"
+          data-testid="programmable-carbon-repo-tab"
+          onClick={() => setActiveTab("programmable_carbon_repo")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "programmable_carbon_repo"
+              ? "border-emerald-400 text-emerald-300 bg-emerald-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Scale className="w-4 h-4 text-emerald-400" />
+          Programmable Carbon Removal Repo Facility
         </button>
       </div>
 
@@ -16650,6 +16922,487 @@ export default function GlobalScaleSyndicateStudio() {
             </div>
           </div>
         )}
+
+        {/* TAB 61: Terahertz Quantum Metamaterial Active Radar & Counter-Stealth Aperture */}
+        {activeTab === "terahertz_stealth_radar" && (
+          <div className="space-y-6 animate-in fade-in duration-300">
+            {/* Header */}
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-slate-900 via-violet-950/20 to-slate-900 border border-slate-800 shadow-xl">
+              <div>
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-violet-500/20 text-violet-300 border border-violet-500/30">
+                    DIRECTIVE 61: COUNTER-STEALTH RADAR
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-slate-800 text-slate-300 border border-slate-700">
+                    {thzPosture?.status ?? "QUANTUM_TERAHERTZ_SURVEILLANCE_ACTIVE"}
+                  </span>
+                </div>
+                <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                  <Radio className="w-5 h-5 text-violet-400" />
+                  Terahertz Quantum Metamaterial Active Radar &amp; Counter-Stealth Aperture
+                </h2>
+                <p className="text-xs text-slate-400 max-w-2xl">
+                  Coherent 0.1–10.0 THz quantum-entangled illumination array providing 0.42mm sub-millimeter SAR imaging capable of penetrating 4.8cm of carbon-nanotube radar-absorbent materials (RAM) across a 450 km scan radius.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                data-testid="scan-thz-btn"
+                onClick={() => handleScanTerahertzAirspace()}
+                disabled={scanningThz}
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-violet-600 to-indigo-700 hover:from-violet-500 hover:to-indigo-600 text-white shadow-lg shadow-violet-500/25 transition disabled:opacity-50 whitespace-nowrap"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${scanningThz ? "animate-spin" : ""}`} />
+                {scanningThz ? "Scanning Airspace..." : "Scan Counter-Stealth Airspace"}
+              </button>
+            </div>
+
+            {/* Receipt Banner */}
+            {thzReceipt && (
+              <div
+                data-testid="thz-scan-receipt"
+                className="p-4 rounded-xl bg-violet-950/30 border border-violet-500/40 flex items-start justify-between gap-4 animate-in fade-in slide-in-from-top-2 duration-300"
+              >
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-violet-400 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <h4 className="text-sm font-semibold text-white">
+                      Terahertz Counter-Stealth Airspace Scan Receipt: {thzReceipt.receipt_id}
+                    </h4>
+                    <p className="text-xs text-slate-300 mt-0.5">
+                      Aperture: <span className="font-mono text-violet-300 font-bold">{thzReceipt.aperture_name}</span> | Sector: <span className="font-mono text-slate-200">{thzReceipt.scan_sector}</span> | De-Cloaked: <span className="font-mono text-emerald-300 font-bold">{thzReceipt.targets_de_cloaked} Targets</span>
+                    </p>
+                    <p className="text-[11px] text-slate-400 mt-1">
+                      Quantum entangled photon pairs illuminated low-observable airframe RAM coating; synthetic aperture reconstructs 0.42mm facet profiles.
+                    </p>
+                  </div>
+                </div>
+                <span className="px-2.5 py-1 rounded text-[10px] font-mono font-bold bg-violet-500/20 text-violet-300 border border-violet-500/30 whitespace-nowrap">
+                  {thzReceipt.status}
+                </span>
+              </div>
+            )}
+
+            {/* Metric Cards Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Radio className="w-3.5 h-3.5 text-violet-400" /> Operating Band
+                </span>
+                <p className="text-xl font-black text-violet-300 font-mono">
+                  {thzPosture?.operating_frequency_band_thz ?? "0.1 - 10.0 THz Metamaterial"}
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Quantum Entangled: {(1.4e14 / 1e12).toFixed(1)}T pairs/sec
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Target className="w-3.5 h-3.5 text-cyan-400" /> Spatial Resolution
+                </span>
+                <p className="text-2xl font-black text-cyan-300 font-mono">
+                  {thzPosture?.spatial_resolution_submillimeter_mm ?? 0.42} mm
+                </p>
+                <span className="text-[10px] text-emerald-400 font-semibold">
+                  Sub-Millimeter SAR Imaging
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <ShieldAlert className="w-3.5 h-3.5 text-amber-400" /> RAM Penetration
+                </span>
+                <p className="text-2xl font-black text-amber-300 font-mono">
+                  {thzPosture?.stealth_ram_penetration_depth_cm ?? 4.8} cm
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Carbon-Nanotube Matrix De-Cloaking
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Eye className="w-3.5 h-3.5 text-emerald-400" /> Scan Radius
+                </span>
+                <p className="text-2xl font-black text-emerald-300 font-mono">
+                  {thzPosture?.synthetic_aperture_scan_radius_km ?? 450.0} km
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Tracked Signatures: {thzPosture?.detected_low_observable_signatures ?? 28}
+                </span>
+              </div>
+            </div>
+
+            {/* Apertures Table */}
+            <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                  <Radio className="w-4 h-4 text-violet-400" />
+                  Terahertz Quantum Metamaterial Active Radar Apertures
+                </h3>
+                <span className="text-xs text-slate-400 font-mono">
+                  {thzApertures.length} Coherent Quantum Radar Nodes
+                </span>
+              </div>
+
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs text-slate-300">
+                  <thead>
+                    <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                      <th className="pb-3 px-3">Aperture ID</th>
+                      <th className="pb-3 px-3">Site / Mast Name</th>
+                      <th className="pb-3 px-3">Frequency</th>
+                      <th className="pb-3 px-3">Resolution</th>
+                      <th className="pb-3 px-3">Stealth Targets Tracked</th>
+                      <th className="pb-3 px-3">Quantum SNR</th>
+                      <th className="pb-3 px-3 text-right">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/60 font-mono">
+                    {thzApertures.map((ap) => (
+                      <tr key={ap.aperture_id} className="hover:bg-slate-800/30 transition">
+                        <td className="py-3 px-3 text-white font-bold">{ap.aperture_id}</td>
+                        <td className="py-3 px-3 text-slate-200 font-sans text-[11px] font-bold">{ap.name}</td>
+                        <td className="py-3 px-3 text-violet-300">{ap.frequency_thz} THz</td>
+                        <td className="py-3 px-3 text-cyan-300">{ap.resolution_mm} mm</td>
+                        <td className="py-3 px-3 text-amber-300 font-bold">{ap.stealth_targets_tracked} targets</td>
+                        <td className="py-3 px-3 text-emerald-300">{ap.quantum_snr_db} dB</td>
+                        <td className="py-3 px-3 text-right">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-violet-500/10 text-violet-400 border border-violet-500/30">
+                            {ap.status}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 62: Superconducting Stellarator Quasi-Isodynamic Reactor & Direct Magnetic Tap Mesh */}
+        {activeTab === "stellarator_hypergrid" && (
+          <div className="space-y-6 animate-in fade-in duration-300">
+            {/* Header */}
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-slate-900 via-amber-950/20 to-slate-900 border border-slate-800 shadow-xl">
+              <div>
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                    DIRECTIVE 62: ANEUTRONIC FUSION HYPERGRID
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-slate-800 text-slate-300 border border-slate-700">
+                    {stellaratorTelemetry?.status ?? "DISRUPTION_FREE_STEADY_STATE_ACTIVE"}
+                  </span>
+                </div>
+                <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                  <Zap className="w-5 h-5 text-amber-400" />
+                  Superconducting Stellarator Quasi-Isodynamic Reactor &amp; Direct Magnetic Tap Mesh
+                </h2>
+                <p className="text-xs text-slate-400 max-w-2xl">
+                  Quasi-isodynamic 3D magnetic twist stellarator with 50 superconducting modular coils at 16.2 Tesla sustaining continuous disruption-free steady-state hydrogen/boron-11 (p-11B) aneutronic fusion delivering 680 MW net electrical output via 72.4% direct MHD tap efficiency at 1.012 PUE.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                data-testid="modulate-stellarator-btn"
+                onClick={() => handleModulateStellarator()}
+                disabled={modulatingStellarator}
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-amber-600 to-orange-700 hover:from-amber-500 hover:to-orange-600 text-white shadow-lg shadow-amber-500/25 transition disabled:opacity-50 whitespace-nowrap"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${modulatingStellarator ? "animate-spin" : ""}`} />
+                {modulatingStellarator ? "Modulating 3D Coil Field..." : "Modulate Stellarator Magnetic Shear"}
+              </button>
+            </div>
+
+            {/* Receipt Banner */}
+            {stellaratorReceipt && (
+              <div
+                data-testid="stellarator-modulate-receipt"
+                className="p-4 rounded-xl bg-amber-950/30 border border-amber-500/40 flex items-start justify-between gap-4 animate-in fade-in slide-in-from-top-2 duration-300"
+              >
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-amber-400 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <h4 className="text-sm font-semibold text-white">
+                      Stellarator Magnetic Field Modulation Receipt: {stellaratorReceipt.receipt_id}
+                    </h4>
+                    <p className="text-xs text-slate-300 mt-0.5">
+                      Target Coil: <span className="font-mono text-amber-300 font-bold">{stellaratorReceipt.coil_name}</span> | Shear Correction: <span className="font-mono text-slate-200">+{stellaratorReceipt.magnetic_shear_correction_pct}%</span> | Net Output: <span className="font-mono text-emerald-300 font-bold">{stellaratorReceipt.mhd_tap_output_mw} MW</span>
+                    </p>
+                    <p className="text-[11px] text-slate-400 mt-1">
+                      Quasi-isodynamic drift surfaces aligned; omnigenous neoclassical transport loss suppressed to zero neoclassical drift.
+                    </p>
+                  </div>
+                </div>
+                <span className="px-2.5 py-1 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 whitespace-nowrap">
+                  {stellaratorReceipt.status}
+                </span>
+              </div>
+            )}
+
+            {/* Metric Cards Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Zap className="w-3.5 h-3.5 text-amber-400" /> Net Electrical Output
+                </span>
+                <p className="text-2xl font-black text-amber-300 font-mono">
+                  {stellaratorTelemetry?.net_electrical_output_mw ?? 680.0} MW
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  MHD Tap: {stellaratorTelemetry?.direct_mhd_tap_efficiency_pct ?? 72.4}%
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Activity className="w-3.5 h-3.5 text-cyan-400" /> Peak Magnetic Field
+                </span>
+                <p className="text-2xl font-black text-cyan-300 font-mono">
+                  {stellaratorTelemetry?.peak_magnetic_field_tesla ?? 16.2} Tesla
+                </p>
+                <span className="text-[10px] text-emerald-400 font-semibold">
+                  50 High-Tc Superconducting Coils
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Flame className="w-3.5 h-3.5 text-emerald-400" /> Aneutronic Fuel
+                </span>
+                <p className="text-base font-black text-emerald-300 font-sans">
+                  Hydrogen / Boron-11 (p-11B)
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Zero Tritium Blanket Required
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Server className="w-3.5 h-3.5 text-violet-400" /> HyperGrid Datacenter PUE
+                </span>
+                <p className="text-2xl font-black text-violet-300 font-mono">
+                  {stellaratorTelemetry?.datacenter_pue ?? 1.012}
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Continuous Runtime: {stellaratorTelemetry?.steady_state_plasma_runtime_hours ?? 1440.0} hrs
+                </span>
+              </div>
+            </div>
+
+            {/* Coils Table */}
+            <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                  <Zap className="w-4 h-4 text-amber-400" />
+                  Superconducting 3D Modular Coil Field Confinement Modules
+                </h3>
+                <span className="text-xs text-slate-400 font-mono">
+                  {modularCoils.length} High-Field Superconducting Modular Coils
+                </span>
+              </div>
+
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs text-slate-300">
+                  <thead>
+                    <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                      <th className="pb-3 px-3">Coil ID</th>
+                      <th className="pb-3 px-3">Module Name</th>
+                      <th className="pb-3 px-3">Twist Order</th>
+                      <th className="pb-3 px-3">Current</th>
+                      <th className="pb-3 px-3">Magnetic Flux</th>
+                      <th className="pb-3 px-3">Cryo Temp</th>
+                      <th className="pb-3 px-3 text-right">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/60 font-mono">
+                    {modularCoils.map((c) => (
+                      <tr key={c.coil_id} className="hover:bg-slate-800/30 transition">
+                        <td className="py-3 px-3 text-white font-bold">{c.coil_id}</td>
+                        <td className="py-3 px-3 text-slate-200 font-sans text-[11px] font-bold">{c.name}</td>
+                        <td className="py-3 px-3 text-amber-300 font-sans text-[11px]">{c.current_density_ma_per_sq_m ?? 145.0} MA/m²</td>
+                        <td className="py-3 px-3 text-cyan-300 font-bold">{c.magnetic_field_tesla ?? 16.8} T</td>
+                        <td className="py-3 px-3 text-emerald-300 font-bold">+{c.quench_margin_kelvin ?? 4.5} K</td>
+                        <td className="py-3 px-3 text-blue-300 font-mono text-[10px]">{c.coolant ?? "Supercritical Liquid Helium (4.2K)"}</td>
+                        <td className="py-3 px-3 text-right">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/30">
+                            {c.status}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 63: Programmable Carbon Removal Repurchase (Repo) Facility */}
+        {activeTab === "programmable_carbon_repo" && (
+          <div className="space-y-6 animate-in fade-in duration-300">
+            {/* Header */}
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-slate-900 via-emerald-950/20 to-slate-900 border border-slate-800 shadow-xl">
+              <div>
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                    DIRECTIVE 63: SOVEREIGN CARBON REPO FACILITY
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-slate-800 text-slate-300 border border-slate-700">
+                    {carbonRepoSummary?.status ?? "SOVEREIGN_CARBON_REPO_ACTIVE"}
+                  </span>
+                </div>
+                <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                  <Scale className="w-5 h-5 text-emerald-400" />
+                  Programmable Carbon Removal Repurchase (Repo) Facility
+                </h2>
+                <p className="text-xs text-slate-400 max-w-2xl">
+                  Institutional repo facility accepting certified permanent geological CO2 removal certificates as collateral ($12.4B eligible collateral, 15.5M metric tons), providing overnight liquidity financing ($3.85B volume, 4.12% repo rate, 2.5% haircut) under sovereign green capital accords for 24 Tier-1 global banks.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                data-testid="execute-repo-btn"
+                onClick={() => handleExecuteCarbonRepo()}
+                disabled={executingRepo}
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white shadow-lg shadow-emerald-500/25 transition disabled:opacity-50 whitespace-nowrap"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${executingRepo ? "animate-spin" : ""}`} />
+                {executingRepo ? "Financing Repo..." : "Execute Carbon Repo Overnight Liquidity"}
+              </button>
+            </div>
+
+            {/* Receipt Banner */}
+            {repoReceipt && (
+              <div
+                data-testid="carbon-repo-receipt"
+                className="p-4 rounded-xl bg-emerald-950/30 border border-emerald-500/40 flex items-start justify-between gap-4 animate-in fade-in slide-in-from-top-2 duration-300"
+              >
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-emerald-400 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <h4 className="text-sm font-semibold text-white">
+                      Carbon Repo Liquidity Disbursement Receipt: {repoReceipt.receipt_id}
+                    </h4>
+                    <p className="text-xs text-slate-300 mt-0.5">
+                      Facility: <span className="font-mono text-emerald-300 font-bold">{repoReceipt.facility_name}</span> | Notional Financed: <span className="font-mono text-slate-200">${(repoReceipt.repo_notional_usd ?? 75000000).toLocaleString()} USD</span> | Pledged CO2: <span className="font-mono text-cyan-300 font-bold">{(repoReceipt.carbon_certificates_pledged_tons ?? 937500).toLocaleString()} Tons</span>
+                    </p>
+                    <p className="text-[11px] text-slate-400 mt-1">
+                      Overnight liquidity routed via central bank sovereign green window at 4.12% interest with 2.5% haircut applied.
+                    </p>
+                  </div>
+                </div>
+                <span className="px-2.5 py-1 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 whitespace-nowrap">
+                  {repoReceipt.status}
+                </span>
+              </div>
+            )}
+
+            {/* Metric Cards Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <DollarSign className="w-3.5 h-3.5 text-emerald-400" /> Eligible Collateral
+                </span>
+                <p className="text-2xl font-black text-emerald-300 font-mono">
+                  ${((carbonRepoSummary?.total_eligible_carbon_collateral_usd || 1.24e10) / 1e9).toFixed(2)}B USD
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Pledged CO2: {((carbonRepoSummary?.verified_geological_co2_certificates_tons || 1.55e7) / 1e6).toFixed(1)}M Tons
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Activity className="w-3.5 h-3.5 text-cyan-400" /> Active Overnight Repo
+                </span>
+                <p className="text-2xl font-black text-cyan-300 font-mono">
+                  ${((carbonRepoSummary?.active_overnight_repo_volume_usd || 3.85e9) / 1e9).toFixed(2)}B USD
+                </p>
+                <span className="text-[10px] text-emerald-400 font-semibold">
+                  24 Tier-1 Counterparty Banks
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Scale className="w-3.5 h-3.5 text-amber-400" /> Overnight Repo Rate
+                </span>
+                <p className="text-2xl font-black text-amber-300 font-mono">
+                  {carbonRepoSummary?.overnight_repo_rate_pct ?? 4.12}%
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Haircut Applied: {carbonRepoSummary?.haircut_pct ?? 2.5}%
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-teal-400" /> BIS Accord Status
+                </span>
+                <p className="text-sm font-black text-teal-300 font-sans">
+                  Sovereign Green Reserve
+                </p>
+                <span className="text-[10px] text-emerald-400 font-mono">
+                  Zero Risk-Weight Accord
+                </span>
+              </div>
+            </div>
+
+            {/* Facilities Table */}
+            <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                  <Scale className="w-4 h-4 text-emerald-400" />
+                  Eligible Geological Carbon Collateral Repo Facilities
+                </h3>
+                <span className="text-xs text-slate-400 font-mono">
+                  {repoFacilities.length} Global Repo Financing Facilities
+                </span>
+              </div>
+
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs text-slate-300">
+                  <thead>
+                    <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                      <th className="pb-3 px-3">Facility ID</th>
+                      <th className="pb-3 px-3">Facility Name</th>
+                      <th className="pb-3 px-3">Borrower Category</th>
+                      <th className="pb-3 px-3">Credit Limit</th>
+                      <th className="pb-3 px-3">Utilized Amount</th>
+                      <th className="pb-3 px-3">Coverage</th>
+                      <th className="pb-3 px-3 text-right">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/60 font-mono">
+                    {repoFacilities.map((fac) => (
+                      <tr key={fac.facility_id} className="hover:bg-slate-800/30 transition">
+                        <td className="py-3 px-3 text-white font-bold">{fac.facility_id}</td>
+                        <td className="py-3 px-3 text-slate-200 font-sans text-[11px] font-bold">{fac.name}</td>
+                        <td className="py-3 px-3 text-teal-300 font-sans text-[11px] font-bold">{fac.borrower_type}</td>
+                        <td className="py-3 px-3 text-emerald-300 font-bold">${((fac.credit_limit_usd ?? 4e9) / 1e9).toFixed(1)}B</td>
+                        <td className="py-3 px-3 text-cyan-300 font-bold">${((fac.utilized_amount_usd ?? 3.1e9) / 1e9).toFixed(1)}B</td>
+                        <td className="py-3 px-3 text-amber-300 font-bold">{fac.collateral_coverage_pct ?? 105.0}%</td>
+                        <td className="py-3 px-3 text-right">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                            {fac.status}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+
     </div>
   );
 }
