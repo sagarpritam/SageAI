@@ -4,8 +4,8 @@
   "status": "ACTIVE",
   "sec_crd_number": "318492",
   "regulatory_framework": "SEC Rule 301 Reg ATS & Rule 144 Secondary Liquidity",
-  "total_notional_volume_crossed_usd": 85875000.0,
-  "settled_blocks_count": 53,
+  "total_notional_volume_crossed_usd": 89000000.0,
+  "settled_blocks_count": 55,
   "clearing_latency_ms": 1.45,
   "crossing_spread_bps": 0.0,
   "midpoint_reference_price_usd": 31.25,
@@ -59,6 +59,28 @@
     }
   ],
   "recent_crosses": [
+    {
+      "cross_id": "CROSS-ATS-1795017012",
+      "timestamp": "2026-11-18T15:50:12.822745+00:00",
+      "shares_cleared": 50000,
+      "clearing_price_usd": 31.25,
+      "gross_value_usd": 1562500.0,
+      "buyer_order_id": "ord-ats-growth-syndicate",
+      "seller_order_id": "ord-ats-employee-tender",
+      "merkle_cap_table_root": "0x4f010ed849bfb636e7349c0c97a65ff83b0355c9",
+      "settlement_status": "INSTANT_SETTLED_MERKLE_LOCKED"
+    },
+    {
+      "cross_id": "CROSS-ATS-1795016724",
+      "timestamp": "2026-11-18T15:45:24.441197+00:00",
+      "shares_cleared": 50000,
+      "clearing_price_usd": 31.25,
+      "gross_value_usd": 1562500.0,
+      "buyer_order_id": "ord-ats-growth-syndicate",
+      "seller_order_id": "ord-ats-employee-tender",
+      "merkle_cap_table_root": "0x7c3534d9d45102a667682e0e21ca0aa3acdb046d",
+      "settlement_status": "INSTANT_SETTLED_MERKLE_LOCKED"
+    },
     {
       "cross_id": "CROSS-ATS-1795015837",
       "timestamp": "2026-11-18T15:30:37.773762+00:00",

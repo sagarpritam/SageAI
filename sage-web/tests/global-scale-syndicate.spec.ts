@@ -1464,6 +1464,75 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     expect(rebData.status).toBe('COLLATERAL_MARGIN_OPTIMIZED');
   });
 
+  test('GET /api/security/haps-surveillance and POST /task-orbit verifies HAPS Surveillance Dome', async ({
+    request,
+  }) => {
+    const posRes = await request.get('/api/security/haps-surveillance/posture');
+    expect(posRes.status()).toBe(200);
+    const posture = await posRes.json();
+    expect(posture.operating_altitude_ft).toBeGreaterThan(50000.0);
+    expect(posture.active_haps_airships).toBeGreaterThanOrEqual(12);
+
+    const pltRes = await request.get('/api/security/haps-surveillance/platforms');
+    expect(pltRes.status()).toBe(200);
+    const platforms = await pltRes.json();
+    expect(platforms.length).toBeGreaterThanOrEqual(4);
+
+    const tskRes = await request.post('/api/security/haps-surveillance/task-orbit', {
+      data: { platform_id: 'haps-station-alpha-va', target_corridor: 'Ashburn Hyperscale East Coast Corridor' },
+    });
+    expect(tskRes.status()).toBe(200);
+    const tskData = await tskRes.json();
+    expect(tskData.success).toBe(true);
+    expect(tskData.status).toBe('HAPS_ORBIT_RECONNAISSANCE_LOCKED');
+  });
+
+  test('GET /api/infrastructure/fusion-tokamak and POST /modulate-plasma verifies Fusion Tokamak Reactor', async ({
+    request,
+  }) => {
+    const telRes = await request.get('/api/infrastructure/fusion-tokamak/telemetry');
+    expect(telRes.status()).toBe(200);
+    const telemetry = await telRes.json();
+    expect(telemetry.plasma_core_temp_million_c).toBeGreaterThan(100.0);
+    expect(telemetry.fusion_gain_q_factor).toBeGreaterThan(10.0);
+
+    const rctRes = await request.get('/api/infrastructure/fusion-tokamak/reactors');
+    expect(rctRes.status()).toBe(200);
+    const reactors = await rctRes.json();
+    expect(reactors.length).toBeGreaterThanOrEqual(4);
+
+    const modRes = await request.post('/api/infrastructure/fusion-tokamak/modulate-plasma', {
+      data: { reactor_id: 'reactor-torus-alpha-01', throttle_pct: 95.0 },
+    });
+    expect(modRes.status()).toBe(200);
+    const modData = await modRes.json();
+    expect(modData.success).toBe(true);
+    expect(modData.status).toBe('TOROIDAL_PLASMA_MODULATION_APPLIED');
+  });
+
+  test('GET /api/finance/cbdc-liquidity and POST /settle-transfer verifies CBDC Liquidity Bridge', async ({
+    request,
+  }) => {
+    const sumRes = await request.get('/api/finance/cbdc-liquidity/summary');
+    expect(sumRes.status()).toBe(200);
+    const summary = await sumRes.json();
+    expect(summary.daily_settlement_volume_usd).toBeGreaterThan(0);
+    expect(summary.connected_central_banks).toBeGreaterThanOrEqual(8);
+
+    const crdRes = await request.get('/api/finance/cbdc-liquidity/corridors');
+    expect(crdRes.status()).toBe(200);
+    const corridors = await crdRes.json();
+    expect(corridors.length).toBeGreaterThanOrEqual(4);
+
+    const stlRes = await request.post('/api/finance/cbdc-liquidity/settle-transfer', {
+      data: { corridor_id: 'corridor-usd-fednow-eur', transfer_amount_usd: 50000000.0 },
+    });
+    expect(stlRes.status()).toBe(200);
+    const stlData = await stlRes.json();
+    expect(stlData.success).toBe(true);
+    expect(stlData.status).toBe('ATOMIC_PVP_SETTLED_FINAL');
+  });
+
   test('Dashboard loads Global Scale Syndicate tab and verifies all 5 interactive workflows', async ({
     browser,
   }) => {
@@ -2264,6 +2333,48 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     await rebalanceCdsBtn.click();
     await expect(page.locator('[data-testid="cds-rebalance-receipt"]')).toBeVisible({ timeout: 10000 });
     await expect(page.locator('text=Sovereign CDS Rebalance Receipt:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 52: Stratospheric High-Altitude Pseudo-Satellite (HAPS) Surveillance Dome
+    const hapsTab = page.locator('[data-testid="haps-surveillance-tab"]');
+    await expect(hapsTab).toBeVisible();
+    await hapsTab.click();
+
+    await expect(page.locator('text=Stratospheric High-Altitude Pseudo-Satellite (HAPS) Surveillance Dome')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Stratospheric HAPS Persistent Airborne Platforms')).toBeVisible({ timeout: 10000 });
+
+    const taskHapsBtn = page.locator('[data-testid="task-haps-btn"]');
+    await expect(taskHapsBtn).toBeVisible({ timeout: 10000 });
+    await taskHapsBtn.click();
+    await expect(page.locator('[data-testid="haps-task-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=HAPS Reconnaissance Tasking Receipt:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 53: Fusion Tokamak Direct Plasma Toroid HyperGrid Datacenter Reactor
+    const fusionTab = page.locator('[data-testid="fusion-tokamak-tab"]');
+    await expect(fusionTab).toBeVisible();
+    await fusionTab.click();
+
+    await expect(page.locator('text=Fusion Tokamak Direct Plasma Toroid HyperGrid Datacenter Reactor')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=High-Field Toroidal Magnetic Confinement Fusion Reacting Torus Modules')).toBeVisible({ timeout: 10000 });
+
+    const modulateTokamakBtn = page.locator('[data-testid="modulate-tokamak-btn"]');
+    await expect(modulateTokamakBtn).toBeVisible({ timeout: 10000 });
+    await modulateTokamakBtn.click();
+    await expect(page.locator('[data-testid="tokamak-modulate-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Tokamak Toroidal Plasma Modulation Receipt:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 54: Central Bank Digital Currency (CBDC) Cross-Border Instant RTGS Liquidity Bridge
+    const cbdcTab = page.locator('[data-testid="cbdc-liquidity-tab"]');
+    await expect(cbdcTab).toBeVisible();
+    await cbdcTab.click();
+
+    await expect(page.locator('text=Central Bank Digital Currency (CBDC) Cross-Border Instant RTGS Liquidity Bridge')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Connected Multi-CBDC Cross-Border Liquidity Corridors')).toBeVisible({ timeout: 10000 });
+
+    const settleCbdcBtn = page.locator('[data-testid="settle-cbdc-btn"]');
+    await expect(settleCbdcBtn).toBeVisible({ timeout: 10000 });
+    await settleCbdcBtn.click();
+    await expect(page.locator('[data-testid="cbdc-settle-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=CBDC Cross-Border Atomic Settlement Receipt:').first()).toBeVisible({ timeout: 10000 });
 
     await context.close();
   });

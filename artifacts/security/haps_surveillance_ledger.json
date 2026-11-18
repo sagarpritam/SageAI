@@ -1,0 +1,64 @@
+{
+  "dome_id": "haps-stratosphere-mesh-01",
+  "status": "STRATOSPHERIC_PERSISTENT_WATCH_ACTIVE",
+  "operating_altitude_ft": 65000.0,
+  "persistent_station_duration_days": 120.0,
+  "active_haps_airships": 16,
+  "optical_laser_crosslinks": 48,
+  "sigint_spectrum_coverage_ghz": "0.1 - 40.0 GHz Ultra-Wideband",
+  "resolution_ground_gsd_cm": 4.5,
+  "coverage_aperture_sq_km": 450000.0,
+  "last_tasking_timestamp": "2026-11-18T14:00:00Z",
+  "platforms": [
+    {
+      "platform_id": "haps-station-alpha-va",
+      "callsign": "STRATO-SENTINEL-ALPHA",
+      "station_corridor": "Ashburn Hyperscale East Coast Corridor",
+      "altitude_ft": 65200,
+      "optical_crosslinks_online": 4,
+      "solar_battery_charge_pct": 98.4,
+      "payload_sensors": "Multi-Spectral EO/IR & 40GHz RF SIGINT Array",
+      "status": "STATION_KEEPING_OPTIMAL"
+    },
+    {
+      "platform_id": "haps-station-bravo-eu",
+      "callsign": "STRATO-SENTINEL-BRAVO",
+      "station_corridor": "Central European Digital Banking Spine",
+      "altitude_ft": 64800,
+      "optical_crosslinks_online": 4,
+      "solar_battery_charge_pct": 96.8,
+      "payload_sensors": "Multi-Spectral EO/IR & 40GHz RF SIGINT Array",
+      "status": "STATION_KEEPING_OPTIMAL"
+    },
+    {
+      "platform_id": "haps-station-charlie-sg",
+      "callsign": "STRATO-SENTINEL-CHARLIE",
+      "station_corridor": "Strait of Malacca Sovereign Data Haven",
+      "altitude_ft": 65500,
+      "optical_crosslinks_online": 4,
+      "solar_battery_charge_pct": 99.2,
+      "payload_sensors": "Multi-Spectral EO/IR & 40GHz RF SIGINT Array",
+      "status": "STATION_KEEPING_OPTIMAL"
+    },
+    {
+      "platform_id": "haps-station-delta-nordic",
+      "callsign": "STRATO-SENTINEL-DELTA",
+      "station_corridor": "Reykjavik-Oslo Geothermal Datacenter Trench",
+      "altitude_ft": 63900,
+      "optical_crosslinks_online": 4,
+      "solar_battery_charge_pct": 94.5,
+      "payload_sensors": "Multi-Spectral EO/IR & 40GHz RF SIGINT Array",
+      "status": "STATION_KEEPING_OPTIMAL"
+    }
+  ],
+  "tasking_records": [
+    {
+      "receipt_id": "HAPS-TASK-001",
+      "platform_id": "haps-station-alpha-va",
+      "target_corridor": "Ashburn Hyperscale East Coast Corridor",
+      "sensor_aperture": "40GHz RF SIGINT & Synthetic Aperture Radar",
+      "timestamp": "2026-11-18T13:30:00Z",
+      "status": "HAPS_ORBIT_RECONNAISSANCE_LOCKED"
+    }
+  ]
+}

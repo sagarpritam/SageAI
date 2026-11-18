@@ -42,6 +42,8 @@ import {
   Waves,
   Anchor,
   Scale,
+  Compass,
+  SunMedium,
 } from "lucide-react";
 
 interface DarkWebLeak {
@@ -2088,6 +2090,110 @@ interface SovereignCdsReceipt {
   status: string;
 }
 
+interface HapsSurveillancePosture {
+  dome_id: string;
+  status: string;
+  operating_altitude_ft: number;
+  persistent_station_duration_days: number;
+  active_haps_airships: number;
+  optical_laser_crosslinks: number;
+  sigint_spectrum_coverage_ghz: string;
+  resolution_ground_gsd_cm: number;
+  coverage_aperture_sq_km: number;
+  last_tasking_timestamp: string;
+}
+
+interface HapsPlatform {
+  platform_id: string;
+  callsign: string;
+  station_corridor: string;
+  altitude_ft: number;
+  optical_crosslinks_online: number;
+  solar_battery_charge_pct: number;
+  payload_sensors: string;
+  status: string;
+}
+
+interface HapsTaskReceipt {
+  success: boolean;
+  receipt_id: string;
+  platform_id: string;
+  target_corridor: string;
+  timestamp: string;
+  status: string;
+}
+
+interface FusionTokamakTelemetry {
+  reactor_id: string;
+  status: string;
+  plasma_core_temp_million_c: number;
+  confinement_time_tau_s: number;
+  magnetic_toroidal_field_tesla: number;
+  fusion_gain_q_factor: number;
+  total_thermal_generation_mw: number;
+  net_electrical_output_mw: number;
+  active_datacenter_load_mw: number;
+  cooling_water_loop: string;
+  power_usage_effectiveness_pue: number;
+  last_modulation_timestamp: string;
+}
+
+interface FusionTokamakReactor {
+  reactor_id: string;
+  name: string;
+  core_temp_m_c: number;
+  toroidal_field_tesla: number;
+  fusion_q_gain: number;
+  net_output_mw: number;
+  tritium_breeding_ratio: number;
+  status: string;
+}
+
+interface FusionTokamakReceipt {
+  success: boolean;
+  receipt_id: string;
+  reactor_id: string;
+  plasma_throttle_pct: number;
+  net_output_mw: number;
+  timestamp: string;
+  status: string;
+}
+
+interface CbdcLiquiditySummary {
+  bridge_id: string;
+  status: string;
+  daily_settlement_volume_usd: number;
+  connected_central_banks: number;
+  average_settlement_latency_ms: number;
+  pvp_atomic_guarantee: string;
+  active_cbdc_corridors: number;
+  collateral_pool_in_escrow_usd: number;
+  counterparty_slippage_bps: number;
+  compliance_standard: string;
+  last_settlement_timestamp: string;
+}
+
+interface CbdcCorridor {
+  corridor_id: string;
+  currency_pair: string;
+  central_banks: string;
+  daily_volume_usd: number;
+  settlement_latency_ms: number;
+  liquidity_pool_usd: number;
+  pvp_status: string;
+  status: string;
+}
+
+interface CbdcTransferReceipt {
+  success: boolean;
+  receipt_id: string;
+  corridor_id: string;
+  settled_amount_usd: number;
+  timestamp: string;
+  status: string;
+}
+
+
 
 export default function GlobalScaleSyndicateStudio() {
   const [activeTab, setActiveTab] = useState<
@@ -2142,6 +2248,9 @@ export default function GlobalScaleSyndicateStudio() {
     | "subsea_sonar"
     | "mhd_cryo"
     | "sovereign_cds"
+    | "haps_surveillance"
+    | "fusion_tokamak"
+    | "cbdc_liquidity"
   >("cti");
 
   // Tab 1 States
@@ -2479,6 +2588,25 @@ export default function GlobalScaleSyndicateStudio() {
   const [cdsSwaps, setCdsSwaps] = useState<SovereignCdsSwap[]>([]);
   const [rebalancingCds, setRebalancingCds] = useState<boolean>(false);
   const [cdsReceipt, setCdsReceipt] = useState<SovereignCdsReceipt | null>(null);
+
+  // Tab 52: HAPS Surveillance States
+  const [hapsPosture, setHapsPosture] = useState<HapsSurveillancePosture | null>(null);
+  const [hapsPlatforms, setHapsPlatforms] = useState<HapsPlatform[]>([]);
+  const [taskingHaps, setTaskingHaps] = useState<boolean>(false);
+  const [hapsReceipt, setHapsReceipt] = useState<HapsTaskReceipt | null>(null);
+
+  // Tab 53: Fusion Tokamak States
+  const [fusionTelemetry, setFusionTelemetry] = useState<FusionTokamakTelemetry | null>(null);
+  const [fusionReactors, setFusionReactors] = useState<FusionTokamakReactor[]>([]);
+  const [modulatingFusion, setModulatingFusion] = useState<boolean>(false);
+  const [fusionReceipt, setFusionReceipt] = useState<FusionTokamakReceipt | null>(null);
+
+  // Tab 54: CBDC Liquidity States
+  const [cbdcSummary, setCbdcSummary] = useState<CbdcLiquiditySummary | null>(null);
+  const [cbdcCorridors, setCbdcCorridors] = useState<CbdcCorridor[]>([]);
+  const [settlingCbdc, setSettlingCbdc] = useState<boolean>(false);
+  const [cbdcReceipt, setCbdcReceipt] = useState<CbdcTransferReceipt | null>(null);
+
 
   // Global Loading State
   const [loading, setLoading] = useState<boolean>(true);
@@ -3485,6 +3613,64 @@ export default function GlobalScaleSyndicateStudio() {
     }
   };
 
+  const fetchHapsSurveillance = async () => {
+    try {
+      const [posRes, pltRes] = await Promise.all([
+        fetch("/api/security/haps-surveillance/posture"),
+        fetch("/api/security/haps-surveillance/platforms"),
+      ]);
+      if (posRes.ok) {
+        const data: HapsSurveillancePosture = await posRes.json();
+        setHapsPosture(data);
+      }
+      if (pltRes.ok) {
+        const data: HapsPlatform[] = await pltRes.json();
+        setHapsPlatforms(data);
+      }
+    } catch (err) {
+      console.error("Failed to load HAPS Surveillance data:", err);
+    }
+  };
+
+  const fetchFusionTokamak = async () => {
+    try {
+      const [telRes, rctRes] = await Promise.all([
+        fetch("/api/infrastructure/fusion-tokamak/telemetry"),
+        fetch("/api/infrastructure/fusion-tokamak/reactors"),
+      ]);
+      if (telRes.ok) {
+        const data: FusionTokamakTelemetry = await telRes.json();
+        setFusionTelemetry(data);
+      }
+      if (rctRes.ok) {
+        const data: FusionTokamakReactor[] = await rctRes.json();
+        setFusionReactors(data);
+      }
+    } catch (err) {
+      console.error("Failed to load Fusion Tokamak data:", err);
+    }
+  };
+
+  const fetchCbdcLiquidity = async () => {
+    try {
+      const [sumRes, crdRes] = await Promise.all([
+        fetch("/api/finance/cbdc-liquidity/summary"),
+        fetch("/api/finance/cbdc-liquidity/corridors"),
+      ]);
+      if (sumRes.ok) {
+        const data: CbdcLiquiditySummary = await sumRes.json();
+        setCbdcSummary(data);
+      }
+      if (crdRes.ok) {
+        const data: CbdcCorridor[] = await crdRes.json();
+        setCbdcCorridors(data);
+      }
+    } catch (err) {
+      console.error("Failed to load CBDC Liquidity data:", err);
+    }
+  };
+
+
   const refreshAll = async () => {
     setLoading(true);
     await Promise.all([
@@ -3542,6 +3728,9 @@ export default function GlobalScaleSyndicateStudio() {
       fetchSubseaSonar(),
       fetchMhdCryo(),
       fetchSovereignCds(),
+      fetchHapsSurveillance(),
+      fetchFusionTokamak(),
+      fetchCbdcLiquidity(),
     ]);
     setLoading(false);
   };
@@ -5074,6 +5263,70 @@ export default function GlobalScaleSyndicateStudio() {
     }
   };
 
+  // Action: Task Stratospheric HAPS Orbit Reconnaissance
+  const handleTaskHapsOrbit = async (platformId: string = "haps-station-alpha-va", corridor: string = "Ashburn Hyperscale East Coast Corridor") => {
+    setTaskingHaps(true);
+    try {
+      const res = await fetch("/api/security/haps-surveillance/task-orbit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ platform_id: platformId, target_corridor: corridor }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setHapsReceipt(data as HapsTaskReceipt);
+        await fetchHapsSurveillance();
+      }
+    } catch (err) {
+      console.error("Failed to task HAPS orbit:", err);
+    } finally {
+      setTaskingHaps(false);
+    }
+  };
+
+  // Action: Modulate Fusion Tokamak Toroidal Plasma
+  const handleModulateTokamakPlasma = async (reactorId: string = "reactor-torus-alpha-01", throttlePct: number = 105.0) => {
+    setModulatingFusion(true);
+    try {
+      const res = await fetch("/api/infrastructure/fusion-tokamak/modulate-plasma", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reactor_id: reactorId, throttle_pct: throttlePct }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setFusionReceipt(data as FusionTokamakReceipt);
+        await fetchFusionTokamak();
+      }
+    } catch (err) {
+      console.error("Failed to modulate fusion tokamak:", err);
+    } finally {
+      setModulatingFusion(false);
+    }
+  };
+
+  // Action: Settle Cross-Border CBDC Atomic RTGS Transfer
+  const handleSettleCbdcTransfer = async (corridorId: string = "corridor-usd-fednow-eur", amountUsd: number = 50000000.0) => {
+    setSettlingCbdc(true);
+    try {
+      const res = await fetch("/api/finance/cbdc-liquidity/settle-transfer", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ corridor_id: corridorId, transfer_amount_usd: amountUsd }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setCbdcReceipt(data as CbdcTransferReceipt);
+        await fetchCbdcLiquidity();
+      }
+    } catch (err) {
+      console.error("Failed to settle CBDC transfer:", err);
+    } finally {
+      setSettlingCbdc(false);
+    }
+  };
+
+
   const filteredLeaks = leaks.filter((leak) => {
     if (selectedDomainFilter === "ALL") return true;
     return leak.domain === selectedDomainFilter;
@@ -5878,6 +6131,48 @@ export default function GlobalScaleSyndicateStudio() {
         >
           <Scale className="w-4 h-4" />
           Sovereign CDS Clearinghouse
+        </button>
+
+        <button
+          type="button"
+          data-testid="haps-surveillance-tab"
+          onClick={() => setActiveTab("haps_surveillance")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "haps_surveillance"
+              ? "border-sky-400 text-sky-300 bg-sky-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Compass className="w-4 h-4" />
+          Stratospheric HAPS Dome
+        </button>
+
+        <button
+          type="button"
+          data-testid="fusion-tokamak-tab"
+          onClick={() => setActiveTab("fusion_tokamak")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "fusion_tokamak"
+              ? "border-rose-400 text-rose-300 bg-rose-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <SunMedium className="w-4 h-4" />
+          Fusion Tokamak Reactor
+        </button>
+
+        <button
+          type="button"
+          data-testid="cbdc-liquidity-tab"
+          onClick={() => setActiveTab("cbdc_liquidity")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "cbdc_liquidity"
+              ? "border-emerald-400 text-emerald-300 bg-emerald-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <DollarSign className="w-4 h-4" />
+          Cross-Border CBDC Bridge
         </button>
       </div>
 
@@ -14368,6 +14663,489 @@ export default function GlobalScaleSyndicateStudio() {
                         <td className="py-3 px-3 text-right">
                           <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/30">
                             {swp.clearing_status}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 52: Stratospheric High-Altitude Pseudo-Satellite (HAPS) Surveillance Dome */}
+        {activeTab === "haps_surveillance" && (
+          <div className="space-y-6">
+            {/* Header Action Banner */}
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-sky-950/40 via-slate-900 to-slate-950 border border-sky-800/40 shadow-xl">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-sky-500/20 text-sky-400 border border-sky-500/30">
+                    65,000 FT Persistent Station-Keeping Dome
+                  </span>
+                  <span className="flex items-center gap-1 text-[11px] text-slate-400">
+                    <Compass className="w-3 h-3 text-sky-400" />
+                    40 GHz Ultra-Wideband SIGINT Array
+                  </span>
+                </div>
+                <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                  <Compass className="w-5 h-5 text-sky-400" />
+                  Stratospheric High-Altitude Pseudo-Satellite (HAPS) Surveillance Dome
+                </h2>
+                <p className="text-xs text-slate-400 max-w-2xl">
+                  Persistent stratospheric optical and RF surveillance dome providing wide-area 4.5cm GSD ground resolution and optical laser interlinks across 450,000 sq km of airspace.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                data-testid="task-haps-btn"
+                onClick={() => handleTaskHapsOrbit()}
+                disabled={taskingHaps}
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-sky-600 to-blue-700 hover:from-sky-500 hover:to-blue-600 text-white shadow-lg shadow-sky-500/25 transition disabled:opacity-50 whitespace-nowrap"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${taskingHaps ? "animate-spin" : ""}`} />
+                {taskingHaps ? "Tasking Airship..." : "Task HAPS Orbit Reconnaissance"}
+              </button>
+            </div>
+
+            {/* Receipt Banner */}
+            {hapsReceipt && (
+              <div
+                data-testid="haps-task-receipt"
+                className="p-4 rounded-xl bg-sky-950/30 border border-sky-500/40 flex items-start justify-between gap-4 animate-in fade-in slide-in-from-top-2 duration-300"
+              >
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-sky-400 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <h4 className="text-sm font-semibold text-white">
+                      HAPS Reconnaissance Tasking Receipt: {hapsReceipt.receipt_id}
+                    </h4>
+                    <p className="text-xs text-slate-300 mt-0.5">
+                      Platform: <span className="font-mono text-sky-300 font-bold">{hapsReceipt.platform_id}</span> | Target Corridor: <span className="font-mono text-slate-200">{hapsReceipt.target_corridor}</span>
+                    </p>
+                    <p className="text-[11px] text-slate-400 mt-1">
+                      Stratospheric laser interlinks locked and 40GHz SIGINT sweep initiated over operational theater.
+                    </p>
+                  </div>
+                </div>
+                <span className="px-2.5 py-1 rounded text-[10px] font-mono font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30 whitespace-nowrap">
+                  {hapsReceipt.status}
+                </span>
+              </div>
+            )}
+
+            {/* Metric Cards Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Compass className="w-3.5 h-3.5 text-sky-400" /> Operating Altitude
+                </span>
+                <p className="text-2xl font-black text-sky-300 font-mono">
+                  {(hapsPosture?.operating_altitude_ft ?? 65000).toLocaleString()} ft
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Duration: {hapsPosture?.persistent_station_duration_days ?? 120} Days
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Target className="w-3.5 h-3.5 text-emerald-400" /> Ground Resolution
+                </span>
+                <p className="text-2xl font-black text-emerald-300 font-mono">
+                  {hapsPosture?.resolution_ground_gsd_cm ?? 4.5} cm GSD
+                </p>
+                <span className="text-[10px] text-emerald-400 font-semibold">
+                  Aperture: {((hapsPosture?.coverage_aperture_sq_km || 450000) / 1000).toFixed(0)}k km²
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Radio className="w-3.5 h-3.5 text-purple-400" /> Active Airships
+                </span>
+                <p className="text-2xl font-black text-purple-300 font-mono">
+                  {hapsPosture?.active_haps_airships ?? 16} Stations
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  {hapsPosture?.optical_laser_crosslinks ?? 48} Laser Crosslinks
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-amber-400" /> SIGINT Spectrum
+                </span>
+                <p className="text-2xl font-black text-amber-300 font-mono">
+                  40.0 GHz
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Ultra-Wideband Sweep
+                </span>
+              </div>
+            </div>
+
+            {/* Platforms Table */}
+            <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                  <Compass className="w-4 h-4 text-sky-400" />
+                  Stratospheric HAPS Persistent Airborne Platforms
+                </h3>
+                <span className="text-xs text-slate-400 font-mono">
+                  {hapsPlatforms.length} Stratospheric Airborne Platforms
+                </span>
+              </div>
+
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs text-slate-300">
+                  <thead>
+                    <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                      <th className="pb-3 px-3">Platform ID</th>
+                      <th className="pb-3 px-3">Callsign</th>
+                      <th className="pb-3 px-3">Corridor</th>
+                      <th className="pb-3 px-3">Altitude</th>
+                      <th className="pb-3 px-3">Laser Crosslinks</th>
+                      <th className="pb-3 px-3">Solar Battery</th>
+                      <th className="pb-3 px-3 text-right">Flight Status</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/60 font-mono">
+                    {hapsPlatforms.map((plt) => (
+                      <tr key={plt.platform_id} className="hover:bg-slate-800/30 transition">
+                        <td className="py-3 px-3 text-white font-bold">{plt.platform_id}</td>
+                        <td className="py-3 px-3 text-sky-300 font-sans text-[11px] font-bold">{plt.callsign}</td>
+                        <td className="py-3 px-3 text-slate-200 text-[11px]">{plt.station_corridor}</td>
+                        <td className="py-3 px-3 text-slate-300">{plt.altitude_ft.toLocaleString()} ft</td>
+                        <td className="py-3 px-3 text-purple-300 font-bold">{plt.optical_crosslinks_online} Active</td>
+                        <td className="py-3 px-3 text-emerald-300 font-bold">{plt.solar_battery_charge_pct}%</td>
+                        <td className="py-3 px-3 text-right">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-sky-500/10 text-sky-400 border border-sky-500/30">
+                            {plt.status}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 53: Fusion Tokamak Direct Plasma Toroid HyperGrid Datacenter Reactor */}
+        {activeTab === "fusion_tokamak" && (
+          <div className="space-y-6">
+            {/* Header Action Banner */}
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-rose-950/40 via-slate-900 to-slate-950 border border-rose-800/40 shadow-xl">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-rose-500/20 text-rose-400 border border-rose-500/30">
+                    145M°C Toroidal Burning Plasma Confinement
+                  </span>
+                  <span className="flex items-center gap-1 text-[11px] text-slate-400">
+                    <SunMedium className="w-3 h-3 text-rose-400" />
+                    520 MW Net Baseload Clean Energy
+                  </span>
+                </div>
+                <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                  <SunMedium className="w-5 h-5 text-rose-400" />
+                  Fusion Tokamak Direct Plasma Toroid HyperGrid Datacenter Reactor
+                </h2>
+                <p className="text-xs text-slate-400 max-w-2xl">
+                  Gigawatt-class magnetic confinement fusion power generation delivering continuous 520 MW net electrical baseload energy at Q-factor 14.2, fueling hyperscale AI compute clusters at 1.018 PUE.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                data-testid="modulate-tokamak-btn"
+                onClick={() => handleModulateTokamakPlasma()}
+                disabled={modulatingFusion}
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-rose-600 to-amber-700 hover:from-rose-500 hover:to-amber-600 text-white shadow-lg shadow-rose-500/25 transition disabled:opacity-50 whitespace-nowrap"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${modulatingFusion ? "animate-spin" : ""}`} />
+                {modulatingFusion ? "Modulating Torus..." : "Modulate Tokamak Plasma"}
+              </button>
+            </div>
+
+            {/* Receipt Banner */}
+            {fusionReceipt && (
+              <div
+                data-testid="tokamak-modulate-receipt"
+                className="p-4 rounded-xl bg-rose-950/30 border border-rose-500/40 flex items-start justify-between gap-4 animate-in fade-in slide-in-from-top-2 duration-300"
+              >
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-rose-400 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <h4 className="text-sm font-semibold text-white">
+                      Tokamak Toroidal Plasma Modulation Receipt: {fusionReceipt.receipt_id}
+                    </h4>
+                    <p className="text-xs text-slate-300 mt-0.5">
+                      Reactor: <span className="font-mono text-rose-300 font-bold">{fusionReceipt.reactor_id}</span> | Throttle: <span className="font-mono text-emerald-400 font-bold">{fusionReceipt.plasma_throttle_pct}%</span> | Net Output: <span className="font-mono text-amber-300 font-bold">{fusionReceipt.net_output_mw} MW</span>
+                    </p>
+                    <p className="text-[11px] text-slate-400 mt-1">
+                      Toroidal field coils energized to 13.5 Tesla. Alpha-particle self-heating equilibrium stabilized.
+                    </p>
+                  </div>
+                </div>
+                <span className="px-2.5 py-1 rounded text-[10px] font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 whitespace-nowrap">
+                  {fusionReceipt.status}
+                </span>
+              </div>
+            )}
+
+            {/* Metric Cards Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <SunMedium className="w-3.5 h-3.5 text-rose-400" /> Core Plasma Temp
+                </span>
+                <p className="text-2xl font-black text-rose-300 font-mono">
+                  {fusionTelemetry?.plasma_core_temp_million_c ?? 145}M °C
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Tau Confinement: {fusionTelemetry?.confinement_time_tau_s ?? 4.85}s
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Zap className="w-3.5 h-3.5 text-amber-400" /> Net Electrical Output
+                </span>
+                <p className="text-2xl font-black text-amber-300 font-mono">
+                  {fusionTelemetry?.net_electrical_output_mw ?? 520} MW
+                </p>
+                <span className="text-[10px] text-emerald-400 font-semibold">
+                  Compute Load: {fusionTelemetry?.active_datacenter_load_mw ?? 420} MW
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Activity className="w-3.5 h-3.5 text-emerald-400" /> Fusion Q-Factor
+                </span>
+                <p className="text-2xl font-black text-emerald-300 font-mono">
+                  Q = {fusionTelemetry?.fusion_gain_q_factor ?? 14.2}
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Thermal Gen: {fusionTelemetry?.total_thermal_generation_mw ?? 750} MW
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" /> Toroidal B-Field
+                </span>
+                <p className="text-2xl font-black text-cyan-300 font-mono">
+                  {fusionTelemetry?.magnetic_toroidal_field_tesla ?? 13.5} Tesla
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  PUE: {fusionTelemetry?.power_usage_effectiveness_pue ?? 1.018}
+                </span>
+              </div>
+            </div>
+
+            {/* Reactors Table */}
+            <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                  <SunMedium className="w-4 h-4 text-rose-400" />
+                  High-Field Toroidal Magnetic Confinement Fusion Reacting Torus Modules
+                </h3>
+                <span className="text-xs text-slate-400 font-mono">
+                  {fusionReactors.length} Burning Plasma Torus Modules
+                </span>
+              </div>
+
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs text-slate-300">
+                  <thead>
+                    <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                      <th className="pb-3 px-3">Reactor ID</th>
+                      <th className="pb-3 px-3">Module Name</th>
+                      <th className="pb-3 px-3">Core Temp</th>
+                      <th className="pb-3 px-3">Toroidal Field</th>
+                      <th className="pb-3 px-3">Q-Gain</th>
+                      <th className="pb-3 px-3">Net Output</th>
+                      <th className="pb-3 px-3 text-right">Plasma State</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/60 font-mono">
+                    {fusionReactors.map((rct) => (
+                      <tr key={rct.reactor_id} className="hover:bg-slate-800/30 transition">
+                        <td className="py-3 px-3 text-white font-bold">{rct.reactor_id}</td>
+                        <td className="py-3 px-3 text-slate-200 font-sans text-[11px] font-bold">{rct.name}</td>
+                        <td className="py-3 px-3 text-rose-300 font-bold">{rct.core_temp_m_c}M °C</td>
+                        <td className="py-3 px-3 text-cyan-300">{rct.toroidal_field_tesla} T</td>
+                        <td className="py-3 px-3 text-emerald-300 font-bold">Q = {rct.fusion_q_gain}</td>
+                        <td className="py-3 px-3 text-amber-300 font-bold">{rct.net_output_mw} MW</td>
+                        <td className="py-3 px-3 text-right">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/30">
+                            {rct.status}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 54: Central Bank Digital Currency (CBDC) Cross-Border Instant RTGS Liquidity Bridge */}
+        {activeTab === "cbdc_liquidity" && (
+          <div className="space-y-6">
+            {/* Header Action Banner */}
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-emerald-950/40 via-slate-900 to-slate-950 border border-emerald-800/40 shadow-xl">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                    BIS Project mBridge &amp; ISO 20022 Standard
+                  </span>
+                  <span className="flex items-center gap-1 text-[11px] text-slate-400">
+                    <DollarSign className="w-3 h-3 text-emerald-400" />
+                    Atomic Payment-Versus-Payment (PvP) Finality
+                  </span>
+                </div>
+                <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                  <DollarSign className="w-5 h-5 text-emerald-400" />
+                  Central Bank Digital Currency (CBDC) Cross-Border Instant RTGS Liquidity Bridge
+                </h2>
+                <p className="text-xs text-slate-400 max-w-2xl">
+                  Decentralized multi-central-bank atomic RTGS liquidity rail interconnecting FedNow, Eurosystem, and mBridge CBDCs with 14.8ms average latency and zero counterparty slippage.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                data-testid="settle-cbdc-btn"
+                onClick={() => handleSettleCbdcTransfer()}
+                disabled={settlingCbdc}
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white shadow-lg shadow-emerald-500/25 transition disabled:opacity-50 whitespace-nowrap"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${settlingCbdc ? "animate-spin" : ""}`} />
+                {settlingCbdc ? "Settling Atomic Transfer..." : "Settle Atomic RTGS Transfer"}
+              </button>
+            </div>
+
+            {/* Receipt Banner */}
+            {cbdcReceipt && (
+              <div
+                data-testid="cbdc-settle-receipt"
+                className="p-4 rounded-xl bg-emerald-950/30 border border-emerald-500/40 flex items-start justify-between gap-4 animate-in fade-in slide-in-from-top-2 duration-300"
+              >
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-emerald-400 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <h4 className="text-sm font-semibold text-white">
+                      CBDC Cross-Border Atomic Settlement Receipt: {cbdcReceipt.receipt_id}
+                    </h4>
+                    <p className="text-xs text-slate-300 mt-0.5">
+                      Corridor: <span className="font-mono text-emerald-300 font-bold">{cbdcReceipt.corridor_id}</span> | Settled Amount: <span className="font-mono text-amber-300 font-bold">${(cbdcReceipt.settled_amount_usd / 1e6).toFixed(1)}M USD</span>
+                    </p>
+                    <p className="text-[11px] text-slate-400 mt-1">
+                      Payment-versus-Payment (PvP) cryptographic finality locked across participating central bank ledgers.
+                    </p>
+                  </div>
+                </div>
+                <span className="px-2.5 py-1 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 whitespace-nowrap">
+                  {cbdcReceipt.status}
+                </span>
+              </div>
+            )}
+
+            {/* Metric Cards Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <DollarSign className="w-3.5 h-3.5 text-emerald-400" /> Daily Settlement Volume
+                </span>
+                <p className="text-2xl font-black text-emerald-300 font-mono">
+                  ${((cbdcSummary?.daily_settlement_volume_usd || 18500000000) / 1e9).toFixed(1)}B
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Escrow: ${( (cbdcSummary?.collateral_pool_in_escrow_usd || 4200000000) / 1e9).toFixed(1)}B Collateral
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Activity className="w-3.5 h-3.5 text-cyan-400" /> Settlement Latency
+                </span>
+                <p className="text-2xl font-black text-cyan-300 font-mono">
+                  {cbdcSummary?.average_settlement_latency_ms ?? 14.8} ms
+                </p>
+                <span className="text-[10px] text-emerald-400 font-semibold">
+                  Zero Counterparty Slippage
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Building className="w-3.5 h-3.5 text-purple-400" /> Connected Central Banks
+                </span>
+                <p className="text-2xl font-black text-purple-300 font-mono">
+                  {cbdcSummary?.connected_central_banks ?? 12} Banks
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  {cbdcSummary?.active_cbdc_corridors ?? 6} Active Corridors
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-amber-400" /> PvP Guarantee
+                </span>
+                <p className="text-2xl font-black text-amber-300 font-mono">
+                  Atomic
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Project mBridge Compliant
+                </span>
+              </div>
+            </div>
+
+            {/* Corridors Table */}
+            <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                  <DollarSign className="w-4 h-4 text-emerald-400" />
+                  Connected Multi-CBDC Cross-Border Liquidity Corridors
+                </h3>
+                <span className="text-xs text-slate-400 font-mono">
+                  {cbdcCorridors.length} Active Cross-Border CBDC Rails
+                </span>
+              </div>
+
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs text-slate-300">
+                  <thead>
+                    <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                      <th className="pb-3 px-3">Corridor ID</th>
+                      <th className="pb-3 px-3">Currency Pair</th>
+                      <th className="pb-3 px-3">Central Banks</th>
+                      <th className="pb-3 px-3">Daily Volume</th>
+                      <th className="pb-3 px-3">Latency</th>
+                      <th className="pb-3 px-3">Liquidity Pool</th>
+                      <th className="pb-3 px-3 text-right">PvP Status</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/60 font-mono">
+                    {cbdcCorridors.map((crd) => (
+                      <tr key={crd.corridor_id} className="hover:bg-slate-800/30 transition">
+                        <td className="py-3 px-3 text-white font-bold">{crd.corridor_id}</td>
+                        <td className="py-3 px-3 text-slate-200 font-sans text-[11px] font-bold">{crd.currency_pair}</td>
+                        <td className="py-3 px-3 text-slate-300 text-[11px] font-sans">{crd.central_banks}</td>
+                        <td className="py-3 px-3 text-emerald-300 font-bold">${(crd.daily_volume_usd / 1e9).toFixed(1)}B</td>
+                        <td className="py-3 px-3 text-cyan-300">{crd.settlement_latency_ms} ms</td>
+                        <td className="py-3 px-3 text-amber-300 font-bold">${(crd.liquidity_pool_usd / 1e6).toFixed(0)}M</td>
+                        <td className="py-3 px-3 text-right">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                            {crd.pvp_status}
                           </span>
                         </td>
                       </tr>

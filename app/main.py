@@ -292,6 +292,9 @@ from app.routers import (
     subsea_sonar_routes,
     mhd_cryo_datacenter_routes,
     sovereign_cds_clearing_routes,
+    haps_surveillance_routes,
+    fusion_tokamak_routes,
+    cbdc_liquidity_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -507,6 +510,9 @@ app.include_router(cat_bond_syndicate_routes.router)
 app.include_router(subsea_sonar_routes.router)
 app.include_router(mhd_cryo_datacenter_routes.router)
 app.include_router(sovereign_cds_clearing_routes.router)
+app.include_router(haps_surveillance_routes.router)
+app.include_router(fusion_tokamak_routes.router)
+app.include_router(cbdc_liquidity_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)

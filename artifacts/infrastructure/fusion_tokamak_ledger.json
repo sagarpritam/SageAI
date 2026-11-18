@@ -1,0 +1,67 @@
+{
+  "reactor_id": "fusion-tokamak-hypercore-01",
+  "status": "STEADY_STATE_BURNING_PLASMA_ACTIVE",
+  "plasma_core_temp_million_c": 145.0,
+  "confinement_time_tau_s": 4.85,
+  "magnetic_toroidal_field_tesla": 13.5,
+  "fusion_gain_q_factor": 14.2,
+  "total_thermal_generation_mw": 750.0,
+  "net_electrical_output_mw": 520.0,
+  "active_datacenter_load_mw": 420.0,
+  "cooling_water_loop": "CLOSED_LOOP_TRITIUM_HEAT_EXCHANGER",
+  "power_usage_effectiveness_pue": 1.018,
+  "last_modulation_timestamp": "2026-11-18T14:00:00Z",
+  "reactors": [
+    {
+      "reactor_id": "reactor-torus-alpha-01",
+      "name": "SPARC-Class High-Field Magnet Torus 01",
+      "core_temp_m_c": 146.2,
+      "toroidal_field_tesla": 13.6,
+      "fusion_q_gain": 14.5,
+      "net_output_mw": 130.0,
+      "tritium_breeding_ratio": 1.15,
+      "status": "BURNING_PLASMA_LOCKED"
+    },
+    {
+      "reactor_id": "reactor-torus-bravo-02",
+      "name": "Advanced Divertor Toroidal Core 02",
+      "core_temp_m_c": 144.8,
+      "toroidal_field_tesla": 13.5,
+      "fusion_q_gain": 14.2,
+      "net_output_mw": 130.0,
+      "tritium_breeding_ratio": 1.14,
+      "status": "BURNING_PLASMA_LOCKED"
+    },
+    {
+      "reactor_id": "reactor-torus-charlie-03",
+      "name": "Negative Triangularity Tokamak 03",
+      "core_temp_m_c": 143.9,
+      "toroidal_field_tesla": 13.4,
+      "fusion_q_gain": 14.0,
+      "net_output_mw": 130.0,
+      "tritium_breeding_ratio": 1.12,
+      "status": "BURNING_PLASMA_LOCKED"
+    },
+    {
+      "reactor_id": "reactor-torus-delta-04",
+      "name": "Direct Magnetohydrodynamic Tap 04",
+      "core_temp_m_c": 145.1,
+      "toroidal_field_tesla": 13.5,
+      "fusion_q_gain": 14.1,
+      "net_output_mw": 130.0,
+      "tritium_breeding_ratio": 1.13,
+      "status": "BURNING_PLASMA_LOCKED"
+    }
+  ],
+  "plasma_modulation_records": [
+    {
+      "receipt_id": "FUS-MOD-001",
+      "reactor_id": "reactor-torus-alpha-01",
+      "magnetic_field_tesla": 13.6,
+      "plasma_throttle_pct": 102.5,
+      "net_output_mw": 133.2,
+      "timestamp": "2026-11-18T13:45:00Z",
+      "status": "TOROIDAL_PLASMA_MODULATION_APPLIED"
+    }
+  ]
+}
