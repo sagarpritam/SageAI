@@ -8,7 +8,7 @@
   "audit_verification_standard": "LBMA_GOOD_DELIVERY_ISO_20022_ATTESTED",
   "instant_dvp_settlement_sla_sec": 1.8,
   "active_participating_central_banks": 32,
-  "last_dvp_settlement_timestamp": "2026-11-18T16:47:40.388596+00:00",
+  "last_dvp_settlement_timestamp": "2026-11-18T17:04:46.825906+00:00",
   "vaults": [
     {
       "vault_id": "vault-bank-of-england-01",
@@ -90,6 +90,26 @@
       "allocated_oz_transferred": 50241.2,
       "dvp_speed_sec": 1.8,
       "timestamp": "2026-11-18T16:47:40.388596+00:00",
+      "status": "SOVEREIGN_GOLD_DVP_SETTLED"
+    },
+    {
+      "event_id": "GOLD-DVP-13CCA2",
+      "vault_id": "vault-bank-of-england-01",
+      "vault_name": "Bank of England Bullion Vault 01",
+      "settlement_usd": 125000000.0,
+      "allocated_oz_transferred": 50241.2,
+      "dvp_speed_sec": 1.8,
+      "timestamp": "2026-11-18T17:03:42.866784+00:00",
+      "status": "SOVEREIGN_GOLD_DVP_SETTLED"
+    },
+    {
+      "event_id": "GOLD-DVP-0410FF",
+      "vault_id": "vault-bank-of-england-01",
+      "vault_name": "Bank of England Bullion Vault 01",
+      "settlement_usd": 125000000.0,
+      "allocated_oz_transferred": 50241.2,
+      "dvp_speed_sec": 1.8,
+      "timestamp": "2026-11-18T17:04:46.825906+00:00",
       "status": "SOVEREIGN_GOLD_DVP_SETTLED"
     }
   ]

@@ -1,0 +1,88 @@
+{
+  "facility_id": "sovereign-lithium-reserve-clearing-01",
+  "status": "BATTERY_GRADE_LIOH_ACTIVE",
+  "total_physical_reserve_metric_tons": 240000.0,
+  "reserve_market_value_usd": 18480000000.0,
+  "allocated_warehouse_jurisdictions": "Nevada, Western Australia, Atacama, Saxony",
+  "active_battery_swap_volume_usd": 4650000000.0,
+  "swap_tenor_months": 12,
+  "purity_grade_standard": "BATTERY_GRADE_99_5_PERCENT_LIOH_MONOHYDRATE",
+  "participating_gigafactories": 18,
+  "last_reserve_swap_timestamp": "2026-11-18T17:04:46.780012+00:00",
+  "facilities": [
+    {
+      "facility_id": "lithium-depot-nevada-01",
+      "name": "Silver Peak Strategic Lithium Depot 01",
+      "location": "Nevada, USA",
+      "physical_stock_tons": 75000.0,
+      "capacity_gwh_equivalent": 60.0,
+      "warehouse_receipt_audit": "SEC_REGISTERED_PHYSICAL_ATTESTED",
+      "status": "ALLOCATED_RESERVED"
+    },
+    {
+      "facility_id": "lithium-depot-pilbara-02",
+      "name": "Pilbara Sovereign Critical Minerals Hub 02",
+      "location": "Western Australia",
+      "physical_stock_tons": 85000.0,
+      "capacity_gwh_equivalent": 68.0,
+      "warehouse_receipt_audit": "ASX_TIER1_INDEPENDENT_ASSAYED",
+      "status": "ALLOCATED_RESERVED"
+    },
+    {
+      "facility_id": "lithium-depot-atacama-03",
+      "name": "Salar de Atacama Strategic Brine Reserve 03",
+      "location": "Antofagasta, Chile",
+      "physical_stock_tons": 50000.0,
+      "capacity_gwh_equivalent": 40.0,
+      "warehouse_receipt_audit": "CENTRAL_BANK_COLLATERAL_VERIFIED",
+      "status": "ALLOCATED_RESERVED"
+    },
+    {
+      "facility_id": "lithium-depot-saxony-04",
+      "name": "Saxony European Battery Corridor Depot 04",
+      "location": "Dresden, Germany",
+      "physical_stock_tons": 30000.0,
+      "capacity_gwh_equivalent": 24.0,
+      "warehouse_receipt_audit": "EU_CRITICAL_RAW_MATERIALS_CERTIFIED",
+      "status": "ALLOCATED_RESERVED"
+    }
+  ],
+  "swap_events": [
+    {
+      "event_id": "LI-SWAP-INITIAL",
+      "facility_id": "lithium-depot-nevada-01",
+      "facility_name": "Silver Peak Strategic Lithium Depot 01",
+      "swap_amount_usd": 150000000.0,
+      "lithium_tons_allocated": 1948.0,
+      "timestamp": "2026-11-18T16:45:00.000000+00:00",
+      "status": "LITHIUM_RESERVE_SWAP_EXECUTED"
+    },
+    {
+      "event_id": "LI-SWAP-036BBD",
+      "facility_id": "lithium-depot-nevada-01",
+      "facility_name": "Silver Peak Strategic Lithium Depot 01",
+      "swap_amount_usd": 150000000.0,
+      "lithium_tons_allocated": 1948.1,
+      "timestamp": "2026-11-18T16:59:50.658903+00:00",
+      "status": "LITHIUM_RESERVE_SWAP_EXECUTED"
+    },
+    {
+      "event_id": "LI-SWAP-771BD7",
+      "facility_id": "lithium-depot-nevada-01",
+      "facility_name": "Silver Peak Strategic Lithium Depot 01",
+      "swap_amount_usd": 150000000.0,
+      "lithium_tons_allocated": 1948.1,
+      "timestamp": "2026-11-18T17:03:42.753986+00:00",
+      "status": "LITHIUM_RESERVE_SWAP_EXECUTED"
+    },
+    {
+      "event_id": "LI-SWAP-A5A299",
+      "facility_id": "lithium-depot-nevada-01",
+      "facility_name": "Silver Peak Strategic Lithium Depot 01",
+      "swap_amount_usd": 150000000.0,
+      "lithium_tons_allocated": 1948.1,
+      "timestamp": "2026-11-18T17:04:46.780012+00:00",
+      "status": "LITHIUM_RESERVE_SWAP_EXECUTED"
+    }
+  ]
+}

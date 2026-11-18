@@ -1809,6 +1809,75 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     expect(dvpData.status).toBe('SOVEREIGN_GOLD_DVP_SETTLED');
   });
 
+  test('GET /api/security/dark-fiber-soliton and POST /recalibrate verifies Dark-Fiber Soliton QKD Ring', async ({
+    request,
+  }) => {
+    const posRes = await request.get('/api/security/dark-fiber-soliton/posture');
+    expect(posRes.status()).toBe(200);
+    const posture = await posRes.json();
+    expect(posture.line_rate_throughput_tbps).toBeGreaterThanOrEqual(500.0);
+    expect(posture.polarization_tracking_accuracy_pct).toBeGreaterThanOrEqual(99.9);
+
+    const cabRes = await request.get('/api/security/dark-fiber-soliton/cables');
+    expect(cabRes.status()).toBe(200);
+    const cables = await cabRes.json();
+    expect(cables.length).toBeGreaterThanOrEqual(4);
+
+    const recRes = await request.post('/api/security/dark-fiber-soliton/recalibrate', {
+      data: { cable_id: 'cable-transpac-unity-01', pulse_bias_mw: 12.4 },
+    });
+    expect(recRes.status()).toBe(200);
+    const recData = await recRes.json();
+    expect(recData.success).toBe(true);
+    expect(recData.status).toBe('SOLITON_DISPERSION_COMPENSATED');
+  });
+
+  test('GET /api/infrastructure/magnetocaloric-cryo and POST /demagnetize verifies CADR Cryo-Cooling Loop', async ({
+    request,
+  }) => {
+    const telRes = await request.get('/api/infrastructure/magnetocaloric-cryo/telemetry');
+    expect(telRes.status()).toBe(200);
+    const telemetry = await telRes.json();
+    expect(telemetry.base_temperature_millikelvin).toBeLessThanOrEqual(25.0);
+    expect(telemetry.supported_exascale_qubits).toBeGreaterThanOrEqual(50000);
+
+    const stgRes = await request.get('/api/infrastructure/magnetocaloric-cryo/stages');
+    expect(stgRes.status()).toBe(200);
+    const stages = await stgRes.json();
+    expect(stages.length).toBeGreaterThanOrEqual(4);
+
+    const demRes = await request.post('/api/infrastructure/magnetocaloric-cryo/demagnetize', {
+      data: { stage_id: 'cadr-stage-15mk-faa', field_ramp_t_per_s: 0.25 },
+    });
+    expect(demRes.status()).toBe(200);
+    const demData = await demRes.json();
+    expect(demData.success).toBe(true);
+    expect(demData.status).toBe('CADR_ENTROPY_REDUCED');
+  });
+
+  test('GET /api/finance/sovereign-lithium-reserve and POST /execute-swap verifies Sovereign Lithium Reserve Facility', async ({
+    request,
+  }) => {
+    const sumRes = await request.get('/api/finance/sovereign-lithium-reserve/summary');
+    expect(sumRes.status()).toBe(200);
+    const summary = await sumRes.json();
+    expect(summary.total_physical_reserve_metric_tons).toBeGreaterThanOrEqual(150000.0);
+    expect(summary.participating_gigafactories).toBeGreaterThanOrEqual(10);
+
+    const facRes = await request.get('/api/finance/sovereign-lithium-reserve/facilities');
+    expect(facRes.status()).toBe(200);
+    const facilities = await facRes.json();
+    expect(facilities.length).toBeGreaterThanOrEqual(4);
+
+    const swpRes = await request.post('/api/finance/sovereign-lithium-reserve/execute-swap', {
+      data: { facility_id: 'lithium-depot-nevada-01', swap_amount_usd: 150000000.0 },
+    });
+    expect(swpRes.status()).toBe(200);
+    const swpData = await swpRes.json();
+    expect(swpData.success).toBe(true);
+    expect(swpData.status).toBe('LITHIUM_RESERVE_SWAP_EXECUTED');
+  });
+
   test('Dashboard loads Global Scale Syndicate tab and verifies all 5 interactive workflows', async ({
     browser,
   }) => {
@@ -2819,6 +2888,48 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     await settleGoldDvpBtn.click();
     await expect(page.locator('[data-testid="gold-dvp-receipt"]')).toBeVisible({ timeout: 10000 });
     await expect(page.locator('text=Sovereign Gold DvP Settlement Receipt:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 67: Subsea Transoceanic Dark-Fiber Soliton QKD & Dispersion-Managed Encryption Ring
+    const solitonTab = page.locator('[data-testid="dark-fiber-soliton-tab"]');
+    await expect(solitonTab).toBeVisible();
+    await solitonTab.click();
+
+    await expect(page.locator('text=Subsea Transoceanic Dark-Fiber Soliton QKD & Dispersion-Managed Encryption Ring')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Transoceanic Dark-Fiber Subsea Cable Conduits')).toBeVisible({ timeout: 10000 });
+
+    const recalibrateSolitonBtn = page.locator('[data-testid="recalibrate-soliton-btn"]');
+    await expect(recalibrateSolitonBtn).toBeVisible({ timeout: 10000 });
+    await recalibrateSolitonBtn.click();
+    await expect(page.locator('[data-testid="soliton-recalibrate-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Soliton Dispersion Compensation Receipt:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 68: Magnetocaloric Sub-Kelvin Superconducting Cryo-Cooling Loop for Exascale Qubits
+    const cadrCryoTab = page.locator('[data-testid="magnetocaloric-cryo-tab"]');
+    await expect(cadrCryoTab).toBeVisible();
+    await cadrCryoTab.click();
+
+    await expect(page.locator('text=Magnetocaloric Sub-Kelvin Superconducting Cryo-Cooling Loop for Exascale Qubits')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Multi-Stage Continuous Adiabatic Demagnetization (CADR) Stages')).toBeVisible({ timeout: 10000 });
+
+    const demagnetizeCryoBtn = page.locator('[data-testid="demagnetize-cryo-btn"]');
+    await expect(demagnetizeCryoBtn).toBeVisible({ timeout: 10000 });
+    await demagnetizeCryoBtn.click();
+    await expect(page.locator('[data-testid="cadr-demag-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=CADR Demagnetization Entropy Reduction Receipt:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 69: Sovereign Strategic Lithium Hydroxide Physical Reserve & Battery Capacity Swap Facility
+    const lithiumReserveTab = page.locator('[data-testid="sovereign-lithium-reserve-tab"]');
+    await expect(lithiumReserveTab).toBeVisible();
+    await lithiumReserveTab.click();
+
+    await expect(page.locator('text=Sovereign Strategic Lithium Hydroxide Physical Reserve & Battery Capacity Swap Facility')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Strategic Allocated Lithium Hydroxide Monohydrate Depots')).toBeVisible({ timeout: 10000 });
+
+    const executeLithiumSwapBtn = page.locator('[data-testid="execute-lithium-swap-btn"]');
+    await expect(executeLithiumSwapBtn).toBeVisible({ timeout: 10000 });
+    await executeLithiumSwapBtn.click();
+    await expect(page.locator('[data-testid="lithium-swap-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Lithium Reserve Capacity Swap Receipt:').first()).toBeVisible({ timeout: 10000 });
 
     await context.close();
   });

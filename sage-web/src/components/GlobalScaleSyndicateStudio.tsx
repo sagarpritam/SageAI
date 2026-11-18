@@ -2624,6 +2624,113 @@ interface GoldDvpReceipt {
   status: string;
 }
 
+// Directive 67: Dark Fiber Soliton Mesh
+interface DarkFiberSolitonPosture {
+  system_id: string;
+  status: string;
+  fiber_ring_topology: string;
+  total_route_length_km: number;
+  soliton_pulse_width_ps: number;
+  optical_wavelength_nm: number;
+  line_rate_throughput_tbps: number;
+  active_subsea_cables: number;
+  dispersion_managed_repeaters: number;
+  polarization_tracking_accuracy_pct: number;
+  last_soliton_recalibration_timestamp: string;
+}
+
+interface SolitonCable {
+  cable_id: string;
+  name: string;
+  route: string;
+  length_km: number;
+  throughput_tbps: number;
+  repeaters: number;
+  qber_pct: number;
+  status: string;
+}
+
+interface DarkFiberSolitonReceipt {
+  success: boolean;
+  receipt_id: string;
+  cable_id: string;
+  cable_name: string;
+  pulse_bias_mw: number;
+  soliton_snr_db: number;
+  timestamp: string;
+  status: string;
+}
+
+// Directive 68: Magnetocaloric Sub-Kelvin Cryo Loop
+interface MagnetocaloricCryoTelemetry {
+  cryo_system_id: string;
+  status: string;
+  refrigeration_technology: string;
+  magnetic_refrigerant: string;
+  base_temperature_millikelvin: number;
+  cryogenic_cooling_power_microwatts: number;
+  supported_exascale_qubits: number;
+  cryocooler_pue: number;
+  active_adr_stages: number;
+  last_demagnetization_cycle_timestamp: string;
+}
+
+interface CadrStage {
+  stage_id: string;
+  name: string;
+  temp_k: number;
+  magnetic_field_t: number;
+  cooling_power_w: number;
+  status: string;
+}
+
+interface MagnetocaloricCryoReceipt {
+  success: boolean;
+  receipt_id: string;
+  stage_id: string;
+  stage_name: string;
+  field_ramp_t_per_s: number;
+  base_temp_mk: number;
+  timestamp: string;
+  status: string;
+}
+
+// Directive 69: Sovereign Lithium Reserve Facility
+interface SovereignLithiumSummary {
+  facility_id: string;
+  status: string;
+  total_physical_reserve_metric_tons: number;
+  reserve_market_value_usd: number;
+  allocated_warehouse_jurisdictions: string;
+  active_battery_swap_volume_usd: number;
+  swap_tenor_months: number;
+  purity_grade_standard: string;
+  participating_gigafactories: number;
+  last_reserve_swap_timestamp: string;
+}
+
+interface LithiumDepot {
+  facility_id: string;
+  name: string;
+  location: string;
+  physical_stock_tons: number;
+  capacity_gwh_equivalent: number;
+  warehouse_receipt_audit: string;
+  status: string;
+}
+
+interface SovereignLithiumReceipt {
+  success: boolean;
+  receipt_id: string;
+  facility_id: string;
+  facility_name: string;
+  swap_amount_usd: number;
+  lithium_tons_allocated: number;
+  timestamp: string;
+  status: string;
+}
+
+
 
 
 
@@ -2696,6 +2803,9 @@ export default function GlobalScaleSyndicateStudio() {
     | "space_quantum_memory"
     | "geothermal_supercritical"
     | "sovereign_gold_tokenization"
+    | "dark_fiber_soliton"
+    | "magnetocaloric_cryo"
+    | "sovereign_lithium_reserve"
   >("cti");
 
   // Tab 1 States
@@ -3123,6 +3233,24 @@ export default function GlobalScaleSyndicateStudio() {
   const [goldVaults, setGoldVaults] = useState<GoldVault[]>([]);
   const [settlingGoldDvp, setSettlingGoldDvp] = useState<boolean>(false);
   const [goldReceipt, setGoldReceipt] = useState<GoldDvpReceipt | null>(null);
+
+  // Tab 67: Dark Fiber Soliton States
+  const [solitonPosture, setSolitonPosture] = useState<DarkFiberSolitonPosture | null>(null);
+  const [solitonCables, setSolitonCables] = useState<SolitonCable[]>([]);
+  const [recalibratingSoliton, setRecalibratingSoliton] = useState<boolean>(false);
+  const [solitonReceipt, setSolitonReceipt] = useState<DarkFiberSolitonReceipt | null>(null);
+
+  // Tab 68: Magnetocaloric Cryo States
+  const [cryoTelemetry, setCryoTelemetry] = useState<MagnetocaloricCryoTelemetry | null>(null);
+  const [cadrStages, setCadrStages] = useState<CadrStage[]>([]);
+  const [demagnetizingCryo, setDemagnetizingCryo] = useState<boolean>(false);
+  const [cryoReceipt, setCryoReceipt] = useState<MagnetocaloricCryoReceipt | null>(null);
+
+  // Tab 69: Sovereign Lithium Reserve States
+  const [lithiumSummary, setLithiumSummary] = useState<SovereignLithiumSummary | null>(null);
+  const [lithiumDepots, setLithiumDepots] = useState<LithiumDepot[]>([]);
+  const [executingLithiumSwap, setExecutingLithiumSwap] = useState<boolean>(false);
+  const [lithiumReceipt, setLithiumReceipt] = useState<SovereignLithiumReceipt | null>(null);
 
 
   // Global Loading State
@@ -4333,6 +4461,44 @@ export default function GlobalScaleSyndicateStudio() {
       if (goldVaultRes.ok) {
         const data: GoldVault[] = await goldVaultRes.json();
         setGoldVaults(data);
+      }
+
+      // Fetch Phase XXIII Directives 67, 68, 69
+      const [
+        solPosRes, solCabRes,
+        cryoTelRes, cryoStgRes,
+        liSumRes, liDepRes,
+      ] = await Promise.all([
+        fetch("/api/security/dark-fiber-soliton/posture"),
+        fetch("/api/security/dark-fiber-soliton/cables"),
+        fetch("/api/infrastructure/magnetocaloric-cryo/telemetry"),
+        fetch("/api/infrastructure/magnetocaloric-cryo/stages"),
+        fetch("/api/finance/sovereign-lithium-reserve/summary"),
+        fetch("/api/finance/sovereign-lithium-reserve/facilities"),
+      ]);
+      if (solPosRes.ok) {
+        const data: DarkFiberSolitonPosture = await solPosRes.json();
+        setSolitonPosture(data);
+      }
+      if (solCabRes.ok) {
+        const data: SolitonCable[] = await solCabRes.json();
+        setSolitonCables(data);
+      }
+      if (cryoTelRes.ok) {
+        const data: MagnetocaloricCryoTelemetry = await cryoTelRes.json();
+        setCryoTelemetry(data);
+      }
+      if (cryoStgRes.ok) {
+        const data: CadrStage[] = await cryoStgRes.json();
+        setCadrStages(data);
+      }
+      if (liSumRes.ok) {
+        const data: SovereignLithiumSummary = await liSumRes.json();
+        setLithiumSummary(data);
+      }
+      if (liDepRes.ok) {
+        const data: LithiumDepot[] = await liDepRes.json();
+        setLithiumDepots(data);
       }
     } catch (err) {
       console.error("Failed to load CBDC Liquidity data:", err);
@@ -6235,6 +6401,66 @@ export default function GlobalScaleSyndicateStudio() {
     }
   };
 
+  // Action: Recalibrate Soliton Fiber Ring
+  const handleRecalibrateSoliton = async (cableId: string = "cable-transpac-unity-01", bias: number = 12.4) => {
+    setRecalibratingSoliton(true);
+    try {
+      const res = await fetch("/api/security/dark-fiber-soliton/recalibrate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ cable_id: cableId, pulse_bias_mw: bias }),
+      });
+      if (res.ok) {
+        const data: DarkFiberSolitonReceipt = await res.json();
+        setSolitonReceipt(data);
+      }
+    } catch (err) {
+      console.error("Soliton recalibration failed", err);
+    } finally {
+      setRecalibratingSoliton(false);
+    }
+  };
+
+  // Action: Demagnetize CADR Cryo Stage
+  const handleDemagnetizeCryo = async (stageId: string = "cadr-stage-15mk-faa", rampRate: number = 0.25) => {
+    setDemagnetizingCryo(true);
+    try {
+      const res = await fetch("/api/infrastructure/magnetocaloric-cryo/demagnetize", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ stage_id: stageId, field_ramp_t_per_s: rampRate }),
+      });
+      if (res.ok) {
+        const data: MagnetocaloricCryoReceipt = await res.json();
+        setCryoReceipt(data);
+      }
+    } catch (err) {
+      console.error("Cryo demagnetization failed", err);
+    } finally {
+      setDemagnetizingCryo(false);
+    }
+  };
+
+  // Action: Execute Sovereign Lithium Reserve Swap
+  const handleExecuteLithiumSwap = async (facilityId: string = "lithium-depot-nevada-01", amountUsd: number = 150000000.0) => {
+    setExecutingLithiumSwap(true);
+    try {
+      const res = await fetch("/api/finance/sovereign-lithium-reserve/execute-swap", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ facility_id: facilityId, swap_amount_usd: amountUsd }),
+      });
+      if (res.ok) {
+        const data: SovereignLithiumReceipt = await res.json();
+        setLithiumReceipt(data);
+      }
+    } catch (err) {
+      console.error("Lithium reserve swap failed", err);
+    } finally {
+      setExecutingLithiumSwap(false);
+    }
+  };
+
 
   const filteredLeaks = leaks.filter((leak) => {
     if (selectedDomainFilter === "ALL") return true;
@@ -7250,6 +7476,48 @@ export default function GlobalScaleSyndicateStudio() {
         >
           <Award className="w-4 h-4 text-yellow-400" />
           Sovereign Allocated Gold Tokenization Rail
+        </button>
+
+        <button
+          type="button"
+          data-testid="dark-fiber-soliton-tab"
+          onClick={() => setActiveTab("dark_fiber_soliton")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "dark_fiber_soliton"
+              ? "border-sky-400 text-sky-300 bg-sky-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Waves className="w-4 h-4 text-sky-400" />
+          Dark-Fiber Soliton QKD Encryption Ring
+        </button>
+
+        <button
+          type="button"
+          data-testid="magnetocaloric-cryo-tab"
+          onClick={() => setActiveTab("magnetocaloric_cryo")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "magnetocaloric_cryo"
+              ? "border-indigo-400 text-indigo-300 bg-indigo-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Cpu className="w-4 h-4 text-indigo-400" />
+          Magnetocaloric Sub-Kelvin Cryo-Cooling Loop
+        </button>
+
+        <button
+          type="button"
+          data-testid="sovereign-lithium-reserve-tab"
+          onClick={() => setActiveTab("sovereign_lithium_reserve")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "sovereign_lithium_reserve"
+              ? "border-emerald-400 text-emerald-300 bg-emerald-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Zap className="w-4 h-4 text-emerald-400" />
+          Sovereign Strategic Lithium Reserve Swap
         </button>
       </div>
 
@@ -18143,6 +18411,486 @@ export default function GlobalScaleSyndicateStudio() {
                         <td className="py-3 px-3 text-right">
                           <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-yellow-500/10 text-yellow-400 border border-yellow-500/30">
                             {v.status}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 67: Subsea Transoceanic Dark-Fiber Soliton QKD & Dispersion-Managed Encryption Ring */}
+        {activeTab === "dark_fiber_soliton" && (
+          <div className="space-y-6 animate-in fade-in duration-300">
+            {/* Header */}
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-slate-900 via-sky-950/20 to-slate-900 border border-slate-800 shadow-xl">
+              <div>
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-sky-500/20 text-sky-300 border border-sky-500/30">
+                    DIRECTIVE 67: TRANSOCEANIC SOLITON QKD
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-slate-800 text-slate-300 border border-slate-700">
+                    {solitonPosture?.status ?? "OPTICAL_SOLITON_ENCRYPTION_ACTIVE"}
+                  </span>
+                </div>
+                <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                  <Waves className="w-5 h-5 text-sky-400" />
+                  Subsea Transoceanic Dark-Fiber Soliton QKD &amp; Dispersion-Managed Encryption Ring
+                </h2>
+                <p className="text-xs text-slate-400 max-w-2xl">
+                  Transoceanic dispersion-managed dark-fiber mesh spanning 24,500 km delivering continuous 1.8 ps optical soliton pulses at 800 Tbps with 99.98% polarization tracking and physical-layer quantum security.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                data-testid="recalibrate-soliton-btn"
+                onClick={() => handleRecalibrateSoliton()}
+                disabled={recalibratingSoliton}
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-sky-600 to-blue-700 hover:from-sky-500 hover:to-blue-600 text-white shadow-lg shadow-sky-500/25 transition disabled:opacity-50 whitespace-nowrap"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${recalibratingSoliton ? "animate-spin" : ""}`} />
+                {recalibratingSoliton ? "Recalibrating Soliton Bias..." : "Recalibrate Soliton Optical Bias"}
+              </button>
+            </div>
+
+            {/* Receipt Banner */}
+            {solitonReceipt && (
+              <div
+                data-testid="soliton-recalibrate-receipt"
+                className="p-4 rounded-xl bg-sky-950/30 border border-sky-500/40 flex items-start justify-between gap-4 animate-in fade-in slide-in-from-top-2 duration-300"
+              >
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-sky-400 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <h4 className="text-sm font-semibold text-white">
+                      Soliton Dispersion Compensation Receipt: {solitonReceipt.receipt_id}
+                    </h4>
+                    <p className="text-xs text-slate-300 mt-0.5">
+                      Subsea Cable: <span className="font-mono text-sky-300 font-bold">{solitonReceipt.cable_name}</span> | Bias Adjusted: <span className="font-mono text-slate-200">+{solitonReceipt.pulse_bias_mw} mW</span> | Soliton SNR: <span className="font-mono text-emerald-300 font-bold">{solitonReceipt.soliton_snr_db} dB</span>
+                    </p>
+                    <p className="text-[11px] text-slate-400 mt-1">
+                      Nonlinear Kerr phase shift balanced with anomalous chromatic dispersion; temporal envelope stabilized across transoceanic repeater chain.
+                    </p>
+                  </div>
+                </div>
+                <span className="px-2.5 py-1 rounded text-[10px] font-mono font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30 whitespace-nowrap">
+                  {solitonReceipt.status}
+                </span>
+              </div>
+            )}
+
+            {/* Metric Cards Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Activity className="w-3.5 h-3.5 text-sky-400" /> Line-Rate Throughput
+                </span>
+                <p className="text-2xl font-black text-sky-300 font-mono">
+                  {solitonPosture?.line_rate_throughput_tbps ?? 800.0} Tbps
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Pulse Width: {solitonPosture?.soliton_pulse_width_ps ?? 1.8} ps
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Globe className="w-3.5 h-3.5 text-cyan-400" /> Transoceanic Span
+                </span>
+                <p className="text-2xl font-black text-cyan-300 font-mono">
+                  {((solitonPosture?.total_route_length_km || 24500) / 1000).toFixed(1)}k km
+                </p>
+                <span className="text-[10px] text-emerald-400 font-semibold">
+                  8 Dark-Fiber Subsea Cables
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Waves className="w-3.5 h-3.5 text-blue-400" /> Optical Wavelength
+                </span>
+                <p className="text-2xl font-black text-blue-300 font-mono">
+                  {solitonPosture?.optical_wavelength_nm ?? 1550.12} nm
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  144 Dispersion Repeaters
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> Polarization Tracking
+                </span>
+                <p className="text-2xl font-black text-emerald-300 font-mono">
+                  {solitonPosture?.polarization_tracking_accuracy_pct ?? 99.98}%
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Sub-Nanosecond Auto-Alignment
+                </span>
+              </div>
+            </div>
+
+            {/* Cables Table */}
+            <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                  <Waves className="w-4 h-4 text-sky-400" />
+                  Transoceanic Dark-Fiber Subsea Cable Conduits
+                </h3>
+                <span className="text-xs text-slate-400 font-mono">
+                  {solitonCables.length} Active Dispersion-Managed Subsea Pairs
+                </span>
+              </div>
+
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs text-slate-300">
+                  <thead>
+                    <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                      <th className="pb-3 px-3">Cable ID</th>
+                      <th className="pb-3 px-3">Subsea System</th>
+                      <th className="pb-3 px-3">Transoceanic Route</th>
+                      <th className="pb-3 px-3">Length</th>
+                      <th className="pb-3 px-3">Throughput</th>
+                      <th className="pb-3 px-3">QBER</th>
+                      <th className="pb-3 px-3 text-right">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/60 font-mono">
+                    {solitonCables.map((c) => (
+                      <tr key={c.cable_id} className="hover:bg-slate-800/30 transition">
+                        <td className="py-3 px-3 text-white font-bold">{c.cable_id}</td>
+                        <td className="py-3 px-3 text-slate-200 font-sans text-[11px] font-bold">{c.name}</td>
+                        <td className="py-3 px-3 text-sky-300 font-sans text-[11px]">{c.route}</td>
+                        <td className="py-3 px-3 text-cyan-300">{(c.length_km ?? 9600).toLocaleString()} km</td>
+                        <td className="py-3 px-3 text-emerald-300 font-bold">{c.throughput_tbps ?? 160.0} Tbps</td>
+                        <td className="py-3 px-3 text-amber-300 font-bold">{c.qber_pct ?? 0.72}%</td>
+                        <td className="py-3 px-3 text-right">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-sky-500/10 text-sky-400 border border-sky-500/30">
+                            {c.status}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 68: Magnetocaloric Sub-Kelvin Superconducting Cryo-Cooling Loop for Exascale Qubits */}
+        {activeTab === "magnetocaloric_cryo" && (
+          <div className="space-y-6 animate-in fade-in duration-300">
+            {/* Header */}
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950/20 to-slate-900 border border-slate-800 shadow-xl">
+              <div>
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                    DIRECTIVE 68: EXASCALE SUB-KELVIN CRYO
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-slate-800 text-slate-300 border border-slate-700">
+                    {cryoTelemetry?.status ?? "CONTINUOUS_ADR_SUBKELVIN_LOCKED"}
+                  </span>
+                </div>
+                <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                  <Cpu className="w-5 h-5 text-indigo-400" />
+                  Magnetocaloric Sub-Kelvin Superconducting Cryo-Cooling Loop for Exascale Qubits
+                </h2>
+                <p className="text-xs text-slate-400 max-w-2xl">
+                  Multi-stage Continuous Adiabatic Demagnetization Refrigerator (CADR) utilizing GGG and DGG magnetic refrigerants delivering continuous 15 mK base temperature and 120 μW cooling power for 100,000 topological AI qubits at 1.006 PUE.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                data-testid="demagnetize-cryo-btn"
+                onClick={() => handleDemagnetizeCryo()}
+                disabled={demagnetizingCryo}
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-indigo-600 to-purple-700 hover:from-indigo-500 hover:to-purple-600 text-white shadow-lg shadow-indigo-500/25 transition disabled:opacity-50 whitespace-nowrap"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${demagnetizingCryo ? "animate-spin" : ""}`} />
+                {demagnetizingCryo ? "Demagnetizing CADR Stage..." : "Demagnetize CADR Salt-Pill Stage"}
+              </button>
+            </div>
+
+            {/* Receipt Banner */}
+            {cryoReceipt && (
+              <div
+                data-testid="cadr-demag-receipt"
+                className="p-4 rounded-xl bg-indigo-950/30 border border-indigo-500/40 flex items-start justify-between gap-4 animate-in fade-in slide-in-from-top-2 duration-300"
+              >
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-indigo-400 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <h4 className="text-sm font-semibold text-white">
+                      CADR Demagnetization Entropy Reduction Receipt: {cryoReceipt.receipt_id}
+                    </h4>
+                    <p className="text-xs text-slate-300 mt-0.5">
+                      Stage: <span className="font-mono text-indigo-300 font-bold">{cryoReceipt.stage_name}</span> | Ramp Rate: <span className="font-mono text-slate-200">-{cryoReceipt.field_ramp_t_per_s} T/s</span> | Base Temp: <span className="font-mono text-cyan-300 font-bold">{cryoReceipt.base_temp_mk} mK</span>
+                    </p>
+                    <p className="text-[11px] text-slate-400 mt-1">
+                      Magnetic dipole spin entropy removed via cyclic adiabatic demagnetization; zero liquid helium-3 consumable required.
+                    </p>
+                  </div>
+                </div>
+                <span className="px-2.5 py-1 rounded text-[10px] font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 whitespace-nowrap">
+                  {cryoReceipt.status}
+                </span>
+              </div>
+            )}
+
+            {/* Metric Cards Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Activity className="w-3.5 h-3.5 text-indigo-400" /> Base Temperature
+                </span>
+                <p className="text-2xl font-black text-indigo-300 font-mono">
+                  {cryoTelemetry?.base_temperature_millikelvin ?? 15.0} mK
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  0.015 Kelvin Continuous
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Zap className="w-3.5 h-3.5 text-purple-400" /> Cooling Power
+                </span>
+                <p className="text-2xl font-black text-purple-300 font-mono">
+                  {cryoTelemetry?.cryogenic_cooling_power_microwatts ?? 120.0} μW
+                </p>
+                <span className="text-[10px] text-emerald-400 font-semibold">
+                  Continuous ADR Cycle
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Cpu className="w-3.5 h-3.5 text-cyan-400" /> Supported Qubits
+                </span>
+                <p className="text-2xl font-black text-cyan-300 font-mono">
+                  {(cryoTelemetry?.supported_exascale_qubits ?? 100000).toLocaleString()}
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Exascale Topological Array
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Server className="w-3.5 h-3.5 text-emerald-400" /> Cryocooler PUE
+                </span>
+                <p className="text-2xl font-black text-emerald-300 font-mono">
+                  {cryoTelemetry?.cryocooler_pue ?? 1.006}
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  6 CADR Thermal Stages
+                </span>
+              </div>
+            </div>
+
+            {/* Stages Table */}
+            <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                  <Cpu className="w-4 h-4 text-indigo-400" />
+                  Multi-Stage Continuous Adiabatic Demagnetization (CADR) Stages
+                </h3>
+                <span className="text-xs text-slate-400 font-mono">
+                  {cadrStages.length} Thermal Demagnetization Pill Stages
+                </span>
+              </div>
+
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs text-slate-300">
+                  <thead>
+                    <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                      <th className="pb-3 px-3">Stage ID</th>
+                      <th className="pb-3 px-3">Stage Architecture</th>
+                      <th className="pb-3 px-3">Operating Temp</th>
+                      <th className="pb-3 px-3">Magnetic Field</th>
+                      <th className="pb-3 px-3">Cooling Power</th>
+                      <th className="pb-3 px-3 text-right">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/60 font-mono">
+                    {cadrStages.map((s) => (
+                      <tr key={s.stage_id} className="hover:bg-slate-800/30 transition">
+                        <td className="py-3 px-3 text-white font-bold">{s.stage_id}</td>
+                        <td className="py-3 px-3 text-slate-200 font-sans text-[11px] font-bold">{s.name}</td>
+                        <td className="py-3 px-3 text-indigo-300 font-bold">{s.temp_k ?? 4.2} K</td>
+                        <td className="py-3 px-3 text-cyan-300">{s.magnetic_field_t ?? 0.0} Tesla</td>
+                        <td className="py-3 px-3 text-emerald-300 font-bold">
+                          {(s.cooling_power_w ?? 1.5) >= 0.001 ? `${(s.cooling_power_w ?? 1.5)} W` : `${((s.cooling_power_w ?? 0.00012) * 1e6).toFixed(0)} μW`}
+                        </td>
+                        <td className="py-3 px-3 text-right">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/30">
+                            {s.status}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 69: Sovereign Strategic Lithium Hydroxide Physical Reserve & Battery Capacity Swap Facility */}
+        {activeTab === "sovereign_lithium_reserve" && (
+          <div className="space-y-6 animate-in fade-in duration-300">
+            {/* Header */}
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-slate-900 via-emerald-950/20 to-slate-900 border border-slate-800 shadow-xl">
+              <div>
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                    DIRECTIVE 69: STRATEGIC LITHIUM RESERVE
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-slate-800 text-slate-300 border border-slate-700">
+                    {lithiumSummary?.status ?? "BATTERY_GRADE_LIOH_ACTIVE"}
+                  </span>
+                </div>
+                <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                  <Zap className="w-5 h-5 text-emerald-400" />
+                  Sovereign Strategic Lithium Hydroxide Physical Reserve &amp; Battery Capacity Swap Facility
+                </h2>
+                <p className="text-xs text-slate-400 max-w-2xl">
+                  Allocated physical battery-grade lithium hydroxide (LiOH·H2O) reserve backing $18.48B in critical minerals collateral (240,000 metric tons) clearing forward battery cell capacity swaps for 18 participating gigafactories.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                data-testid="execute-lithium-swap-btn"
+                onClick={() => handleExecuteLithiumSwap()}
+                disabled={executingLithiumSwap}
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white shadow-lg shadow-emerald-500/25 transition disabled:opacity-50 whitespace-nowrap"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${executingLithiumSwap ? "animate-spin" : ""}`} />
+                {executingLithiumSwap ? "Clearing Lithium Swap..." : "Execute Strategic Lithium Swap"}
+              </button>
+            </div>
+
+            {/* Receipt Banner */}
+            {lithiumReceipt && (
+              <div
+                data-testid="lithium-swap-receipt"
+                className="p-4 rounded-xl bg-emerald-950/30 border border-emerald-500/40 flex items-start justify-between gap-4 animate-in fade-in slide-in-from-top-2 duration-300"
+              >
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-emerald-400 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <h4 className="text-sm font-semibold text-white">
+                      Lithium Reserve Capacity Swap Receipt: {lithiumReceipt.receipt_id}
+                    </h4>
+                    <p className="text-xs text-slate-300 mt-0.5">
+                      Depot: <span className="font-mono text-emerald-300 font-bold">{lithiumReceipt.facility_name}</span> | Swap Notional: <span className="font-mono text-slate-200">${(lithiumReceipt.swap_amount_usd ?? 150000000).toLocaleString()} USD</span> | LiOH Allocated: <span className="font-mono text-cyan-300 font-bold">{(lithiumReceipt.lithium_tons_allocated ?? 1948).toLocaleString()} Tons</span>
+                    </p>
+                    <p className="text-[11px] text-slate-400 mt-1">
+                      Critical minerals forward warehouse warrant locked; physical battery-grade LiOH monohydrate purity certified at 99.5%.
+                    </p>
+                  </div>
+                </div>
+                <span className="px-2.5 py-1 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 whitespace-nowrap">
+                  {lithiumReceipt.status}
+                </span>
+              </div>
+            )}
+
+            {/* Metric Cards Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <DollarSign className="w-3.5 h-3.5 text-emerald-400" /> Reserve Market Value
+                </span>
+                <p className="text-2xl font-black text-emerald-300 font-mono">
+                  ${((lithiumSummary?.reserve_market_value_usd || 1.848e10) / 1e9).toFixed(2)}B USD
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Stock: {(lithiumSummary?.total_physical_reserve_metric_tons ?? 240000).toLocaleString()} Metric Tons
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Activity className="w-3.5 h-3.5 text-cyan-400" /> Active Swap Volume
+                </span>
+                <p className="text-2xl font-black text-cyan-300 font-mono">
+                  ${((lithiumSummary?.active_battery_swap_volume_usd || 4.65e9) / 1e9).toFixed(2)}B USD
+                </p>
+                <span className="text-[10px] text-emerald-400 font-semibold">
+                  12-Month Rolling Tenor
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Server className="w-3.5 h-3.5 text-teal-400" /> Participating Gigafactories
+                </span>
+                <p className="text-2xl font-black text-teal-300 font-mono">
+                  {lithiumSummary?.participating_gigafactories ?? 18} Plants
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  4 Global Strategic Depots
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-amber-400" /> Purity Grade Standard
+                </span>
+                <p className="text-xs font-black text-amber-300 font-sans">
+                  99.5% LiOH·H2O Monohydrate
+                </p>
+                <span className="text-[10px] text-emerald-400 font-mono">
+                  Independent Assay Certified
+                </span>
+              </div>
+            </div>
+
+            {/* Depots Table */}
+            <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                  <Zap className="w-4 h-4 text-emerald-400" />
+                  Strategic Allocated Lithium Hydroxide Monohydrate Depots
+                </h3>
+                <span className="text-xs text-slate-400 font-mono">
+                  {lithiumDepots.length} Sovereign Critical Minerals Storage Facilities
+                </span>
+              </div>
+
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs text-slate-300">
+                  <thead>
+                    <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                      <th className="pb-3 px-3">Depot ID</th>
+                      <th className="pb-3 px-3">Facility Name</th>
+                      <th className="pb-3 px-3">Jurisdiction</th>
+                      <th className="pb-3 px-3">Physical Stock</th>
+                      <th className="pb-3 px-3">GWh Equivalent</th>
+                      <th className="pb-3 px-3">Audit Standard</th>
+                      <th className="pb-3 px-3 text-right">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/60 font-mono">
+                    {lithiumDepots.map((d) => (
+                      <tr key={d.facility_id} className="hover:bg-slate-800/30 transition">
+                        <td className="py-3 px-3 text-white font-bold">{d.facility_id}</td>
+                        <td className="py-3 px-3 text-slate-200 font-sans text-[11px] font-bold">{d.name}</td>
+                        <td className="py-3 px-3 text-emerald-300 font-sans text-[11px] font-bold">{d.location}</td>
+                        <td className="py-3 px-3 text-cyan-300 font-bold">{(d.physical_stock_tons ?? 75000).toLocaleString()} t</td>
+                        <td className="py-3 px-3 text-amber-300 font-bold">{d.capacity_gwh_equivalent ?? 60.0} GWh</td>
+                        <td className="py-3 px-3 text-slate-300 font-sans text-[10px]">{d.warehouse_receipt_audit}</td>
+                        <td className="py-3 px-3 text-right">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                            {d.status}
                           </span>
                         </td>
                       </tr>

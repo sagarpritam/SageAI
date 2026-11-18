@@ -1,0 +1,93 @@
+{
+  "system_id": "dark-fiber-soliton-ring-01",
+  "status": "OPTICAL_SOLITON_ENCRYPTION_ACTIVE",
+  "fiber_ring_topology": "Transoceanic Dual-Hemisphere Dispersion-Managed Mesh",
+  "total_route_length_km": 24500.0,
+  "soliton_pulse_width_ps": 1.8,
+  "optical_wavelength_nm": 1550.12,
+  "line_rate_throughput_tbps": 800.0,
+  "active_subsea_cables": 8,
+  "dispersion_managed_repeaters": 144,
+  "polarization_tracking_accuracy_pct": 99.98,
+  "last_soliton_recalibration_timestamp": "2026-11-18T17:04:46.750990+00:00",
+  "cables": [
+    {
+      "cable_id": "cable-transpac-unity-01",
+      "name": "Transpacific Soliton Express Unity 01",
+      "route": "Tokyo to Los Angeles",
+      "length_km": 9600.0,
+      "throughput_tbps": 160.0,
+      "repeaters": 56,
+      "qber_pct": 0.72,
+      "status": "SOLITON_LOCK_OPTIMAL"
+    },
+    {
+      "cable_id": "cable-transat-apollo-02",
+      "name": "Transatlantic Soliton Conduit Apollo 02",
+      "route": "London to New York",
+      "length_km": 6800.0,
+      "throughput_tbps": 200.0,
+      "repeaters": 42,
+      "qber_pct": 0.68,
+      "status": "SOLITON_LOCK_OPTIMAL"
+    },
+    {
+      "cable_id": "cable-asia-pacific-ring-03",
+      "name": "Asia-Pacific Dark Fiber Soliton Ring 03",
+      "route": "Singapore to Sydney",
+      "length_km": 6300.0,
+      "throughput_tbps": 140.0,
+      "repeaters": 38,
+      "qber_pct": 0.75,
+      "status": "SOLITON_LOCK_OPTIMAL"
+    },
+    {
+      "cable_id": "cable-nordic-arctic-04",
+      "name": "Nordic Arctic Cryo-Fiber Link 04",
+      "route": "Reykjavik to Oslo",
+      "length_km": 1800.0,
+      "throughput_tbps": 300.0,
+      "repeaters": 8,
+      "qber_pct": 0.54,
+      "status": "SOLITON_LOCK_OPTIMAL"
+    }
+  ],
+  "soliton_events": [
+    {
+      "event_id": "SOLITON-REC-INITIAL",
+      "cable_id": "cable-transpac-unity-01",
+      "cable_name": "Transpacific Soliton Express Unity 01",
+      "pulse_bias_mw": 12.4,
+      "soliton_snr_db": 48.5,
+      "timestamp": "2026-11-18T16:45:00.000000+00:00",
+      "status": "SOLITON_DISPERSION_COMPENSATED"
+    },
+    {
+      "event_id": "SOLITON-REC-016B99",
+      "cable_id": "cable-transpac-unity-01",
+      "cable_name": "Transpacific Soliton Express Unity 01",
+      "pulse_bias_mw": 12.4,
+      "soliton_snr_db": 48.5,
+      "timestamp": "2026-11-18T16:59:50.638773+00:00",
+      "status": "SOLITON_DISPERSION_COMPENSATED"
+    },
+    {
+      "event_id": "SOLITON-REC-37E33B",
+      "cable_id": "cable-transpac-unity-01",
+      "cable_name": "Transpacific Soliton Express Unity 01",
+      "pulse_bias_mw": 12.4,
+      "soliton_snr_db": 48.5,
+      "timestamp": "2026-11-18T17:03:42.720239+00:00",
+      "status": "SOLITON_DISPERSION_COMPENSATED"
+    },
+    {
+      "event_id": "SOLITON-REC-013767",
+      "cable_id": "cable-transpac-unity-01",
+      "cable_name": "Transpacific Soliton Express Unity 01",
+      "pulse_bias_mw": 12.4,
+      "soliton_snr_db": 48.5,
+      "timestamp": "2026-11-18T17:04:46.750990+00:00",
+      "status": "SOLITON_DISPERSION_COMPENSATED"
+    }
+  ]
+}

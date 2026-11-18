@@ -8,7 +8,7 @@
   "participating_tier1_banks": 24,
   "verified_geological_co2_certificates_tons": 15500000.0,
   "sovereign_green_reserve_guarantee": "BANK_FOR_INTERNATIONAL_SETTLEMENTS_COMPLIANT",
-  "last_repo_settlement_timestamp": "2026-11-18T16:47:40.411111+00:00",
+  "last_repo_settlement_timestamp": "2026-11-18T17:04:46.854273+00:00",
   "facilities": [
     {
       "facility_id": "repo-gsib-overnight-a",
@@ -109,6 +109,26 @@
       "carbon_certificates_pledged_tons": 937500.0,
       "repo_rate_pct": 4.12,
       "timestamp": "2026-11-18T16:47:40.411111+00:00",
+      "status": "CARBON_REPO_LIQUIDITY_DISBURSED"
+    },
+    {
+      "repo_id": "REPO-TX-1F0791",
+      "facility_id": "repo-gsib-overnight-a",
+      "facility_name": "Global G-SIB Overnight Liquidity Tranche A",
+      "repo_notional_usd": 75000000.0,
+      "carbon_certificates_pledged_tons": 937500.0,
+      "repo_rate_pct": 4.12,
+      "timestamp": "2026-11-18T17:03:42.876157+00:00",
+      "status": "CARBON_REPO_LIQUIDITY_DISBURSED"
+    },
+    {
+      "repo_id": "REPO-TX-6A4A4D",
+      "facility_id": "repo-gsib-overnight-a",
+      "facility_name": "Global G-SIB Overnight Liquidity Tranche A",
+      "repo_notional_usd": 75000000.0,
+      "carbon_certificates_pledged_tons": 937500.0,
+      "repo_rate_pct": 4.12,
+      "timestamp": "2026-11-18T17:04:46.854273+00:00",
       "status": "CARBON_REPO_LIQUIDITY_DISBURSED"
     }
   ]
