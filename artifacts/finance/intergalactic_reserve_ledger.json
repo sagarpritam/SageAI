@@ -1,0 +1,108 @@
+{
+  "reserve_clearinghouse_id": "ir-clearinghouse-basel6-01",
+  "status": "BASEL_VI_INTERGALACTIC_CLEARING_ACTIVE",
+  "regulatory_framework": "Basel VI Intergalactic Multi-Stellar Accord",
+  "total_underwritten_liquidity_usd": 240000000000.0,
+  "daily_cleared_volume_usd": 74200000000.0,
+  "multi_stellar_collateral_ratio_pct": 184.6,
+  "participating_stellar_empires": 18,
+  "sovereign_intergalactic_reserve_tokens": 1200000000.0,
+  "relativistic_time_dilation_hedging_alpha": 0.0042,
+  "last_intergalactic_settlement_timestamp": "2026-11-18T21:25:21.844820+00:00",
+  "pools": [
+    {
+      "pool_id": "pool-sol-alpha-centauri-01",
+      "name": "Sol-Alpha Centauri Relativistic Settlement Pool",
+      "counterparty": "Rigil Kentaurus Sovereign Treasury",
+      "liquidity_usd": 85000000000.0,
+      "settlement_tenor_years": 4.37,
+      "dilation_spread_bps": 12.4,
+      "status": "POOL_LIQUID_PRIME"
+    },
+    {
+      "pool_id": "pool-sol-sirius-02",
+      "name": "Sol-Sirius Binary Arc Liquidity Depository",
+      "counterparty": "Sirian Interstellar Commerce Guild",
+      "liquidity_usd": 65000000000.0,
+      "settlement_tenor_years": 8.6,
+      "dilation_spread_bps": 18.2,
+      "status": "POOL_LIQUID_PRIME"
+    },
+    {
+      "pool_id": "pool-sol-procyon-03",
+      "name": "Sol-Procyon Sub-Sector Forward Liquidity Ring",
+      "counterparty": "Procyon Planetary Federation",
+      "liquidity_usd": 50000000000.0,
+      "settlement_tenor_years": 11.46,
+      "dilation_spread_bps": 22.8,
+      "status": "FORWARD_TRADING_ACTIVE"
+    },
+    {
+      "pool_id": "pool-sol-vega-04",
+      "name": "Vega Circumstellar Macro-Clearing Vault",
+      "counterparty": "Lyran Trans-Stellar Syndicate",
+      "liquidity_usd": 40000000000.0,
+      "settlement_tenor_years": 25.04,
+      "dilation_spread_bps": 34.5,
+      "status": "COLLATERAL_LOCKED_TRIPLE_A"
+    }
+  ],
+  "settlement_events": [
+    {
+      "settlement_id": "ir-settle-e6b9ef3e",
+      "pool_id": "pool-sol-alpha-centauri-01",
+      "pool_name": "Sol-Alpha Centauri Relativistic Settlement Pool",
+      "counterparty": "Rigil Kentaurus Sovereign Treasury",
+      "settlement_usd": 5000000000.0,
+      "minted_reserve_tokens": 25000000.0,
+      "collateral_locked_usd": 9230000000.0,
+      "tenor_years": 4.37,
+      "dilation_hedge_alpha": 0.0042,
+      "timestamp": "2026-11-18T21:21:59.555743+00:00",
+      "status": "INTERGALACTIC_SETTLEMENT_CLEARED",
+      "success": true
+    },
+    {
+      "settlement_id": "ir-settle-5f25a9c2",
+      "pool_id": "pool-sol-alpha-centauri-01",
+      "pool_name": "Sol-Alpha Centauri Relativistic Settlement Pool",
+      "counterparty": "Rigil Kentaurus Sovereign Treasury",
+      "settlement_usd": 5000000000.0,
+      "minted_reserve_tokens": 25000000.0,
+      "collateral_locked_usd": 9230000000.0,
+      "tenor_years": 4.37,
+      "dilation_hedge_alpha": 0.0042,
+      "timestamp": "2026-11-18T21:21:59.568191+00:00",
+      "status": "INTERGALACTIC_SETTLEMENT_CLEARED",
+      "success": true
+    },
+    {
+      "settlement_id": "ir-settle-ab441ec1",
+      "pool_id": "pool-sol-alpha-centauri-01",
+      "pool_name": "Sol-Alpha Centauri Relativistic Settlement Pool",
+      "counterparty": "Rigil Kentaurus Sovereign Treasury",
+      "settlement_usd": 5000000000.0,
+      "minted_reserve_tokens": 25000000.0,
+      "collateral_locked_usd": 9230000000.0,
+      "tenor_years": 4.37,
+      "dilation_hedge_alpha": 0.0042,
+      "timestamp": "2026-11-18T21:25:21.831267+00:00",
+      "status": "INTERGALACTIC_SETTLEMENT_CLEARED",
+      "success": true
+    },
+    {
+      "settlement_id": "ir-settle-dce93587",
+      "pool_id": "pool-sol-alpha-centauri-01",
+      "pool_name": "Sol-Alpha Centauri Relativistic Settlement Pool",
+      "counterparty": "Rigil Kentaurus Sovereign Treasury",
+      "settlement_usd": 5000000000.0,
+      "minted_reserve_tokens": 25000000.0,
+      "collateral_locked_usd": 9230000000.0,
+      "tenor_years": 4.37,
+      "dilation_hedge_alpha": 0.0042,
+      "timestamp": "2026-11-18T21:25:21.844820+00:00",
+      "status": "INTERGALACTIC_SETTLEMENT_CLEARED",
+      "success": true
+    }
+  ]
+}

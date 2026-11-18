@@ -341,6 +341,9 @@ from app.routers import (
     planetary_core_thermoelectric_routes,
     kardashev_futures_exchange_routes,
     centennial_panopticon_routes,
+    shkadov_stellar_thruster_routes,
+    intergalactic_reserve_routes,
+    wormhole_transit_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -605,6 +608,9 @@ app.include_router(warp_metric_perimeter_routes.router)
 app.include_router(planetary_core_thermoelectric_routes.router)
 app.include_router(kardashev_futures_exchange_routes.router)
 app.include_router(centennial_panopticon_routes.router)
+app.include_router(shkadov_stellar_thruster_routes.router)
+app.include_router(intergalactic_reserve_routes.router)
+app.include_router(wormhole_transit_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)

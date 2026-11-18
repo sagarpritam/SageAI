@@ -1,0 +1,108 @@
+{
+  "perimeter_id": "wormhole-perimeter-gate-01",
+  "status": "EINSTEIN_ROSEN_METRIC_TRANSIT_STABILIZED",
+  "stabilization_mechanism": "Negative Exotic Mass Casimir Vacuum Torus Shielding",
+  "throat_diameter_meters": 450.0,
+  "exotic_matter_density_kg_m3": -4.8e+18,
+  "traversable_mass_flux_limit_kg_s": 1200000000000.0,
+  "cauchy_horizon_stability_pct": 99.9998,
+  "active_stabilized_macro_gates": 8,
+  "ctc_causality_violation_margin_sigma": 14.8,
+  "last_throat_stabilization_timestamp": "2026-11-18T21:25:21.866145+00:00",
+  "gates": [
+    {
+      "gate_id": "gate-sol-centauri-nexus-01",
+      "name": "Sol-Alpha Centauri Transit Gate Alpha",
+      "endpoint_coordinates": "Alpha Centauri A Barycenter (4.37 ly)",
+      "throat_radius_m": 225.0,
+      "mass_capacity_megatons_sec": 1200.0,
+      "casimir_flux_density_pj": 850.0,
+      "status": "GATE_OPEN_TRANSIT_PERMITTED"
+    },
+    {
+      "gate_id": "gate-sol-bernard-corridor-02",
+      "name": "Barnard Star Sub-Light Bypass Gateway",
+      "endpoint_coordinates": "Barnard Star Orbital Perihelion (5.96 ly)",
+      "throat_radius_m": 200.0,
+      "mass_capacity_megatons_sec": 950.0,
+      "casimir_flux_density_pj": 720.0,
+      "status": "GATE_OPEN_TRANSIT_PERMITTED"
+    },
+    {
+      "gate_id": "gate-sol-sirius-transit-03",
+      "name": "Sirius Interstellar Macro-Corridor Terminal",
+      "endpoint_coordinates": "Sirius A Lagrange L4 Point (8.60 ly)",
+      "throat_radius_m": 250.0,
+      "mass_capacity_megatons_sec": 1500.0,
+      "casimir_flux_density_pj": 980.0,
+      "status": "GATE_OPEN_TRANSIT_PERMITTED"
+    },
+    {
+      "gate_id": "gate-sol-ross128-express-04",
+      "name": "Ross 128 Fast Cargo Ingress Funnel",
+      "endpoint_coordinates": "Ross 128 Polar Anchor (11.03 ly)",
+      "throat_radius_m": 180.0,
+      "mass_capacity_megatons_sec": 800.0,
+      "casimir_flux_density_pj": 640.0,
+      "status": "CHRONOLOGY_PROTECTION_LOCKED"
+    }
+  ],
+  "stabilization_events": [
+    {
+      "stabilization_id": "wormhole-stab-1163ee9b",
+      "gate_id": "gate-sol-centauri-nexus-01",
+      "gate_name": "Sol-Alpha Centauri Transit Gate Alpha",
+      "endpoint_coordinates": "Alpha Centauri A Barycenter (4.37 ly)",
+      "throat_radius_m": 225.0,
+      "exotic_mass_injected_kg": 1500000000000000.0,
+      "cauchy_stability_pct": 99.9999,
+      "transit_capacity_megatons_sec": 1200.0,
+      "chronology_protection_status": "LOCKED_NO_CTC",
+      "timestamp": "2026-11-18T21:21:59.570545+00:00",
+      "status": "WORMHOLE_THROAT_STABILIZED",
+      "success": true
+    },
+    {
+      "stabilization_id": "wormhole-stab-eb23cd7e",
+      "gate_id": "gate-sol-centauri-nexus-01",
+      "gate_name": "Sol-Alpha Centauri Transit Gate Alpha",
+      "endpoint_coordinates": "Alpha Centauri A Barycenter (4.37 ly)",
+      "throat_radius_m": 225.0,
+      "exotic_mass_injected_kg": 1500000000000000.0,
+      "cauchy_stability_pct": 99.9999,
+      "transit_capacity_megatons_sec": 1200.0,
+      "chronology_protection_status": "LOCKED_NO_CTC",
+      "timestamp": "2026-11-18T21:21:59.584689+00:00",
+      "status": "WORMHOLE_THROAT_STABILIZED",
+      "success": true
+    },
+    {
+      "stabilization_id": "wormhole-stab-6bb4414e",
+      "gate_id": "gate-sol-centauri-nexus-01",
+      "gate_name": "Sol-Alpha Centauri Transit Gate Alpha",
+      "endpoint_coordinates": "Alpha Centauri A Barycenter (4.37 ly)",
+      "throat_radius_m": 225.0,
+      "exotic_mass_injected_kg": 1500000000000000.0,
+      "cauchy_stability_pct": 99.9999,
+      "transit_capacity_megatons_sec": 1200.0,
+      "chronology_protection_status": "LOCKED_NO_CTC",
+      "timestamp": "2026-11-18T21:25:21.853119+00:00",
+      "status": "WORMHOLE_THROAT_STABILIZED",
+      "success": true
+    },
+    {
+      "stabilization_id": "wormhole-stab-677c0d66",
+      "gate_id": "gate-sol-centauri-nexus-01",
+      "gate_name": "Sol-Alpha Centauri Transit Gate Alpha",
+      "endpoint_coordinates": "Alpha Centauri A Barycenter (4.37 ly)",
+      "throat_radius_m": 225.0,
+      "exotic_mass_injected_kg": 1500000000000000.0,
+      "cauchy_stability_pct": 99.9999,
+      "transit_capacity_megatons_sec": 1200.0,
+      "chronology_protection_status": "LOCKED_NO_CTC",
+      "timestamp": "2026-11-18T21:25:21.866145+00:00",
+      "status": "WORMHOLE_THROAT_STABILIZED",
+      "success": true
+    }
+  ]
+}
