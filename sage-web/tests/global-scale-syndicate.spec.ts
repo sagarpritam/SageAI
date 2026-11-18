@@ -2579,6 +2579,30 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     expect(clrData.status).toBe('KARDASHEV_TRADE_CLEARED');
   });
 
+  test('GET /api/governance/centennial-panopticon and POST /harmonize-singularity verifies Centennial Panopticon Core', async ({
+    request,
+  }) => {
+    const statRes = await request.get('/api/governance/centennial-panopticon/status');
+    expect(statRes.status()).toBe(200);
+    const status = await statRes.json();
+    expect(status.active_subsystems_federated).toBe(100);
+    expect(status.cross_pillar_sync_fidelity_pct).toBeGreaterThanOrEqual(99.99);
+
+    const subsRes = await request.get('/api/governance/centennial-panopticon/subsystems');
+    expect(subsRes.status()).toBe(200);
+    const subsystems = await subsRes.json();
+    expect(subsystems.length).toBeGreaterThanOrEqual(4);
+
+    const harmRes = await request.post('/api/governance/centennial-panopticon/harmonize-singularity', {
+      data: { cluster_id: 'cluster-ceo-01', entropy_threshold: 0.0001 },
+    });
+    expect(harmRes.status()).toBe(200);
+    const harmData = await harmRes.json();
+    expect(harmData.success).toBe(true);
+    expect(harmData.status).toBe('CENTENNIAL_SINGULARITY_HARMONIZED');
+    expect(harmData.directives_converged).toBe(100);
+  });
+
 
 
 
@@ -4057,6 +4081,20 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     await clearKexTradeBtn.click();
     await expect(page.locator('[data-testid="kardashev-trade-receipt"]')).toBeVisible({ timeout: 10000 });
     await expect(page.locator('text=Kardashev Energy Trade Clearing Receipt:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 100: Centennial Sovereign Kardashev Planetary Panopticon Core & Unified Singularity Governance Mesh
+    const centennialTab = page.locator('[data-testid="centennial-panopticon-tab"]');
+    await expect(centennialTab).toBeVisible();
+    await centennialTab.click();
+
+    await expect(page.locator('text=Centennial Sovereign Kardashev Planetary Panopticon Core').first()).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Centennial Federated Subsystem Clusters (Directives 01–100)')).toBeVisible({ timeout: 10000 });
+
+    const harmonizeSingularityBtn = page.locator('[data-testid="harmonize-singularity-btn"]');
+    await expect(harmonizeSingularityBtn).toBeVisible({ timeout: 10000 });
+    await harmonizeSingularityBtn.click();
+    await expect(page.locator('[data-testid="centennial-harmonize-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Centennial Singularity Harmonization Receipt:').first()).toBeVisible({ timeout: 10000 });
 
 
 

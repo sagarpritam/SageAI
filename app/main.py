@@ -340,6 +340,7 @@ from app.routers import (
     warp_metric_perimeter_routes,
     planetary_core_thermoelectric_routes,
     kardashev_futures_exchange_routes,
+    centennial_panopticon_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -603,6 +604,7 @@ app.include_router(interstellar_currency_routes.router)
 app.include_router(warp_metric_perimeter_routes.router)
 app.include_router(planetary_core_thermoelectric_routes.router)
 app.include_router(kardashev_futures_exchange_routes.router)
+app.include_router(centennial_panopticon_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)
