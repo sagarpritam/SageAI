@@ -1,0 +1,67 @@
+{
+  "datacenter_id": "mhd-subsea-cryo-cluster-01",
+  "status": "ABYSSAL_MHD_CRYO_EQUILIBRIUM",
+  "ocean_depth_m": 3200.0,
+  "ambient_seawater_temp_c": 1.8,
+  "cryo_coolant_temp_c": -42.5,
+  "mhd_pump_magnetic_field_tesla": 8.5,
+  "seawater_volumetric_flow_m3_s": 1450.0,
+  "total_compute_capacity_mw": 180.0,
+  "cooling_pue": 1.012,
+  "moving_mechanical_parts": 0,
+  "acoustic_stealth_db": 14.2,
+  "last_modulation_timestamp": "2026-11-18T12:00:00Z",
+  "pods": [
+    {
+      "pod_id": "pod-mhd-abyssal-01",
+      "name": "Marianas Trench Deep Compute Pod 01",
+      "depth_m": 3250,
+      "compute_capacity_mw": 45.0,
+      "coolant_temp_c": -42.8,
+      "flow_rate_m3_s": 380.0,
+      "magnetic_field_t": 8.6,
+      "status": "SUPERCONDUCTING_LOCKED"
+    },
+    {
+      "pod_id": "pod-mhd-abyssal-02",
+      "name": "Kuril Trench Ocean-Floor Sink 02",
+      "depth_m": 3180,
+      "compute_capacity_mw": 45.0,
+      "coolant_temp_c": -42.4,
+      "flow_rate_m3_s": 360.0,
+      "magnetic_field_t": 8.5,
+      "status": "SUPERCONDUCTING_LOCKED"
+    },
+    {
+      "pod_id": "pod-mhd-abyssal-03",
+      "name": "Reykjanes Ridge Hydrothermal Pod 03",
+      "depth_m": 3050,
+      "compute_capacity_mw": 45.0,
+      "coolant_temp_c": -42.1,
+      "flow_rate_m3_s": 350.0,
+      "magnetic_field_t": 8.4,
+      "status": "SUPERCONDUCTING_LOCKED"
+    },
+    {
+      "pod_id": "pod-mhd-abyssal-04",
+      "name": "Puerto Rico Trench Cryo-Vault 04",
+      "depth_m": 3320,
+      "compute_capacity_mw": 45.0,
+      "coolant_temp_c": -42.6,
+      "flow_rate_m3_s": 360.0,
+      "magnetic_field_t": 8.5,
+      "status": "SUPERCONDUCTING_LOCKED"
+    }
+  ],
+  "pump_modulation_records": [
+    {
+      "receipt_id": "MHD-MOD-001",
+      "pod_id": "pod-mhd-abyssal-01",
+      "magnetic_field_tesla": 8.6,
+      "seawater_flow_m3_s": 380.0,
+      "coolant_delta_c": -0.4,
+      "timestamp": "2026-11-18T11:00:00Z",
+      "status": "MHD_CONVECTION_OPTIMIZED"
+    }
+  ]
+}

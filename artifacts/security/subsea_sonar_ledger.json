@@ -1,0 +1,66 @@
+{
+  "grid_id": "subsea-das-mag-grid-01",
+  "status": "DEEP_OCEAN_ACOUSTIC_SENTINEL_ACTIVE",
+  "sensor_technology": "Coherent Rayleigh Distributed Acoustic Sensing (DAS) & Quantum Scalar Magnetometers",
+  "monitored_subsea_cables_km": 42500.0,
+  "acoustic_hydrophone_nodes": 1280,
+  "quantum_magnetometer_buoys": 320,
+  "threat_detection_probability_pct": 99.98,
+  "mean_acoustic_localization_error_m": 1.4,
+  "surface_vessel_signature_filtering": "CONTINUOUS_AI_BEAMFORMING_ACTIVE",
+  "last_tamper_event_timestamp": "2026-11-18T12:00:00Z",
+  "cables": [
+    {
+      "cable_id": "cable-tat-14-north",
+      "corridor_name": "Transatlantic Subsea Optical Trunk Alpha (TAT-14/N)",
+      "length_km": 12400.0,
+      "hydrophones_online": 320,
+      "quantum_mag_online": 80,
+      "acoustic_noise_floor_db": 34.2,
+      "tamper_detection_state": "GREEN_NOMINAL",
+      "status": "ACOUSTIC_SHIELD_LOCKED"
+    },
+    {
+      "cable_id": "cable-pacific-light-express",
+      "corridor_name": "Transpacific Ultra-Low-Latency Quantum Trunk (PLX-1)",
+      "length_km": 14800.0,
+      "hydrophones_online": 410,
+      "quantum_mag_online": 110,
+      "acoustic_noise_floor_db": 31.8,
+      "tamper_detection_state": "GREEN_NOMINAL",
+      "status": "ACOUSTIC_SHIELD_LOCKED"
+    },
+    {
+      "cable_id": "cable-sea-me-we-6",
+      "corridor_name": "Mediterranean-Suez-Indo HyperCore Fiber (SMW-6)",
+      "length_km": 9600.0,
+      "hydrophones_online": 310,
+      "quantum_mag_online": 75,
+      "acoustic_noise_floor_db": 38.5,
+      "tamper_detection_state": "GREEN_NOMINAL",
+      "status": "ACOUSTIC_SHIELD_LOCKED"
+    },
+    {
+      "cable_id": "cable-arctic-ice-link",
+      "corridor_name": "Svalbard-Nordic Abyssal Trench Fiber Link (ARC-ICE)",
+      "length_km": 5700.0,
+      "hydrophones_online": 240,
+      "quantum_mag_online": 55,
+      "acoustic_noise_floor_db": 28.6,
+      "tamper_detection_state": "GREEN_NOMINAL",
+      "status": "ACOUSTIC_SHIELD_LOCKED"
+    }
+  ],
+  "acoustic_events": [
+    {
+      "receipt_id": "SUBSEA-DAS-001",
+      "cable_id": "cable-tat-14-north",
+      "acoustic_signature": "MERCHANT_VESSEL_TRAWLER_TRANSIT",
+      "magnetometer_delta_nt": 1.2,
+      "depth_m": 2450.0,
+      "mitigation_action": "ACOUSTIC_BEAMFORMING_TRACKED_NOMINAL",
+      "timestamp": "2026-11-18T10:30:00Z",
+      "status": "SUBSEA_CORRIDOR_VERIFIED"
+    }
+  ]
+}

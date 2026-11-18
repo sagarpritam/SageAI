@@ -1,0 +1,65 @@
+{
+  "clearinghouse_id": "sovereign-cds-clearing-mesh-01",
+  "status": "BILATERAL_NETTING_ACTIVE",
+  "total_gross_notional_usd": 12500000000.0,
+  "netted_exposure_usd": 840000000.0,
+  "multilateral_netting_efficiency_pct": 93.28,
+  "initial_margin_in_escrow_usd": 1850000000.0,
+  "daily_variation_margin_settled_usd": 24500000.0,
+  "clearinghouse_collateral_ratio_pct": 220.24,
+  "isda_credit_derivatives_standard": "2014 ISDA Sovereign Credit Derivatives Protocol (Zero-Knowledge Verified)",
+  "last_settlement_timestamp": "2026-11-18T12:00:00Z",
+  "swaps": [
+    {
+      "swap_id": "cds-g10-sovereign-basket",
+      "reference_entity": "G10 Sovereign Benchmark Index Basket",
+      "gross_notional_usd": 4500000000.0,
+      "tenor": "5Y",
+      "spread_bps": 28.5,
+      "margin_collateral_usd": 650000000.0,
+      "clearing_status": "FULLY_COLLATERALIZED",
+      "rating": "AAA"
+    },
+    {
+      "swap_id": "cds-emerging-market-infra",
+      "reference_entity": "Emerging Market Subsea Infrastructure Sovereign Backstop",
+      "gross_notional_usd": 3200000000.0,
+      "tenor": "3Y",
+      "spread_bps": 64.2,
+      "margin_collateral_usd": 520000000.0,
+      "clearing_status": "FULLY_COLLATERALIZED",
+      "rating": "AA-"
+    },
+    {
+      "swap_id": "cds-nordic-clean-energy",
+      "reference_entity": "Nordic Sovereign Green Grid & Geothermal Bond Tranche",
+      "gross_notional_usd": 2800000000.0,
+      "tenor": "7Y",
+      "spread_bps": 18.4,
+      "margin_collateral_usd": 410000000.0,
+      "clearing_status": "FULLY_COLLATERALIZED",
+      "rating": "AAA"
+    },
+    {
+      "swap_id": "cds-apac-datacenter-debt",
+      "reference_entity": "Asia-Pacific Sovereign Hyperscale Cloud Debt Hedge",
+      "gross_notional_usd": 2000000000.0,
+      "tenor": "5Y",
+      "spread_bps": 34.0,
+      "margin_collateral_usd": 270000000.0,
+      "clearing_status": "FULLY_COLLATERALIZED",
+      "rating": "AA"
+    }
+  ],
+  "margin_rebalance_records": [
+    {
+      "receipt_id": "CDS-REBAL-001",
+      "swap_id": "cds-g10-sovereign-basket",
+      "rebalance_action": "MULTILATERAL_NETTING_COMPRESSION",
+      "variation_margin_applied_usd": 5000000.0,
+      "collateral_ratio_post_rebalance_pct": 224.5,
+      "timestamp": "2026-11-18T11:45:00Z",
+      "status": "COLLATERAL_MARGIN_OPTIMIZED"
+    }
+  ]
+}

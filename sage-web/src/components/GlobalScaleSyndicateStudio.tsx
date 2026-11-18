@@ -39,6 +39,9 @@ import {
   GitFork,
   TrendingUp,
   Key,
+  Waves,
+  Anchor,
+  Scale,
 } from "lucide-react";
 
 interface DarkWebLeak {
@@ -1983,6 +1986,109 @@ interface CatBondReceipt {
   status: string;
 }
 
+interface SubseaSonarPosture {
+  grid_id: string;
+  status: string;
+  sensor_technology: string;
+  monitored_subsea_cables_km: number;
+  acoustic_hydrophone_nodes: number;
+  quantum_magnetometer_buoys: number;
+  threat_detection_probability_pct: number;
+  mean_acoustic_localization_error_m: number;
+  surface_vessel_signature_filtering: string;
+  last_tamper_event_timestamp: string;
+}
+
+interface SubseaCable {
+  cable_id: string;
+  corridor_name: string;
+  length_km: number;
+  hydrophones_online: number;
+  quantum_mag_online: number;
+  acoustic_noise_floor_db: number;
+  tamper_detection_state: string;
+  status: string;
+}
+
+interface SubseaSonarReceipt {
+  success: boolean;
+  receipt_id: string;
+  cable_id: string;
+  acoustic_signature: string;
+  timestamp: string;
+  status: string;
+}
+
+interface MhdCryoTelemetry {
+  datacenter_id: string;
+  status: string;
+  ocean_depth_m: number;
+  ambient_seawater_temp_c: number;
+  cryo_coolant_temp_c: number;
+  mhd_pump_magnetic_field_tesla: number;
+  seawater_volumetric_flow_m3_s: number;
+  total_compute_capacity_mw: number;
+  cooling_pue: number;
+  moving_mechanical_parts: number;
+  acoustic_stealth_db: number;
+  last_modulation_timestamp: string;
+}
+
+interface MhdAbyssalPod {
+  pod_id: string;
+  name: string;
+  depth_m: number;
+  compute_capacity_mw: number;
+  coolant_temp_c: number;
+  flow_rate_m3_s: number;
+  magnetic_field_t: number;
+  status: string;
+}
+
+interface MhdPumpReceipt {
+  success: boolean;
+  receipt_id: string;
+  pod_id: string;
+  target_magnetic_field_tesla: number;
+  seawater_volumetric_flow_m3_s: number;
+  timestamp: string;
+  status: string;
+}
+
+interface SovereignCdsSummary {
+  clearinghouse_id: string;
+  status: string;
+  total_gross_notional_usd: number;
+  netted_exposure_usd: number;
+  multilateral_netting_efficiency_pct: number;
+  initial_margin_in_escrow_usd: number;
+  daily_variation_margin_settled_usd: number;
+  clearinghouse_collateral_ratio_pct: number;
+  isda_credit_derivatives_standard: string;
+  last_settlement_timestamp: string;
+}
+
+interface SovereignCdsSwap {
+  swap_id: string;
+  reference_entity: string;
+  gross_notional_usd: number;
+  tenor: string;
+  spread_bps: number;
+  margin_collateral_usd: number;
+  clearing_status: string;
+  rating: string;
+}
+
+interface SovereignCdsReceipt {
+  success: boolean;
+  receipt_id: string;
+  swap_id: string;
+  variation_margin_applied_usd: number;
+  timestamp: string;
+  status: string;
+}
+
+
 export default function GlobalScaleSyndicateStudio() {
   const [activeTab, setActiveTab] = useState<
     | "cti"
@@ -2033,6 +2139,9 @@ export default function GlobalScaleSyndicateStudio() {
     | "drone_defense"
     | "geothermal_datacenter"
     | "cat_bond_syndicate"
+    | "subsea_sonar"
+    | "mhd_cryo"
+    | "sovereign_cds"
   >("cti");
 
   // Tab 1 States
@@ -2352,6 +2461,24 @@ export default function GlobalScaleSyndicateStudio() {
   const [catBonds, setCatBonds] = useState<CatBond[]>([]);
   const [triggeringParametric, setTriggeringParametric] = useState<boolean>(false);
   const [catBondReceipt, setCatBondReceipt] = useState<CatBondReceipt | null>(null);
+
+  // Tab 49: Subsea Sonar Grid States
+  const [subseaPosture, setSubseaPosture] = useState<SubseaSonarPosture | null>(null);
+  const [subseaCables, setSubseaCables] = useState<SubseaCable[]>([]);
+  const [neutralizingSubsea, setNeutralizingSubsea] = useState<boolean>(false);
+  const [subseaReceipt, setSubseaReceipt] = useState<SubseaSonarReceipt | null>(null);
+
+  // Tab 50: MHD Cryo Datacenter States
+  const [mhdTelemetry, setMhdTelemetry] = useState<MhdCryoTelemetry | null>(null);
+  const [mhdPods, setMhdPods] = useState<MhdAbyssalPod[]>([]);
+  const [modulatingMhd, setModulatingMhd] = useState<boolean>(false);
+  const [mhdReceipt, setMhdReceipt] = useState<MhdPumpReceipt | null>(null);
+
+  // Tab 51: Sovereign CDS Clearing States
+  const [cdsSummary, setCdsSummary] = useState<SovereignCdsSummary | null>(null);
+  const [cdsSwaps, setCdsSwaps] = useState<SovereignCdsSwap[]>([]);
+  const [rebalancingCds, setRebalancingCds] = useState<boolean>(false);
+  const [cdsReceipt, setCdsReceipt] = useState<SovereignCdsReceipt | null>(null);
 
   // Global Loading State
   const [loading, setLoading] = useState<boolean>(true);
@@ -3301,6 +3428,63 @@ export default function GlobalScaleSyndicateStudio() {
     }
   };
 
+  const fetchSubseaSonar = async () => {
+    try {
+      const [posRes, cabRes] = await Promise.all([
+        fetch("/api/security/subsea-sonar/posture"),
+        fetch("/api/security/subsea-sonar/cables"),
+      ]);
+      if (posRes.ok) {
+        const data: SubseaSonarPosture = await posRes.json();
+        setSubseaPosture(data);
+      }
+      if (cabRes.ok) {
+        const data: SubseaCable[] = await cabRes.json();
+        setSubseaCables(data);
+      }
+    } catch (err) {
+      console.error("Failed to load Subsea Sonar data:", err);
+    }
+  };
+
+  const fetchMhdCryo = async () => {
+    try {
+      const [telRes, podRes] = await Promise.all([
+        fetch("/api/infrastructure/mhd-cryo-datacenter/telemetry"),
+        fetch("/api/infrastructure/mhd-cryo-datacenter/pods"),
+      ]);
+      if (telRes.ok) {
+        const data: MhdCryoTelemetry = await telRes.json();
+        setMhdTelemetry(data);
+      }
+      if (podRes.ok) {
+        const data: MhdAbyssalPod[] = await podRes.json();
+        setMhdPods(data);
+      }
+    } catch (err) {
+      console.error("Failed to load MHD Cryo data:", err);
+    }
+  };
+
+  const fetchSovereignCds = async () => {
+    try {
+      const [sumRes, swpRes] = await Promise.all([
+        fetch("/api/finance/sovereign-cds-clearing/summary"),
+        fetch("/api/finance/sovereign-cds-clearing/swaps"),
+      ]);
+      if (sumRes.ok) {
+        const data: SovereignCdsSummary = await sumRes.json();
+        setCdsSummary(data);
+      }
+      if (swpRes.ok) {
+        const data: SovereignCdsSwap[] = await swpRes.json();
+        setCdsSwaps(data);
+      }
+    } catch (err) {
+      console.error("Failed to load Sovereign CDS data:", err);
+    }
+  };
+
   const refreshAll = async () => {
     setLoading(true);
     await Promise.all([
@@ -3355,6 +3539,9 @@ export default function GlobalScaleSyndicateStudio() {
       fetchDroneDefense(),
       fetchGeothermalDatacenter(),
       fetchCatBondSyndicate(),
+      fetchSubseaSonar(),
+      fetchMhdCryo(),
+      fetchSovereignCds(),
     ]);
     setLoading(false);
   };
@@ -4824,6 +5011,69 @@ export default function GlobalScaleSyndicateStudio() {
     }
   };
 
+  // Action: Neutralize Subsea Acoustic/Tamper Threat
+  const handleNeutralizeSubseaThreat = async (cableId: string = "cable-tat-14-north") => {
+    setNeutralizingSubsea(true);
+    try {
+      const res = await fetch("/api/security/subsea-sonar/neutralize-threat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ cable_id: cableId, acoustic_signature: "AUTONOMOUS_UUV_TAMPER_ALERT" }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setSubseaReceipt(data as SubseaSonarReceipt);
+        await fetchSubseaSonar();
+      }
+    } catch (err) {
+      console.error("Failed to neutralize subsea threat:", err);
+    } finally {
+      setNeutralizingSubsea(false);
+    }
+  };
+
+  // Action: Modulate MHD Seawater Cryo Convection Pump
+  const handleModulateMhdPump = async (podId: string = "pod-mhd-abyssal-01", targetB: number = 8.8) => {
+    setModulatingMhd(true);
+    try {
+      const res = await fetch("/api/infrastructure/mhd-cryo-datacenter/modulate-pump", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pod_id: podId, target_magnetic_field_tesla: targetB }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setMhdReceipt(data as MhdPumpReceipt);
+        await fetchMhdCryo();
+      }
+    } catch (err) {
+      console.error("Failed to modulate MHD pump:", err);
+    } finally {
+      setModulatingMhd(false);
+    }
+  };
+
+  // Action: Rebalance Sovereign CDS Variation Margin
+  const handleRebalanceCdsMargin = async (swapId: string = "cds-g10-sovereign-basket", marginUsd: number = 15000000.0) => {
+    setRebalancingCds(true);
+    try {
+      const res = await fetch("/api/finance/sovereign-cds-clearing/rebalance-margin", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ swap_id: swapId, variation_margin_usd: marginUsd }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setCdsReceipt(data as SovereignCdsReceipt);
+        await fetchSovereignCds();
+      }
+    } catch (err) {
+      console.error("Failed to rebalance CDS margin:", err);
+    } finally {
+      setRebalancingCds(false);
+    }
+  };
+
   const filteredLeaks = leaks.filter((leak) => {
     if (selectedDomainFilter === "ALL") return true;
     return leak.domain === selectedDomainFilter;
@@ -5586,6 +5836,48 @@ export default function GlobalScaleSyndicateStudio() {
         >
           <ShieldAlert className="w-4 h-4" />
           Parametric Cat Bond Syndicate
+        </button>
+
+        <button
+          type="button"
+          data-testid="subsea-sonar-tab"
+          onClick={() => setActiveTab("subsea_sonar")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "subsea_sonar"
+              ? "border-cyan-400 text-cyan-300 bg-cyan-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Waves className="w-4 h-4" />
+          Subsea Sonar &amp; Quantum Mag Grid
+        </button>
+
+        <button
+          type="button"
+          data-testid="mhd-cryo-tab"
+          onClick={() => setActiveTab("mhd_cryo")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "mhd_cryo"
+              ? "border-teal-400 text-teal-300 bg-teal-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Anchor className="w-4 h-4" />
+          MHD Seawater Cryo-Datacenter
+        </button>
+
+        <button
+          type="button"
+          data-testid="sovereign-cds-tab"
+          onClick={() => setActiveTab("sovereign_cds")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "sovereign_cds"
+              ? "border-indigo-400 text-indigo-300 bg-indigo-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Scale className="w-4 h-4" />
+          Sovereign CDS Clearinghouse
         </button>
       </div>
 
@@ -13603,6 +13895,489 @@ export default function GlobalScaleSyndicateStudio() {
           </div>
         </div>
       )}
+
+        {/* TAB 49: Subsea Acoustic Sonar & Quantum Magnetometer Intrusion Grid */}
+        {activeTab === "subsea_sonar" && (
+          <div className="space-y-6">
+            {/* Header Action Banner */}
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-cyan-950/40 via-slate-900 to-slate-950 border border-cyan-800/40 shadow-xl">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">
+                    Coherent Rayleigh DAS &amp; SQUID Magnetometers
+                  </span>
+                  <span className="flex items-center gap-1 text-[11px] text-slate-400">
+                    <Waves className="w-3 h-3 text-cyan-400" />
+                    Deep-Abyssal Acoustic Sentinel
+                  </span>
+                </div>
+                <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                  <Waves className="w-5 h-5 text-cyan-400" />
+                  Subsea Acoustic Sonar &amp; Quantum Magnetometer Intrusion Grid
+                </h2>
+                <p className="text-xs text-slate-400 max-w-2xl">
+                  Deep-ocean fiber optic cable surveillance and intrusion protection utilizing coherent Rayleigh distributed acoustic sensing (DAS) and quantum scalar magnetometers to detect submersibles, trawlers, and hostile physical tampering.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                data-testid="neutralize-subsea-btn"
+                onClick={() => handleNeutralizeSubseaThreat()}
+                disabled={neutralizingSubsea}
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-cyan-600 to-blue-700 hover:from-cyan-500 hover:to-blue-600 text-white shadow-lg shadow-cyan-500/25 transition disabled:opacity-50 whitespace-nowrap"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${neutralizingSubsea ? "animate-spin" : ""}`} />
+                {neutralizingSubsea ? "Neutralizing Threat..." : "Neutralize Subsea Threat"}
+              </button>
+            </div>
+
+            {/* Receipt Banner */}
+            {subseaReceipt && (
+              <div
+                data-testid="subsea-neutralize-receipt"
+                className="p-4 rounded-xl bg-cyan-950/30 border border-cyan-500/40 flex items-start justify-between gap-4 animate-in fade-in slide-in-from-top-2 duration-300"
+              >
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <h4 className="text-sm font-semibold text-white">
+                      Subsea Acoustic Mitigation Receipt: {subseaReceipt.receipt_id}
+                    </h4>
+                    <p className="text-xs text-slate-300 mt-0.5">
+                      Protected Cable: <span className="font-mono text-cyan-300 font-bold">{subseaReceipt.cable_id}</span> | Signature: <span className="font-mono text-slate-200">{subseaReceipt.acoustic_signature}</span>
+                    </p>
+                    <p className="text-[11px] text-slate-400 mt-1">
+                      Acoustic repulsive array engaged and fiber optic distributed sensing locked in nominal equilibrium.
+                    </p>
+                  </div>
+                </div>
+                <span className="px-2.5 py-1 rounded text-[10px] font-mono font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 whitespace-nowrap">
+                  {subseaReceipt.status}
+                </span>
+              </div>
+            )}
+
+            {/* Metric Cards Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Waves className="w-3.5 h-3.5 text-cyan-400" /> Monitored Cables
+                </span>
+                <p className="text-2xl font-black text-cyan-300 font-mono">
+                  {((subseaPosture?.monitored_subsea_cables_km || 42500) / 1000).toFixed(1)}k km
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  {subseaPosture?.sensor_technology ? "Rayleigh DAS Fiber" : "42,500 km Coverage"}
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Activity className="w-3.5 h-3.5 text-emerald-400" /> Detection Probability
+                </span>
+                <p className="text-2xl font-black text-emerald-300 font-mono">
+                  {subseaPosture?.threat_detection_probability_pct ?? 99.98}%
+                </p>
+                <span className="text-[10px] text-emerald-400 font-semibold">
+                  Localization: ±{subseaPosture?.mean_acoustic_localization_error_m ?? 1.4}m
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Radio className="w-3.5 h-3.5 text-purple-400" /> Acoustic Hydrophones
+                </span>
+                <p className="text-2xl font-black text-purple-300 font-mono">
+                  {subseaPosture?.acoustic_hydrophone_nodes ?? 1280} Nodes
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Continuous Beamforming
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Target className="w-3.5 h-3.5 text-amber-400" /> Quantum Magnetometers
+                </span>
+                <p className="text-2xl font-black text-amber-300 font-mono">
+                  {subseaPosture?.quantum_magnetometer_buoys ?? 320} Buoys
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  SQUID Anomaly Sentinel
+                </span>
+              </div>
+            </div>
+
+            {/* Subsea Cables Table */}
+            <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                  <Waves className="w-4 h-4 text-cyan-400" />
+                  Monitored Subsea Optical Fiber Corridors
+                </h3>
+                <span className="text-xs text-slate-400 font-mono">
+                  {subseaCables.length} Strategic Global Trunks
+                </span>
+              </div>
+
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs text-slate-300">
+                  <thead>
+                    <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                      <th className="pb-3 px-3">Cable ID</th>
+                      <th className="pb-3 px-3">Corridor Name</th>
+                      <th className="pb-3 px-3">Length</th>
+                      <th className="pb-3 px-3">Hydrophones</th>
+                      <th className="pb-3 px-3">Quantum Mag</th>
+                      <th className="pb-3 px-3">Noise Floor</th>
+                      <th className="pb-3 px-3 text-right">Shield Status</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/60 font-mono">
+                    {subseaCables.map((cable) => (
+                      <tr key={cable.cable_id} className="hover:bg-slate-800/30 transition">
+                        <td className="py-3 px-3 text-white font-bold">{cable.cable_id}</td>
+                        <td className="py-3 px-3 text-slate-200 font-sans text-[11px] font-bold">{cable.corridor_name}</td>
+                        <td className="py-3 px-3 text-cyan-300 font-bold">{cable.length_km} km</td>
+                        <td className="py-3 px-3 text-purple-300">{cable.hydrophones_online} Nodes</td>
+                        <td className="py-3 px-3 text-amber-300">{cable.quantum_mag_online} Sensors</td>
+                        <td className="py-3 px-3 text-slate-300">{cable.acoustic_noise_floor_db} dB</td>
+                        <td className="py-3 px-3 text-right">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">
+                            {cable.status}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 50: Superconducting Magnetohydrodynamic (MHD) Seawater Cryo-Datacenter */}
+        {activeTab === "mhd_cryo" && (
+          <div className="space-y-6">
+            {/* Header Action Banner */}
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-teal-950/40 via-slate-900 to-slate-950 border border-teal-800/40 shadow-xl">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-teal-500/20 text-teal-400 border border-teal-500/30">
+                    8.5 Tesla Superconducting Lorentz Convection
+                  </span>
+                  <span className="flex items-center gap-1 text-[11px] text-slate-400">
+                    <Anchor className="w-3 h-3 text-teal-400" />
+                    Zero Mechanical Moving Parts
+                  </span>
+                </div>
+                <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                  <Anchor className="w-5 h-5 text-teal-400" />
+                  Superconducting Magnetohydrodynamic (MHD) Seawater Cryo-Datacenter
+                </h2>
+                <p className="text-xs text-slate-400 max-w-2xl">
+                  Deep ocean-floor hypercompute clusters submerged at 3,200m depth cooled by silent superconducting magnetohydrodynamic seawater convection pumps, achieving 1.012 PUE with zero surface land usage.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                data-testid="modulate-mhd-btn"
+                onClick={() => handleModulateMhdPump()}
+                disabled={modulatingMhd}
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-teal-600 to-emerald-700 hover:from-teal-500 hover:to-emerald-600 text-white shadow-lg shadow-teal-500/25 transition disabled:opacity-50 whitespace-nowrap"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${modulatingMhd ? "animate-spin" : ""}`} />
+                {modulatingMhd ? "Modulating Pump..." : "Modulate MHD Cryo Pump"}
+              </button>
+            </div>
+
+            {/* Receipt Banner */}
+            {mhdReceipt && (
+              <div
+                data-testid="mhd-modulate-receipt"
+                className="p-4 rounded-xl bg-teal-950/30 border border-teal-500/40 flex items-start justify-between gap-4 animate-in fade-in slide-in-from-top-2 duration-300"
+              >
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-teal-400 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <h4 className="text-sm font-semibold text-white">
+                      MHD Pump Modulation Receipt: {mhdReceipt.receipt_id}
+                    </h4>
+                    <p className="text-xs text-slate-300 mt-0.5">
+                      Pod: <span className="font-mono text-teal-300 font-bold">{mhdReceipt.pod_id}</span> | Magnetic Field: <span className="font-mono text-emerald-400 font-bold">{mhdReceipt.target_magnetic_field_tesla} T</span> | Volumetric Flow: <span className="font-mono text-cyan-300 font-bold">{mhdReceipt.seawater_volumetric_flow_m3_s.toFixed(1)} m³/s</span>
+                    </p>
+                    <p className="text-[11px] text-slate-400 mt-1">
+                      Superconducting Lorentz force flux aligned. Cryogenic phase-change convection verified.
+                    </p>
+                  </div>
+                </div>
+                <span className="px-2.5 py-1 rounded text-[10px] font-mono font-bold bg-teal-500/20 text-teal-300 border border-teal-500/30 whitespace-nowrap">
+                  {mhdReceipt.status}
+                </span>
+              </div>
+            )}
+
+            {/* Metric Cards Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Anchor className="w-3.5 h-3.5 text-teal-400" /> Ocean Floor Depth
+                </span>
+                <p className="text-2xl font-black text-teal-300 font-mono">
+                  {mhdTelemetry?.ocean_depth_m ?? 3200} m
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Ambient Sea Temp: {mhdTelemetry?.ambient_seawater_temp_c ?? 1.8}°C
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Activity className="w-3.5 h-3.5 text-emerald-400" /> Cooling PUE
+                </span>
+                <p className="text-2xl font-black text-emerald-300 font-mono">
+                  {mhdTelemetry?.cooling_pue ?? 1.012}
+                </p>
+                <span className="text-[10px] text-emerald-400 font-semibold">
+                  Zero Moving Mechanical Parts
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Zap className="w-3.5 h-3.5 text-cyan-400" /> Coolant Temp
+                </span>
+                <p className="text-2xl font-black text-cyan-300 font-mono">
+                  {mhdTelemetry?.cryo_coolant_temp_c ?? -42.5}°C
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  MHD Flow: {mhdTelemetry?.seawater_volumetric_flow_m3_s ?? 1450} m³/s
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-purple-400" /> Magnetic Induction
+                </span>
+                <p className="text-2xl font-black text-purple-300 font-mono">
+                  {mhdTelemetry?.mhd_pump_magnetic_field_tesla ?? 8.5} Tesla
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Stealth: {mhdTelemetry?.acoustic_stealth_db ?? 14.2} dB
+                </span>
+              </div>
+            </div>
+
+            {/* Abyssal Pods Table */}
+            <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                  <Anchor className="w-4 h-4 text-teal-400" />
+                  Abyssal Ocean-Floor Cryo-Compute Pods
+                </h3>
+                <span className="text-xs text-slate-400 font-mono">
+                  {mhdPods.length} Superconducting Submerged Pods
+                </span>
+              </div>
+
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs text-slate-300">
+                  <thead>
+                    <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                      <th className="pb-3 px-3">Pod ID</th>
+                      <th className="pb-3 px-3">Pod Name</th>
+                      <th className="pb-3 px-3">Depth</th>
+                      <th className="pb-3 px-3">Capacity</th>
+                      <th className="pb-3 px-3">Coolant Temp</th>
+                      <th className="pb-3 px-3">Lorentz B-Field</th>
+                      <th className="pb-3 px-3 text-right">Cooling State</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/60 font-mono">
+                    {mhdPods.map((pod) => (
+                      <tr key={pod.pod_id} className="hover:bg-slate-800/30 transition">
+                        <td className="py-3 px-3 text-white font-bold">{pod.pod_id}</td>
+                        <td className="py-3 px-3 text-slate-200 font-sans text-[11px] font-bold">{pod.name}</td>
+                        <td className="py-3 px-3 text-slate-300">{pod.depth_m} m</td>
+                        <td className="py-3 px-3 text-emerald-300 font-bold">{pod.compute_capacity_mw} MW</td>
+                        <td className="py-3 px-3 text-cyan-300 font-bold">{pod.coolant_temp_c}°C</td>
+                        <td className="py-3 px-3 text-purple-300 font-bold">{pod.magnetic_field_t} T</td>
+                        <td className="py-3 px-3 text-right">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-teal-500/10 text-teal-400 border border-teal-500/30">
+                            {pod.status}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 51: Algorithmic Sovereign Debt Restructuring & Bilateral CDS Clearinghouse */}
+        {activeTab === "sovereign_cds" && (
+          <div className="space-y-6">
+            {/* Header Action Banner */}
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-indigo-950/40 via-slate-900 to-slate-950 border border-indigo-800/40 shadow-xl">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">
+                    2014 ISDA Sovereign Protocol ZK-Clearing
+                  </span>
+                  <span className="flex items-center gap-1 text-[11px] text-slate-400">
+                    <Scale className="w-3 h-3 text-indigo-400" />
+                    Multilateral Netting Compression
+                  </span>
+                </div>
+                <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                  <Scale className="w-5 h-5 text-indigo-400" />
+                  Algorithmic Sovereign Debt Restructuring &amp; Bilateral CDS Clearinghouse
+                </h2>
+                <p className="text-xs text-slate-400 max-w-2xl">
+                  Cross-border credit default swap multilateral netting clearinghouse providing institutional risk hedging against sovereign debt restructuring events with algorithmic mark-to-market collateral rebalancing.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                data-testid="rebalance-cds-btn"
+                onClick={() => handleRebalanceCdsMargin()}
+                disabled={rebalancingCds}
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-indigo-600 to-violet-700 hover:from-indigo-500 hover:to-violet-600 text-white shadow-lg shadow-indigo-500/25 transition disabled:opacity-50 whitespace-nowrap"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${rebalancingCds ? "animate-spin" : ""}`} />
+                {rebalancingCds ? "Rebalancing Margin..." : "Rebalance Variation Margin"}
+              </button>
+            </div>
+
+            {/* Receipt Banner */}
+            {cdsReceipt && (
+              <div
+                data-testid="cds-rebalance-receipt"
+                className="p-4 rounded-xl bg-indigo-950/30 border border-indigo-500/40 flex items-start justify-between gap-4 animate-in fade-in slide-in-from-top-2 duration-300"
+              >
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-indigo-400 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <h4 className="text-sm font-semibold text-white">
+                      Sovereign CDS Rebalance Receipt: {cdsReceipt.receipt_id}
+                    </h4>
+                    <p className="text-xs text-slate-300 mt-0.5">
+                      Target Swap: <span className="font-mono text-indigo-300 font-bold">{cdsReceipt.swap_id}</span> | Variation Margin Applied: <span className="font-mono text-emerald-400 font-bold">${(cdsReceipt.variation_margin_applied_usd / 1e6).toFixed(1)}M</span>
+                    </p>
+                    <p className="text-[11px] text-slate-400 mt-1">
+                      Multilateral netting cycle completed. Bilateral margin collateral rebalanced with zero counterparty leakage.
+                    </p>
+                  </div>
+                </div>
+                <span className="px-2.5 py-1 rounded text-[10px] font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 whitespace-nowrap">
+                  {cdsReceipt.status}
+                </span>
+              </div>
+            )}
+
+            {/* Metric Cards Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <DollarSign className="w-3.5 h-3.5 text-indigo-400" /> Gross Notional Cleared
+                </span>
+                <p className="text-2xl font-black text-indigo-300 font-mono">
+                  ${((cdsSummary?.total_gross_notional_usd || 12500000000) / 1e9).toFixed(1)}B
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Netted: ${( (cdsSummary?.netted_exposure_usd || 840000000) / 1e6).toFixed(0)}M Exposure
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <TrendingUp className="w-3.5 h-3.5 text-emerald-400" /> Netting Efficiency
+                </span>
+                <p className="text-2xl font-black text-emerald-300 font-mono">
+                  {cdsSummary?.multilateral_netting_efficiency_pct ?? 93.28}%
+                </p>
+                <span className="text-[10px] text-emerald-400 font-semibold">
+                  Multilateral Compression
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" /> Collateral Ratio
+                </span>
+                <p className="text-2xl font-black text-cyan-300 font-mono">
+                  {cdsSummary?.clearinghouse_collateral_ratio_pct ?? 220.24}%
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Escrow: ${( (cdsSummary?.initial_margin_in_escrow_usd || 1850000000) / 1e9).toFixed(2)}B
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Activity className="w-3.5 h-3.5 text-purple-400" /> Daily Settled Margin
+                </span>
+                <p className="text-2xl font-black text-purple-300 font-mono">
+                  ${((cdsSummary?.daily_variation_margin_settled_usd || 24500000) / 1e6).toFixed(1)}M
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  ISDA 2014 Sovereign Protocol
+                </span>
+              </div>
+            </div>
+
+            {/* Cleared Swaps Table */}
+            <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                  <Scale className="w-4 h-4 text-indigo-400" />
+                  Cleared Sovereign Credit Default Swap Portfolios
+                </h3>
+                <span className="text-xs text-slate-400 font-mono">
+                  {cdsSwaps.length} Active Cleared Bilateral Swaps
+                </span>
+              </div>
+
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs text-slate-300">
+                  <thead>
+                    <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                      <th className="pb-3 px-3">Swap ID</th>
+                      <th className="pb-3 px-3">Reference Sovereign Entity</th>
+                      <th className="pb-3 px-3">Gross Notional</th>
+                      <th className="pb-3 px-3">Tenor</th>
+                      <th className="pb-3 px-3">Spread (bps)</th>
+                      <th className="pb-3 px-3">Margin Escrow</th>
+                      <th className="pb-3 px-3 text-right">Clearing Status</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/60 font-mono">
+                    {cdsSwaps.map((swp) => (
+                      <tr key={swp.swap_id} className="hover:bg-slate-800/30 transition">
+                        <td className="py-3 px-3 text-white font-bold">{swp.swap_id}</td>
+                        <td className="py-3 px-3 text-slate-200 font-sans text-[11px] font-bold">{swp.reference_entity}</td>
+                        <td className="py-3 px-3 text-indigo-300 font-bold">${(swp.gross_notional_usd / 1e9).toFixed(1)}B</td>
+                        <td className="py-3 px-3 text-slate-300">{swp.tenor}</td>
+                        <td className="py-3 px-3 text-amber-300 font-bold">{swp.spread_bps} bps</td>
+                        <td className="py-3 px-3 text-emerald-300 font-bold">${(swp.margin_collateral_usd / 1e6).toFixed(0)}M</td>
+                        <td className="py-3 px-3 text-right">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/30">
+                            {swp.clearing_status}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
     </div>
   );
 }

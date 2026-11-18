@@ -20,7 +20,7 @@
       "inference_throughput_tps": 4850,
       "laser_crosslinks_online": 4,
       "status": "NOMINAL_COMPUTE_ACTIVE",
-      "last_telemetry": "2026-11-17T22:46:49.697606+00:00"
+      "last_telemetry": "2026-11-18T15:30:37.784096+00:00"
     },
     {
       "node_id": "sat-compute-sspo-02",
@@ -57,6 +57,24 @@
     }
   ],
   "job_dispatches": [
+    {
+      "job_id": "ORB-DISPATCH-1795015837",
+      "timestamp": "2026-11-18T15:30:37.784096+00:00",
+      "target_node": "sat-compute-sspo-01",
+      "workload": "Real-Time Earth Observation LLM",
+      "tokens_processed": 1450000,
+      "latency_downlink_ms": 14.2,
+      "status": "COMPLETED_IN_ORBIT"
+    },
+    {
+      "job_id": "ORB-DISPATCH-1795015043",
+      "timestamp": "2026-11-18T15:17:23.207304+00:00",
+      "target_node": "sat-compute-sspo-01",
+      "workload": "Real-Time Earth Observation LLM",
+      "tokens_processed": 1450000,
+      "latency_downlink_ms": 14.2,
+      "status": "COMPLETED_IN_ORBIT"
+    },
     {
       "job_id": "ORB-DISPATCH-1794955609",
       "timestamp": "2026-11-17T22:46:49.697606+00:00",

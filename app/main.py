@@ -289,6 +289,9 @@ from app.routers import (
     drone_defense_routes,
     geothermal_datacenter_routes,
     cat_bond_syndicate_routes,
+    subsea_sonar_routes,
+    mhd_cryo_datacenter_routes,
+    sovereign_cds_clearing_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -501,6 +504,9 @@ app.include_router(carbon_credit_exchange_routes.router)
 app.include_router(drone_defense_routes.router)
 app.include_router(geothermal_datacenter_routes.router)
 app.include_router(cat_bond_syndicate_routes.router)
+app.include_router(subsea_sonar_routes.router)
+app.include_router(mhd_cryo_datacenter_routes.router)
+app.include_router(sovereign_cds_clearing_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)

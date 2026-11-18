@@ -1395,6 +1395,75 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     expect(trigData.status).toBe('PARAMETRIC_ZERO_LOSS_PRESERVED');
   });
 
+  test('GET /api/security/subsea-sonar and POST /neutralize-threat verifies Subsea Sonar Grid', async ({
+    request,
+  }) => {
+    const posRes = await request.get('/api/security/subsea-sonar/posture');
+    expect(posRes.status()).toBe(200);
+    const posture = await posRes.json();
+    expect(posture.monitored_subsea_cables_km).toBeGreaterThan(0);
+    expect(posture.threat_detection_probability_pct).toBeGreaterThan(95.0);
+
+    const cabRes = await request.get('/api/security/subsea-sonar/cables');
+    expect(cabRes.status()).toBe(200);
+    const cables = await cabRes.json();
+    expect(cables.length).toBeGreaterThanOrEqual(4);
+
+    const neutRes = await request.post('/api/security/subsea-sonar/neutralize-threat', {
+      data: { cable_id: 'cable-tat-14-north' },
+    });
+    expect(neutRes.status()).toBe(200);
+    const neutData = await neutRes.json();
+    expect(neutData.success).toBe(true);
+    expect(neutData.status).toBe('SUBSEA_THREAT_NEUTRALIZED_SECURE');
+  });
+
+  test('GET /api/infrastructure/mhd-cryo-datacenter and POST /modulate-pump verifies MHD Cryo Datacenter', async ({
+    request,
+  }) => {
+    const telRes = await request.get('/api/infrastructure/mhd-cryo-datacenter/telemetry');
+    expect(telRes.status()).toBe(200);
+    const telemetry = await telRes.json();
+    expect(telemetry.ocean_depth_m).toBeGreaterThan(0);
+    expect(telemetry.cooling_pue).toBeLessThan(1.05);
+
+    const podRes = await request.get('/api/infrastructure/mhd-cryo-datacenter/pods');
+    expect(podRes.status()).toBe(200);
+    const pods = await podRes.json();
+    expect(pods.length).toBeGreaterThanOrEqual(4);
+
+    const modRes = await request.post('/api/infrastructure/mhd-cryo-datacenter/modulate-pump', {
+      data: { pod_id: 'pod-mhd-abyssal-01', target_magnetic_field_tesla: 8.8 },
+    });
+    expect(modRes.status()).toBe(200);
+    const modData = await modRes.json();
+    expect(modData.success).toBe(true);
+    expect(modData.status).toBe('MHD_CONVECTION_OPTIMIZED');
+  });
+
+  test('GET /api/finance/sovereign-cds-clearing and POST /rebalance-margin verifies Sovereign CDS Clearinghouse', async ({
+    request,
+  }) => {
+    const sumRes = await request.get('/api/finance/sovereign-cds-clearing/summary');
+    expect(sumRes.status()).toBe(200);
+    const summary = await sumRes.json();
+    expect(summary.total_gross_notional_usd).toBeGreaterThan(0);
+    expect(summary.clearinghouse_collateral_ratio_pct).toBeGreaterThan(150.0);
+
+    const swpRes = await request.get('/api/finance/sovereign-cds-clearing/swaps');
+    expect(swpRes.status()).toBe(200);
+    const swaps = await swpRes.json();
+    expect(swaps.length).toBeGreaterThanOrEqual(4);
+
+    const rebRes = await request.post('/api/finance/sovereign-cds-clearing/rebalance-margin', {
+      data: { swap_id: 'cds-g10-sovereign-basket', variation_margin_usd: 15000000.0 },
+    });
+    expect(rebRes.status()).toBe(200);
+    const rebData = await rebRes.json();
+    expect(rebData.success).toBe(true);
+    expect(rebData.status).toBe('COLLATERAL_MARGIN_OPTIMIZED');
+  });
+
   test('Dashboard loads Global Scale Syndicate tab and verifies all 5 interactive workflows', async ({
     browser,
   }) => {
@@ -2153,6 +2222,48 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     await triggerCatBondBtn.click();
     await expect(page.locator('[data-testid="cat-bond-receipt"]')).toBeVisible({ timeout: 10000 });
     await expect(page.locator('text=Parametric Evaluation Certificate:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 49: Subsea Acoustic Sonar & Quantum Magnetometer Intrusion Grid
+    const subseaSonarTab = page.locator('[data-testid="subsea-sonar-tab"]');
+    await expect(subseaSonarTab).toBeVisible();
+    await subseaSonarTab.click();
+
+    await expect(page.locator('text=Subsea Acoustic Sonar & Quantum Magnetometer Intrusion Grid')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Monitored Subsea Optical Fiber Corridors')).toBeVisible({ timeout: 10000 });
+
+    const neutralizeSubseaBtn = page.locator('[data-testid="neutralize-subsea-btn"]');
+    await expect(neutralizeSubseaBtn).toBeVisible({ timeout: 10000 });
+    await neutralizeSubseaBtn.click();
+    await expect(page.locator('[data-testid="subsea-neutralize-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Subsea Acoustic Mitigation Receipt:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 50: Superconducting Magnetohydrodynamic (MHD) Seawater Cryo-Datacenter
+    const mhdCryoTab = page.locator('[data-testid="mhd-cryo-tab"]');
+    await expect(mhdCryoTab).toBeVisible();
+    await mhdCryoTab.click();
+
+    await expect(page.locator('text=Superconducting Magnetohydrodynamic (MHD) Seawater Cryo-Datacenter')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Abyssal Ocean-Floor Cryo-Compute Pods')).toBeVisible({ timeout: 10000 });
+
+    const modulateMhdBtn = page.locator('[data-testid="modulate-mhd-btn"]');
+    await expect(modulateMhdBtn).toBeVisible({ timeout: 10000 });
+    await modulateMhdBtn.click();
+    await expect(page.locator('[data-testid="mhd-modulate-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=MHD Pump Modulation Receipt:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 51: Algorithmic Sovereign Debt Restructuring & Bilateral CDS Clearinghouse
+    const sovereignCdsTab = page.locator('[data-testid="sovereign-cds-tab"]');
+    await expect(sovereignCdsTab).toBeVisible();
+    await sovereignCdsTab.click();
+
+    await expect(page.locator('text=Algorithmic Sovereign Debt Restructuring & Bilateral CDS Clearinghouse')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Cleared Sovereign Credit Default Swap Portfolios')).toBeVisible({ timeout: 10000 });
+
+    const rebalanceCdsBtn = page.locator('[data-testid="rebalance-cds-btn"]');
+    await expect(rebalanceCdsBtn).toBeVisible({ timeout: 10000 });
+    await rebalanceCdsBtn.click();
+    await expect(page.locator('[data-testid="cds-rebalance-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Sovereign CDS Rebalance Receipt:').first()).toBeVisible({ timeout: 10000 });
 
     await context.close();
   });
