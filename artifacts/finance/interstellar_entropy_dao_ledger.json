@@ -1,0 +1,100 @@
+{
+  "dao_system_id": "entropy-dao-basel7-01",
+  "status": "BASEL_VII_ENTROPY_OFFSET_TRADING_ACTIVE",
+  "treaty_framework": "Basel VII Interstellar Environmental & Thermodynamic Accord",
+  "underwritten_offset_collateral_usd": 320000000000.0,
+  "neutralized_thermal_waste_petawatts": 12500.0,
+  "daily_entropy_cleared_terajoules": 133000000.0,
+  "molecular_cloud_carbon_sequestration_gt": 450.0,
+  "active_participating_sovereign_daos": 42,
+  "entropy_debit_credit_ratio": 1.45,
+  "last_entropy_retirement_timestamp": "2026-11-18T21:32:53.992517+00:00",
+  "vaults": [
+    {
+      "vault_id": "vault-orion-cloud-01",
+      "name": "Orion Molecular Cloud Thermal Sink Vault",
+      "location": "Orion Nebula Complex (1,344 ly)",
+      "capacity_petajoules": 4500000.0,
+      "price_per_petajoule_usd": 18500.0,
+      "cooling_efficiency_pct": 99.98,
+      "status": "VAULT_OPEN_OFFSETTING"
+    },
+    {
+      "vault_id": "vault-taurus-dust-02",
+      "name": "Taurus Molecular Cloud Carbon Repository",
+      "location": "Taurus Auriga Dust Complex (430 ly)",
+      "capacity_petajoules": 3200000.0,
+      "price_per_petajoule_usd": 21000.0,
+      "cooling_efficiency_pct": 99.96,
+      "status": "VAULT_OPEN_OFFSETTING"
+    },
+    {
+      "vault_id": "vault-rosette-nebula-03",
+      "name": "Rosette HII Ionization Sequestration Node",
+      "location": "Monoceros Ring Edge (5,000 ly)",
+      "capacity_petajoules": 6800000.0,
+      "price_per_petajoule_usd": 15400.0,
+      "cooling_efficiency_pct": 99.99,
+      "status": "SEQUESTERING_CONTINUOUS"
+    },
+    {
+      "vault_id": "vault-eagle-pillars-04",
+      "name": "Eagle Pillars Deep-Cold Thermodynamic Sink",
+      "location": "Serpens Cloud Core (7,000 ly)",
+      "capacity_petajoules": 8500000.0,
+      "price_per_petajoule_usd": 12800.0,
+      "cooling_efficiency_pct": 99.995,
+      "status": "PRIME_SINK_LOCKED"
+    }
+  ],
+  "retirement_events": [
+    {
+      "retirement_id": "dao-retire-73ae46f1",
+      "vault_id": "vault-orion-cloud-01",
+      "vault_name": "Orion Molecular Cloud Thermal Sink Vault",
+      "entropy_retired_petajoules": 12000.0,
+      "settlement_usd": 222000000.0,
+      "offset_certificate_id": "CERT-BASEL7-AC4196",
+      "carbon_equivalent_sequestration_megatons": 5400.0,
+      "timestamp": "2026-11-18T21:29:44.870318+00:00",
+      "status": "ENTROPY_OFFSET_RETIRED_SEALED",
+      "success": true
+    },
+    {
+      "retirement_id": "dao-retire-0f04ffa2",
+      "vault_id": "vault-orion-cloud-01",
+      "vault_name": "Orion Molecular Cloud Thermal Sink Vault",
+      "entropy_retired_petajoules": 12000.0,
+      "settlement_usd": 222000000.0,
+      "offset_certificate_id": "CERT-BASEL7-D69AD5",
+      "carbon_equivalent_sequestration_megatons": 5400.0,
+      "timestamp": "2026-11-18T21:29:44.882855+00:00",
+      "status": "ENTROPY_OFFSET_RETIRED_SEALED",
+      "success": true
+    },
+    {
+      "retirement_id": "dao-retire-dfc41d92",
+      "vault_id": "vault-orion-cloud-01",
+      "vault_name": "Orion Molecular Cloud Thermal Sink Vault",
+      "entropy_retired_petajoules": 12000.0,
+      "settlement_usd": 222000000.0,
+      "offset_certificate_id": "CERT-BASEL7-C8A86A",
+      "carbon_equivalent_sequestration_megatons": 5400.0,
+      "timestamp": "2026-11-18T21:32:53.979945+00:00",
+      "status": "ENTROPY_OFFSET_RETIRED_SEALED",
+      "success": true
+    },
+    {
+      "retirement_id": "dao-retire-5a5b4a32",
+      "vault_id": "vault-orion-cloud-01",
+      "vault_name": "Orion Molecular Cloud Thermal Sink Vault",
+      "entropy_retired_petajoules": 12000.0,
+      "settlement_usd": 222000000.0,
+      "offset_certificate_id": "CERT-BASEL7-74AFA3",
+      "carbon_equivalent_sequestration_megatons": 5400.0,
+      "timestamp": "2026-11-18T21:32:53.992517+00:00",
+      "status": "ENTROPY_OFFSET_RETIRED_SEALED",
+      "success": true
+    }
+  ]
+}

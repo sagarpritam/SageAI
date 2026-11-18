@@ -344,6 +344,9 @@ from app.routers import (
     shkadov_stellar_thruster_routes,
     intergalactic_reserve_routes,
     wormhole_transit_routes,
+    matrioshka_brain_routes,
+    galactic_qkd_routes,
+    interstellar_entropy_dao_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -611,6 +614,9 @@ app.include_router(centennial_panopticon_routes.router)
 app.include_router(shkadov_stellar_thruster_routes.router)
 app.include_router(intergalactic_reserve_routes.router)
 app.include_router(wormhole_transit_routes.router)
+app.include_router(matrioshka_brain_routes.router)
+app.include_router(galactic_qkd_routes.router)
+app.include_router(interstellar_entropy_dao_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)

@@ -1,0 +1,108 @@
+{
+  "constellation_system_id": "galactic-qkd-orion-01",
+  "status": "ORION_CYGNUS_QKD_ENTANGLEMENT_ACTIVE",
+  "repeater_topology": "Relativistic Entanglement-Swapping Soliton Laser Satellites",
+  "arm_coverage_range_lightyears": 10000.0,
+  "bell_state_fidelity_pct": 99.9995,
+  "quantum_key_distribution_rate_gbps": 480.0,
+  "active_stellar_sectors": 64,
+  "eavesdropping_qber_threshold_pct": 0.0002,
+  "total_distributed_keys": 450004000000,
+  "last_key_distribution_timestamp": "2026-11-18T21:32:53.973362+00:00",
+  "constellations": [
+    {
+      "constellation_id": "const-sol-centauri-arc",
+      "name": "Sol-Alpha Centauri Local Interstellar Arc",
+      "sector": "Sector 001 (Solar Neighborhood)",
+      "span_lightyears": 4.37,
+      "repeater_nodes": 128,
+      "qber_pct": 0.0001,
+      "status": "ENTANGLEMENT_SEALED"
+    },
+    {
+      "constellation_id": "const-orion-deep-arm",
+      "name": "Orion-Cygnus Mid-Arm Backbone Cluster",
+      "sector": "Sector 014 (Orion Molecular Cloud Gateway)",
+      "span_lightyears": 1344.0,
+      "repeater_nodes": 512,
+      "qber_pct": 0.00015,
+      "status": "ENTANGLEMENT_SEALED"
+    },
+    {
+      "constellation_id": "const-perseus-bridge",
+      "name": "Perseus Arm Transit Relay Constellation",
+      "sector": "Sector 028 (Perseus Gap Relay)",
+      "span_lightyears": 6400.0,
+      "repeater_nodes": 1024,
+      "qber_pct": 0.00018,
+      "status": "ENTANGLEMENT_SEALED"
+    },
+    {
+      "constellation_id": "const-cygnus-x-sentinel",
+      "name": "Cygnus-X Extreme High-Flux Bastion",
+      "sector": "Sector 064 (Cygnus Starburst Boundary)",
+      "span_lightyears": 9800.0,
+      "repeater_nodes": 2048,
+      "qber_pct": 0.00022,
+      "status": "ENTANGLEMENT_SEALED"
+    }
+  ],
+  "distribution_events": [
+    {
+      "distribution_id": "qkd-dist-1e4b2ca3",
+      "constellation_id": "const-sol-centauri-arc",
+      "constellation_name": "Sol-Alpha Centauri Local Interstellar Arc",
+      "target_sector": "Sector 001 (Solar Neighborhood)",
+      "keys_distributed": 1000000,
+      "qber_pct": 0.0001,
+      "bell_fidelity_pct": 99.9998,
+      "eavesdropping_detected": false,
+      "key_exchange_cipher": "One-Time Pad Vernam Reversible QKD",
+      "timestamp": "2026-11-18T21:29:44.854931+00:00",
+      "status": "GALACTIC_KEYS_DISTRIBUTED",
+      "success": true
+    },
+    {
+      "distribution_id": "qkd-dist-58d86e1b",
+      "constellation_id": "const-sol-centauri-arc",
+      "constellation_name": "Sol-Alpha Centauri Local Interstellar Arc",
+      "target_sector": "Sector 001 (Solar Neighborhood)",
+      "keys_distributed": 1000000,
+      "qber_pct": 0.0001,
+      "bell_fidelity_pct": 99.9998,
+      "eavesdropping_detected": false,
+      "key_exchange_cipher": "One-Time Pad Vernam Reversible QKD",
+      "timestamp": "2026-11-18T21:29:44.867881+00:00",
+      "status": "GALACTIC_KEYS_DISTRIBUTED",
+      "success": true
+    },
+    {
+      "distribution_id": "qkd-dist-2fc48297",
+      "constellation_id": "const-sol-centauri-arc",
+      "constellation_name": "Sol-Alpha Centauri Local Interstellar Arc",
+      "target_sector": "Sector 001 (Solar Neighborhood)",
+      "keys_distributed": 1000000,
+      "qber_pct": 0.0001,
+      "bell_fidelity_pct": 99.9998,
+      "eavesdropping_detected": false,
+      "key_exchange_cipher": "One-Time Pad Vernam Reversible QKD",
+      "timestamp": "2026-11-18T21:32:53.960605+00:00",
+      "status": "GALACTIC_KEYS_DISTRIBUTED",
+      "success": true
+    },
+    {
+      "distribution_id": "qkd-dist-818a13c2",
+      "constellation_id": "const-sol-centauri-arc",
+      "constellation_name": "Sol-Alpha Centauri Local Interstellar Arc",
+      "target_sector": "Sector 001 (Solar Neighborhood)",
+      "keys_distributed": 1000000,
+      "qber_pct": 0.0001,
+      "bell_fidelity_pct": 99.9998,
+      "eavesdropping_detected": false,
+      "key_exchange_cipher": "One-Time Pad Vernam Reversible QKD",
+      "timestamp": "2026-11-18T21:32:53.973362+00:00",
+      "status": "GALACTIC_KEYS_DISTRIBUTED",
+      "success": true
+    }
+  ]
+}
