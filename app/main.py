@@ -298,6 +298,9 @@ from app.routers import (
     atmospheric_lidar_routes,
     antimatter_trap_routes,
     sovereign_wealth_routes,
+    space_solar_rectenna_routes,
+    quantum_cryptanalytic_routes,
+    carbon_negative_fuel_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -519,6 +522,9 @@ app.include_router(cbdc_liquidity_routes.router)
 app.include_router(atmospheric_lidar_routes.router)
 app.include_router(antimatter_trap_routes.router)
 app.include_router(sovereign_wealth_routes.router)
+app.include_router(space_solar_rectenna_routes.router)
+app.include_router(quantum_cryptanalytic_routes.router)
+app.include_router(carbon_negative_fuel_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)

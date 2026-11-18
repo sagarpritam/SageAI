@@ -1602,6 +1602,75 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     expect(rebData.status).toBe('SOVEREIGN_PORTFOLIO_BALANCED_OPTIMAL');
   });
 
+  test('GET /api/infrastructure/space-solar-rectenna and POST /steer-beam verifies SBSP Rectenna Grid', async ({
+    request,
+  }) => {
+    const telRes = await request.get('/api/infrastructure/space-solar-rectenna/telemetry');
+    expect(telRes.status()).toBe(200);
+    const telemetry = await telRes.json();
+    expect(telemetry.orbital_solar_capacity_gw).toBeGreaterThan(10.0);
+    expect(telemetry.downlink_frequency_ghz).toBe(5.8);
+
+    const arrRes = await request.get('/api/infrastructure/space-solar-rectenna/arrays');
+    expect(arrRes.status()).toBe(200);
+    const arrays = await arrRes.json();
+    expect(arrays.length).toBeGreaterThanOrEqual(4);
+
+    const strRes = await request.post('/api/infrastructure/space-solar-rectenna/steer-beam', {
+      data: { array_id: 'rectenna-mojave-alpha', phase_shift_deg: 14.8 },
+    });
+    expect(strRes.status()).toBe(200);
+    const strData = await strRes.json();
+    expect(strData.success).toBe(true);
+    expect(strData.status).toBe('MICROWAVE_BEAM_VECTOR_OPTIMIZED');
+  });
+
+  test('GET /api/security/quantum-cryptanalytic and POST /re-ratchet verifies Quantum Cryptanalytic Sandbox', async ({
+    request,
+  }) => {
+    const posRes = await request.get('/api/security/quantum-cryptanalytic/posture');
+    expect(posRes.status()).toBe(200);
+    const posture = await posRes.json();
+    expect(posture.logical_qubits_emulated).toBeGreaterThan(2000);
+    expect(posture.kyber_lattice_dimension).toBe(1024);
+
+    const algRes = await request.get('/api/security/quantum-cryptanalytic/algorithms');
+    expect(algRes.status()).toBe(200);
+    const algos = await algRes.json();
+    expect(algos.length).toBeGreaterThanOrEqual(4);
+
+    const ratRes = await request.post('/api/security/quantum-cryptanalytic/re-ratchet', {
+      data: { algorithm_id: 'pqc-algo-kyber-1024' },
+    });
+    expect(ratRes.status()).toBe(200);
+    const ratData = await ratRes.json();
+    expect(ratData.success).toBe(true);
+    expect(ratData.status).toBe('POST_QUANTUM_KEYS_RATCHETED');
+  });
+
+  test('GET /api/finance/carbon-negative-fuel and POST /settle-contract verifies DAC SynFuel Exchange', async ({
+    request,
+  }) => {
+    const sumRes = await request.get('/api/finance/carbon-negative-fuel/summary');
+    expect(sumRes.status()).toBe(200);
+    const summary = await sumRes.json();
+    expect(summary.daily_synfuel_production_barrels).toBeGreaterThan(30000.0);
+    expect(summary.lifecycle_carbon_intensity_gco2e_per_mj).toBeLessThan(0.0);
+
+    const refRes = await request.get('/api/finance/carbon-negative-fuel/refineries');
+    expect(refRes.status()).toBe(200);
+    const refineries = await refRes.json();
+    expect(refineries.length).toBeGreaterThanOrEqual(4);
+
+    const stlRes = await request.post('/api/finance/carbon-negative-fuel/settle-contract', {
+      data: { refinery_id: 'dac-refinery-reykjavik', barrels: 5000.0 },
+    });
+    expect(stlRes.status()).toBe(200);
+    const stlData = await stlRes.json();
+    expect(stlData.success).toBe(true);
+    expect(stlData.status).toBe('DAC_SYNFUEL_DELIVERY_CLEARED');
+  });
+
   test('Dashboard loads Global Scale Syndicate tab and verifies all 5 interactive workflows', async ({
     browser,
   }) => {
@@ -2486,6 +2555,48 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     await rebalanceSwfBtn.click();
     await expect(page.locator('[data-testid="swf-rebalance-receipt"]')).toBeVisible({ timeout: 10000 });
     await expect(page.locator('text=Sovereign Wealth Rebalance Receipt:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 58: Orbital Space-Based Solar Power (SBSP) Microwave Rectenna Array
+    const rectennaTab = page.locator('[data-testid="space-solar-rectenna-tab"]');
+    await expect(rectennaTab).toBeVisible();
+    await rectennaTab.click();
+
+    await expect(page.locator('text=Orbital Space-Based Solar Power (SBSP) Microwave Rectenna Array')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Terrestrial Phased-Array Microwave Conversion Rectenna Farms')).toBeVisible({ timeout: 10000 });
+
+    const steerRectennaBtn = page.locator('[data-testid="steer-rectenna-btn"]');
+    await expect(steerRectennaBtn).toBeVisible({ timeout: 10000 });
+    await steerRectennaBtn.click();
+    await expect(page.locator('[data-testid="rectenna-steer-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=SBSP Microwave Beam Steering Receipt:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 59: Fault-Tolerant Quantum Cryptanalytic Verification Sandbox
+    const pqcSandboxTab = page.locator('[data-testid="quantum-cryptanalytic-tab"]');
+    await expect(pqcSandboxTab).toBeVisible();
+    await pqcSandboxTab.click();
+
+    await expect(page.locator('text=Fault-Tolerant Quantum Cryptanalytic Verification Sandbox')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Evaluated Post-Quantum Cryptographic (PQC) Suites & Lattice Bounds')).toBeVisible({ timeout: 10000 });
+
+    const reratchetPqcBtn = page.locator('[data-testid="reratchet-pqc-btn"]');
+    await expect(reratchetPqcBtn).toBeVisible({ timeout: 10000 });
+    await reratchetPqcBtn.click();
+    await expect(page.locator('[data-testid="pqc-reratchet-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Post-Quantum Key Re-Ratchet Receipt:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 60: Direct Air Capture (DAC) Carbon-Negative Synthetic Fuel Exchange
+    const synFuelTab = page.locator('[data-testid="carbon-negative-fuel-tab"]');
+    await expect(synFuelTab).toBeVisible();
+    await synFuelTab.click();
+
+    await expect(page.locator('text=Direct Air Capture (DAC) Carbon-Negative Synthetic Fuel Exchange')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Direct Air Hydrocarbon Synthesis & Fischer-Tropsch Refineries')).toBeVisible({ timeout: 10000 });
+
+    const settleFuelBtn = page.locator('[data-testid="settle-fuel-btn"]');
+    await expect(settleFuelBtn).toBeVisible({ timeout: 10000 });
+    await settleFuelBtn.click();
+    await expect(page.locator('[data-testid="fuel-settle-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=DAC Synthetic Fuel Clearing Receipt:').first()).toBeVisible({ timeout: 10000 });
 
     await context.close();
   });

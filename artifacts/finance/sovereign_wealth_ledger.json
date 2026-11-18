@@ -8,7 +8,7 @@
   "cross_asset_correlations_tracked": 1420,
   "sharpe_ratio_composite": 2.84,
   "esg_sovereign_compliance_score": 98.6,
-  "last_macro_rebalance_timestamp": "2026-11-18T15:56:17.654922+00:00",
+  "last_macro_rebalance_timestamp": "2026-11-18T16:06:41.069126+00:00",
   "allocations": [
     {
       "allocation_id": "swf-alloc-critical-minerals",
@@ -71,6 +71,24 @@
       "rebalance_amount_usd": 3800000000.0,
       "slippage_bps": 0.08,
       "timestamp": "2026-11-18T15:56:17.654922+00:00",
+      "status": "SOVEREIGN_PORTFOLIO_BALANCED_OPTIMAL"
+    },
+    {
+      "rebalance_id": "SWF-REBAL-878D59",
+      "allocation_id": "swf-alloc-critical-minerals",
+      "asset_class": "Strategic Energy & Critical Minerals Reserve",
+      "rebalance_amount_usd": 3800000000.0,
+      "slippage_bps": 0.08,
+      "timestamp": "2026-11-18T16:06:21.005725+00:00",
+      "status": "SOVEREIGN_PORTFOLIO_BALANCED_OPTIMAL"
+    },
+    {
+      "rebalance_id": "SWF-REBAL-E69823",
+      "allocation_id": "swf-alloc-critical-minerals",
+      "asset_class": "Strategic Energy & Critical Minerals Reserve",
+      "rebalance_amount_usd": 3800000000.0,
+      "slippage_bps": 0.08,
+      "timestamp": "2026-11-18T16:06:41.069126+00:00",
       "status": "SOVEREIGN_PORTFOLIO_BALANCED_OPTIMAL"
     }
   ]

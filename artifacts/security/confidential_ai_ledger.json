@@ -8,7 +8,7 @@
   "mpc_secret_sharing_scheme": "Shamir (t, n) Threshold Cryptography (5-of-7)",
   "zero_plaintext_leakage_verified": true,
   "memory_encryption_cipher": "AES-256-XTS Hardware Lock",
-  "last_attestation_timestamp": "2026-11-18T15:56:17.590960+00:00",
+  "last_attestation_timestamp": "2026-11-18T16:06:40.975680+00:00",
   "clusters": [
     {
       "cluster_id": "cc-cluster-us-east-h100",
@@ -18,7 +18,7 @@
       "attestation_status": "ATTESTED_SPDM_VALID",
       "pci_encryption_state": "LOCKED",
       "mpc_participants_online": 7,
-      "last_health_check": "2026-11-18T15:56:17.590960+00:00"
+      "last_health_check": "2026-11-18T16:06:40.975680+00:00"
     },
     {
       "cluster_id": "cc-cluster-eu-central-h100",
@@ -42,6 +42,24 @@
     }
   ],
   "attestation_records": [
+    {
+      "receipt_id": "CC-ATTEST-1795018000",
+      "timestamp": "2026-11-18T16:06:40.975680+00:00",
+      "cluster_id": "cc-cluster-us-east-h100",
+      "spdm_cert_chain_hash": "0x02c5ac495c03574f100d24d471929ee4313c03b1",
+      "rim_measurement_pcrs": "PCR-00: 0x82f...a91 | PCR-08: 0x11c...74e",
+      "attestation_verdict": "GENUINE_NVIDIA_H100_TEE_CONFIDENTIAL",
+      "status": "ENCLAVE_CRYPTOGRAPHICALLY_SEALED"
+    },
+    {
+      "receipt_id": "CC-ATTEST-1795017980",
+      "timestamp": "2026-11-18T16:06:20.943056+00:00",
+      "cluster_id": "cc-cluster-us-east-h100",
+      "spdm_cert_chain_hash": "0xb2bfa97b568d8717ef5b144b140b0325f1fcd330",
+      "rim_measurement_pcrs": "PCR-00: 0x82f...a91 | PCR-08: 0x11c...74e",
+      "attestation_verdict": "GENUINE_NVIDIA_H100_TEE_CONFIDENTIAL",
+      "status": "ENCLAVE_CRYPTOGRAPHICALLY_SEALED"
+    },
     {
       "receipt_id": "CC-ATTEST-1795017377",
       "timestamp": "2026-11-18T15:56:17.590960+00:00",

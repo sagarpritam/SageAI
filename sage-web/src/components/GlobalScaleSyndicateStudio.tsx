@@ -2299,6 +2299,112 @@ interface SwfRebalanceReceipt {
   status: string;
 }
 
+// --- Phase XX: Directives 58, 59, 60 Interfaces ---
+interface SpaceSolarTelemetry {
+  grid_id: string;
+  status: string;
+  orbital_solar_capacity_gw: number;
+  downlink_frequency_ghz: number;
+  phased_array_aperture_km: number;
+  rectenna_ground_conversion_efficiency_pct: number;
+  atmospheric_penetration_loss_pct: number;
+  delivered_terrestrial_power_gw: number;
+  active_rectenna_farms: number;
+  last_beam_steering_timestamp: string;
+}
+
+interface RectennaArray {
+  array_id: string;
+  name: string;
+  surface_area_sq_km: number;
+  reception_capacity_gw: number;
+  current_output_gw: number;
+  diode_conversion_efficiency_pct: number;
+  grid_intertie: string;
+  status: string;
+}
+
+interface RectennaSteerReceipt {
+  success: boolean;
+  receipt_id: string;
+  array_id: string;
+  array_name: string;
+  phase_shift_deg: number;
+  power_delivered_gw: number;
+  timestamp: string;
+  status: string;
+}
+
+interface PqcPosture {
+  sandbox_id: string;
+  status: string;
+  simulated_surface_code_distance: number;
+  logical_qubits_emulated: number;
+  physical_error_rate_threshold: number;
+  evaluated_pqc_suites: number;
+  kyber_lattice_dimension: number;
+  dilithium_security_level: string;
+  automated_reratchet_interval_s: number;
+  last_reratchet_timestamp: string;
+}
+
+interface PqcAlgorithm {
+  algorithm_id: string;
+  name: string;
+  standard: string;
+  lattice_dimension: number;
+  quantum_security_bits: number;
+  qubits_needed_for_break: number;
+  re_ratchet_state: string;
+  status: string;
+}
+
+interface PqcReratchetReceipt {
+  success: boolean;
+  receipt_id: string;
+  algorithm_id: string;
+  algorithm_name: string;
+  epoch_rotation_index: number;
+  timestamp: string;
+  status: string;
+}
+
+interface SynFuelSummary {
+  exchange_id: string;
+  status: string;
+  total_co2_sequestered_metric_tons: number;
+  daily_synfuel_production_barrels: number;
+  fischer_tropsch_catalytic_efficiency_pct: number;
+  lifecycle_carbon_intensity_gco2e_per_mj: number;
+  sovereign_strategic_reserve_barrels: number;
+  cleared_trade_volume_usd: number;
+  active_refineries: number;
+  last_fuel_settlement_timestamp: string;
+}
+
+interface SynFuelRefinery {
+  refinery_id: string;
+  name: string;
+  fuel_grade: string;
+  daily_output_barrels: number;
+  co2_capture_source: string;
+  h2_source: string;
+  carbon_intensity_gco2e: number;
+  status: string;
+}
+
+interface SynFuelReceipt {
+  success: boolean;
+  receipt_id: string;
+  contract_id: string;
+  refinery_id: string;
+  refinery_name: string;
+  fuel_barrels_settled: number;
+  settled_amount_usd: number;
+  timestamp: string;
+  status: string;
+}
+
 
 
 export default function GlobalScaleSyndicateStudio() {
@@ -2360,6 +2466,9 @@ export default function GlobalScaleSyndicateStudio() {
     | "atmospheric_lidar"
     | "antimatter_trap"
     | "sovereign_wealth"
+    | "space_solar_rectenna"
+    | "quantum_cryptanalytic"
+    | "carbon_negative_fuel"
   >("cti");
 
   // Tab 1 States
@@ -2733,6 +2842,24 @@ export default function GlobalScaleSyndicateStudio() {
   const [swfAllocations, setSwfAllocations] = useState<SwfAllocation[]>([]);
   const [rebalancingSwf, setRebalancingSwf] = useState<boolean>(false);
   const [swfReceipt, setSwfReceipt] = useState<SwfRebalanceReceipt | null>(null);
+
+  // Tab 58: Space Solar Rectenna States
+  const [spaceSolarTelemetry, setSpaceSolarTelemetry] = useState<SpaceSolarTelemetry | null>(null);
+  const [rectennaArrays, setRectennaArrays] = useState<RectennaArray[]>([]);
+  const [steeringRectenna, setSteeringRectenna] = useState<boolean>(false);
+  const [rectennaReceipt, setRectennaReceipt] = useState<RectennaSteerReceipt | null>(null);
+
+  // Tab 59: Quantum Cryptanalytic States
+  const [pqcPosture, setPqcPosture] = useState<PqcPosture | null>(null);
+  const [pqcAlgorithms, setPqcAlgorithms] = useState<PqcAlgorithm[]>([]);
+  const [reratchetingPqc, setReratchetingPqc] = useState<boolean>(false);
+  const [pqcReceipt, setPqcReceipt] = useState<PqcReratchetReceipt | null>(null);
+
+  // Tab 60: Carbon Negative Fuel States
+  const [synFuelSummary, setSynFuelSummary] = useState<SynFuelSummary | null>(null);
+  const [synFuelRefineries, setSynFuelRefineries] = useState<SynFuelRefinery[]>([]);
+  const [settlingFuel, setSettlingFuel] = useState<boolean>(false);
+  const [synFuelReceipt, setSynFuelReceipt] = useState<SynFuelReceipt | null>(null);
 
 
   // Global Loading State
@@ -3829,6 +3956,44 @@ export default function GlobalScaleSyndicateStudio() {
       if (swfAlcRes.ok) {
         const data: SwfAllocation[] = await swfAlcRes.json();
         setSwfAllocations(data);
+      }
+
+      // Fetch Phase XX Directives 58, 59, 60
+      const [
+        sbspTelRes, sbspArrRes,
+        pqcPosRes, pqcAlgRes,
+        fuelSumRes, fuelRefRes,
+      ] = await Promise.all([
+        fetch("/api/infrastructure/space-solar-rectenna/telemetry"),
+        fetch("/api/infrastructure/space-solar-rectenna/arrays"),
+        fetch("/api/security/quantum-cryptanalytic/posture"),
+        fetch("/api/security/quantum-cryptanalytic/algorithms"),
+        fetch("/api/finance/carbon-negative-fuel/summary"),
+        fetch("/api/finance/carbon-negative-fuel/refineries"),
+      ]);
+      if (sbspTelRes.ok) {
+        const data: SpaceSolarTelemetry = await sbspTelRes.json();
+        setSpaceSolarTelemetry(data);
+      }
+      if (sbspArrRes.ok) {
+        const data: RectennaArray[] = await sbspArrRes.json();
+        setRectennaArrays(data);
+      }
+      if (pqcPosRes.ok) {
+        const data: PqcPosture = await pqcPosRes.json();
+        setPqcPosture(data);
+      }
+      if (pqcAlgRes.ok) {
+        const data: PqcAlgorithm[] = await pqcAlgRes.json();
+        setPqcAlgorithms(data);
+      }
+      if (fuelSumRes.ok) {
+        const data: SynFuelSummary = await fuelSumRes.json();
+        setSynFuelSummary(data);
+      }
+      if (fuelRefRes.ok) {
+        const data: SynFuelRefinery[] = await fuelRefRes.json();
+        setSynFuelRefineries(data);
       }
     } catch (err) {
       console.error("Failed to load CBDC Liquidity data:", err);
@@ -5551,6 +5716,66 @@ export default function GlobalScaleSyndicateStudio() {
     }
   };
 
+  // Action: Steer SBSP Microwave Beam
+  const handleSteerRectennaBeam = async (arrayId: string = "rectenna-mojave-alpha", shiftDeg: number = 14.8) => {
+    setSteeringRectenna(true);
+    try {
+      const res = await fetch("/api/infrastructure/space-solar-rectenna/steer-beam", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ array_id: arrayId, phase_shift_deg: shiftDeg }),
+      });
+      if (res.ok) {
+        const data: RectennaSteerReceipt = await res.json();
+        setRectennaReceipt(data);
+      }
+    } catch (err) {
+      console.error("Steer rectenna beam failed", err);
+    } finally {
+      setSteeringRectenna(false);
+    }
+  };
+
+  // Action: Live Post-Quantum Key Re-Ratchet
+  const handleReratchetPqcKeys = async (algorithmId: string = "pqc-algo-kyber-1024") => {
+    setReratchetingPqc(true);
+    try {
+      const res = await fetch("/api/security/quantum-cryptanalytic/re-ratchet", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ algorithm_id: algorithmId }),
+      });
+      if (res.ok) {
+        const data: PqcReratchetReceipt = await res.json();
+        setPqcReceipt(data);
+      }
+    } catch (err) {
+      console.error("PQC key re-ratchet failed", err);
+    } finally {
+      setReratchetingPqc(false);
+    }
+  };
+
+  // Action: Settle DAC Synthetic Fuel Delivery Contract
+  const handleSettleFuelContract = async (refineryId: string = "dac-refinery-reykjavik", barrelCount: number = 5000.0) => {
+    setSettlingFuel(true);
+    try {
+      const res = await fetch("/api/finance/carbon-negative-fuel/settle-contract", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ refinery_id: refineryId, barrels: barrelCount }),
+      });
+      if (res.ok) {
+        const data: SynFuelReceipt = await res.json();
+        setSynFuelReceipt(data);
+      }
+    } catch (err) {
+      console.error("Settle fuel contract failed", err);
+    } finally {
+      setSettlingFuel(false);
+    }
+  };
+
 
   const filteredLeaks = leaks.filter((leak) => {
     if (selectedDomainFilter === "ALL") return true;
@@ -6440,6 +6665,48 @@ export default function GlobalScaleSyndicateStudio() {
         >
           <DollarSign className="w-4 h-4 text-amber-400" />
           Sovereign Wealth Algorithmic Rebalancer
+        </button>
+
+        <button
+          type="button"
+          data-testid="space-solar-rectenna-tab"
+          onClick={() => setActiveTab("space_solar_rectenna")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "space_solar_rectenna"
+              ? "border-amber-400 text-amber-300 bg-amber-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <SunMedium className="w-4 h-4 text-amber-400" />
+          Space-Based Solar Rectenna Mesh
+        </button>
+
+        <button
+          type="button"
+          data-testid="quantum-cryptanalytic-tab"
+          onClick={() => setActiveTab("quantum_cryptanalytic")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "quantum_cryptanalytic"
+              ? "border-emerald-400 text-emerald-300 bg-emerald-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <ShieldCheck className="w-4 h-4 text-emerald-400" />
+          Quantum Cryptanalytic Sandbox &amp; PQC
+        </button>
+
+        <button
+          type="button"
+          data-testid="carbon-negative-fuel-tab"
+          onClick={() => setActiveTab("carbon_negative_fuel")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "carbon_negative_fuel"
+              ? "border-teal-400 text-teal-300 bg-teal-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Flame className="w-4 h-4 text-teal-400" />
+          DAC Carbon-Negative Synthetic Fuel Exchange
         </button>
       </div>
 
@@ -15893,6 +16160,486 @@ export default function GlobalScaleSyndicateStudio() {
                         <td className="py-3 px-3 text-right">
                           <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/30">
                             {alc.status}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 58: Orbital Space-Based Solar Power (SBSP) Microwave Rectenna Array */}
+        {activeTab === "space_solar_rectenna" && (
+          <div className="space-y-6">
+            {/* Header Action Banner */}
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-amber-950/40 via-slate-900 to-slate-950 border border-amber-800/40 shadow-xl">
+              <div>
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                    DIRECTIVE 58: SPACE SOLAR RECTENNA
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-slate-800 text-slate-300 border border-slate-700">
+                    {spaceSolarTelemetry?.status ?? "GEOSTATIONARY_MICROWAVE_DOWNLINK_LOCKED"}
+                  </span>
+                </div>
+                <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                  <SunMedium className="w-5 h-5 text-amber-400" />
+                  Orbital Space-Based Solar Power (SBSP) Microwave Rectenna Array
+                </h2>
+                <p className="text-xs text-slate-400 max-w-2xl">
+                  Geostationary 12.5 GW solar collection array transmitting 5.8 GHz phased microwave beams down to terrestrial rectenna fields with 84.6% direct AC/DC grid conversion efficiency.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                data-testid="steer-rectenna-btn"
+                onClick={() => handleSteerRectennaBeam()}
+                disabled={steeringRectenna}
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-amber-600 to-yellow-700 hover:from-amber-500 hover:to-yellow-600 text-white shadow-lg shadow-amber-500/25 transition disabled:opacity-50 whitespace-nowrap"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${steeringRectenna ? "animate-spin" : ""}`} />
+                {steeringRectenna ? "Steering Microwave Vector..." : "Steer SBSP Microwave Beam"}
+              </button>
+            </div>
+
+            {/* Receipt Banner */}
+            {rectennaReceipt && (
+              <div
+                data-testid="rectenna-steer-receipt"
+                className="p-4 rounded-xl bg-amber-950/30 border border-amber-500/40 flex items-start justify-between gap-4 animate-in fade-in slide-in-from-top-2 duration-300"
+              >
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-amber-400 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <h4 className="text-sm font-semibold text-white">
+                      SBSP Microwave Beam Steering Receipt: {rectennaReceipt.receipt_id}
+                    </h4>
+                    <p className="text-xs text-slate-300 mt-0.5">
+                      Array: <span className="font-mono text-amber-300 font-bold">{rectennaReceipt.array_id}</span> | Beam Shift: <span className="font-mono text-slate-200">{rectennaReceipt.phase_shift_deg}Â°</span>
+                    </p>
+                    <p className="text-[11px] text-slate-400 mt-1">
+                      Orbital phased array aligned to rectenna bore axis; continuous {rectennaReceipt.power_delivered_gw} GW baseload power flowing to regional grid intertie.
+                    </p>
+                  </div>
+                </div>
+                <span className="px-2.5 py-1 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 whitespace-nowrap">
+                  {rectennaReceipt.status}
+                </span>
+              </div>
+            )}
+
+            {/* Metric Cards Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <SunMedium className="w-3.5 h-3.5 text-amber-400" /> Orbital Solar Capacity
+                </span>
+                <p className="text-2xl font-black text-amber-300 font-mono">
+                  {spaceSolarTelemetry?.orbital_solar_capacity_gw ?? 12.5} GW
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Aperture: {spaceSolarTelemetry?.phased_array_aperture_km ?? 1.2} km Phased Array
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Zap className="w-3.5 h-3.5 text-emerald-400" /> Terrestrial Power
+                </span>
+                <p className="text-2xl font-black text-emerald-300 font-mono">
+                  {spaceSolarTelemetry?.delivered_terrestrial_power_gw ?? 10.2} GW
+                </p>
+                <span className="text-[10px] text-emerald-400 font-semibold">
+                  Efficiency: {spaceSolarTelemetry?.rectenna_ground_conversion_efficiency_pct ?? 84.6}%
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Radio className="w-3.5 h-3.5 text-cyan-400" /> Microwave Frequency
+                </span>
+                <p className="text-2xl font-black text-cyan-300 font-mono">
+                  {spaceSolarTelemetry?.downlink_frequency_ghz ?? 5.8} GHz
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Loss: {spaceSolarTelemetry?.atmospheric_penetration_loss_pct ?? 1.8}% (All-Weather)
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Activity className="w-3.5 h-3.5 text-purple-400" /> Active Rectenna Farms
+                </span>
+                <p className="text-2xl font-black text-purple-300 font-mono">
+                  {spaceSolarTelemetry?.active_rectenna_farms ?? 8} Stations
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  24/7 Orbital Baseload
+                </span>
+              </div>
+            </div>
+
+            {/* Arrays Table */}
+            <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                  <SunMedium className="w-4 h-4 text-amber-400" />
+                  Terrestrial Phased-Array Microwave Conversion Rectenna Farms
+                </h3>
+                <span className="text-xs text-slate-400 font-mono">
+                  {rectennaArrays.length} Terrestrial Rectenna Arrays
+                </span>
+              </div>
+
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs text-slate-300">
+                  <thead>
+                    <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                      <th className="pb-3 px-3">Array ID</th>
+                      <th className="pb-3 px-3">Farm Name</th>
+                      <th className="pb-3 px-3">Surface Area</th>
+                      <th className="pb-3 px-3">Capacity</th>
+                      <th className="pb-3 px-3">Delivered</th>
+                      <th className="pb-3 px-3">Intertie</th>
+                      <th className="pb-3 px-3 text-right">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/60 font-mono">
+                    {rectennaArrays.map((arr) => (
+                      <tr key={arr.array_id} className="hover:bg-slate-800/30 transition">
+                        <td className="py-3 px-3 text-white font-bold">{arr.array_id}</td>
+                        <td className="py-3 px-3 text-slate-200 font-sans text-[11px] font-bold">{arr.name}</td>
+                        <td className="py-3 px-3 text-slate-300">{arr.surface_area_sq_km} kmÂ²</td>
+                        <td className="py-3 px-3 text-cyan-300 font-bold">{arr.reception_capacity_gw} GW</td>
+                        <td className="py-3 px-3 text-amber-300 font-bold">{arr.current_output_gw} GW</td>
+                        <td className="py-3 px-3 text-slate-300 font-sans text-[11px]">{arr.grid_intertie}</td>
+                        <td className="py-3 px-3 text-right">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/30">
+                            {arr.status}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 59: Fault-Tolerant Quantum Cryptanalytic Verification Sandbox */}
+        {activeTab === "quantum_cryptanalytic" && (
+          <div className="space-y-6">
+            {/* Header Action Banner */}
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-emerald-950/40 via-slate-900 to-slate-950 border border-emerald-800/40 shadow-xl">
+              <div>
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                    DIRECTIVE 59: QUANTUM RESILIENCE
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-slate-800 text-slate-300 border border-slate-700">
+                    {pqcPosture?.status ?? "FAULT_TOLERANT_EMULATION_ACTIVE"}
+                  </span>
+                </div>
+                <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                  <ShieldCheck className="w-5 h-5 text-emerald-400" />
+                  Fault-Tolerant Quantum Cryptanalytic Verification Sandbox
+                </h2>
+                <p className="text-xs text-slate-400 max-w-2xl">
+                  Simulating 4,096 fault-tolerant logical qubits across distance-27 surface codes to stress-test FIPS 203/204/205 post-quantum lattice primitives with live key re-ratcheting.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                data-testid="reratchet-pqc-btn"
+                onClick={() => handleReratchetPqcKeys()}
+                disabled={reratchetingPqc}
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white shadow-lg shadow-emerald-500/25 transition disabled:opacity-50 whitespace-nowrap"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${reratchetingPqc ? "animate-spin" : ""}`} />
+                {reratchetingPqc ? "Rotating Ephemeral PQC Keys..." : "Re-Ratchet Post-Quantum Keys"}
+              </button>
+            </div>
+
+            {/* Receipt Banner */}
+            {pqcReceipt && (
+              <div
+                data-testid="pqc-reratchet-receipt"
+                className="p-4 rounded-xl bg-emerald-950/30 border border-emerald-500/40 flex items-start justify-between gap-4 animate-in fade-in slide-in-from-top-2 duration-300"
+              >
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-emerald-400 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <h4 className="text-sm font-semibold text-white">
+                      Post-Quantum Key Re-Ratchet Receipt: {pqcReceipt.receipt_id}
+                    </h4>
+                    <p className="text-xs text-slate-300 mt-0.5">
+                      Algorithm: <span className="font-mono text-emerald-300 font-bold">{pqcReceipt.algorithm_id}</span> | Epoch Index: <span className="font-mono text-slate-200">#{pqcReceipt.epoch_rotation_index}</span>
+                    </p>
+                    <p className="text-[11px] text-slate-400 mt-1">
+                      Forward secrecy ratcheted with 256-bit quantum entropy; lattice vectors re-randomized across all active mesh nodes.
+                    </p>
+                  </div>
+                </div>
+                <span className="px-2.5 py-1 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 whitespace-nowrap">
+                  {pqcReceipt.status}
+                </span>
+              </div>
+            )}
+
+            {/* Metric Cards Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> Emulated Logical Qubits
+                </span>
+                <p className="text-2xl font-black text-emerald-300 font-mono">
+                  {(pqcPosture?.logical_qubits_emulated ?? 4096).toLocaleString()} Qubits
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Surface Code d = {pqcPosture?.simulated_surface_code_distance ?? 27}
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Activity className="w-3.5 h-3.5 text-teal-400" /> Kyber Lattice Dim
+                </span>
+                <p className="text-2xl font-black text-teal-300 font-mono">
+                  k = {pqcPosture?.kyber_lattice_dimension ?? 1024}
+                </p>
+                <span className="text-[10px] text-emerald-400 font-semibold">
+                  FIPS 203 Level 5 Security
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Compass className="w-3.5 h-3.5 text-cyan-400" /> Physical Error Threshold
+                </span>
+                <p className="text-2xl font-black text-cyan-300 font-mono">
+                  {pqcPosture?.physical_error_rate_threshold ?? 0.001}
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Fault-Tolerant Regime
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <RefreshCw className="w-3.5 h-3.5 text-purple-400" /> Auto Re-Ratchet
+                </span>
+                <p className="text-2xl font-black text-purple-300 font-mono">
+                  {pqcPosture?.automated_reratchet_interval_s ?? 300}s
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Live Ephemeral Ratchet
+                </span>
+              </div>
+            </div>
+
+            {/* Algorithms Table */}
+            <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                  Evaluated Post-Quantum Cryptographic (PQC) Suites &amp; Lattice Bounds
+                </h3>
+                <span className="text-xs text-slate-400 font-mono">
+                  {pqcAlgorithms.length} Certified PQC Implementations
+                </span>
+              </div>
+
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs text-slate-300">
+                  <thead>
+                    <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                      <th className="pb-3 px-3">Algorithm ID</th>
+                      <th className="pb-3 px-3">Suite Name</th>
+                      <th className="pb-3 px-3">NIST Standard</th>
+                      <th className="pb-3 px-3">Lattice Dim</th>
+                      <th className="pb-3 px-3">Security Bits</th>
+                      <th className="pb-3 px-3">Qubits to Break</th>
+                      <th className="pb-3 px-3 text-right">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/60 font-mono">
+                    {pqcAlgorithms.map((algo) => (
+                      <tr key={algo.algorithm_id} className="hover:bg-slate-800/30 transition">
+                        <td className="py-3 px-3 text-white font-bold">{algo.algorithm_id}</td>
+                        <td className="py-3 px-3 text-slate-200 font-sans text-[11px] font-bold">{algo.name}</td>
+                        <td className="py-3 px-3 text-cyan-300 font-sans text-[11px]">{algo.standard}</td>
+                        <td className="py-3 px-3 text-amber-300 font-bold">{algo.lattice_dimension}</td>
+                        <td className="py-3 px-3 text-emerald-300 font-bold">{algo.quantum_security_bits} bits</td>
+                        <td className="py-3 px-3 text-purple-300 font-bold">{(algo.qubits_needed_for_break).toLocaleString()}</td>
+                        <td className="py-3 px-3 text-right">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                            {algo.status}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 60: Direct Air Capture (DAC) Carbon-Negative Synthetic Fuel Exchange */}
+        {activeTab === "carbon_negative_fuel" && (
+          <div className="space-y-6">
+            {/* Header Action Banner */}
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-teal-950/40 via-slate-900 to-slate-950 border border-teal-800/40 shadow-xl">
+              <div>
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-teal-500/20 text-teal-300 border border-teal-500/30">
+                    DIRECTIVE 60: SYNTHETIC COMMODITIES
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-slate-800 text-slate-300 border border-slate-700">
+                    {synFuelSummary?.status ?? "SYNTHETIC_COMMODITY_CLEARING_ACTIVE"}
+                  </span>
+                </div>
+                <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                  <Flame className="w-5 h-5 text-teal-400" />
+                  Direct Air Capture (DAC) Carbon-Negative Synthetic Fuel Exchange
+                </h2>
+                <p className="text-xs text-slate-400 max-w-2xl">
+                  Sovereign synthetic hydrocarbon clearinghouse producing 45,000 bpd of carbon-negative (-24.8 gCO2e/MJ) Fischer-Tropsch aviation and defense fuels.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                data-testid="settle-fuel-btn"
+                onClick={() => handleSettleFuelContract()}
+                disabled={settlingFuel}
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-teal-600 to-emerald-700 hover:from-teal-500 hover:to-emerald-600 text-white shadow-lg shadow-teal-500/25 transition disabled:opacity-50 whitespace-nowrap"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${settlingFuel ? "animate-spin" : ""}`} />
+                {settlingFuel ? "Clearing SynFuel Delivery..." : "Settle Synthetic Fuel Contract"}
+              </button>
+            </div>
+
+            {/* Receipt Banner */}
+            {synFuelReceipt && (
+              <div
+                data-testid="fuel-settle-receipt"
+                className="p-4 rounded-xl bg-teal-950/30 border border-teal-500/40 flex items-start justify-between gap-4 animate-in fade-in slide-in-from-top-2 duration-300"
+              >
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-teal-400 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <h4 className="text-sm font-semibold text-white">
+                      DAC Synthetic Fuel Clearing Receipt: {synFuelReceipt.receipt_id}
+                    </h4>
+                    <p className="text-xs text-slate-300 mt-0.5">
+                      Refinery: <span className="font-mono text-teal-300 font-bold">{synFuelReceipt.refinery_id}</span> | Barrels: <span className="font-mono text-slate-200">{synFuelReceipt.fuel_barrels_settled.toLocaleString()} bbl</span> | Value: <span className="font-mono text-emerald-300">${(synFuelReceipt.settled_amount_usd).toLocaleString()}</span>
+                    </p>
+                    <p className="text-[11px] text-slate-400 mt-1">
+                      Fischer-Tropsch catalytic fuel certified net-negative; physical delivery allocated to sovereign strategic aviation reserves.
+                    </p>
+                  </div>
+                </div>
+                <span className="px-2.5 py-1 rounded text-[10px] font-mono font-bold bg-teal-500/20 text-teal-300 border border-teal-500/30 whitespace-nowrap">
+                  {synFuelReceipt.status}
+                </span>
+              </div>
+            )}
+
+            {/* Metric Cards Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Activity className="w-3.5 h-3.5 text-teal-400" /> Daily Production
+                </span>
+                <p className="text-2xl font-black text-teal-300 font-mono">
+                  {(synFuelSummary?.daily_synfuel_production_barrels ?? 45000).toLocaleString()} bpd
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  FT Efficiency: {synFuelSummary?.fischer_tropsch_catalytic_efficiency_pct ?? 91.4}%
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> Carbon Intensity
+                </span>
+                <p className="text-2xl font-black text-emerald-300 font-mono">
+                  {synFuelSummary?.lifecycle_carbon_intensity_gco2e_per_mj ?? -24.8} gCO2e/MJ
+                </p>
+                <span className="text-[10px] text-emerald-400 font-semibold">
+                  Certified Net Carbon-Negative
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <DollarSign className="w-3.5 h-3.5 text-amber-400" /> Cleared Volume
+                </span>
+                <p className="text-2xl font-black text-amber-300 font-mono">
+                  ${((synFuelSummary?.cleared_trade_volume_usd || 1.45e9) / 1e9).toFixed(2)}B USD
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Strategic Reserve: {((synFuelSummary?.sovereign_strategic_reserve_barrels || 1.2e6) / 1e6).toFixed(1)}M bbl
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <SunMedium className="w-3.5 h-3.5 text-cyan-400" /> CO2 Sequestered
+                </span>
+                <p className="text-2xl font-black text-cyan-300 font-mono">
+                  {((synFuelSummary?.total_co2_sequestered_metric_tons || 1.85e6) / 1e6).toFixed(2)}M Tons
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  6 DAC Fisher-Tropsch Refineries
+                </span>
+              </div>
+            </div>
+
+            {/* Refineries Table */}
+            <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                  <Flame className="w-4 h-4 text-teal-400" />
+                  Direct Air Hydrocarbon Synthesis &amp; Fischer-Tropsch Refineries
+                </h3>
+                <span className="text-xs text-slate-400 font-mono">
+                  {synFuelRefineries.length} Industrial Synthetic Hydrocarbon Refineries
+                </span>
+              </div>
+
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs text-slate-300">
+                  <thead>
+                    <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                      <th className="pb-3 px-3">Refinery ID</th>
+                      <th className="pb-3 px-3">Facility Name</th>
+                      <th className="pb-3 px-3">Fuel Grade</th>
+                      <th className="pb-3 px-3">Daily Output</th>
+                      <th className="pb-3 px-3">Carbon Intensity</th>
+                      <th className="pb-3 px-3">Feedstock Sources</th>
+                      <th className="pb-3 px-3 text-right">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/60 font-mono">
+                    {synFuelRefineries.map((ref) => (
+                      <tr key={ref.refinery_id} className="hover:bg-slate-800/30 transition">
+                        <td className="py-3 px-3 text-white font-bold">{ref.refinery_id}</td>
+                        <td className="py-3 px-3 text-slate-200 font-sans text-[11px] font-bold">{ref.name}</td>
+                        <td className="py-3 px-3 text-teal-300 font-sans text-[11px]">{ref.fuel_grade}</td>
+                        <td className="py-3 px-3 text-amber-300 font-bold">{(ref.daily_output_barrels).toLocaleString()} bpd</td>
+                        <td className="py-3 px-3 text-emerald-300 font-bold">{ref.carbon_intensity_gco2e} gCO2e</td>
+                        <td className="py-3 px-3 text-slate-300 font-sans text-[10px]">{ref.co2_capture_source} + {ref.h2_source}</td>
+                        <td className="py-3 px-3 text-right">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-teal-500/10 text-teal-400 border border-teal-500/30">
+                            {ref.status}
                           </span>
                         </td>
                       </tr>

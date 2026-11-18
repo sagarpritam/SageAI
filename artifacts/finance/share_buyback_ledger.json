@@ -3,12 +3,12 @@
     "total_authorized_buyback_usd": 10000000.0,
     "executed_repurchases_usd": 10000000.0,
     "remaining_facility_usd": 0.0,
-    "shares_retired_count": 880557,
+    "shares_retired_count": 978917,
     "avg_execution_price_usd": 29.75,
     "sec_rule_10b18_status": "FULL_SAFE_HARBOR_COMPLIANT",
     "vwap_price_improvement_pct": 2.15,
     "eps_accretion_pct": 3.42,
-    "last_execution_timestamp": "2026-11-18T15:56:17.575448+00:00"
+    "last_execution_timestamp": "2026-11-18T16:06:40.934561+00:00"
   },
   "orders": [
     {
@@ -39,10 +39,36 @@
       "execution_venue": "Apex Syndicate Dark Liquidity Crossing",
       "algorithm": "SEC-10b-18-VWAP-Adaptive",
       "status": "FILLED_AND_RETIRED",
-      "fill_timestamp": "2026-11-18T15:56:17.575448+00:00"
+      "fill_timestamp": "2026-11-18T16:06:40.934561+00:00"
     }
   ],
   "execution_history": [
+    {
+      "receipt_id": "bb-rec-7b0ae8f0",
+      "order_id": "bb-ord-03",
+      "tranche_name": "Q4-2026 Board Authorized Tranche Gamma",
+      "shares_repurchased": 49180,
+      "amount_spent_usd": 1500000.0,
+      "avg_price_usd": 30.5,
+      "timestamp": "2026-11-18T16:06:40.934561+00:00",
+      "safe_harbor_volume_cap_pct": 22.8,
+      "sec_rule_10b18_compliant": true,
+      "shares_cancelled_ledger_seal": "0x4320b8f594f545e4bc724c9749ff1361",
+      "status": "SETTLED_SHARES_CANCELLED"
+    },
+    {
+      "receipt_id": "bb-rec-f4a9257f",
+      "order_id": "bb-ord-03",
+      "tranche_name": "Q4-2026 Board Authorized Tranche Gamma",
+      "shares_repurchased": 49180,
+      "amount_spent_usd": 1500000.0,
+      "avg_price_usd": 30.5,
+      "timestamp": "2026-11-18T16:06:20.926618+00:00",
+      "safe_harbor_volume_cap_pct": 22.8,
+      "sec_rule_10b18_compliant": true,
+      "shares_cancelled_ledger_seal": "0xd7bf485cf7c147328a8c7e7dc8ef8e60",
+      "status": "SETTLED_SHARES_CANCELLED"
+    },
     {
       "receipt_id": "bb-rec-8ac912b0",
       "order_id": "bb-ord-03",

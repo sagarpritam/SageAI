@@ -1,0 +1,85 @@
+{
+  "exchange_id": "dac-synfuel-energy-clearing-01",
+  "status": "SYNTHETIC_COMMODITY_CLEARING_ACTIVE",
+  "total_co2_sequestered_metric_tons": 1850000.0,
+  "daily_synfuel_production_barrels": 45000.0,
+  "fischer_tropsch_catalytic_efficiency_pct": 91.4,
+  "lifecycle_carbon_intensity_gco2e_per_mj": -24.8,
+  "sovereign_strategic_reserve_barrels": 1200000.0,
+  "cleared_trade_volume_usd": 1450000000.0,
+  "active_refineries": 6,
+  "last_fuel_settlement_timestamp": "2026-11-18T16:06:41.087569+00:00",
+  "refineries": [
+    {
+      "refinery_id": "dac-refinery-reykjavik",
+      "name": "Reykjavik Geothermal DAC SynFuel Plant 01",
+      "fuel_grade": "Sustainable Aviation Fuel (e-Jet A-1)",
+      "daily_output_barrels": 12000.0,
+      "co2_capture_source": "Climeworks Direct Air Mineralization",
+      "h2_source": "Geothermal Steam Electrolysis",
+      "carbon_intensity_gco2e": -28.5,
+      "status": "CONTINUOUS_SYNTHESIS_ACTIVE"
+    },
+    {
+      "refinery_id": "dac-refinery-neom",
+      "name": "Neom Clean Hydrogen Synthetic Kerosene Complex",
+      "fuel_grade": "Military-Grade Synthetic Kerosene (JP-8/e-Fuel)",
+      "daily_output_barrels": 15000.0,
+      "co2_capture_source": "Red Sea Coastal Direct Air Capture Array",
+      "h2_source": "Solar-Wind 4GW Electrolyzer Hub",
+      "carbon_intensity_gco2e": -25.2,
+      "status": "CONTINUOUS_SYNTHESIS_ACTIVE"
+    },
+    {
+      "refinery_id": "dac-refinery-permian",
+      "name": "Texas Permian Direct Air Hydrocarbon Synthesis Hub",
+      "fuel_grade": "Zero-Emission Synthetic Naphtha & Jet Fuel",
+      "daily_output_barrels": 10000.0,
+      "co2_capture_source": "Oxy 1PointFive DAC Megaplant",
+      "h2_source": "Nuclear SMR Water Splitting",
+      "carbon_intensity_gco2e": -22.4,
+      "status": "CONTINUOUS_SYNTHESIS_ACTIVE"
+    },
+    {
+      "refinery_id": "dac-refinery-pilbara",
+      "name": "Pilbara Solar Synthetic Jet A-1 Facility",
+      "fuel_grade": "Commercial Aviation Bio-Equivalent SynFuel",
+      "daily_output_barrels": 8000.0,
+      "co2_capture_source": "Arid Ambient Direct Air Sorption",
+      "h2_source": "Pilbara Ultra-Scale Solar PV Farms",
+      "carbon_intensity_gco2e": -23.1,
+      "status": "CONTINUOUS_SYNTHESIS_ACTIVE"
+    }
+  ],
+  "settlement_events": [
+    {
+      "contract_id": "SYNFUEL-TX-3312",
+      "refinery_id": "dac-refinery-reykjavik",
+      "fuel_barrels_settled": 5000.0,
+      "co2_credited_metric_tons": 2400.0,
+      "settled_amount_usd": 650000.0,
+      "timestamp": "2026-11-18T21:31:00Z",
+      "status": "DAC_SYNFUEL_DELIVERY_CLEARED"
+    },
+    {
+      "contract_id": "SYNFUEL-TX-EAC8FA",
+      "refinery_id": "dac-refinery-reykjavik",
+      "refinery_name": "Reykjavik Geothermal DAC SynFuel Plant 01",
+      "fuel_barrels_settled": 5000.0,
+      "co2_credited_metric_tons": 2400.0,
+      "settled_amount_usd": 650000.0,
+      "timestamp": "2026-11-18T16:06:21.011998+00:00",
+      "status": "DAC_SYNFUEL_DELIVERY_CLEARED"
+    },
+    {
+      "contract_id": "SYNFUEL-TX-A34B27",
+      "refinery_id": "dac-refinery-reykjavik",
+      "refinery_name": "Reykjavik Geothermal DAC SynFuel Plant 01",
+      "fuel_barrels_settled": 5000.0,
+      "co2_credited_metric_tons": 2400.0,
+      "settled_amount_usd": 650000.0,
+      "timestamp": "2026-11-18T16:06:41.087569+00:00",
+      "status": "DAC_SYNFUEL_DELIVERY_CLEARED"
+    }
+  ]
+}

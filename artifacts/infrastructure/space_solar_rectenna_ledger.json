@@ -1,0 +1,82 @@
+{
+  "grid_id": "sbsp-microwave-rectenna-mesh-01",
+  "status": "GEOSTATIONARY_MICROWAVE_DOWNLINK_LOCKED",
+  "orbital_solar_capacity_gw": 12.5,
+  "downlink_frequency_ghz": 5.8,
+  "phased_array_aperture_km": 1.2,
+  "rectenna_ground_conversion_efficiency_pct": 84.6,
+  "atmospheric_penetration_loss_pct": 1.8,
+  "delivered_terrestrial_power_gw": 10.2,
+  "active_rectenna_farms": 8,
+  "last_beam_steering_timestamp": "2026-11-18T16:06:41.075855+00:00",
+  "arrays": [
+    {
+      "array_id": "rectenna-mojave-alpha",
+      "name": "Mojave Desert Terrestrial Rectenna Array Alpha",
+      "surface_area_sq_km": 18.5,
+      "reception_capacity_gw": 3.2,
+      "current_output_gw": 2.95,
+      "diode_conversion_efficiency_pct": 85.2,
+      "grid_intertie": "Western Electricity Coordinating Council (WECC) 500kV",
+      "status": "BEAM_LOCKED_NOMINAL"
+    },
+    {
+      "array_id": "rectenna-atacama-beta",
+      "name": "Atacama High-Plateau Microwave Collector Beta",
+      "surface_area_sq_km": 15.0,
+      "reception_capacity_gw": 2.8,
+      "current_output_gw": 2.65,
+      "diode_conversion_efficiency_pct": 86.0,
+      "grid_intertie": "Chilean Central Interconnected Supergrid (SIC)",
+      "status": "BEAM_LOCKED_NOMINAL"
+    },
+    {
+      "array_id": "rectenna-pilbara-gamma",
+      "name": "Western Australian Desert Ground Array Gamma",
+      "surface_area_sq_km": 16.4,
+      "reception_capacity_gw": 2.5,
+      "current_output_gw": 2.38,
+      "diode_conversion_efficiency_pct": 84.1,
+      "grid_intertie": "North West Interconnected System (NWIS)",
+      "status": "BEAM_LOCKED_NOMINAL"
+    },
+    {
+      "array_id": "rectenna-sahara-delta",
+      "name": "Sahara Sub-Equatorial Rectenna Station Delta",
+      "surface_area_sq_km": 20.0,
+      "reception_capacity_gw": 3.5,
+      "current_output_gw": 3.22,
+      "diode_conversion_efficiency_pct": 84.9,
+      "grid_intertie": "North African Pan-Arab HVDC Interconnector",
+      "status": "BEAM_LOCKED_NOMINAL"
+    }
+  ],
+  "beam_events": [
+    {
+      "event_id": "SBSP-STEER-1092",
+      "array_id": "rectenna-mojave-alpha",
+      "phased_array_phase_shift_deg": 14.8,
+      "power_delivered_gw": 2.95,
+      "timestamp": "2026-11-18T21:30:00Z",
+      "status": "MICROWAVE_BEAM_VECTOR_OPTIMIZED"
+    },
+    {
+      "event_id": "SBSP-STEER-2E86F5",
+      "array_id": "rectenna-mojave-alpha",
+      "array_name": "Mojave Desert Terrestrial Rectenna Array Alpha",
+      "phased_array_phase_shift_deg": 14.8,
+      "power_delivered_gw": 2.95,
+      "timestamp": "2026-11-18T16:06:21.007912+00:00",
+      "status": "MICROWAVE_BEAM_VECTOR_OPTIMIZED"
+    },
+    {
+      "event_id": "SBSP-STEER-CBF1E8",
+      "array_id": "rectenna-mojave-alpha",
+      "array_name": "Mojave Desert Terrestrial Rectenna Array Alpha",
+      "phased_array_phase_shift_deg": 14.8,
+      "power_delivered_gw": 2.95,
+      "timestamp": "2026-11-18T16:06:41.075855+00:00",
+      "status": "MICROWAVE_BEAM_VECTOR_OPTIMIZED"
+    }
+  ]
+}

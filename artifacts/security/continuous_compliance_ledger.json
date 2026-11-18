@@ -7,7 +7,7 @@
     "continuous_evidence_collectors_active": 48,
     "auditor_access_mode": "CRYPTOGRAPHIC_READ_ONLY_ROOM",
     "zero_trust_attestation_status": "CERTIFIED_CURRENT",
-    "last_evidence_sync_timestamp": "2026-11-18T15:56:17.570017+00:00"
+    "last_evidence_sync_timestamp": "2026-11-18T16:06:40.919027+00:00"
   },
   "frameworks": [
     {
@@ -52,6 +52,28 @@
     }
   ],
   "evidence_collections": [
+    {
+      "collection_id": "evd-581f510c",
+      "framework_id": "soc2-type2",
+      "framework_name": "SOC 2 Type II (Trust Services Criteria)",
+      "timestamp": "2026-11-18T16:06:40.919027+00:00",
+      "evidence_bundle_hash": "0xdff98ff6808a48f5800a866a6ccea15a",
+      "controls_verified": 142,
+      "auditor_notified": true,
+      "merkle_verification_root": "0xa553bb8d33ab4fe7adeb5fccebb13b15",
+      "status": "COLLECTION_SEALED"
+    },
+    {
+      "collection_id": "evd-c1fc76c0",
+      "framework_id": "soc2-type2",
+      "framework_name": "SOC 2 Type II (Trust Services Criteria)",
+      "timestamp": "2026-11-18T16:06:20.921255+00:00",
+      "evidence_bundle_hash": "0x2d05d1f94bf5440ba0871d5107aa0578",
+      "controls_verified": 142,
+      "auditor_notified": true,
+      "merkle_verification_root": "0x025a3ce137e7432d92643ee58301d59d",
+      "status": "COLLECTION_SEALED"
+    },
     {
       "collection_id": "evd-dea89928",
       "framework_id": "soc2-type2",
