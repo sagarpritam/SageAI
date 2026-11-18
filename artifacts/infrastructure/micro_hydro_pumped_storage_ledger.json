@@ -9,7 +9,7 @@
   "active_subterranean_caverns": 12,
   "datacenter_transient_buffer_pct": 99.99,
   "datacenter_pue": 1.005,
-  "last_pumping_cycle_timestamp": "2026-11-18T17:43:23.129339+00:00",
+  "last_pumping_cycle_timestamp": "2026-11-18T18:05:32.116204+00:00",
   "facilities": [
     {
       "facility_id": "phes-cavern-norway-01",
@@ -87,6 +87,15 @@
       "dispatch_mw": 300.0,
       "response_time_ms": 45.0,
       "timestamp": "2026-11-18T17:43:23.129339+00:00",
+      "status": "PHES_TRANSIENT_POWER_DISPATCHED"
+    },
+    {
+      "event_id": "PHES-DISP-47426881",
+      "facility_id": "phes-cavern-norway-01",
+      "facility_name": "Hardanger Subterranean PHES Cavern 01",
+      "dispatch_mw": 300.0,
+      "response_time_ms": 45.0,
+      "timestamp": "2026-11-18T18:05:32.116204+00:00",
       "status": "PHES_TRANSIENT_POWER_DISPATCHED"
     }
   ]

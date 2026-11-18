@@ -4,11 +4,11 @@
   "total_allocated_he3_kg": 2500.0,
   "fusion_energy_equivalent_petajoules": 2150.0,
   "depository_valuation_usd": 25000000000.0,
-  "cleared_fusion_futures_volume_usd": 6550000000.0,
+  "cleared_fusion_futures_volume_usd": 6650000000.0,
   "isotopic_purity_pct": 99.9995,
   "lunar_mining_surface_concessions": 6,
   "participating_sovereign_fusion_grids": 16,
-  "last_depository_audit_timestamp": "2026-11-18T17:43:23.140301+00:00",
+  "last_depository_audit_timestamp": "2026-11-18T18:05:32.128833+00:00",
   "vaults": [
     {
       "vault_id": "he3-vault-shackleton-01",
@@ -86,6 +86,15 @@
       "settlement_usd": 100000000.0,
       "he3_kg_allocated": 10.0,
       "timestamp": "2026-11-18T17:43:23.140301+00:00",
+      "status": "HELIUM3_FUSION_FORWARD_SETTLED"
+    },
+    {
+      "event_id": "HE3-CLR-54736DDB",
+      "vault_id": "he3-vault-shackleton-01",
+      "vault_name": "Shackleton Lunar South Pole Depository 01",
+      "settlement_usd": 100000000.0,
+      "he3_kg_allocated": 10.0,
+      "timestamp": "2026-11-18T18:05:32.128833+00:00",
       "status": "HELIUM3_FUSION_FORWARD_SETTLED"
     }
   ]

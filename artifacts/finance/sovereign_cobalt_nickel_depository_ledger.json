@@ -1,0 +1,87 @@
+{
+  "depository_id": "polymetallic-nodule-depository-01",
+  "status": "SEABED_NODULE_CRITICAL_MINERALS_ACTIVE",
+  "total_stock_cobalt_nickel_tons": 40000.0,
+  "depository_valuation_usd": 3200000000.0,
+  "cleared_hedging_volume_usd": 1410000000.0,
+  "cobalt_metric_tons": 8500.0,
+  "nickel_class1_metric_tons": 31500.0,
+  "nodule_provenance": "Clarion-Clipperton Zone (CCZ) ISA Certified",
+  "participating_battery_gigafactories": 22,
+  "average_ore_grade_combined_pct": 3.25,
+  "last_depository_audit_timestamp": "2026-11-18T18:05:32.064142+00:00",
+  "vaults": [
+    {
+      "vault_id": "nodule-vault-manzanillo-01",
+      "name": "Pacific Coast Deep Marine Minerals Depository 01",
+      "location": "Port of Manzanillo, Mexico",
+      "cobalt_tons": 2800.0,
+      "nickel_tons": 10500.0,
+      "smelting_readiness": "HYDRO_METALLURGICAL_REFINED_READY",
+      "audit_standard": "ISA_ENVIRONMENTAL_CHAIN_OF_CUSTODY_SEALED",
+      "status": "PHYSICAL_CUSTODY_LOCKED"
+    },
+    {
+      "vault_id": "nodule-vault-suva-fiji-02",
+      "name": "South Pacific Polymetallic Depository 02",
+      "location": "Suva Deep Sea Terminal, Fiji",
+      "cobalt_tons": 2200.0,
+      "nickel_tons": 8400.0,
+      "smelting_readiness": "HYDRO_METALLURGICAL_REFINED_READY",
+      "audit_standard": "ISA_ENVIRONMENTAL_CHAIN_OF_CUSTODY_SEALED",
+      "status": "PHYSICAL_CUSTODY_LOCKED"
+    },
+    {
+      "vault_id": "nodule-vault-antwerp-euro-03",
+      "name": "Antwerp Critical Raw Materials Terminal 03",
+      "location": "Port of Antwerp-Bruges, Belgium",
+      "cobalt_tons": 2000.0,
+      "nickel_tons": 7200.0,
+      "smelting_readiness": "EU_BATTERY_REGULATION_COMPLIANT",
+      "audit_standard": "LME_APPROVED_PHYSICAL_WARRANT_VERIFIED",
+      "status": "PHYSICAL_CUSTODY_LOCKED"
+    },
+    {
+      "vault_id": "nodule-vault-busan-korea-04",
+      "name": "Busan Advanced Cathode Materials Vault 04",
+      "location": "Busan Port, Republic of Korea",
+      "cobalt_tons": 1500.0,
+      "nickel_tons": 5400.0,
+      "smelting_readiness": "HIGH_PURITY_CLASS1_SULFATE_READY",
+      "audit_standard": "INDEPENDENT_ASSAY_SPECTROMETRY_VERIFIED",
+      "status": "PHYSICAL_CUSTODY_LOCKED"
+    }
+  ],
+  "hedging_events": [
+    {
+      "event_id": "NODULE-SETTLE-INITIAL",
+      "vault_id": "nodule-vault-manzanillo-01",
+      "vault_name": "Pacific Coast Deep Marine Minerals Depository 01",
+      "settlement_usd": 65000000.0,
+      "cobalt_tons_allocated": 75.0,
+      "nickel_tons_allocated": 325.0,
+      "timestamp": "2026-11-18T16:55:00.000000+00:00",
+      "status": "BATTERY_MINERALS_HEDGING_SETTLED"
+    },
+    {
+      "event_id": "NODULE-SETTLE-97FC7E83",
+      "vault_id": "nodule-vault-manzanillo-01",
+      "vault_name": "Pacific Coast Deep Marine Minerals Depository 01",
+      "settlement_usd": 65000000.0,
+      "cobalt_tons_allocated": 75.0,
+      "nickel_tons_allocated": 325.0,
+      "timestamp": "2026-11-18T18:01:45.741629+00:00",
+      "status": "BATTERY_MINERALS_HEDGING_SETTLED"
+    },
+    {
+      "event_id": "NODULE-SETTLE-2CBCABE0",
+      "vault_id": "nodule-vault-manzanillo-01",
+      "vault_name": "Pacific Coast Deep Marine Minerals Depository 01",
+      "settlement_usd": 65000000.0,
+      "cobalt_tons_allocated": 75.0,
+      "nickel_tons_allocated": 325.0,
+      "timestamp": "2026-11-18T18:05:32.064142+00:00",
+      "status": "BATTERY_MINERALS_HEDGING_SETTLED"
+    }
+  ]
+}

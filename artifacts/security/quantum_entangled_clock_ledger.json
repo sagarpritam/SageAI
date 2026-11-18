@@ -8,7 +8,7 @@
   "active_optical_lattice_nodes": 8,
   "satellite_free_space_optical_links": 12,
   "tamper_proof_timestamps_per_sec": 1000000,
-  "last_frequency_comb_sync_timestamp": "2026-11-18T17:43:23.060598+00:00",
+  "last_frequency_comb_sync_timestamp": "2026-11-18T18:05:32.074649+00:00",
   "nodes": [
     {
       "node_id": "clock-node-boulder-nist",
@@ -73,6 +73,15 @@
       "target_geoid_height_mm": 1.5,
       "femtosecond_jitter_fs": 12.0,
       "timestamp": "2026-11-18T17:43:23.060598+00:00",
+      "status": "OPTICAL_COMB_SYNCHRONIZED"
+    },
+    {
+      "event_id": "OPT-CLK-5E10E837",
+      "node_id": "clock-node-boulder-nist",
+      "node_name": "NIST Boulder Strontium Lattice Alpha",
+      "target_geoid_height_mm": 1.5,
+      "femtosecond_jitter_fs": 12.0,
+      "timestamp": "2026-11-18T18:05:32.074649+00:00",
       "status": "OPTICAL_COMB_SYNCHRONIZED"
     }
   ]

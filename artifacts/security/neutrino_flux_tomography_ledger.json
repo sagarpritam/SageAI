@@ -1,0 +1,82 @@
+{
+  "network_id": "geoneutrino-tomography-array-01",
+  "status": "NEUTRINO_MANTLE_INVERSION_ACTIVE",
+  "detector_medium": "Ultra-Pure Linear Alkylbenzene Scintillator",
+  "total_target_mass_kilotons": 150.0,
+  "energy_threshold_mev": 1.8,
+  "spatial_resolution_km": 12.5,
+  "active_deep_cavern_observatories": 8,
+  "detected_geoneutrino_events_per_day": 420.0,
+  "subterranean_density_anomalies_mapped": 36,
+  "last_tomography_inversion_timestamp": "2026-11-18T18:05:32.028130+00:00",
+  "observatories": [
+    {
+      "obs_id": "neutrino-obs-gran-sasso-01",
+      "name": "Laboratori Nazionali del Gran Sasso Core",
+      "location": "L'Aquila, Abruzzo, Italy",
+      "depth_mwe": 3800,
+      "scintillator_mass_kt": 30.0,
+      "background_rejection_pct": 99.98,
+      "status": "DETECTION_COHERENT"
+    },
+    {
+      "obs_id": "neutrino-obs-kamioka-02",
+      "name": "Super-Kamioka Deep Basalt Array",
+      "location": "Hida, Gifu Prefecture, Japan",
+      "depth_mwe": 2700,
+      "scintillator_mass_kt": 50.0,
+      "background_rejection_pct": 99.96,
+      "status": "DETECTION_COHERENT"
+    },
+    {
+      "obs_id": "neutrino-obs-snolab-vale-03",
+      "name": "SNOLAB Deep Nickel Basin Detector",
+      "location": "Sudbury, Ontario, Canada",
+      "depth_mwe": 6000,
+      "scintillator_mass_kt": 40.0,
+      "background_rejection_pct": 99.99,
+      "status": "DETECTION_COHERENT"
+    },
+    {
+      "obs_id": "neutrino-obs-juno-jiangmen-04",
+      "name": "Jiangmen Underground Neutrino Observatory",
+      "location": "Kaiping, Guangdong, China",
+      "depth_mwe": 1800,
+      "scintillator_mass_kt": 30.0,
+      "background_rejection_pct": 99.95,
+      "status": "DETECTION_COHERENT"
+    }
+  ],
+  "tomography_events": [
+    {
+      "event_id": "NEU-TOMO-INITIAL",
+      "obs_id": "neutrino-obs-gran-sasso-01",
+      "obs_name": "Laboratori Nazionali del Gran Sasso Core",
+      "target_mantle_layer": "Core-Mantle Boundary D'' Layer",
+      "flux_rate_per_cm2_s": 4200000.0,
+      "anomalies_resolved": 3,
+      "timestamp": "2026-11-18T16:55:00.000000+00:00",
+      "status": "MANTLE_DENSITY_INVERSION_COMPLETED"
+    },
+    {
+      "event_id": "NEU-TOMO-2A1D9F6F",
+      "obs_id": "neutrino-obs-gran-sasso-01",
+      "obs_name": "Laboratori Nazionali del Gran Sasso Core",
+      "target_mantle_layer": "Core-Mantle Boundary D'' Layer",
+      "flux_rate_per_cm2_s": 4200000.0,
+      "anomalies_resolved": 3,
+      "timestamp": "2026-11-18T18:01:45.719176+00:00",
+      "status": "MANTLE_DENSITY_INVERSION_COMPLETED"
+    },
+    {
+      "event_id": "NEU-TOMO-1A9F0B30",
+      "obs_id": "neutrino-obs-gran-sasso-01",
+      "obs_name": "Laboratori Nazionali del Gran Sasso Core",
+      "target_mantle_layer": "Core-Mantle Boundary D'' Layer",
+      "flux_rate_per_cm2_s": 4200000.0,
+      "anomalies_resolved": 3,
+      "timestamp": "2026-11-18T18:05:32.028130+00:00",
+      "status": "MANTLE_DENSITY_INVERSION_COMPLETED"
+    }
+  ]
+}

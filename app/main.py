@@ -316,6 +316,9 @@ from app.routers import (
     quantum_entangled_clock_routes,
     subsea_co2_mineralization_routes,
     sovereign_neodymium_depository_routes,
+    neutrino_flux_tomography_routes,
+    orbital_space_elevator_routes,
+    sovereign_cobalt_nickel_depository_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -555,6 +558,9 @@ app.include_router(sovereign_helium3_depository_routes.router)
 app.include_router(quantum_entangled_clock_routes.router)
 app.include_router(subsea_co2_mineralization_routes.router)
 app.include_router(sovereign_neodymium_depository_routes.router)
+app.include_router(neutrino_flux_tomography_routes.router)
+app.include_router(orbital_space_elevator_routes.router)
+app.include_router(sovereign_cobalt_nickel_depository_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)
