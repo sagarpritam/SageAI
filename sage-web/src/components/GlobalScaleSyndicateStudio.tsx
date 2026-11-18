@@ -2515,6 +2515,116 @@ interface CarbonRepoReceipt {
   status: string;
 }
 
+// Directive 64: Orbital Space Quantum Memory
+interface SpaceQuantumMemoryPosture {
+  system_id: string;
+  status: string;
+  memory_medium: string;
+  optical_coherence_time_ms: number;
+  photon_storage_fidelity_pct: number;
+  buffered_entangled_pairs: number;
+  orbital_repeater_nodes: number;
+  active_optical_memory_cells: number;
+  qber_post_buffer_pct: number;
+  last_buffer_swap_timestamp: string;
+}
+
+interface QuantumMemoryNode {
+  node_id: string;
+  name: string;
+  altitude_km: number;
+  memory_cells: number;
+  coherence_ms: number;
+  fidelity_pct: number;
+  buffered_pairs_m: number;
+  status: string;
+}
+
+interface SpaceQuantumMemoryReceipt {
+  success: boolean;
+  receipt_id: string;
+  node_id: string;
+  node_name: string;
+  buffered_bits: number;
+  fidelity_pct: number;
+  timestamp: string;
+  status: string;
+}
+
+// Directive 65: Geothermal Supercritical Magma Tap
+interface GeothermalSupercriticalTelemetry {
+  tap_system_id: string;
+  status: string;
+  well_drilling_depth_meters: number;
+  subsurface_rock_temperature_celsius: number;
+  supercritical_fluid_pressure_bar: number;
+  gross_thermal_power_mwt: number;
+  net_electrical_output_mw: number;
+  closed_loop_binary_efficiency_pct: number;
+  datacenter_pue: number;
+  active_supercritical_wells: number;
+  last_thermal_cycle_timestamp: string;
+}
+
+interface SupercriticalWell {
+  well_id: string;
+  name: string;
+  depth_m: number;
+  temp_c: number;
+  pressure_bar: number;
+  output_mw: number;
+  status: string;
+}
+
+interface GeothermalSupercriticalReceipt {
+  success: boolean;
+  receipt_id: string;
+  well_id: string;
+  well_name: string;
+  flow_rate_kg_s: number;
+  net_power_mw: number;
+  timestamp: string;
+  status: string;
+}
+
+// Directive 66: Sovereign Gold Tokenization Rail
+interface SovereignGoldSummary {
+  vault_system_id: string;
+  status: string;
+  total_allocated_gold_metric_tons: number;
+  custody_vault_locations: string;
+  gold_backing_notional_usd: number;
+  tokenized_bullion_supply_oz: number;
+  audit_verification_standard: string;
+  instant_dvp_settlement_sla_sec: number;
+  active_participating_central_banks: number;
+  last_dvp_settlement_timestamp: string;
+}
+
+interface GoldVault {
+  vault_id: string;
+  name: string;
+  location: string;
+  allocated_tons: number;
+  bar_serial_count: number;
+  purity_fineness: number;
+  audit_status: string;
+  status: string;
+}
+
+interface GoldDvpReceipt {
+  success: boolean;
+  receipt_id: string;
+  vault_id: string;
+  vault_name: string;
+  settlement_usd: number;
+  allocated_oz_transferred: number;
+  dvp_speed_sec: number;
+  timestamp: string;
+  status: string;
+}
+
+
 
 
 
@@ -2583,6 +2693,9 @@ export default function GlobalScaleSyndicateStudio() {
     | "terahertz_stealth_radar"
     | "stellarator_hypergrid"
     | "programmable_carbon_repo"
+    | "space_quantum_memory"
+    | "geothermal_supercritical"
+    | "sovereign_gold_tokenization"
   >("cti");
 
   // Tab 1 States
@@ -2992,6 +3105,24 @@ export default function GlobalScaleSyndicateStudio() {
   const [repoFacilities, setRepoFacilities] = useState<RepoFacility[]>([]);
   const [executingRepo, setExecutingRepo] = useState<boolean>(false);
   const [repoReceipt, setRepoReceipt] = useState<CarbonRepoReceipt | null>(null);
+
+  // Tab 64: Space Quantum Memory States
+  const [sqmPosture, setSqmPosture] = useState<SpaceQuantumMemoryPosture | null>(null);
+  const [sqmNodes, setSqmNodes] = useState<QuantumMemoryNode[]>([]);
+  const [bufferingKeys, setBufferingKeys] = useState<boolean>(false);
+  const [sqmReceipt, setSqmReceipt] = useState<SpaceQuantumMemoryReceipt | null>(null);
+
+  // Tab 65: Geothermal Supercritical States
+  const [geoSuperTelemetry, setGeoSuperTelemetry] = useState<GeothermalSupercriticalTelemetry | null>(null);
+  const [geoSuperWells, setGeoSuperWells] = useState<SupercriticalWell[]>([]);
+  const [modulatingTurbine, setModulatingTurbine] = useState<boolean>(false);
+  const [geoSuperReceipt, setGeoSuperReceipt] = useState<GeothermalSupercriticalReceipt | null>(null);
+
+  // Tab 66: Sovereign Gold Tokenization States
+  const [goldSummary, setGoldSummary] = useState<SovereignGoldSummary | null>(null);
+  const [goldVaults, setGoldVaults] = useState<GoldVault[]>([]);
+  const [settlingGoldDvp, setSettlingGoldDvp] = useState<boolean>(false);
+  const [goldReceipt, setGoldReceipt] = useState<GoldDvpReceipt | null>(null);
 
 
   // Global Loading State
@@ -4164,6 +4295,44 @@ export default function GlobalScaleSyndicateStudio() {
       if (repoFacRes.ok) {
         const data: RepoFacility[] = await repoFacRes.json();
         setRepoFacilities(data);
+      }
+
+      // Fetch Phase XXII Directives 64, 65, 66
+      const [
+        sqmPosRes, sqmNodeRes,
+        geoTelRes, geoWellRes,
+        goldSumRes, goldVaultRes,
+      ] = await Promise.all([
+        fetch("/api/security/space-quantum-memory/posture"),
+        fetch("/api/security/space-quantum-memory/nodes"),
+        fetch("/api/infrastructure/geothermal-supercritical/telemetry"),
+        fetch("/api/infrastructure/geothermal-supercritical/wells"),
+        fetch("/api/finance/sovereign-gold-tokenization/summary"),
+        fetch("/api/finance/sovereign-gold-tokenization/vaults"),
+      ]);
+      if (sqmPosRes.ok) {
+        const data: SpaceQuantumMemoryPosture = await sqmPosRes.json();
+        setSqmPosture(data);
+      }
+      if (sqmNodeRes.ok) {
+        const data: QuantumMemoryNode[] = await sqmNodeRes.json();
+        setSqmNodes(data);
+      }
+      if (geoTelRes.ok) {
+        const data: GeothermalSupercriticalTelemetry = await geoTelRes.json();
+        setGeoSuperTelemetry(data);
+      }
+      if (geoWellRes.ok) {
+        const data: SupercriticalWell[] = await geoWellRes.json();
+        setGeoSuperWells(data);
+      }
+      if (goldSumRes.ok) {
+        const data: SovereignGoldSummary = await goldSumRes.json();
+        setGoldSummary(data);
+      }
+      if (goldVaultRes.ok) {
+        const data: GoldVault[] = await goldVaultRes.json();
+        setGoldVaults(data);
       }
     } catch (err) {
       console.error("Failed to load CBDC Liquidity data:", err);
@@ -6006,6 +6175,66 @@ export default function GlobalScaleSyndicateStudio() {
     }
   };
 
+  // Action: Buffer Quantum Keys in Space Memory
+  const handleBufferQuantumKeys = async (nodeId: string = "sqm-node-leo-alpha", keyBits: number = 4096) => {
+    setBufferingKeys(true);
+    try {
+      const res = await fetch("/api/security/space-quantum-memory/buffer-keys", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ node_id: nodeId, key_bits: keyBits }),
+      });
+      if (res.ok) {
+        const data: SpaceQuantumMemoryReceipt = await res.json();
+        setSqmReceipt(data);
+      }
+    } catch (err) {
+      console.error("Buffer quantum keys failed", err);
+    } finally {
+      setBufferingKeys(false);
+    }
+  };
+
+  // Action: Modulate Supercritical Magma Turbine
+  const handleModulateSupercriticalTurbine = async (wellId: string = "well-reykjanes-deep-01", flowRate: number = 65.0) => {
+    setModulatingTurbine(true);
+    try {
+      const res = await fetch("/api/infrastructure/geothermal-supercritical/modulate-turbine", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ well_id: wellId, flow_rate_kg_s: flowRate }),
+      });
+      if (res.ok) {
+        const data: GeothermalSupercriticalReceipt = await res.json();
+        setGeoSuperReceipt(data);
+      }
+    } catch (err) {
+      console.error("Supercritical turbine modulation failed", err);
+    } finally {
+      setModulatingTurbine(false);
+    }
+  };
+
+  // Action: Settle Sovereign Gold DvP
+  const handleSettleGoldDvp = async (vaultId: string = "vault-bank-of-england-01", amountUsd: number = 125000000.0) => {
+    setSettlingGoldDvp(true);
+    try {
+      const res = await fetch("/api/finance/sovereign-gold-tokenization/settle-dvp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ vault_id: vaultId, settlement_usd: amountUsd }),
+      });
+      if (res.ok) {
+        const data: GoldDvpReceipt = await res.json();
+        setGoldReceipt(data);
+      }
+    } catch (err) {
+      console.error("Sovereign gold DvP settlement failed", err);
+    } finally {
+      setSettlingGoldDvp(false);
+    }
+  };
+
 
   const filteredLeaks = leaks.filter((leak) => {
     if (selectedDomainFilter === "ALL") return true;
@@ -6979,6 +7208,48 @@ export default function GlobalScaleSyndicateStudio() {
         >
           <Scale className="w-4 h-4 text-emerald-400" />
           Programmable Carbon Removal Repo Facility
+        </button>
+
+        <button
+          type="button"
+          data-testid="space-quantum-memory-tab"
+          onClick={() => setActiveTab("space_quantum_memory")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "space_quantum_memory"
+              ? "border-cyan-400 text-cyan-300 bg-cyan-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Cpu className="w-4 h-4 text-cyan-400" />
+          Orbital Quantum Memory Optical Buffer
+        </button>
+
+        <button
+          type="button"
+          data-testid="geothermal-supercritical-tab"
+          onClick={() => setActiveTab("geothermal_supercritical")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "geothermal_supercritical"
+              ? "border-orange-400 text-orange-300 bg-orange-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Flame className="w-4 h-4 text-orange-400" />
+          Supercritical Geothermal Magma Tap
+        </button>
+
+        <button
+          type="button"
+          data-testid="sovereign-gold-tokenization-tab"
+          onClick={() => setActiveTab("sovereign_gold_tokenization")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "sovereign_gold_tokenization"
+              ? "border-yellow-400 text-yellow-300 bg-yellow-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Award className="w-4 h-4 text-yellow-400" />
+          Sovereign Allocated Gold Tokenization Rail
         </button>
       </div>
 
@@ -17402,6 +17673,487 @@ export default function GlobalScaleSyndicateStudio() {
             </div>
           </div>
         )}
+
+        {/* TAB 64: Orbital Quantum Memory Optical Buffer & Photonic Entanglement Repeater Array */}
+        {activeTab === "space_quantum_memory" && (
+          <div className="space-y-6 animate-in fade-in duration-300">
+            {/* Header */}
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-slate-900 via-cyan-950/20 to-slate-900 border border-slate-800 shadow-xl">
+              <div>
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                    DIRECTIVE 64: ORBITAL QUANTUM BUFFER
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-slate-800 text-slate-300 border border-slate-700">
+                    {sqmPosture?.status ?? "ORBITAL_QUANTUM_BUFFER_ACTIVE"}
+                  </span>
+                </div>
+                <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                  <Cpu className="w-5 h-5 text-cyan-400" />
+                  Orbital Quantum Memory Optical Buffer &amp; Photonic Entanglement Repeater Array
+                </h2>
+                <p className="text-xs text-slate-400 max-w-2xl">
+                  Cryogenic rare-earth doped crystal memory constellation buffering 48.5B entangled photon pairs across orbital hops with 1,240ms optical coherence and 98.7% storage fidelity.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                data-testid="buffer-keys-btn"
+                onClick={() => handleBufferQuantumKeys()}
+                disabled={bufferingKeys}
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-cyan-600 to-blue-700 hover:from-cyan-500 hover:to-blue-600 text-white shadow-lg shadow-cyan-500/25 transition disabled:opacity-50 whitespace-nowrap"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${bufferingKeys ? "animate-spin" : ""}`} />
+                {bufferingKeys ? "Buffering Entangled Keys..." : "Buffer Quantum Entanglement Keys"}
+              </button>
+            </div>
+
+            {/* Receipt Banner */}
+            {sqmReceipt && (
+              <div
+                data-testid="sqm-buffer-receipt"
+                className="p-4 rounded-xl bg-cyan-950/30 border border-cyan-500/40 flex items-start justify-between gap-4 animate-in fade-in slide-in-from-top-2 duration-300"
+              >
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <h4 className="text-sm font-semibold text-white">
+                      Orbital Quantum Memory Key Buffer Receipt: {sqmReceipt.receipt_id}
+                    </h4>
+                    <p className="text-xs text-slate-300 mt-0.5">
+                      Target Node: <span className="font-mono text-cyan-300 font-bold">{sqmReceipt.node_name}</span> | Buffered: <span className="font-mono text-slate-200">{(sqmReceipt.buffered_bits ?? 4096).toLocaleString()} bits</span> | Fidelity: <span className="font-mono text-emerald-300 font-bold">{sqmReceipt.fidelity_pct}%</span>
+                    </p>
+                    <p className="text-[11px] text-slate-400 mt-1">
+                      Photonic spin-wave storage locked in cryogenic Y2SiO5 crystal; quantum bit error rate suppressed below 0.85%.
+                    </p>
+                  </div>
+                </div>
+                <span className="px-2.5 py-1 rounded text-[10px] font-mono font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 whitespace-nowrap">
+                  {sqmReceipt.status}
+                </span>
+              </div>
+            )}
+
+            {/* Metric Cards Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Activity className="w-3.5 h-3.5 text-cyan-400" /> Optical Coherence
+                </span>
+                <p className="text-2xl font-black text-cyan-300 font-mono">
+                  {sqmPosture?.optical_coherence_time_ms ?? 1240.0} ms
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Fidelity: {sqmPosture?.photon_storage_fidelity_pct ?? 98.7}%
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Radio className="w-3.5 h-3.5 text-blue-400" /> Buffered Pairs
+                </span>
+                <p className="text-2xl font-black text-blue-300 font-mono">
+                  {((sqmPosture?.buffered_entangled_pairs || 4.85e10) / 1e9).toFixed(1)}B Pairs
+                </p>
+                <span className="text-[10px] text-emerald-400 font-semibold">
+                  Post-Buffer QBER: {sqmPosture?.qber_post_buffer_pct ?? 0.82}%
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Globe className="w-3.5 h-3.5 text-violet-400" /> Repeater Constellation
+                </span>
+                <p className="text-2xl font-black text-violet-300 font-mono">
+                  {sqmPosture?.orbital_repeater_nodes ?? 18} Nodes
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Active Memory Cells: {sqmPosture?.active_optical_memory_cells ?? 72}
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Cpu className="w-3.5 h-3.5 text-emerald-400" /> Crystal Medium
+                </span>
+                <p className="text-sm font-black text-emerald-300 font-sans truncate">
+                  Y2SiO5:Eu3+ Cryogenic
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Spin-Wave Photonic Buffer
+                </span>
+              </div>
+            </div>
+
+            {/* Nodes Table */}
+            <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                  <Cpu className="w-4 h-4 text-cyan-400" />
+                  Orbital Quantum Memory Constellation Nodes
+                </h3>
+                <span className="text-xs text-slate-400 font-mono">
+                  {sqmNodes.length} Active Quantum Repeater Satellites
+                </span>
+              </div>
+
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs text-slate-300">
+                  <thead>
+                    <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                      <th className="pb-3 px-3">Node ID</th>
+                      <th className="pb-3 px-3">Satellite Name</th>
+                      <th className="pb-3 px-3">Orbit Altitude</th>
+                      <th className="pb-3 px-3">Coherence</th>
+                      <th className="pb-3 px-3">Storage Fidelity</th>
+                      <th className="pb-3 px-3">Buffered Pairs</th>
+                      <th className="pb-3 px-3 text-right">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/60 font-mono">
+                    {sqmNodes.map((n) => (
+                      <tr key={n.node_id} className="hover:bg-slate-800/30 transition">
+                        <td className="py-3 px-3 text-white font-bold">{n.node_id}</td>
+                        <td className="py-3 px-3 text-slate-200 font-sans text-[11px] font-bold">{n.name}</td>
+                        <td className="py-3 px-3 text-cyan-300">{(n.altitude_km ?? 650).toLocaleString()} km</td>
+                        <td className="py-3 px-3 text-blue-300">{n.coherence_ms ?? 1250.0} ms</td>
+                        <td className="py-3 px-3 text-emerald-300 font-bold">{n.fidelity_pct ?? 98.9}%</td>
+                        <td className="py-3 px-3 text-amber-300 font-bold">{n.buffered_pairs_m ?? 850.0}M</td>
+                        <td className="py-3 px-3 text-right">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">
+                            {n.status}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 65: Ultra-Deep Supercritical Geothermal Magma Tap & Closed-Loop Binary Turbine */}
+        {activeTab === "geothermal_supercritical" && (
+          <div className="space-y-6 animate-in fade-in duration-300">
+            {/* Header */}
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-slate-900 via-orange-950/20 to-slate-900 border border-slate-800 shadow-xl">
+              <div>
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-orange-500/20 text-orange-300 border border-orange-500/30">
+                    DIRECTIVE 65: SUPERCRITICAL MAGMA TAP
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-slate-800 text-slate-300 border border-slate-700">
+                    {geoSuperTelemetry?.status ?? "SUPERCRITICAL_THERMAL_TAP_ACTIVE"}
+                  </span>
+                </div>
+                <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                  <Flame className="w-5 h-5 text-orange-400" />
+                  Ultra-Deep Supercritical Geothermal Magma Tap &amp; Closed-Loop Binary Turbine
+                </h2>
+                <p className="text-xs text-slate-400 max-w-2xl">
+                  Ultra-deep 5.2 km supercritical rock thermal extraction at 512°C and 245 bar delivering 740 MW net electrical output via 42.8% closed-loop binary supercritical cycle at 1.008 PUE.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                data-testid="modulate-turbine-btn"
+                onClick={() => handleModulateSupercriticalTurbine()}
+                disabled={modulatingTurbine}
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-orange-600 to-amber-700 hover:from-orange-500 hover:to-amber-600 text-white shadow-lg shadow-orange-500/25 transition disabled:opacity-50 whitespace-nowrap"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${modulatingTurbine ? "animate-spin" : ""}`} />
+                {modulatingTurbine ? "Modulating Magma Cycle..." : "Modulate Supercritical Magma Turbine"}
+              </button>
+            </div>
+
+            {/* Receipt Banner */}
+            {geoSuperReceipt && (
+              <div
+                data-testid="geo-turbine-receipt"
+                className="p-4 rounded-xl bg-orange-950/30 border border-orange-500/40 flex items-start justify-between gap-4 animate-in fade-in slide-in-from-top-2 duration-300"
+              >
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-orange-400 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <h4 className="text-sm font-semibold text-white">
+                      Supercritical Magma Turbine Modulation Receipt: {geoSuperReceipt.receipt_id}
+                    </h4>
+                    <p className="text-xs text-slate-300 mt-0.5">
+                      Well: <span className="font-mono text-orange-300 font-bold">{geoSuperReceipt.well_name}</span> | Flow: <span className="font-mono text-slate-200">{geoSuperReceipt.flow_rate_kg_s} kg/s</span> | Net Power: <span className="font-mono text-emerald-300 font-bold">{geoSuperReceipt.net_power_mw} MW</span>
+                    </p>
+                    <p className="text-[11px] text-slate-400 mt-1">
+                      Supercritical fluid enthalpy converted through high-pressure isobutane binary cycle; thermal brine reinjected 100% closed-loop.
+                    </p>
+                  </div>
+                </div>
+                <span className="px-2.5 py-1 rounded text-[10px] font-mono font-bold bg-orange-500/20 text-orange-300 border border-orange-500/30 whitespace-nowrap">
+                  {geoSuperReceipt.status}
+                </span>
+              </div>
+            )}
+
+            {/* Metric Cards Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Zap className="w-3.5 h-3.5 text-orange-400" /> Net Electrical Output
+                </span>
+                <p className="text-2xl font-black text-orange-300 font-mono">
+                  {geoSuperTelemetry?.net_electrical_output_mw ?? 740.0} MW
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Gross Thermal: {geoSuperTelemetry?.gross_thermal_power_mwt ?? 1850.0} MWt
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Flame className="w-3.5 h-3.5 text-amber-400" /> Rock Temperature
+                </span>
+                <p className="text-2xl font-black text-amber-300 font-mono">
+                  {geoSuperTelemetry?.subsurface_rock_temperature_celsius ?? 512.0}°C
+                </p>
+                <span className="text-[10px] text-emerald-400 font-semibold">
+                  Depth: {((geoSuperTelemetry?.well_drilling_depth_meters || 5200) / 1000).toFixed(1)} km
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Activity className="w-3.5 h-3.5 text-cyan-400" /> Fluid Pressure
+                </span>
+                <p className="text-2xl font-black text-cyan-300 font-mono">
+                  {geoSuperTelemetry?.supercritical_fluid_pressure_bar ?? 245.0} Bar
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Binary Efficiency: {geoSuperTelemetry?.closed_loop_binary_efficiency_pct ?? 42.8}%
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Server className="w-3.5 h-3.5 text-emerald-400" /> Datacenter PUE
+                </span>
+                <p className="text-2xl font-black text-emerald-300 font-mono">
+                  {geoSuperTelemetry?.datacenter_pue ?? 1.008}
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Active Wells: {geoSuperTelemetry?.active_supercritical_wells ?? 16}
+                </span>
+              </div>
+            </div>
+
+            {/* Wells Table */}
+            <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                  <Flame className="w-4 h-4 text-orange-400" />
+                  Supercritical Deep Magma Wells &amp; Subsurface Heat Exchangers
+                </h3>
+                <span className="text-xs text-slate-400 font-mono">
+                  {geoSuperWells.length} Supercritical Deep Production Wells
+                </span>
+              </div>
+
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs text-slate-300">
+                  <thead>
+                    <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                      <th className="pb-3 px-3">Well ID</th>
+                      <th className="pb-3 px-3">Field Name</th>
+                      <th className="pb-3 px-3">Depth</th>
+                      <th className="pb-3 px-3">Temperature</th>
+                      <th className="pb-3 px-3">Pressure</th>
+                      <th className="pb-3 px-3">Net Output</th>
+                      <th className="pb-3 px-3 text-right">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/60 font-mono">
+                    {geoSuperWells.map((w) => (
+                      <tr key={w.well_id} className="hover:bg-slate-800/30 transition">
+                        <td className="py-3 px-3 text-white font-bold">{w.well_id}</td>
+                        <td className="py-3 px-3 text-slate-200 font-sans text-[11px] font-bold">{w.name}</td>
+                        <td className="py-3 px-3 text-cyan-300">{(w.depth_m ?? 5200).toLocaleString()} m</td>
+                        <td className="py-3 px-3 text-amber-300 font-bold">{w.temp_c ?? 512.0}°C</td>
+                        <td className="py-3 px-3 text-blue-300">{w.pressure_bar ?? 245.0} bar</td>
+                        <td className="py-3 px-3 text-emerald-300 font-bold">{w.output_mw ?? 185.0} MW</td>
+                        <td className="py-3 px-3 text-right">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-orange-500/10 text-orange-400 border border-orange-500/30">
+                            {w.status}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 66: Audited Sovereign Gold Physical Bullion Tokenization & Instant DvP Settlement Rail */}
+        {activeTab === "sovereign_gold_tokenization" && (
+          <div className="space-y-6 animate-in fade-in duration-300">
+            {/* Header */}
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-slate-900 via-yellow-950/20 to-slate-900 border border-slate-800 shadow-xl">
+              <div>
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-yellow-500/20 text-yellow-300 border border-yellow-500/30">
+                    DIRECTIVE 66: SOVEREIGN GOLD TOKENIZATION
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-slate-800 text-slate-300 border border-slate-700">
+                    {goldSummary?.status ?? "LBMA_ALLOCATED_BULLION_ACTIVE"}
+                  </span>
+                </div>
+                <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                  <Award className="w-5 h-5 text-yellow-400" />
+                  Audited Sovereign Gold Physical Bullion Tokenization &amp; Instant DvP Settlement Rail
+                </h2>
+                <p className="text-xs text-slate-400 max-w-2xl">
+                  Allocated LBMA Good Delivery physical gold bullion custody ledger ($116.0B backing, 1,450 metric tons) supporting sub-2.0s Delivery-versus-Payment (DvP) sovereign FX and interbank reserves clearing.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                data-testid="settle-dvp-btn"
+                onClick={() => handleSettleGoldDvp()}
+                disabled={settlingGoldDvp}
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-yellow-600 to-amber-700 hover:from-yellow-500 hover:to-amber-600 text-white shadow-lg shadow-yellow-500/25 transition disabled:opacity-50 whitespace-nowrap"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${settlingGoldDvp ? "animate-spin" : ""}`} />
+                {settlingGoldDvp ? "Settling Bullion DvP..." : "Execute Sovereign Gold Instant DvP"}
+              </button>
+            </div>
+
+            {/* Receipt Banner */}
+            {goldReceipt && (
+              <div
+                data-testid="gold-dvp-receipt"
+                className="p-4 rounded-xl bg-yellow-950/30 border border-yellow-500/40 flex items-start justify-between gap-4 animate-in fade-in slide-in-from-top-2 duration-300"
+              >
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-yellow-400 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <h4 className="text-sm font-semibold text-white">
+                      Sovereign Gold DvP Settlement Receipt: {goldReceipt.receipt_id}
+                    </h4>
+                    <p className="text-xs text-slate-300 mt-0.5">
+                      Vault: <span className="font-mono text-yellow-300 font-bold">{goldReceipt.vault_name}</span> | Value Settled: <span className="font-mono text-slate-200">${(goldReceipt.settlement_usd ?? 125000000).toLocaleString()} USD</span> | Transferred: <span className="font-mono text-emerald-300 font-bold">{(goldReceipt.allocated_oz_transferred ?? 50240).toLocaleString()} oz</span>
+                    </p>
+                    <p className="text-[11px] text-slate-400 mt-1">
+                      Atomic Delivery-versus-Payment completed in {goldReceipt.dvp_speed_sec}s; bar serials verified via cryptographic LBMA Good Delivery digital warehouse receipt.
+                    </p>
+                  </div>
+                </div>
+                <span className="px-2.5 py-1 rounded text-[10px] font-mono font-bold bg-yellow-500/20 text-yellow-300 border border-yellow-500/30 whitespace-nowrap">
+                  {goldReceipt.status}
+                </span>
+              </div>
+            )}
+
+            {/* Metric Cards Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <DollarSign className="w-3.5 h-3.5 text-yellow-400" /> Gold Backing Notional
+                </span>
+                <p className="text-2xl font-black text-yellow-300 font-mono">
+                  ${((goldSummary?.gold_backing_notional_usd || 1.16e11) / 1e9).toFixed(1)}B USD
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Allocated: {(goldSummary?.total_allocated_gold_metric_tons ?? 1450.0).toLocaleString()} Metric Tons
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Award className="w-3.5 h-3.5 text-amber-400" /> Tokenized Supply
+                </span>
+                <p className="text-2xl font-black text-amber-300 font-mono">
+                  {((goldSummary?.tokenized_bullion_supply_oz || 4.66e7) / 1e6).toFixed(1)}M oz
+                </p>
+                <span className="text-[10px] text-emerald-400 font-semibold">
+                  100% Physical Allocation Backed
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Activity className="w-3.5 h-3.5 text-cyan-400" /> DvP Settlement SLA
+                </span>
+                <p className="text-2xl font-black text-cyan-300 font-mono">
+                  {goldSummary?.instant_dvp_settlement_sla_sec ?? 1.8}s
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Instant Sovereign FX Rail
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> Audit Standard
+                </span>
+                <p className="text-xs font-black text-emerald-300 font-sans">
+                  LBMA Good Delivery Attested
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  {goldSummary?.active_participating_central_banks ?? 32} Central Banks
+                </span>
+              </div>
+            </div>
+
+            {/* Vaults Table */}
+            <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                  <Award className="w-4 h-4 text-yellow-400" />
+                  Allocated Sovereign Gold Bullion Custody Vaults
+                </h3>
+                <span className="text-xs text-slate-400 font-mono">
+                  {goldVaults.length} Inspected Deep Sovereign Vault Facilities
+                </span>
+              </div>
+
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs text-slate-300">
+                  <thead>
+                    <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                      <th className="pb-3 px-3">Vault ID</th>
+                      <th className="pb-3 px-3">Vault Facility</th>
+                      <th className="pb-3 px-3">Jurisdiction</th>
+                      <th className="pb-3 px-3">Allocated Tons</th>
+                      <th className="pb-3 px-3">Standard Bars</th>
+                      <th className="pb-3 px-3">Purity</th>
+                      <th className="pb-3 px-3 text-right">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/60 font-mono">
+                    {goldVaults.map((v) => (
+                      <tr key={v.vault_id} className="hover:bg-slate-800/30 transition">
+                        <td className="py-3 px-3 text-white font-bold">{v.vault_id}</td>
+                        <td className="py-3 px-3 text-slate-200 font-sans text-[11px] font-bold">{v.name}</td>
+                        <td className="py-3 px-3 text-amber-300 font-sans text-[11px] font-bold">{v.location}</td>
+                        <td className="py-3 px-3 text-yellow-300 font-bold">{v.allocated_tons ?? 520.0} t</td>
+                        <td className="py-3 px-3 text-cyan-300 font-bold">{(v.bar_serial_count ?? 41600).toLocaleString()} bars</td>
+                        <td className="py-3 px-3 text-emerald-300 font-bold">{v.purity_fineness ?? 0.9999} Fine</td>
+                        <td className="py-3 px-3 text-right">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-yellow-500/10 text-yellow-400 border border-yellow-500/30">
+                            {v.status}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+
 
     </div>
   );

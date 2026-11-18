@@ -8,7 +8,7 @@
   "sovereign_strategic_reserve_barrels": 1200000.0,
   "cleared_trade_volume_usd": 1450000000.0,
   "active_refineries": 6,
-  "last_fuel_settlement_timestamp": "2026-11-18T16:31:59.139861+00:00",
+  "last_fuel_settlement_timestamp": "2026-11-18T16:47:40.418293+00:00",
   "refineries": [
     {
       "refinery_id": "dac-refinery-reykjavik",
@@ -99,6 +99,16 @@
       "co2_credited_metric_tons": 2400.0,
       "settled_amount_usd": 650000.0,
       "timestamp": "2026-11-18T16:31:59.139861+00:00",
+      "status": "DAC_SYNFUEL_DELIVERY_CLEARED"
+    },
+    {
+      "contract_id": "SYNFUEL-TX-2BB2D7",
+      "refinery_id": "dac-refinery-reykjavik",
+      "refinery_name": "Reykjavik Geothermal DAC SynFuel Plant 01",
+      "fuel_barrels_settled": 5000.0,
+      "co2_credited_metric_tons": 2400.0,
+      "settled_amount_usd": 650000.0,
+      "timestamp": "2026-11-18T16:47:40.418293+00:00",
       "status": "DAC_SYNFUEL_DELIVERY_CLEARED"
     }
   ]

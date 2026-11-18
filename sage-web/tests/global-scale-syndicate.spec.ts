@@ -1740,6 +1740,75 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     expect(repData.status).toBe('CARBON_REPO_LIQUIDITY_DISBURSED');
   });
 
+  test('GET /api/security/space-quantum-memory and POST /buffer-keys verifies Orbital Quantum Memory Buffer', async ({
+    request,
+  }) => {
+    const posRes = await request.get('/api/security/space-quantum-memory/posture');
+    expect(posRes.status()).toBe(200);
+    const posture = await posRes.json();
+    expect(posture.optical_coherence_time_ms).toBeGreaterThanOrEqual(1000.0);
+    expect(posture.photon_storage_fidelity_pct).toBeGreaterThanOrEqual(98.0);
+
+    const nodeRes = await request.get('/api/security/space-quantum-memory/nodes');
+    expect(nodeRes.status()).toBe(200);
+    const nodes = await nodeRes.json();
+    expect(nodes.length).toBeGreaterThanOrEqual(4);
+
+    const bufRes = await request.post('/api/security/space-quantum-memory/buffer-keys', {
+      data: { node_id: 'sqm-node-leo-alpha', key_bits: 4096 },
+    });
+    expect(bufRes.status()).toBe(200);
+    const bufData = await bufRes.json();
+    expect(bufData.success).toBe(true);
+    expect(bufData.status).toBe('ORBITAL_QUANTUM_BUFFER_LOCKED');
+  });
+
+  test('GET /api/infrastructure/geothermal-supercritical and POST /modulate-turbine verifies Supercritical Magma Tap', async ({
+    request,
+  }) => {
+    const telRes = await request.get('/api/infrastructure/geothermal-supercritical/telemetry');
+    expect(telRes.status()).toBe(200);
+    const telemetry = await telRes.json();
+    expect(telemetry.net_electrical_output_mw).toBeGreaterThanOrEqual(500.0);
+    expect(telemetry.datacenter_pue).toBeLessThanOrEqual(1.015);
+
+    const wellRes = await request.get('/api/infrastructure/geothermal-supercritical/wells');
+    expect(wellRes.status()).toBe(200);
+    const wells = await wellRes.json();
+    expect(wells.length).toBeGreaterThanOrEqual(4);
+
+    const modRes = await request.post('/api/infrastructure/geothermal-supercritical/modulate-turbine', {
+      data: { well_id: 'well-reykjanes-deep-01', flow_rate_kg_s: 65.0 },
+    });
+    expect(modRes.status()).toBe(200);
+    const modData = await modRes.json();
+    expect(modData.success).toBe(true);
+    expect(modData.status).toBe('SUPERCRITICAL_TURBINE_OPTIMIZED');
+  });
+
+  test('GET /api/finance/sovereign-gold-tokenization and POST /settle-dvp verifies Sovereign Gold Bullion Rail', async ({
+    request,
+  }) => {
+    const sumRes = await request.get('/api/finance/sovereign-gold-tokenization/summary');
+    expect(sumRes.status()).toBe(200);
+    const summary = await sumRes.json();
+    expect(summary.total_allocated_gold_metric_tons).toBeGreaterThanOrEqual(1000.0);
+    expect(summary.instant_dvp_settlement_sla_sec).toBeLessThanOrEqual(2.0);
+
+    const vaultRes = await request.get('/api/finance/sovereign-gold-tokenization/vaults');
+    expect(vaultRes.status()).toBe(200);
+    const vaults = await vaultRes.json();
+    expect(vaults.length).toBeGreaterThanOrEqual(4);
+
+    const dvpRes = await request.post('/api/finance/sovereign-gold-tokenization/settle-dvp', {
+      data: { vault_id: 'vault-bank-of-england-01', settlement_usd: 125000000.0 },
+    });
+    expect(dvpRes.status()).toBe(200);
+    const dvpData = await dvpRes.json();
+    expect(dvpData.success).toBe(true);
+    expect(dvpData.status).toBe('SOVEREIGN_GOLD_DVP_SETTLED');
+  });
+
   test('Dashboard loads Global Scale Syndicate tab and verifies all 5 interactive workflows', async ({
     browser,
   }) => {
@@ -2708,6 +2777,48 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     await executeRepoBtn.click();
     await expect(page.locator('[data-testid="carbon-repo-receipt"]')).toBeVisible({ timeout: 10000 });
     await expect(page.locator('text=Carbon Repo Liquidity Disbursement Receipt:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 64: Orbital Quantum Memory Optical Buffer & Photonic Entanglement Repeater Array
+    const sqmTab = page.locator('[data-testid="space-quantum-memory-tab"]');
+    await expect(sqmTab).toBeVisible();
+    await sqmTab.click();
+
+    await expect(page.locator('text=Orbital Quantum Memory Optical Buffer & Photonic Entanglement Repeater Array')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Orbital Quantum Memory Constellation Nodes')).toBeVisible({ timeout: 10000 });
+
+    const bufferKeysBtn = page.locator('[data-testid="buffer-keys-btn"]');
+    await expect(bufferKeysBtn).toBeVisible({ timeout: 10000 });
+    await bufferKeysBtn.click();
+    await expect(page.locator('[data-testid="sqm-buffer-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Orbital Quantum Memory Key Buffer Receipt:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 65: Ultra-Deep Supercritical Geothermal Magma Tap & Closed-Loop Binary Turbine
+    const geothermalSuperTab = page.locator('[data-testid="geothermal-supercritical-tab"]');
+    await expect(geothermalSuperTab).toBeVisible();
+    await geothermalSuperTab.click();
+
+    await expect(page.locator('text=Ultra-Deep Supercritical Geothermal Magma Tap & Closed-Loop Binary Turbine')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Supercritical Deep Magma Wells & Subsurface Heat Exchangers')).toBeVisible({ timeout: 10000 });
+
+    const modulateTurbineBtn = page.locator('[data-testid="modulate-turbine-btn"]');
+    await expect(modulateTurbineBtn).toBeVisible({ timeout: 10000 });
+    await modulateTurbineBtn.click();
+    await expect(page.locator('[data-testid="geo-turbine-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Supercritical Magma Turbine Modulation Receipt:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 66: Audited Sovereign Gold Physical Bullion Tokenization & Instant DvP Settlement Rail
+    const goldTokenTab = page.locator('[data-testid="sovereign-gold-tokenization-tab"]');
+    await expect(goldTokenTab).toBeVisible();
+    await goldTokenTab.click();
+
+    await expect(page.locator('text=Audited Sovereign Gold Physical Bullion Tokenization & Instant DvP Settlement Rail')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Allocated Sovereign Gold Bullion Custody Vaults')).toBeVisible({ timeout: 10000 });
+
+    const settleGoldDvpBtn = page.locator('[data-testid="settle-dvp-btn"]');
+    await expect(settleGoldDvpBtn).toBeVisible({ timeout: 10000 });
+    await settleGoldDvpBtn.click();
+    await expect(page.locator('[data-testid="gold-dvp-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Sovereign Gold DvP Settlement Receipt:').first()).toBeVisible({ timeout: 10000 });
 
     await context.close();
   });

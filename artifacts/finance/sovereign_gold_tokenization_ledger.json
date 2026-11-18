@@ -1,0 +1,96 @@
+{
+  "vault_system_id": "sovereign-bullion-dvp-engine-01",
+  "status": "LBMA_ALLOCATED_BULLION_ACTIVE",
+  "total_allocated_gold_metric_tons": 1450.0,
+  "custody_vault_locations": "London, Zurich, Singapore, New York",
+  "gold_backing_notional_usd": 116000000000.0,
+  "tokenized_bullion_supply_oz": 46618500.0,
+  "audit_verification_standard": "LBMA_GOOD_DELIVERY_ISO_20022_ATTESTED",
+  "instant_dvp_settlement_sla_sec": 1.8,
+  "active_participating_central_banks": 32,
+  "last_dvp_settlement_timestamp": "2026-11-18T16:47:40.388596+00:00",
+  "vaults": [
+    {
+      "vault_id": "vault-bank-of-england-01",
+      "name": "Bank of England Bullion Vault 01",
+      "location": "London, UK",
+      "allocated_tons": 520.0,
+      "bar_serial_count": 41600,
+      "purity_fineness": 0.9999,
+      "audit_status": "REAL_TIME_WEIGH_INSPECTION_SEALED",
+      "status": "ALLOCATED_ACTIVE"
+    },
+    {
+      "vault_id": "vault-zurich-freeport-02",
+      "name": "Zurich High-Security Freeport Vault 02",
+      "location": "Zurich, Switzerland",
+      "allocated_tons": 380.0,
+      "bar_serial_count": 30400,
+      "purity_fineness": 0.9999,
+      "audit_status": "REAL_TIME_WEIGH_INSPECTION_SEALED",
+      "status": "ALLOCATED_ACTIVE"
+    },
+    {
+      "vault_id": "vault-sgx-le-metal-03",
+      "name": "Singapore Le Freeport Bullion Custody 03",
+      "location": "Singapore",
+      "allocated_tons": 310.0,
+      "bar_serial_count": 24800,
+      "purity_fineness": 0.9999,
+      "audit_status": "REAL_TIME_WEIGH_INSPECTION_SEALED",
+      "status": "ALLOCATED_ACTIVE"
+    },
+    {
+      "vault_id": "vault-ny-fed-deep-04",
+      "name": "Federal Reserve Bank of NY Subterranean Vault 04",
+      "location": "New York, USA",
+      "allocated_tons": 240.0,
+      "bar_serial_count": 19200,
+      "purity_fineness": 0.9999,
+      "audit_status": "REAL_TIME_WEIGH_INSPECTION_SEALED",
+      "status": "ALLOCATED_ACTIVE"
+    }
+  ],
+  "dvp_events": [
+    {
+      "event_id": "GOLD-DVP-INITIAL",
+      "vault_id": "vault-bank-of-england-01",
+      "vault_name": "Bank of England Bullion Vault 01",
+      "settlement_usd": 125000000.0,
+      "allocated_oz_transferred": 50240.0,
+      "dvp_speed_sec": 1.8,
+      "timestamp": "2026-11-18T16:35:00.000000+00:00",
+      "status": "SOVEREIGN_GOLD_DVP_SETTLED"
+    },
+    {
+      "event_id": "GOLD-DVP-15D8D0",
+      "vault_id": "vault-bank-of-england-01",
+      "vault_name": "Bank of England Bullion Vault 01",
+      "settlement_usd": 125000000.0,
+      "allocated_oz_transferred": 50241.2,
+      "dvp_speed_sec": 1.8,
+      "timestamp": "2026-11-18T16:42:37.763101+00:00",
+      "status": "SOVEREIGN_GOLD_DVP_SETTLED"
+    },
+    {
+      "event_id": "GOLD-DVP-A59781",
+      "vault_id": "vault-bank-of-england-01",
+      "vault_name": "Bank of England Bullion Vault 01",
+      "settlement_usd": 125000000.0,
+      "allocated_oz_transferred": 50241.2,
+      "dvp_speed_sec": 1.8,
+      "timestamp": "2026-11-18T16:46:37.588065+00:00",
+      "status": "SOVEREIGN_GOLD_DVP_SETTLED"
+    },
+    {
+      "event_id": "GOLD-DVP-D99CAA",
+      "vault_id": "vault-bank-of-england-01",
+      "vault_name": "Bank of England Bullion Vault 01",
+      "settlement_usd": 125000000.0,
+      "allocated_oz_transferred": 50241.2,
+      "dvp_speed_sec": 1.8,
+      "timestamp": "2026-11-18T16:47:40.388596+00:00",
+      "status": "SOVEREIGN_GOLD_DVP_SETTLED"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "system_id": "orbital-quantum-memory-constellation-01",
+  "status": "ORBITAL_QUANTUM_BUFFER_ACTIVE",
+  "memory_medium": "Cryogenic Yttrium Orthosilicate (Y2SiO5:Eu3+) Crystal",
+  "optical_coherence_time_ms": 1240.0,
+  "photon_storage_fidelity_pct": 98.7,
+  "buffered_entangled_pairs": 48500000000.0,
+  "orbital_repeater_nodes": 18,
+  "active_optical_memory_cells": 72,
+  "qber_post_buffer_pct": 0.82,
+  "last_buffer_swap_timestamp": "2026-11-18T16:47:40.358027+00:00",
+  "nodes": [
+    {
+      "node_id": "sqm-node-leo-alpha",
+      "name": "Orbital Quantum Repeater Node Alpha (LEO 650km)",
+      "altitude_km": 650,
+      "memory_cells": 4,
+      "coherence_ms": 1250.0,
+      "fidelity_pct": 98.9,
+      "buffered_pairs_m": 850.0,
+      "status": "CRYOGENIC_LOCKED"
+    },
+    {
+      "node_id": "sqm-node-meo-beta",
+      "name": "Orbital Quantum Repeater Node Beta (MEO 2000km)",
+      "altitude_km": 2000,
+      "memory_cells": 4,
+      "coherence_ms": 1220.0,
+      "fidelity_pct": 98.5,
+      "buffered_pairs_m": 780.0,
+      "status": "CRYOGENIC_LOCKED"
+    },
+    {
+      "node_id": "sqm-node-polar-gamma",
+      "name": "Polar Photonic Entanglement Buffer Node Gamma",
+      "altitude_km": 800,
+      "memory_cells": 4,
+      "coherence_ms": 1260.0,
+      "fidelity_pct": 99.1,
+      "buffered_pairs_m": 920.0,
+      "status": "CRYOGENIC_LOCKED"
+    },
+    {
+      "node_id": "sqm-node-geo-sync-delta",
+      "name": "Geosynchronous Optical Memory Gateway Delta",
+      "altitude_km": 35786,
+      "memory_cells": 4,
+      "coherence_ms": 1190.0,
+      "fidelity_pct": 98.2,
+      "buffered_pairs_m": 640.0,
+      "status": "CRYOGENIC_LOCKED"
+    }
+  ],
+  "buffer_events": [
+    {
+      "event_id": "SQM-BUF-INITIAL",
+      "node_id": "sqm-node-leo-alpha",
+      "node_name": "Orbital Quantum Repeater Node Alpha (LEO 650km)",
+      "buffered_bits": 4096,
+      "fidelity_pct": 98.9,
+      "timestamp": "2026-11-18T16:35:00.000000+00:00",
+      "status": "ORBITAL_QUANTUM_BUFFER_LOCKED"
+    },
+    {
+      "event_id": "SQM-BUF-D0C935",
+      "node_id": "sqm-node-leo-alpha",
+      "node_name": "Orbital Quantum Repeater Node Alpha (LEO 650km)",
+      "buffered_bits": 4096,
+      "fidelity_pct": 98.9,
+      "timestamp": "2026-11-18T16:42:37.743224+00:00",
+      "status": "ORBITAL_QUANTUM_BUFFER_LOCKED"
+    },
+    {
+      "event_id": "SQM-BUF-A15A63",
+      "node_id": "sqm-node-leo-alpha",
+      "node_name": "Orbital Quantum Repeater Node Alpha (LEO 650km)",
+      "buffered_bits": 4096,
+      "fidelity_pct": 98.9,
+      "timestamp": "2026-11-18T16:46:37.553758+00:00",
+      "status": "ORBITAL_QUANTUM_BUFFER_LOCKED"
+    },
+    {
+      "event_id": "SQM-BUF-FFD4FC",
+      "node_id": "sqm-node-leo-alpha",
+      "node_name": "Orbital Quantum Repeater Node Alpha (LEO 650km)",
+      "buffered_bits": 4096,
+      "fidelity_pct": 98.9,
+      "timestamp": "2026-11-18T16:47:40.358027+00:00",
+      "status": "ORBITAL_QUANTUM_BUFFER_LOCKED"
+    }
+  ]
+}

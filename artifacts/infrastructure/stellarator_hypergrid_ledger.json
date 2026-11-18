@@ -10,7 +10,7 @@
   "direct_mhd_tap_efficiency_pct": 72.4,
   "datacenter_pue": 1.012,
   "active_modular_coils": 50,
-  "last_modulation_timestamp": "2026-11-18T16:31:59.127169+00:00",
+  "last_modulation_timestamp": "2026-11-18T16:47:40.403844+00:00",
   "coils": [
     {
       "coil_id": "coil-modular-twist-alpha",
@@ -83,6 +83,24 @@
       "magnetic_shear_correction_pct": 2.4,
       "mhd_tap_output_mw": 680.0,
       "timestamp": "2026-11-18T16:31:59.127169+00:00",
+      "status": "STELLARATOR_ISODYNAMIC_OPTIMIZED"
+    },
+    {
+      "event_id": "STEL-MOD-6ECE98",
+      "coil_id": "coil-modular-twist-alpha",
+      "coil_name": "Superconducting 3D Modular Twist Coil Alpha",
+      "magnetic_shear_correction_pct": 2.4,
+      "mhd_tap_output_mw": 680.0,
+      "timestamp": "2026-11-18T16:46:37.593707+00:00",
+      "status": "STELLARATOR_ISODYNAMIC_OPTIMIZED"
+    },
+    {
+      "event_id": "STEL-MOD-7CF8C2",
+      "coil_id": "coil-modular-twist-alpha",
+      "coil_name": "Superconducting 3D Modular Twist Coil Alpha",
+      "magnetic_shear_correction_pct": 2.4,
+      "mhd_tap_output_mw": 680.0,
+      "timestamp": "2026-11-18T16:47:40.403844+00:00",
       "status": "STELLARATOR_ISODYNAMIC_OPTIMIZED"
     }
   ]

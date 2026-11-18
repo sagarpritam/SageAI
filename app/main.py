@@ -304,6 +304,9 @@ from app.routers import (
     terahertz_stealth_radar_routes,
     stellarator_hypergrid_routes,
     programmable_carbon_repo_routes,
+    space_quantum_memory_routes,
+    geothermal_supercritical_routes,
+    sovereign_gold_tokenization_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -531,6 +534,9 @@ app.include_router(carbon_negative_fuel_routes.router)
 app.include_router(terahertz_stealth_radar_routes.router)
 app.include_router(stellarator_hypergrid_routes.router)
 app.include_router(programmable_carbon_repo_routes.router)
+app.include_router(space_quantum_memory_routes.router)
+app.include_router(geothermal_supercritical_routes.router)
+app.include_router(sovereign_gold_tokenization_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)
