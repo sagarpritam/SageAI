@@ -9,7 +9,7 @@
   "inter_chip_hamming_distance_pct": 49.98,
   "zero_cloning_guarantee": true,
   "anti_tamper_sensor_state": "ACTIVE_QUANTUM_BARRIER",
-  "last_challenge_timestamp": "2026-11-18T15:50:12.890428+00:00",
+  "last_challenge_timestamp": "2026-11-18T15:56:17.596957+00:00",
   "devices": [
     {
       "device_id": "puf-dev-us-east-01",
@@ -53,6 +53,16 @@
     }
   ],
   "challenge_records": [
+    {
+      "receipt_id": "PUF-CHLG-1795017377",
+      "device_id": "puf-dev-us-east-01",
+      "challenge_nonce": "0xe6fbc07a6f6ccd89",
+      "response_digest": "0xb278d180e56ef5dfb1681cf41fb761d1bb",
+      "hamming_distance_verified": "0.016% (NOMINAL)",
+      "authenticity_verdict": "GENUINE_SILICON_ORIGIN_VERIFIED",
+      "timestamp": "2026-11-18T15:56:17.596957+00:00",
+      "status": "CHALLENGE_RESPONSE_AUTHENTICATED"
+    },
     {
       "receipt_id": "PUF-CHLG-1795017012",
       "device_id": "puf-dev-us-east-01",

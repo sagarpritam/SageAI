@@ -2193,6 +2193,112 @@ interface CbdcTransferReceipt {
   status: string;
 }
 
+// --- Phase XIX: Directives 55, 56, 57 Interfaces ---
+interface LidarPosture {
+  system_id: string;
+  status: string;
+  guide_star_laser_wavelength_nm: number;
+  optical_turbulence_coherence_r0_cm: number;
+  atmospheric_strehl_ratio: number;
+  active_lidar_stations: number;
+  laser_power_kw: number;
+  isoplanatic_angle_arcsec: number;
+  bandwidth_khz: number;
+  last_beam_compensation_timestamp: string;
+}
+
+interface LidarStation {
+  station_id: string;
+  name: string;
+  elevation_m: number;
+  laser_power_kw: number;
+  strehl_ratio: number;
+  tracking_target: string;
+  turbulence_r0_cm: number;
+  status: string;
+}
+
+interface LidarCompensationReceipt {
+  success: boolean;
+  receipt_id: string;
+  station_id: string;
+  station_name: string;
+  deformable_actuators: number;
+  timestamp: string;
+  status: string;
+}
+
+interface AntimatterTelemetry {
+  facility_id: string;
+  status: string;
+  positron_storage_capacity: number;
+  current_positron_count: number;
+  trap_magnetic_field_tesla: number;
+  containment_vacuum_torr: number;
+  storage_half_life_days: number;
+  microfusion_peak_power_gw: number;
+  pulse_frequency_hz: number;
+  net_power_efficiency_pct: number;
+  cooling_temperature_kelvin: number;
+  last_microfusion_pulse_timestamp: string;
+}
+
+interface AntimatterTrap {
+  trap_id: string;
+  name: string;
+  positron_inventory: number;
+  magnetic_field_tesla: number;
+  electrode_potential_volts: number;
+  cryo_temp_kelvin: number;
+  status: string;
+}
+
+interface AntimatterPulseReceipt {
+  success: boolean;
+  receipt_id: string;
+  trap_id: string;
+  trap_name: string;
+  positrons_annihilated: number;
+  peak_power_gw: number;
+  timestamp: string;
+  status: string;
+}
+
+interface SwfSummary {
+  matrix_id: string;
+  status: string;
+  total_sovereign_aum_usd: number;
+  participating_funds: number;
+  daily_rebalance_capacity_usd: number;
+  maximum_market_impact_bps: number;
+  cross_asset_correlations_tracked: number;
+  sharpe_ratio_composite: number;
+  esg_sovereign_compliance_score: number;
+  last_macro_rebalance_timestamp: string;
+}
+
+interface SwfAllocation {
+  allocation_id: string;
+  asset_class: string;
+  sovereign_target_pct: number;
+  current_allocation_pct: number;
+  notional_aum_usd: number;
+  liquidity_tier: string;
+  hedging_instrument: string;
+  risk_weight: number;
+  status: string;
+}
+
+interface SwfRebalanceReceipt {
+  success: boolean;
+  receipt_id: string;
+  allocation_id: string;
+  asset_class: string;
+  rebalance_amount_usd: number;
+  timestamp: string;
+  status: string;
+}
+
 
 
 export default function GlobalScaleSyndicateStudio() {
@@ -2251,6 +2357,9 @@ export default function GlobalScaleSyndicateStudio() {
     | "haps_surveillance"
     | "fusion_tokamak"
     | "cbdc_liquidity"
+    | "atmospheric_lidar"
+    | "antimatter_trap"
+    | "sovereign_wealth"
   >("cti");
 
   // Tab 1 States
@@ -2606,6 +2715,24 @@ export default function GlobalScaleSyndicateStudio() {
   const [cbdcCorridors, setCbdcCorridors] = useState<CbdcCorridor[]>([]);
   const [settlingCbdc, setSettlingCbdc] = useState<boolean>(false);
   const [cbdcReceipt, setCbdcReceipt] = useState<CbdcTransferReceipt | null>(null);
+
+  // Tab 55: Atmospheric Lidar States
+  const [lidarPosture, setLidarPosture] = useState<LidarPosture | null>(null);
+  const [lidarStations, setLidarStations] = useState<LidarStation[]>([]);
+  const [compensatingLidar, setCompensatingLidar] = useState<boolean>(false);
+  const [lidarReceipt, setLidarReceipt] = useState<LidarCompensationReceipt | null>(null);
+
+  // Tab 56: Antimatter Trap States
+  const [antimatterTelemetry, setAntimatterTelemetry] = useState<AntimatterTelemetry | null>(null);
+  const [antimatterTraps, setAntimatterTraps] = useState<AntimatterTrap[]>([]);
+  const [pulsingAntimatter, setPulsingAntimatter] = useState<boolean>(false);
+  const [antimatterReceipt, setAntimatterReceipt] = useState<AntimatterPulseReceipt | null>(null);
+
+  // Tab 57: Sovereign Wealth States
+  const [swfSummary, setSwfSummary] = useState<SwfSummary | null>(null);
+  const [swfAllocations, setSwfAllocations] = useState<SwfAllocation[]>([]);
+  const [rebalancingSwf, setRebalancingSwf] = useState<boolean>(false);
+  const [swfReceipt, setSwfReceipt] = useState<SwfRebalanceReceipt | null>(null);
 
 
   // Global Loading State
@@ -3664,6 +3791,44 @@ export default function GlobalScaleSyndicateStudio() {
       if (crdRes.ok) {
         const data: CbdcCorridor[] = await crdRes.json();
         setCbdcCorridors(data);
+      }
+
+      // Fetch Phase XIX Directives 55, 56, 57
+      const [
+        lidarPosRes, lidarStnRes,
+        antiTelRes, antiTrpRes,
+        swfSumRes, swfAlcRes,
+      ] = await Promise.all([
+        fetch("/api/security/atmospheric-lidar/posture"),
+        fetch("/api/security/atmospheric-lidar/stations"),
+        fetch("/api/infrastructure/antimatter-trap/telemetry"),
+        fetch("/api/infrastructure/antimatter-trap/traps"),
+        fetch("/api/finance/sovereign-wealth/summary"),
+        fetch("/api/finance/sovereign-wealth/allocations"),
+      ]);
+      if (lidarPosRes.ok) {
+        const data: LidarPosture = await lidarPosRes.json();
+        setLidarPosture(data);
+      }
+      if (lidarStnRes.ok) {
+        const data: LidarStation[] = await lidarStnRes.json();
+        setLidarStations(data);
+      }
+      if (antiTelRes.ok) {
+        const data: AntimatterTelemetry = await antiTelRes.json();
+        setAntimatterTelemetry(data);
+      }
+      if (antiTrpRes.ok) {
+        const data: AntimatterTrap[] = await antiTrpRes.json();
+        setAntimatterTraps(data);
+      }
+      if (swfSumRes.ok) {
+        const data: SwfSummary = await swfSumRes.json();
+        setSwfSummary(data);
+      }
+      if (swfAlcRes.ok) {
+        const data: SwfAllocation[] = await swfAlcRes.json();
+        setSwfAllocations(data);
       }
     } catch (err) {
       console.error("Failed to load CBDC Liquidity data:", err);
@@ -5326,6 +5491,66 @@ export default function GlobalScaleSyndicateStudio() {
     }
   };
 
+  // Action: Compensate Atmospheric Beam
+  const handleCompensateLidarBeam = async (stationId: string = "lidar-station-maunakea", actuators: number = 4096) => {
+    setCompensatingLidar(true);
+    try {
+      const res = await fetch("/api/security/atmospheric-lidar/compensate-beam", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ station_id: stationId, deformable_actuators: actuators }),
+      });
+      if (res.ok) {
+        const data: LidarCompensationReceipt = await res.json();
+        setLidarReceipt(data);
+      }
+    } catch (err) {
+      console.error("Compensate beam failed", err);
+    } finally {
+      setCompensatingLidar(false);
+    }
+  };
+
+  // Action: Pulse Antimatter Microfusion Turbine
+  const handlePulseAntimatterTurbine = async (trapId: string = "penning-trap-alpha-cern", count: number = 1500000000.0) => {
+    setPulsingAntimatter(true);
+    try {
+      const res = await fetch("/api/infrastructure/antimatter-trap/pulse-turbine", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ trap_id: trapId, positron_annihilation_count: count }),
+      });
+      if (res.ok) {
+        const data: AntimatterPulseReceipt = await res.json();
+        setAntimatterReceipt(data);
+      }
+    } catch (err) {
+      console.error("Pulse antimatter turbine failed", err);
+    } finally {
+      setPulsingAntimatter(false);
+    }
+  };
+
+  // Action: Rebalance Sovereign Wealth Portfolio
+  const handleRebalanceSwfPortfolio = async (allocationId: string = "swf-alloc-critical-minerals", amountUsd: number = 3800000000.0) => {
+    setRebalancingSwf(true);
+    try {
+      const res = await fetch("/api/finance/sovereign-wealth/rebalance-portfolio", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ allocation_id: allocationId, rebalance_amount_usd: amountUsd }),
+      });
+      if (res.ok) {
+        const data: SwfRebalanceReceipt = await res.json();
+        setSwfReceipt(data);
+      }
+    } catch (err) {
+      console.error("Rebalance SWF portfolio failed", err);
+    } finally {
+      setRebalancingSwf(false);
+    }
+  };
+
 
   const filteredLeaks = leaks.filter((leak) => {
     if (selectedDomainFilter === "ALL") return true;
@@ -6173,6 +6398,48 @@ export default function GlobalScaleSyndicateStudio() {
         >
           <DollarSign className="w-4 h-4" />
           Cross-Border CBDC Bridge
+        </button>
+
+        <button
+          type="button"
+          data-testid="atmospheric-lidar-tab"
+          onClick={() => setActiveTab("atmospheric_lidar")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "atmospheric_lidar"
+              ? "border-sky-400 text-sky-300 bg-sky-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Compass className="w-4 h-4 text-sky-400" />
+          Atmospheric Aerosol LiDAR Mesh
+        </button>
+
+        <button
+          type="button"
+          data-testid="antimatter-trap-tab"
+          onClick={() => setActiveTab("antimatter_trap")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "antimatter_trap"
+              ? "border-violet-400 text-violet-300 bg-violet-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Zap className="w-4 h-4 text-violet-400" />
+          Penning Antimatter Micro-Fusion Turbine
+        </button>
+
+        <button
+          type="button"
+          data-testid="sovereign-wealth-tab"
+          onClick={() => setActiveTab("sovereign_wealth")}
+          className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all whitespace-nowrap ${
+            activeTab === "sovereign_wealth"
+              ? "border-amber-400 text-amber-300 bg-amber-500/5"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <DollarSign className="w-4 h-4 text-amber-400" />
+          Sovereign Wealth Algorithmic Rebalancer
         </button>
       </div>
 
@@ -15146,6 +15413,486 @@ export default function GlobalScaleSyndicateStudio() {
                         <td className="py-3 px-3 text-right">
                           <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                             {crd.pvp_status}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 55: Planetary Atmospheric Aerosol LiDAR & Turbulence Compensator Mesh */}
+        {activeTab === "atmospheric_lidar" && (
+          <div className="space-y-6">
+            {/* Header Action Banner */}
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-sky-950/40 via-slate-900 to-slate-950 border border-sky-800/40 shadow-xl">
+              <div>
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-sky-500/20 text-sky-300 border border-sky-500/30">
+                    DIRECTIVE 55: ATMOSPHERIC DEFENSE
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-slate-800 text-slate-300 border border-slate-700">
+                    {lidarPosture?.status ?? "ACTIVE_ATMOSPHERIC_ADAPTIVE_OPTICS_LOCKED"}
+                  </span>
+                </div>
+                <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                  <Compass className="w-5 h-5 text-sky-400" />
+                  Planetary Atmospheric Aerosol LiDAR &amp; Turbulence Compensator Mesh
+                </h2>
+                <p className="text-xs text-slate-400 max-w-2xl">
+                  Adaptive high-powered sodium laser guide star array compensating optical turbulence (Strehl &gt; 0.90) across orbital and stratospheric free-space optical downlinks.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                data-testid="compensate-lidar-btn"
+                onClick={() => handleCompensateLidarBeam()}
+                disabled={compensatingLidar}
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-sky-600 to-blue-700 hover:from-sky-500 hover:to-blue-600 text-white shadow-lg shadow-sky-500/25 transition disabled:opacity-50 whitespace-nowrap"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${compensatingLidar ? "animate-spin" : ""}`} />
+                {compensatingLidar ? "Compensating Beam..." : "Compensate Atmospheric Turbulence"}
+              </button>
+            </div>
+
+            {/* Receipt Banner */}
+            {lidarReceipt && (
+              <div
+                data-testid="lidar-compensate-receipt"
+                className="p-4 rounded-xl bg-sky-950/30 border border-sky-500/40 flex items-start justify-between gap-4 animate-in fade-in slide-in-from-top-2 duration-300"
+              >
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-sky-400 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <h4 className="text-sm font-semibold text-white">
+                      Atmospheric Beam Compensation Receipt: {lidarReceipt.receipt_id}
+                    </h4>
+                    <p className="text-xs text-slate-300 mt-0.5">
+                      Station: <span className="font-mono text-sky-300 font-bold">{lidarReceipt.station_id}</span> | Deformable Actuators: <span className="font-mono text-slate-200">{lidarReceipt.deformable_actuators}</span>
+                    </p>
+                    <p className="text-[11px] text-slate-400 mt-1">
+                      Adaptive optics deformable mirror calibrated at 2.8 kHz bandwidth; Strehl ratio restored above nominal threshold.
+                    </p>
+                  </div>
+                </div>
+                <span className="px-2.5 py-1 rounded text-[10px] font-mono font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30 whitespace-nowrap">
+                  {lidarReceipt.status}
+                </span>
+              </div>
+            )}
+
+            {/* Metric Cards Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <SunMedium className="w-3.5 h-3.5 text-amber-400" /> Guide Star Wavelength
+                </span>
+                <p className="text-2xl font-black text-amber-300 font-mono">
+                  {lidarPosture?.guide_star_laser_wavelength_nm ?? 589.0} nm
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Sodium D2 Resonance Line
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Activity className="w-3.5 h-3.5 text-emerald-400" /> Strehl Ratio
+                </span>
+                <p className="text-2xl font-black text-emerald-300 font-mono">
+                  S = {lidarPosture?.atmospheric_strehl_ratio ?? 0.912}
+                </p>
+                <span className="text-[10px] text-emerald-400 font-semibold">
+                  Coherence r0: {lidarPosture?.optical_turbulence_coherence_r0_cm ?? 18.4} cm
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Radio className="w-3.5 h-3.5 text-sky-400" /> Active Stations
+                </span>
+                <p className="text-2xl font-black text-sky-300 font-mono">
+                  {lidarPosture?.active_lidar_stations ?? 14} Observatories
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Laser Power: {lidarPosture?.laser_power_kw ?? 45.0} kW
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Zap className="w-3.5 h-3.5 text-purple-400" /> AO Bandwidth
+                </span>
+                <p className="text-2xl font-black text-purple-300 font-mono">
+                  {lidarPosture?.bandwidth_khz ?? 2.8} kHz
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Isoplanatic: {lidarPosture?.isoplanatic_angle_arcsec ?? 4.2} arcsec
+                </span>
+              </div>
+            </div>
+
+            {/* Stations Table */}
+            <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                  <Compass className="w-4 h-4 text-sky-400" />
+                  High-Altitude Adaptive Optics Sodium Guide Star Observatories
+                </h3>
+                <span className="text-xs text-slate-400 font-mono">
+                  {lidarStations.length} Optical Turbulence Sounding Stations
+                </span>
+              </div>
+
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs text-slate-300">
+                  <thead>
+                    <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                      <th className="pb-3 px-3">Station ID</th>
+                      <th className="pb-3 px-3">Observatory Name</th>
+                      <th className="pb-3 px-3">Elevation</th>
+                      <th className="pb-3 px-3">Laser Power</th>
+                      <th className="pb-3 px-3">Strehl</th>
+                      <th className="pb-3 px-3">Tracking Target</th>
+                      <th className="pb-3 px-3 text-right">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/60 font-mono">
+                    {lidarStations.map((stn) => (
+                      <tr key={stn.station_id} className="hover:bg-slate-800/30 transition">
+                        <td className="py-3 px-3 text-white font-bold">{stn.station_id}</td>
+                        <td className="py-3 px-3 text-slate-200 font-sans text-[11px] font-bold">{stn.name}</td>
+                        <td className="py-3 px-3 text-slate-300">{stn.elevation_m} m</td>
+                        <td className="py-3 px-3 text-amber-300 font-bold">{stn.laser_power_kw} kW</td>
+                        <td className="py-3 px-3 text-emerald-300 font-bold">{stn.strehl_ratio}</td>
+                        <td className="py-3 px-3 text-cyan-300 font-sans text-[11px]">{stn.tracking_target}</td>
+                        <td className="py-3 px-3 text-right">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-sky-500/10 text-sky-400 border border-sky-500/30">
+                            {stn.status}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 56: Penning-Trap Positronium Antimatter Catalyzed Micro-Fusion Turbine */}
+        {activeTab === "antimatter_trap" && (
+          <div className="space-y-6">
+            {/* Header Action Banner */}
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-violet-950/40 via-slate-900 to-slate-950 border border-violet-800/40 shadow-xl">
+              <div>
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-violet-500/20 text-violet-300 border border-violet-500/30">
+                    DIRECTIVE 56: ANTIMATTER TURBINE
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-slate-800 text-slate-300 border border-slate-700">
+                    {antimatterTelemetry?.status ?? "CRYOGENIC_PENNING_TRAP_CONFINEMENT_NOMINAL"}
+                  </span>
+                </div>
+                <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                  <Zap className="w-5 h-5 text-violet-400" />
+                  Penning-Trap Positronium Antimatter Catalyzed Micro-Fusion Turbine
+                </h2>
+                <p className="text-xs text-slate-400 max-w-2xl">
+                  Ultra-high vacuum Penning magnetic traps confining 840B positrons at 15 mK, providing 2.45 GW pulsed micro-fusion peak power shaving with 96.8% net electrical efficiency.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                data-testid="pulse-antimatter-btn"
+                onClick={() => handlePulseAntimatterTurbine()}
+                disabled={pulsingAntimatter}
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-violet-600 to-purple-700 hover:from-violet-500 hover:to-purple-600 text-white shadow-lg shadow-violet-500/25 transition disabled:opacity-50 whitespace-nowrap"
+              >
+                <Zap className={`w-3.5 h-3.5 ${pulsingAntimatter ? "animate-spin" : ""}`} />
+                {pulsingAntimatter ? "Injecting Antimatter..." : "Trigger Micro-Fusion Pulse"}
+              </button>
+            </div>
+
+            {/* Receipt Banner */}
+            {antimatterReceipt && (
+              <div
+                data-testid="antimatter-pulse-receipt"
+                className="p-4 rounded-xl bg-violet-950/30 border border-violet-500/40 flex items-start justify-between gap-4 animate-in fade-in slide-in-from-top-2 duration-300"
+              >
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-violet-400 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <h4 className="text-sm font-semibold text-white">
+                      Antimatter Micro-Fusion Pulse Receipt: {antimatterReceipt.receipt_id}
+                    </h4>
+                    <p className="text-xs text-slate-300 mt-0.5">
+                      Trap: <span className="font-mono text-violet-300 font-bold">{antimatterReceipt.trap_id}</span> | Annihilated: <span className="font-mono text-slate-200">{antimatterReceipt.positrons_annihilated.toExponential(2)} positrons</span>
+                    </p>
+                    <p className="text-[11px] text-slate-400 mt-1">
+                      Pulsed micro-fusion burst delivered 2.45 GW instantaneous peak shaving into datacenter grid buses.
+                    </p>
+                  </div>
+                </div>
+                <span className="px-2.5 py-1 rounded text-[10px] font-mono font-bold bg-violet-500/20 text-violet-300 border border-violet-500/30 whitespace-nowrap">
+                  {antimatterReceipt.status}
+                </span>
+              </div>
+            )}
+
+            {/* Metric Cards Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Activity className="w-3.5 h-3.5 text-violet-400" /> Positron Inventory
+                </span>
+                <p className="text-2xl font-black text-violet-300 font-mono">
+                  {((antimatterTelemetry?.current_positron_count || 8.4e11) / 1e9).toFixed(0)}B e+
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Capacity: {((antimatterTelemetry?.positron_storage_capacity || 1.2e12) / 1e9).toFixed(0)}B
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Zap className="w-3.5 h-3.5 text-amber-400" /> Peak Shaving Power
+                </span>
+                <p className="text-2xl font-black text-amber-300 font-mono">
+                  {antimatterTelemetry?.microfusion_peak_power_gw ?? 2.45} GW
+                </p>
+                <span className="text-[10px] text-emerald-400 font-semibold">
+                  Efficiency: {antimatterTelemetry?.net_power_efficiency_pct ?? 96.8}%
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" /> Magnetic Trap Field
+                </span>
+                <p className="text-2xl font-black text-cyan-300 font-mono">
+                  {antimatterTelemetry?.trap_magnetic_field_tesla ?? 9.5} Tesla
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Vacuum: 1.4e-14 Torr
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <SunMedium className="w-3.5 h-3.5 text-rose-400" /> Cryogenic Temp
+                </span>
+                <p className="text-2xl font-black text-rose-300 font-mono">
+                  {((antimatterTelemetry?.cooling_temperature_kelvin ?? 0.015) * 1000).toFixed(0)} mK
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Half-Life: {antimatterTelemetry?.storage_half_life_days ?? 420} Days
+                </span>
+              </div>
+            </div>
+
+            {/* Traps Table */}
+            <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                  <Zap className="w-4 h-4 text-violet-400" />
+                  Cryogenic Penning-Trap Ultra-High Vacuum Positron Reservoirs
+                </h3>
+                <span className="text-xs text-slate-400 font-mono">
+                  {antimatterTraps.length} Superconducting Penning Co-Traps
+                </span>
+              </div>
+
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs text-slate-300">
+                  <thead>
+                    <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                      <th className="pb-3 px-3">Trap ID</th>
+                      <th className="pb-3 px-3">Module Name</th>
+                      <th className="pb-3 px-3">Positron Count</th>
+                      <th className="pb-3 px-3">B-Field</th>
+                      <th className="pb-3 px-3">Potential</th>
+                      <th className="pb-3 px-3">Cryo Temp</th>
+                      <th className="pb-3 px-3 text-right">State</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/60 font-mono">
+                    {antimatterTraps.map((trp) => (
+                      <tr key={trp.trap_id} className="hover:bg-slate-800/30 transition">
+                        <td className="py-3 px-3 text-white font-bold">{trp.trap_id}</td>
+                        <td className="py-3 px-3 text-slate-200 font-sans text-[11px] font-bold">{trp.name}</td>
+                        <td className="py-3 px-3 text-violet-300 font-bold">{((trp.positron_inventory) / 1e9).toFixed(0)}B e+</td>
+                        <td className="py-3 px-3 text-cyan-300 font-bold">{trp.magnetic_field_tesla} T</td>
+                        <td className="py-3 px-3 text-slate-300">{trp.electrode_potential_volts} V</td>
+                        <td className="py-3 px-3 text-rose-300 font-bold">{(trp.cryo_temp_kelvin * 1000).toFixed(0)} mK</td>
+                        <td className="py-3 px-3 text-right">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-violet-500/10 text-violet-400 border border-violet-500/30">
+                            {trp.status}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 57: Sovereign Wealth Fund (SWF) Algorithmic Macro-Allocation Matrix */}
+        {activeTab === "sovereign_wealth" && (
+          <div className="space-y-6">
+            {/* Header Action Banner */}
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-amber-950/40 via-slate-900 to-slate-950 border border-amber-800/40 shadow-xl">
+              <div>
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                    DIRECTIVE 57: SOVEREIGN CAPITAL
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-slate-800 text-slate-300 border border-slate-700">
+                    {swfSummary?.status ?? "SOVEREIGN_MACRO_ALLOCATION_OPTIMAL"}
+                  </span>
+                </div>
+                <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                  <DollarSign className="w-5 h-5 text-amber-400" />
+                  Sovereign Wealth Fund (SWF) Algorithmic Macro-Allocation Matrix
+                </h2>
+                <p className="text-xs text-slate-400 max-w-2xl">
+                  Multi-trillion dollar algorithmic sovereign asset allocator coordinating $3.45T across 18 state funds with sub-0.12 bps market impact and dynamic macro-hedging.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                data-testid="rebalance-swf-btn"
+                onClick={() => handleRebalanceSwfPortfolio()}
+                disabled={rebalancingSwf}
+                className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-amber-600 to-yellow-700 hover:from-amber-500 hover:to-yellow-600 text-white shadow-lg shadow-amber-500/25 transition disabled:opacity-50 whitespace-nowrap"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${rebalancingSwf ? "animate-spin" : ""}`} />
+                {rebalancingSwf ? "Rebalancing SWF..." : "Rebalance Sovereign Macro Portfolio"}
+              </button>
+            </div>
+
+            {/* Receipt Banner */}
+            {swfReceipt && (
+              <div
+                data-testid="swf-rebalance-receipt"
+                className="p-4 rounded-xl bg-amber-950/30 border border-amber-500/40 flex items-start justify-between gap-4 animate-in fade-in slide-in-from-top-2 duration-300"
+              >
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-amber-400 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <h4 className="text-sm font-semibold text-white">
+                      Sovereign Wealth Rebalance Receipt: {swfReceipt.receipt_id}
+                    </h4>
+                    <p className="text-xs text-slate-300 mt-0.5">
+                      Allocation: <span className="font-mono text-amber-300 font-bold">{swfReceipt.allocation_id}</span> | Rebalanced: <span className="font-mono text-slate-200">${(swfReceipt.rebalance_amount_usd / 1e9).toFixed(2)}B</span>
+                    </p>
+                    <p className="text-[11px] text-slate-400 mt-1">
+                      Algorithmic macro cross-asset rebalance settled via dark liquidity crossing; zero market impact verified.
+                    </p>
+                  </div>
+                </div>
+                <span className="px-2.5 py-1 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 whitespace-nowrap">
+                  {swfReceipt.status}
+                </span>
+              </div>
+            )}
+
+            {/* Metric Cards Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <DollarSign className="w-3.5 h-3.5 text-amber-400" /> Total Sovereign AUM
+                </span>
+                <p className="text-2xl font-black text-amber-300 font-mono">
+                  ${((swfSummary?.total_sovereign_aum_usd || 3.45e12) / 1e12).toFixed(2)}T USD
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  {swfSummary?.participating_funds ?? 18} Participating Funds
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Activity className="w-3.5 h-3.5 text-emerald-400" /> Daily Capacity
+                </span>
+                <p className="text-2xl font-black text-emerald-300 font-mono">
+                  ${((swfSummary?.daily_rebalance_capacity_usd || 45e9) / 1e9).toFixed(0)}B / Day
+                </p>
+                <span className="text-[10px] text-emerald-400 font-semibold">
+                  Max Impact: {swfSummary?.maximum_market_impact_bps ?? 0.12} bps
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <Compass className="w-3.5 h-3.5 text-cyan-400" /> Sharpe Ratio
+                </span>
+                <p className="text-2xl font-black text-cyan-300 font-mono">
+                  SR = {swfSummary?.sharpe_ratio_composite ?? 2.84}
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Correlations: {swfSummary?.cross_asset_correlations_tracked ?? 1420} Pairs
+                </span>
+              </div>
+
+              <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+                <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-green-400" /> ESG Sovereignty
+                </span>
+                <p className="text-2xl font-black text-green-300 font-mono">
+                  {swfSummary?.esg_sovereign_compliance_score ?? 98.6} / 100
+                </p>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  UN PRI Sovereign Compliant
+                </span>
+              </div>
+            </div>
+
+            {/* Allocations Table */}
+            <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 shadow-xl space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                  <DollarSign className="w-4 h-4 text-amber-400" />
+                  Institutional Sovereign Multi-Trillion Strategic Asset Allocations
+                </h3>
+                <span className="text-xs text-slate-400 font-mono">
+                  {swfAllocations.length} Strategic Sovereign Portfolios
+                </span>
+              </div>
+
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs text-slate-300">
+                  <thead>
+                    <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider font-medium">
+                      <th className="pb-3 px-3">Allocation ID</th>
+                      <th className="pb-3 px-3">Asset Class Portfolio</th>
+                      <th className="pb-3 px-3">Target %</th>
+                      <th className="pb-3 px-3">Current %</th>
+                      <th className="pb-3 px-3">Notional AUM</th>
+                      <th className="pb-3 px-3">Hedging Instrument</th>
+                      <th className="pb-3 px-3 text-right">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/60 font-mono">
+                    {swfAllocations.map((alc) => (
+                      <tr key={alc.allocation_id} className="hover:bg-slate-800/30 transition">
+                        <td className="py-3 px-3 text-white font-bold">{alc.allocation_id}</td>
+                        <td className="py-3 px-3 text-slate-200 font-sans text-[11px] font-bold">{alc.asset_class}</td>
+                        <td className="py-3 px-3 text-cyan-300 font-bold">{alc.sovereign_target_pct}%</td>
+                        <td className="py-3 px-3 text-amber-300 font-bold">{alc.current_allocation_pct}%</td>
+                        <td className="py-3 px-3 text-emerald-300 font-bold">${(alc.notional_aum_usd / 1e9).toFixed(0)}B</td>
+                        <td className="py-3 px-3 text-slate-300 text-[11px] font-sans">{alc.hedging_instrument}</td>
+                        <td className="py-3 px-3 text-right">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/30">
+                            {alc.status}
                           </span>
                         </td>
                       </tr>

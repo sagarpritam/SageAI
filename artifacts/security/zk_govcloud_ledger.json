@@ -8,7 +8,7 @@
   "zero_knowledge_verifier_type": "Plonk / Groth16 Recursive SNARK",
   "open_poam_items_count": 0,
   "proof_generation_latency_ms": 320,
-  "last_proof_verification_timestamp": "2026-11-18T15:50:12.831922+00:00",
+  "last_proof_verification_timestamp": "2026-11-18T15:56:17.584799+00:00",
   "controls": [
     {
       "control_id": "AC-2",
@@ -48,6 +48,16 @@
     }
   ],
   "audit_proofs": [
+    {
+      "proof_id": "ZK-CONMON-1795017377",
+      "timestamp": "2026-11-18T15:56:17.584799+00:00",
+      "target_control": "AC-2",
+      "snark_curve": "BN254",
+      "public_input_hash": "0x2aaba0d12cf847340cced3925a4fd3bb",
+      "zk_proof_hex": "0xa3347ffda61db9c8f22f16aaf2e8e2295d0011673ffbcdb6070faa3f267cb485",
+      "verification_result": "VALID_ZERO_KNOWLEDGE_ATTESTATION",
+      "auditor_notified": "3PAO_GOV_AUTHORIZING_OFFICIAL"
+    },
     {
       "proof_id": "ZK-CONMON-1795017012",
       "timestamp": "2026-11-18T15:50:12.831922+00:00",

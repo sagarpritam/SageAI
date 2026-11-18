@@ -8,7 +8,7 @@
   "loss_ratio_pct": 0.0,
   "parametric_oracle_source": "Multi-Vendor Dual Space-Weather & NOAA / USGS Sensor Consensus",
   "smart_contract_escrow_standard": "ISDA Parametric Digital Tokenized Note",
-  "last_audit_timestamp": "2026-11-18T15:50:12.935327+00:00",
+  "last_audit_timestamp": "2026-11-18T15:56:17.606835+00:00",
   "bonds": [
     {
       "bond_id": "cat-bond-subsea-cut",
@@ -52,6 +52,15 @@
     }
   ],
   "payout_records": [
+    {
+      "receipt_id": "CAT-ORACLE-PAY-1795017377",
+      "bond_id": "cat-bond-subsea-cut",
+      "oracle_verified_trigger": "USGS_NOAA_SENSOR_SIMULATED_TEST",
+      "settlement_action": "ORACLE_VERIFIED_ARMED_NO_DRAWDOWN",
+      "net_drawdown_usd": 0.0,
+      "timestamp": "2026-11-18T15:56:17.606835+00:00",
+      "status": "PARAMETRIC_ZERO_LOSS_PRESERVED"
+    },
     {
       "receipt_id": "CAT-ORACLE-PAY-1795017012",
       "bond_id": "cat-bond-subsea-cut",

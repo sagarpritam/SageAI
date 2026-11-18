@@ -41,7 +41,7 @@
       "laser_wavelength_nm": 1550,
       "qber_pct": 0.34,
       "snr_db": 36.8,
-      "last_alignment": "2026-11-18T15:50:12.840477+00:00"
+      "last_alignment": "2026-11-18T15:56:17.586911+00:00"
     },
     {
       "station_id": "gs-la-palma-04",
@@ -56,6 +56,15 @@
     }
   ],
   "alignments": [
+    {
+      "alignment_id": "ALIGN-FSO-1795017377",
+      "timestamp": "2026-11-18T15:56:17.586911+00:00",
+      "station_id": "gs-atacama-03",
+      "target_satellite": "Sage-LEO-Quantum-01",
+      "quadrant_offset_urad": 0.08,
+      "qber_achieved": 0.34,
+      "status": "BEAM_CONVERGED_QKD_ACTIVE"
+    },
     {
       "alignment_id": "ALIGN-FSO-1795017012",
       "timestamp": "2026-11-18T15:50:12.840477+00:00",

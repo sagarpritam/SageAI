@@ -1,0 +1,73 @@
+{
+  "facility_id": "penning-antimatter-microfusion-01",
+  "status": "CRYOGENIC_PENNING_TRAP_CONFINEMENT_NOMINAL",
+  "positron_storage_capacity": 1200000000000.0,
+  "current_positron_count": 840000000000.0,
+  "trap_magnetic_field_tesla": 9.5,
+  "containment_vacuum_torr": 1.4e-14,
+  "storage_half_life_days": 420.0,
+  "microfusion_peak_power_gw": 2.45,
+  "pulse_frequency_hz": 120.0,
+  "net_power_efficiency_pct": 96.8,
+  "cooling_temperature_kelvin": 0.015,
+  "last_microfusion_pulse_timestamp": "2026-11-18T15:56:17.652822+00:00",
+  "traps": [
+    {
+      "trap_id": "penning-trap-alpha-cern",
+      "name": "CERN-Spec Ultra-High Vacuum Positron Reservoir",
+      "positron_inventory": 318500000000.0,
+      "magnetic_field_tesla": 10.2,
+      "electrode_potential_volts": 1200.0,
+      "cryo_temp_kelvin": 0.012,
+      "status": "CONFINEMENT_STABLE"
+    },
+    {
+      "trap_id": "penning-trap-beta-fermi",
+      "name": "Fermilab Superconducting Quadrupole Trap Module",
+      "positron_inventory": 210000000000.0,
+      "magnetic_field_tesla": 9.8,
+      "electrode_potential_volts": 1150.0,
+      "cryo_temp_kelvin": 0.014,
+      "status": "CONFINEMENT_STABLE"
+    },
+    {
+      "trap_id": "penning-trap-gamma-kek",
+      "name": "KEK Magnetic Mirror Micro-Fusion Injector",
+      "positron_inventory": 180000000000.0,
+      "magnetic_field_tesla": 9.2,
+      "electrode_potential_volts": 1100.0,
+      "cryo_temp_kelvin": 0.016,
+      "status": "CONFINEMENT_STABLE"
+    },
+    {
+      "trap_id": "penning-trap-delta-riken",
+      "name": "RIKEN Cryogenic Antiproton-Positron Co-Trap",
+      "positron_inventory": 130000000000.0,
+      "magnetic_field_tesla": 9.0,
+      "electrode_potential_volts": 1080.0,
+      "cryo_temp_kelvin": 0.015,
+      "status": "CONFINEMENT_STABLE"
+    }
+  ],
+  "pulse_events": [
+    {
+      "event_id": "ANTIMATTER-PULSE-4421",
+      "trap_id": "penning-trap-alpha-cern",
+      "positrons_annihilated": 1500000000.0,
+      "microfusion_energy_joules": 850000000.0,
+      "peak_power_gw": 2.45,
+      "timestamp": "2026-11-18T21:22:00Z",
+      "status": "MICROFUSION_TURBINE_PEAK_SHAVED"
+    },
+    {
+      "event_id": "ANTIMATTER-PULSE-A5B280",
+      "trap_id": "penning-trap-alpha-cern",
+      "trap_name": "CERN-Spec Ultra-High Vacuum Positron Reservoir",
+      "positrons_annihilated": 1500000000.0,
+      "microfusion_energy_joules": 850000000.0,
+      "peak_power_gw": 2.45,
+      "timestamp": "2026-11-18T15:56:17.652822+00:00",
+      "status": "MICROFUSION_TURBINE_PEAK_SHAVED"
+    }
+  ]
+}

@@ -63,12 +63,21 @@
       "fluid_temp_c": 32.0,
       "target_temp_c": 39.5,
       "pue": 1.015,
-      "coolant_flow_lpm": 8330,
+      "coolant_flow_lpm": 9996,
       "status": "OPTIMAL",
-      "last_telemetry": "2026-11-18T15:50:12.814589+00:00"
+      "last_telemetry": "2026-11-18T15:56:17.580348+00:00"
     }
   ],
   "optimizations": [
+    {
+      "opt_id": "OPT-THERM-1795017377",
+      "timestamp": "2026-11-18T15:56:17.580348+00:00",
+      "target_pod": "pod-04-alpine-hydro",
+      "action": "Modulated Dielectric Coolant Pump (+20% flow rate)",
+      "pue_delta": 0.0,
+      "energy_saved_kwh": 3850,
+      "status": "COMPLETED"
+    },
     {
       "opt_id": "OPT-THERM-1795017012",
       "timestamp": "2026-11-18T15:50:12.814589+00:00",

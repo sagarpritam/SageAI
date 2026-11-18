@@ -1533,6 +1533,75 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     expect(stlData.status).toBe('ATOMIC_PVP_SETTLED_FINAL');
   });
 
+  test('GET /api/security/atmospheric-lidar and POST /compensate-beam verifies Atmospheric Lidar Mesh', async ({
+    request,
+  }) => {
+    const posRes = await request.get('/api/security/atmospheric-lidar/posture');
+    expect(posRes.status()).toBe(200);
+    const posture = await posRes.json();
+    expect(posture.guide_star_laser_wavelength_nm).toBe(589.0);
+    expect(posture.atmospheric_strehl_ratio).toBeGreaterThan(0.85);
+
+    const stnRes = await request.get('/api/security/atmospheric-lidar/stations');
+    expect(stnRes.status()).toBe(200);
+    const stations = await stnRes.json();
+    expect(stations.length).toBeGreaterThanOrEqual(4);
+
+    const cmpRes = await request.post('/api/security/atmospheric-lidar/compensate-beam', {
+      data: { station_id: 'lidar-station-maunakea', deformable_actuators: 4096 },
+    });
+    expect(cmpRes.status()).toBe(200);
+    const cmpData = await cmpRes.json();
+    expect(cmpData.success).toBe(true);
+    expect(cmpData.status).toBe('ATMOSPHERIC_TURBULENCE_SUPPRESSED');
+  });
+
+  test('GET /api/infrastructure/antimatter-trap and POST /pulse-turbine verifies Antimatter Turbine', async ({
+    request,
+  }) => {
+    const telRes = await request.get('/api/infrastructure/antimatter-trap/telemetry');
+    expect(telRes.status()).toBe(200);
+    const telemetry = await telRes.json();
+    expect(telemetry.positron_storage_capacity).toBeGreaterThan(1e11);
+    expect(telemetry.microfusion_peak_power_gw).toBeGreaterThan(2.0);
+
+    const trpRes = await request.get('/api/infrastructure/antimatter-trap/traps');
+    expect(trpRes.status()).toBe(200);
+    const traps = await trpRes.json();
+    expect(traps.length).toBeGreaterThanOrEqual(4);
+
+    const plsRes = await request.post('/api/infrastructure/antimatter-trap/pulse-turbine', {
+      data: { trap_id: 'penning-trap-alpha-cern', positron_annihilation_count: 1500000000.0 },
+    });
+    expect(plsRes.status()).toBe(200);
+    const plsData = await plsRes.json();
+    expect(plsData.success).toBe(true);
+    expect(plsData.status).toBe('MICROFUSION_TURBINE_PEAK_SHAVED');
+  });
+
+  test('GET /api/finance/sovereign-wealth and POST /rebalance-portfolio verifies Sovereign Wealth Matrix', async ({
+    request,
+  }) => {
+    const sumRes = await request.get('/api/finance/sovereign-wealth/summary');
+    expect(sumRes.status()).toBe(200);
+    const summary = await sumRes.json();
+    expect(summary.total_sovereign_aum_usd).toBeGreaterThan(1e12);
+    expect(summary.participating_funds).toBeGreaterThanOrEqual(10);
+
+    const alcRes = await request.get('/api/finance/sovereign-wealth/allocations');
+    expect(alcRes.status()).toBe(200);
+    const allocations = await alcRes.json();
+    expect(allocations.length).toBeGreaterThanOrEqual(4);
+
+    const rebRes = await request.post('/api/finance/sovereign-wealth/rebalance-portfolio', {
+      data: { allocation_id: 'swf-alloc-critical-minerals', rebalance_amount_usd: 3800000000.0 },
+    });
+    expect(rebRes.status()).toBe(200);
+    const rebData = await rebRes.json();
+    expect(rebData.success).toBe(true);
+    expect(rebData.status).toBe('SOVEREIGN_PORTFOLIO_BALANCED_OPTIMAL');
+  });
+
   test('Dashboard loads Global Scale Syndicate tab and verifies all 5 interactive workflows', async ({
     browser,
   }) => {
@@ -2375,6 +2444,48 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
     await settleCbdcBtn.click();
     await expect(page.locator('[data-testid="cbdc-settle-receipt"]')).toBeVisible({ timeout: 10000 });
     await expect(page.locator('text=CBDC Cross-Border Atomic Settlement Receipt:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 55: Planetary Atmospheric Aerosol LiDAR & Turbulence Compensator Mesh
+    const lidarTab = page.locator('[data-testid="atmospheric-lidar-tab"]');
+    await expect(lidarTab).toBeVisible();
+    await lidarTab.click();
+
+    await expect(page.locator('text=Planetary Atmospheric Aerosol LiDAR & Turbulence Compensator Mesh')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=High-Altitude Adaptive Optics Sodium Guide Star Observatories')).toBeVisible({ timeout: 10000 });
+
+    const compensateLidarBtn = page.locator('[data-testid="compensate-lidar-btn"]');
+    await expect(compensateLidarBtn).toBeVisible({ timeout: 10000 });
+    await compensateLidarBtn.click();
+    await expect(page.locator('[data-testid="lidar-compensate-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Atmospheric Beam Compensation Receipt:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 56: Penning-Trap Positronium Antimatter Catalyzed Micro-Fusion Turbine
+    const antimatterTab = page.locator('[data-testid="antimatter-trap-tab"]');
+    await expect(antimatterTab).toBeVisible();
+    await antimatterTab.click();
+
+    await expect(page.locator('text=Penning-Trap Positronium Antimatter Catalyzed Micro-Fusion Turbine')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Cryogenic Penning-Trap Ultra-High Vacuum Positron Reservoirs')).toBeVisible({ timeout: 10000 });
+
+    const pulseAntimatterBtn = page.locator('[data-testid="pulse-antimatter-btn"]');
+    await expect(pulseAntimatterBtn).toBeVisible({ timeout: 10000 });
+    await pulseAntimatterBtn.click();
+    await expect(page.locator('[data-testid="antimatter-pulse-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Antimatter Micro-Fusion Pulse Receipt:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 57: Sovereign Wealth Fund (SWF) Algorithmic Macro-Allocation Matrix
+    const swfTab = page.locator('[data-testid="sovereign-wealth-tab"]');
+    await expect(swfTab).toBeVisible();
+    await swfTab.click();
+
+    await expect(page.locator('text=Sovereign Wealth Fund (SWF) Algorithmic Macro-Allocation Matrix')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Institutional Sovereign Multi-Trillion Strategic Asset Allocations')).toBeVisible({ timeout: 10000 });
+
+    const rebalanceSwfBtn = page.locator('[data-testid="rebalance-swf-btn"]');
+    await expect(rebalanceSwfBtn).toBeVisible({ timeout: 10000 });
+    await rebalanceSwfBtn.click();
+    await expect(page.locator('[data-testid="swf-rebalance-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Sovereign Wealth Rebalance Receipt:').first()).toBeVisible({ timeout: 10000 });
 
     await context.close();
   });

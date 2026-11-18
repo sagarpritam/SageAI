@@ -295,6 +295,9 @@ from app.routers import (
     haps_surveillance_routes,
     fusion_tokamak_routes,
     cbdc_liquidity_routes,
+    atmospheric_lidar_routes,
+    antimatter_trap_routes,
+    sovereign_wealth_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -513,6 +516,9 @@ app.include_router(sovereign_cds_clearing_routes.router)
 app.include_router(haps_surveillance_routes.router)
 app.include_router(fusion_tokamak_routes.router)
 app.include_router(cbdc_liquidity_routes.router)
+app.include_router(atmospheric_lidar_routes.router)
+app.include_router(antimatter_trap_routes.router)
+app.include_router(sovereign_wealth_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)

@@ -8,7 +8,7 @@
   "airspace_interdiction_rate_pct": 99.97,
   "average_target_lock_latency_ms": 28.4,
   "gps_spoofing_containment": "SUB_METER_GEO_CAGE",
-  "last_interception_timestamp": "2026-11-18T15:50:12.916015+00:00",
+  "last_interception_timestamp": "2026-11-18T15:56:17.602923+00:00",
   "perimeters": [
     {
       "perimeter_id": "perim-ashburn-core",
@@ -52,6 +52,16 @@
     }
   ],
   "interception_records": [
+    {
+      "receipt_id": "DRN-INTCP-1795017377",
+      "perimeter_id": "perim-ashburn-core",
+      "target_class": "CLASS_2_UAV_SURVEILLANCE",
+      "countermeasure_type": "DIRECTED_RF_SPOOF_AND_KINETIC_NET",
+      "altitude_m": 115.0,
+      "interception_vector": "SAFE_DESCENT_RECOVERY_ZONE_B",
+      "timestamp": "2026-11-18T15:56:17.602923+00:00",
+      "status": "TARGET_NEUTRALIZED_SECURE"
+    },
     {
       "receipt_id": "DRN-INTCP-1795017012",
       "perimeter_id": "perim-ashburn-core",
