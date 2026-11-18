@@ -1,0 +1,92 @@
+{
+  "network_id": "topological-photonic-qkd-mesh-01",
+  "status": "CHIRAL_EDGE_STATE_BACKSCATTER_IMMUNE",
+  "substrate_material": "Silicon-on-Insulator (SOI) Valley-Hall Photonic Crystal",
+  "operating_wavelength_nm": 1550.0,
+  "topological_protection_bandgap_ghz": 450.0,
+  "key_generation_rate_gbps": 40.0,
+  "quantum_bit_error_rate_pct": 0.42,
+  "active_metropolitan_rings": 12,
+  "backscattering_suppression_db": 62.5,
+  "last_key_routing_timestamp": "2026-11-18T18:21:24.055091+00:00",
+  "waveguides": [
+    {
+      "waveguide_id": "topo-guide-london-dc-01",
+      "name": "London Financial Core Topological Interconnect 01",
+      "location": "City of London - Canary Wharf",
+      "length_km": 18.5,
+      "key_rate_gbps": 42.0,
+      "qber_pct": 0.38,
+      "chern_number": 1,
+      "status": "PHASE_PROTECTED"
+    },
+    {
+      "waveguide_id": "topo-guide-nyse-sec-02",
+      "name": "Wall Street Topological Quantum Corridor 02",
+      "location": "Manhattan - Mahwah Ring",
+      "length_km": 34.0,
+      "key_rate_gbps": 40.5,
+      "qber_pct": 0.41,
+      "chern_number": 1,
+      "status": "PHASE_PROTECTED"
+    },
+    {
+      "waveguide_id": "topo-guide-tokyo-fin-03",
+      "name": "Otemachi-Nihonbashi Valley Edge Loop 03",
+      "location": "Tokyo Central Metro Hub",
+      "length_km": 12.0,
+      "key_rate_gbps": 44.0,
+      "qber_pct": 0.35,
+      "chern_number": 1,
+      "status": "PHASE_PROTECTED"
+    },
+    {
+      "waveguide_id": "topo-guide-frankfurt-ecb-04",
+      "name": "Frankfurt Sovereign Inter-Bank Photonic Ring 04",
+      "location": "DE-CIX - Ostend Corridor",
+      "length_km": 22.0,
+      "key_rate_gbps": 39.5,
+      "qber_pct": 0.44,
+      "chern_number": 1,
+      "status": "PHASE_PROTECTED"
+    }
+  ],
+  "routing_events": [
+    {
+      "event_id": "TOPO-QKD-INITIAL",
+      "waveguide_id": "topo-guide-london-dc-01",
+      "waveguide_name": "London Financial Core Topological Interconnect 01",
+      "session_key_bits": 512,
+      "suppression_db": 62.5,
+      "timestamp": "2026-11-18T16:55:00.000000+00:00",
+      "status": "TOPOLOGICAL_KEY_DISPATCHED"
+    },
+    {
+      "event_id": "TOPO-QKD-4FA4C531",
+      "waveguide_id": "topo-guide-london-dc-01",
+      "waveguide_name": "London Financial Core Topological Interconnect 01",
+      "session_key_bits": 512,
+      "suppression_db": 62.5,
+      "timestamp": "2026-11-18T18:11:38.932448+00:00",
+      "status": "TOPOLOGICAL_KEY_DISPATCHED"
+    },
+    {
+      "event_id": "TOPO-QKD-711718C5",
+      "waveguide_id": "topo-guide-london-dc-01",
+      "waveguide_name": "London Financial Core Topological Interconnect 01",
+      "session_key_bits": 512,
+      "suppression_db": 62.5,
+      "timestamp": "2026-11-18T18:17:00.664718+00:00",
+      "status": "TOPOLOGICAL_KEY_DISPATCHED"
+    },
+    {
+      "event_id": "TOPO-QKD-926FEDB3",
+      "waveguide_id": "topo-guide-london-dc-01",
+      "waveguide_name": "London Financial Core Topological Interconnect 01",
+      "session_key_bits": 512,
+      "suppression_db": 62.5,
+      "timestamp": "2026-11-18T18:21:24.055091+00:00",
+      "status": "TOPOLOGICAL_KEY_DISPATCHED"
+    }
+  ]
+}

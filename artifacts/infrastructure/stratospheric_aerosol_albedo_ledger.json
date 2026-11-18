@@ -1,0 +1,93 @@
+{
+  "system_id": "stratospheric-calcite-albedo-01",
+  "status": "CALCITE_AEROSOL_DISPERSAL_NOMINAL",
+  "aerosol_material": "Sub-Micron Engineered Calcite (CaCO3)",
+  "mean_particle_diameter_nm": 280.0,
+  "injection_altitude_km": 22.0,
+  "radiative_forcing_offset_w_per_m2": -1.45,
+  "active_drone_fleets": 16,
+  "total_dispersed_calcite_metric_tons": 18760.0,
+  "ozone_depletion_potential": 0.0,
+  "global_albedo_delta_pct": 0.024,
+  "last_dispersal_cycle_timestamp": "2026-11-18T18:21:24.065565+00:00",
+  "fleets": [
+    {
+      "fleet_id": "aerosol-fleet-equatorial-01",
+      "name": "Equatorial Stratospheric Solar UAS Wing 01",
+      "patrol_sector": "ITCZ Pacific High Albedo Sector",
+      "altitude_km": 22.5,
+      "drone_count": 24,
+      "calcite_payload_tons": 360.0,
+      "optical_depth_tau": 0.085,
+      "status": "DISPERSAL_ACTIVE"
+    },
+    {
+      "fleet_id": "aerosol-fleet-subtropical-02",
+      "name": "Subtropical High Pressure Solar Fleet 02",
+      "patrol_sector": "Sahara-Atlantic Transition Corridor",
+      "altitude_km": 22.0,
+      "drone_count": 20,
+      "calcite_payload_tons": 300.0,
+      "optical_depth_tau": 0.082,
+      "status": "DISPERSAL_ACTIVE"
+    },
+    {
+      "fleet_id": "aerosol-fleet-monsoon-03",
+      "name": "Indian Ocean Monsoon Radiative Buffer 03",
+      "patrol_sector": "Bay of Bengal Stratospheric Arc",
+      "altitude_km": 21.8,
+      "drone_count": 18,
+      "calcite_payload_tons": 270.0,
+      "optical_depth_tau": 0.079,
+      "status": "DISPERSAL_ACTIVE"
+    },
+    {
+      "fleet_id": "aerosol-fleet-antarctic-04",
+      "name": "Southern Circumpolar Polar Vortex Shield 04",
+      "patrol_sector": "Antarctic Convergence Latitude 60S",
+      "altitude_km": 21.5,
+      "drone_count": 16,
+      "calcite_payload_tons": 240.0,
+      "optical_depth_tau": 0.088,
+      "status": "DISPERSAL_ACTIVE"
+    }
+  ],
+  "dispersal_events": [
+    {
+      "event_id": "ALBEDO-DISP-INITIAL",
+      "fleet_id": "aerosol-fleet-equatorial-01",
+      "fleet_name": "Equatorial Stratospheric Solar UAS Wing 01",
+      "dispersed_calcite_tons": 120.0,
+      "forcing_reduction_mw_per_m2": 1450.0,
+      "timestamp": "2026-11-18T16:55:00.000000+00:00",
+      "status": "ALBEDO_MODIFICATION_DISPERSED"
+    },
+    {
+      "event_id": "ALBEDO-DISP-CE8F4DB4",
+      "fleet_id": "aerosol-fleet-equatorial-01",
+      "fleet_name": "Equatorial Stratospheric Solar UAS Wing 01",
+      "dispersed_calcite_tons": 120.0,
+      "forcing_reduction_mw_per_m2": 1450.0,
+      "timestamp": "2026-11-18T18:11:38.942408+00:00",
+      "status": "ALBEDO_MODIFICATION_DISPERSED"
+    },
+    {
+      "event_id": "ALBEDO-DISP-E6C4C7A9",
+      "fleet_id": "aerosol-fleet-equatorial-01",
+      "fleet_name": "Equatorial Stratospheric Solar UAS Wing 01",
+      "dispersed_calcite_tons": 120.0,
+      "forcing_reduction_mw_per_m2": 1450.0,
+      "timestamp": "2026-11-18T18:17:00.685949+00:00",
+      "status": "ALBEDO_MODIFICATION_DISPERSED"
+    },
+    {
+      "event_id": "ALBEDO-DISP-EE25C039",
+      "fleet_id": "aerosol-fleet-equatorial-01",
+      "fleet_name": "Equatorial Stratospheric Solar UAS Wing 01",
+      "dispersed_calcite_tons": 120.0,
+      "forcing_reduction_mw_per_m2": 1450.0,
+      "timestamp": "2026-11-18T18:21:24.065565+00:00",
+      "status": "ALBEDO_MODIFICATION_DISPERSED"
+    }
+  ]
+}

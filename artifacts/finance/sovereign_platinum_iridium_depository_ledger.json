@@ -1,0 +1,97 @@
+{
+  "depository_id": "platinum-iridium-catalyst-clearing-01",
+  "status": "GREEN_HYDROGEN_CATALYST_CUSTODY_ACTIVE",
+  "total_iridium_troy_oz": 15000.0,
+  "total_platinum_troy_oz": 65000.0,
+  "depository_valuation_usd": 3600000000.0,
+  "cleared_pem_electrolyzer_hedging_usd": 1656000000.0,
+  "iridium_purity_pct": 99.99,
+  "platinum_purity_pct": 99.995,
+  "participating_electrolyzer_giga_grids": 18,
+  "supported_green_h2_capacity_gw": 24.5,
+  "last_depository_audit_timestamp": "2026-11-18T18:21:24.075954+00:00",
+  "vaults": [
+    {
+      "vault_id": "pgm-vault-zurich-freeport-01",
+      "name": "Zurich High-Security PGM Precious Metals Vault 01",
+      "location": "Embrach Freeport, Switzerland",
+      "iridium_oz": 5500.0,
+      "platinum_oz": 24000.0,
+      "catalyst_form": "Sponge / High-Surface Nanopowder",
+      "audit_standard": "LPPM_GOOD_DELIVERY_INDEPENDENT_SPECTROMETRY",
+      "status": "PHYSICAL_CUSTODY_LOCKED"
+    },
+    {
+      "vault_id": "pgm-vault-london-bullion-02",
+      "name": "London Platinum & Palladium Market Vault 02",
+      "location": "City of London Deep Subterranean",
+      "iridium_oz": 4200.0,
+      "platinum_oz": 18500.0,
+      "catalyst_form": "Sponge / High-Surface Nanopowder",
+      "audit_standard": "LPPM_GOOD_DELIVERY_INDEPENDENT_SPECTROMETRY",
+      "status": "PHYSICAL_CUSTODY_LOCKED"
+    },
+    {
+      "vault_id": "pgm-vault-singapore-le-freeport-03",
+      "name": "Singapore Changi Strategic Metals Vault 03",
+      "location": "Le Freeport, Singapore",
+      "iridium_oz": 3100.0,
+      "platinum_oz": 13500.0,
+      "catalyst_form": "Sponge / High-Surface Nanopowder",
+      "audit_standard": "LPPM_GOOD_DELIVERY_INDEPENDENT_SPECTROMETRY",
+      "status": "PHYSICAL_CUSTODY_LOCKED"
+    },
+    {
+      "vault_id": "pgm-vault-tokyo-ginza-04",
+      "name": "Tokyo Clean Energy Precious Commodities Depository 04",
+      "location": "Tokyo Nihonbashi Vault Hub",
+      "iridium_oz": 2200.0,
+      "platinum_oz": 9000.0,
+      "catalyst_form": "Sponge / High-Surface Nanopowder",
+      "audit_standard": "METI_STRATEGIC_CATALYST_RESERVE_CERTIFIED",
+      "status": "PHYSICAL_CUSTODY_LOCKED"
+    }
+  ],
+  "clearing_events": [
+    {
+      "event_id": "PGM-CLR-INITIAL",
+      "vault_id": "pgm-vault-zurich-freeport-01",
+      "vault_name": "Zurich High-Security PGM Precious Metals Vault 01",
+      "settlement_usd": 72000000.0,
+      "iridium_oz_allocated": 300.0,
+      "platinum_oz_allocated": 1200.0,
+      "timestamp": "2026-11-18T16:55:00.000000+00:00",
+      "status": "HYDROGEN_CATALYST_FORWARD_SETTLED"
+    },
+    {
+      "event_id": "PGM-CLR-E3A13E08",
+      "vault_id": "pgm-vault-zurich-freeport-01",
+      "vault_name": "Zurich High-Security PGM Precious Metals Vault 01",
+      "settlement_usd": 72000000.0,
+      "iridium_oz_allocated": 300.0,
+      "platinum_oz_allocated": 1200.0,
+      "timestamp": "2026-11-18T18:11:38.952349+00:00",
+      "status": "HYDROGEN_CATALYST_FORWARD_SETTLED"
+    },
+    {
+      "event_id": "PGM-CLR-26CDC5A3",
+      "vault_id": "pgm-vault-zurich-freeport-01",
+      "vault_name": "Zurich High-Security PGM Precious Metals Vault 01",
+      "settlement_usd": 72000000.0,
+      "iridium_oz_allocated": 300.0,
+      "platinum_oz_allocated": 1200.0,
+      "timestamp": "2026-11-18T18:17:00.704659+00:00",
+      "status": "HYDROGEN_CATALYST_FORWARD_SETTLED"
+    },
+    {
+      "event_id": "PGM-CLR-FA5E5975",
+      "vault_id": "pgm-vault-zurich-freeport-01",
+      "vault_name": "Zurich High-Security PGM Precious Metals Vault 01",
+      "settlement_usd": 72000000.0,
+      "iridium_oz_allocated": 300.0,
+      "platinum_oz_allocated": 1200.0,
+      "timestamp": "2026-11-18T18:21:24.075954+00:00",
+      "status": "HYDROGEN_CATALYST_FORWARD_SETTLED"
+    }
+  ]
+}

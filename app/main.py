@@ -319,6 +319,9 @@ from app.routers import (
     neutrino_flux_tomography_routes,
     orbital_space_elevator_routes,
     sovereign_cobalt_nickel_depository_routes,
+    photonic_topological_qkd_routes,
+    stratospheric_aerosol_albedo_routes,
+    sovereign_platinum_iridium_depository_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -561,6 +564,9 @@ app.include_router(sovereign_neodymium_depository_routes.router)
 app.include_router(neutrino_flux_tomography_routes.router)
 app.include_router(orbital_space_elevator_routes.router)
 app.include_router(sovereign_cobalt_nickel_depository_routes.router)
+app.include_router(photonic_topological_qkd_routes.router)
+app.include_router(stratospheric_aerosol_albedo_routes.router)
+app.include_router(sovereign_platinum_iridium_depository_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)
