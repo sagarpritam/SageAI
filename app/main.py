@@ -386,6 +386,9 @@ from app.routers import (
     majorana_nanowire_routes,
     supersymmetric_localization_routes,
     pbh_cluster_merger_routes,
+    fibonacci_braid_routes,
+    kerr_cft_sentinel_routes,
+    hawking_area_dao_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -695,6 +698,9 @@ app.include_router(cosmic_neutrino_relic_routes.router)
 app.include_router(majorana_nanowire_routes.router)
 app.include_router(supersymmetric_localization_routes.router)
 app.include_router(pbh_cluster_merger_routes.router)
+app.include_router(fibonacci_braid_routes.router)
+app.include_router(kerr_cft_sentinel_routes.router)
+app.include_router(hawking_area_dao_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)
