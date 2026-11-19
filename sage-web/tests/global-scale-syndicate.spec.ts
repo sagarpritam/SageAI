@@ -3061,6 +3061,81 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
 
 
 
+    test('GET /api/infrastructure/topological-quantum-memory and POST /braid verifies Topological Quantum Memory Array', async ({
+    request,
+  }) => {
+    const telRes = await request.get('/api/infrastructure/topological-quantum-memory/telemetry');
+    expect(telRes.status()).toBe(200);
+    const telemetry = await telRes.json();
+    expect(telemetry.substrate_id).toBe('TQMA-FIBONACCI-BRAID-01');
+    expect(telemetry.surface_code_distance).toBe(31);
+    expect(telemetry.logical_qubit_capacity).toBeGreaterThanOrEqual(10000000);
+    expect(telemetry.active_memory_banks).toBeGreaterThanOrEqual(4);
+
+    const bnkRes = await request.get('/api/infrastructure/topological-quantum-memory/banks');
+    expect(bnkRes.status()).toBe(200);
+    const banks = await bnkRes.json();
+    expect(banks.length).toBeGreaterThanOrEqual(4);
+
+    const brdRes = await request.post('/api/infrastructure/topological-quantum-memory/braid', {
+      data: { bank_id: 'TQMB-SURFACE-ALPHA', anyon_qubits_count: 2500000 },
+    });
+    expect(brdRes.status()).toBe(200);
+    const brdData = await brdRes.json();
+    expect(brdData.operation_id).toContain('BRAID-');
+    expect(brdData.status).toContain('BRAIDED');
+  });
+
+  test('GET /api/security/vacuum-birefringence-cloak and POST /modulate verifies Vacuum Birefringence Stealth Cloak', async ({
+    request,
+  }) => {
+    const stRes = await request.get('/api/security/vacuum-birefringence-cloak/status');
+    expect(stRes.status()).toBe(200);
+    const posture = await stRes.json();
+    expect(posture.cloak_id).toBe('VBCL-HEISENBERG-EULER-01');
+    expect(posture.critical_schwinger_field_tesla).toBeGreaterThanOrEqual(4.0e9);
+    expect(posture.radar_cross_section_attenuation_db).toBeLessThanOrEqual(-90.0);
+    expect(posture.active_cloak_nodes).toBeGreaterThanOrEqual(4);
+
+    const ndRes = await request.get('/api/security/vacuum-birefringence-cloak/nodes');
+    expect(ndRes.status()).toBe(200);
+    const nodes = await ndRes.json();
+    expect(nodes.length).toBeGreaterThanOrEqual(4);
+
+    const modRes = await request.post('/api/security/vacuum-birefringence-cloak/modulate', {
+      data: { node_id: 'VBSC-NODE-BOW-01', magnetic_field_tesla: 4.41e9 },
+    });
+    expect(modRes.status()).toBe(200);
+    const modData = await modRes.json();
+    expect(modData.event_id).toContain('VBCL-MOD-');
+    expect(modData.status).toContain('MODULATED');
+  });
+
+  test('GET /api/finance/cosmic-neutrino-dex and POST /arbitrage verifies Cosmic Neutrino Background Liquidity DEX', async ({
+    request,
+  }) => {
+    const sumRes = await request.get('/api/finance/cosmic-neutrino-dex/summary');
+    expect(sumRes.status()).toBe(200);
+    const summary = await sumRes.json();
+    expect(summary.dex_id).toBe('CNBD-RELIC-ARBITRAGE-01');
+    expect(summary.relic_neutrino_temp_kelvin).toBeGreaterThanOrEqual(1.9);
+    expect(summary.total_dex_liquidity_quadrillion_usd).toBeGreaterThanOrEqual(400.0);
+    expect(summary.active_arbitrage_pools).toBeGreaterThanOrEqual(4);
+
+    const plRes = await request.get('/api/finance/cosmic-neutrino-dex/pools');
+    expect(plRes.status()).toBe(200);
+    const pools = await plRes.json();
+    expect(pools.length).toBeGreaterThanOrEqual(4);
+
+    const arbRes = await request.post('/api/finance/cosmic-neutrino-dex/arbitrage', {
+      data: { pool_id: 'CNB-POOL-ELECTRON-01', arbitrage_volume_quadrillion_usd: 12.5 },
+    });
+    expect(arbRes.status()).toBe(200);
+    const arbData = await arbRes.json();
+    expect(arbData.tx_id).toContain('CNBD-ARB-');
+    expect(arbData.status).toContain('SETTLED');
+  });
+
   test('Dashboard loads Global Scale Syndicate tab and verifies all 5 interactive workflows', async ({
     browser,
   }) => {
@@ -4807,6 +4882,48 @@ test.describe('Global CTI Panopticon, BGP Anycast Failover & Series A Syndicate 
 
 
 
+
+        // Switch to Tab 119: Anyonic Surface-Code Non-Abelian Braid Quantum Memory Substrate
+    const topologicalTab = page.locator('[data-testid="topological-memory-tab"]');
+    await expect(topologicalTab).toBeVisible();
+    await topologicalTab.click();
+
+    await expect(page.locator('text=Anyonic Surface-Code Non-Abelian Braid Quantum Memory Substrate').first()).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Anyonic Surface-Code Non-Abelian Memory Banks')).toBeVisible({ timeout: 10000 });
+
+    const braidBtn = page.locator('[data-testid="braid-topological-qubits-btn"]');
+    await expect(braidBtn).toBeVisible({ timeout: 10000 });
+    await braidBtn.click();
+    await expect(page.locator('[data-testid="topological-memory-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Anyons Braided:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 120: QED Strong-Field Vacuum Polarization & Birefringence Stealth Cloak
+    const vacuumCloakTab = page.locator('[data-testid="vacuum-cloak-tab"]');
+    await expect(vacuumCloakTab).toBeVisible();
+    await vacuumCloakTab.click();
+
+    await expect(page.locator('text=QED Strong-Field Vacuum Polarization & Birefringence Stealth Cloak').first()).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=QED Strong-Field Vacuum Polarization Cloak Nodes')).toBeVisible({ timeout: 10000 });
+
+    const modulateCloakBtn = page.locator('[data-testid="modulate-polarization-btn"]');
+    await expect(modulateCloakBtn).toBeVisible({ timeout: 10000 });
+    await modulateCloakBtn.click();
+    await expect(page.locator('[data-testid="vacuum-cloak-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Vacuum Polarization Modulated:').first()).toBeVisible({ timeout: 10000 });
+
+    // Switch to Tab 121: Relic Big Bang Cosmic Neutrino Background (CNB) Relativistic Velocity Arbitrage DEX
+    const neutrinoDexTab = page.locator('[data-testid="cosmic-neutrino-dex-tab"]');
+    await expect(neutrinoDexTab).toBeVisible();
+    await neutrinoDexTab.click();
+
+    await expect(page.locator('text=Relic Big Bang Cosmic Neutrino Background (CNB) Relativistic Velocity Arbitrage DEX').first()).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Relic Cosmic Neutrino Background Arbitrage').first()).toBeVisible({ timeout: 10000 });
+
+    const settleArbitrageBtn = page.locator('[data-testid="settle-cnb-arbitrage-btn"]');
+    await expect(settleArbitrageBtn).toBeVisible({ timeout: 10000 });
+    await settleArbitrageBtn.click();
+    await expect(page.locator('[data-testid="cosmic-neutrino-receipt"]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('text=Neutrino Arbitrage Settled:').first()).toBeVisible({ timeout: 10000 });
 
     await context.close();
   });

@@ -359,6 +359,9 @@ from app.routers import (
     quantum_foam_fabric_routes,
     tachyon_anti_entropy_shield_routes,
     universal_expansion_clearinghouse_routes,
+    topological_quantum_memory_routes,
+    vacuum_birefringence_cloak_routes,
+    cosmic_neutrino_dex_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -641,6 +644,9 @@ app.include_router(dark_matter_halo_dao_routes.router)
 app.include_router(quantum_foam_fabric_routes.router)
 app.include_router(tachyon_anti_entropy_shield_routes.router)
 app.include_router(universal_expansion_clearinghouse_routes.router)
+app.include_router(topological_quantum_memory_routes.router)
+app.include_router(vacuum_birefringence_cloak_routes.router)
+app.include_router(cosmic_neutrino_dex_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)
