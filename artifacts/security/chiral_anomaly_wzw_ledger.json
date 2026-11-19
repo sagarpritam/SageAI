@@ -1,0 +1,68 @@
+{
+  "posture": {
+    "sentinel_id": "CAWS-WESS-ZUMINO-WITTEN-01",
+    "lie_group": "SU(3)_L x SU(3)_R",
+    "quantized_wzw_level_n": 3,
+    "five_form_differential_degree": 5,
+    "chiral_anomaly_cancellation_fidelity_percent": 99.99999,
+    "sidechannel_leakage_rejection_db": -116.0,
+    "status": "TOPOLOGICAL_COCYCLE_AUDIT_ACTIVE",
+    "active_anomaly_manifolds": 4
+  },
+  "manifolds": [
+    {
+      "manifold_id": "CAWS-MANIFOLD-SU3-CHIRAL",
+      "topology": "SU(3)_FLAVOR_OCTET_SPHERE_S5",
+      "maurer_cartan_one_form": "OMEGA = U_DAGGER_D_U",
+      "baryon_current_divergence_gev": 1e-14,
+      "winding_number": 3,
+      "differential_status": "HOMOLOGY_CLOSED_EXACT_VERIFIED"
+    },
+    {
+      "manifold_id": "CAWS-MANIFOLD-U1-AXIAL-INSTANTON",
+      "topology": "U(1)_A_AXIAL_INSTANTON_SECTOR",
+      "maurer_cartan_one_form": "CHERN_SIMONS_THREE_FORM",
+      "baryon_current_divergence_gev": 2.5e-15,
+      "winding_number": 1,
+      "differential_status": "ABJ_ANOMALY_INDEX_MATCHED"
+    },
+    {
+      "manifold_id": "CAWS-MANIFOLD-GOLDSTONE-WILCZEK",
+      "topology": "FRACTIONAL_FERMION_SOLITON_R3",
+      "maurer_cartan_one_form": "GOLDSTONE_WILCZEK_CURRENT",
+      "baryon_current_divergence_gev": 8e-16,
+      "winding_number": 2,
+      "differential_status": "INDUCED_TOPOLOGICAL_CHARGE_SEALED"
+    },
+    {
+      "manifold_id": "CAWS-MANIFOLD-STIEFEL-WHITNEY",
+      "topology": "GRASSMANNIAN_TOPOLOGICAL_MANIFOLD",
+      "maurer_cartan_one_form": "SECOND_CHERN_CHARACTER",
+      "baryon_current_divergence_gev": 4e-16,
+      "winding_number": 4,
+      "differential_status": "SPIN_STRUCTURE_COBORDISM_SECURED"
+    }
+  ],
+  "history": [
+    {
+      "evaluation_id": "CAWS-EVAL-C671EA97",
+      "manifold_id": "CAWS-MANIFOLD-SU3-CHIRAL",
+      "differential_order": 5,
+      "winding_number": 3,
+      "cocycle_cancellation_fidelity_percent": 99.999995,
+      "attenuation_rejection_db": -118.2,
+      "timestamp": "2026-11-19T18:13:50.971837+00:00",
+      "status": "WZW_COCYCLE_EVALUATED_SEALED"
+    },
+    {
+      "evaluation_id": "CAWS-EVAL-0983E03A",
+      "manifold_id": "CAWS-MANIFOLD-SU3-CHIRAL",
+      "differential_order": 5,
+      "winding_number": 3,
+      "cocycle_cancellation_fidelity_percent": 99.999995,
+      "attenuation_rejection_db": -118.2,
+      "timestamp": "2026-11-19T18:19:38.690296+00:00",
+      "status": "WZW_COCYCLE_EVALUATED_SEALED"
+    }
+  ]
+}

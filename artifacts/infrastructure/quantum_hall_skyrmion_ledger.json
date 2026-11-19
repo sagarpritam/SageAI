@@ -1,0 +1,72 @@
+{
+  "telemetry": {
+    "backbone_id": "QHSB-TOPOLOGICAL-SKYRMION-01",
+    "landau_filling_factor_nu": 1.0,
+    "zeeman_to_coulomb_ratio_eta": 0.015,
+    "skyrmion_spin_flip_count_ns": 3.8,
+    "resonant_microwave_pump_ghz": 14.25,
+    "spin_precession_damping_alpha": 0.0004,
+    "network_throughput_petabits_per_sec": 1800.0,
+    "topological_skyrmionic_coherence_percent": 99.99998,
+    "status": "SKYRMION_SPIN_TEXTURE_RESONANT",
+    "active_spin_textures": 4
+  },
+  "textures": [
+    {
+      "texture_id": "QHSB-TEXTURE-LATTICE-TRIANGULAR",
+      "morphology": "TRIANGULAR_SKYRMION_CRYSTAL",
+      "topological_charge_q": -1,
+      "skyrmion_radius_nm": 18.5,
+      "exchange_stiffness_mev": 4.2,
+      "microwave_resonance_q_factor": 937125,
+      "status": "TOPOLOGICALLY_STABILIZED"
+    },
+    {
+      "texture_id": "QHSB-TEXTURE-NEEL-HEDGEHOG",
+      "morphology": "NEEL_RADIAL_HEDGEHOG",
+      "topological_charge_q": 1,
+      "skyrmion_radius_nm": 22.0,
+      "exchange_stiffness_mev": 3.9,
+      "microwave_resonance_q_factor": 790000,
+      "status": "CHIRAL_BOUNDARY_LOCKED"
+    },
+    {
+      "texture_id": "QHSB-TEXTURE-BLOCH-CHIRAL",
+      "morphology": "BLOCH_VORTEX_HELICAL",
+      "topological_charge_q": -1,
+      "skyrmion_radius_nm": 16.2,
+      "exchange_stiffness_mev": 4.8,
+      "microwave_resonance_q_factor": 920000,
+      "status": "DZYALOSHINSKII_MORIYA_COUPLED"
+    },
+    {
+      "texture_id": "QHSB-TEXTURE-MERON-ANTIMERON-PAIR",
+      "morphology": "FRACTIONAL_MERON_ANTIMERON_MOLECULE",
+      "topological_charge_q": 0,
+      "skyrmion_radius_nm": 12.8,
+      "exchange_stiffness_mev": 5.1,
+      "microwave_resonance_q_factor": 960000,
+      "status": "NEUTRAL_EXCITON_BOUND_LOCKED"
+    }
+  ],
+  "history": [
+    {
+      "pumping_id": "QHSB-PUMP-38E56C06",
+      "texture_id": "QHSB-TEXTURE-LATTICE-TRIANGULAR",
+      "pump_frequency_ghz": 14.5,
+      "achieved_q_factor": 892500,
+      "skyrmionic_coherence_percent": 99.999985,
+      "timestamp": "2026-11-19T18:13:50.965827+00:00",
+      "status": "SPIN_PRECESSION_PUMPED"
+    },
+    {
+      "pumping_id": "QHSB-PUMP-28575295",
+      "texture_id": "QHSB-TEXTURE-LATTICE-TRIANGULAR",
+      "pump_frequency_ghz": 14.5,
+      "achieved_q_factor": 937125,
+      "skyrmionic_coherence_percent": 99.999985,
+      "timestamp": "2026-11-19T18:19:38.682732+00:00",
+      "status": "SPIN_PRECESSION_PUMPED"
+    }
+  ]
+}

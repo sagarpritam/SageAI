@@ -1,0 +1,72 @@
+{
+  "summary": {
+    "dao_id": "CR21-EPOCH-REIONIZATION-01",
+    "redshift_range_z": "6.0 - 20.0",
+    "spin_temperature_kelvin": 18.2,
+    "cmb_brightness_temp_fluctuation_mk": -150.0,
+    "wouthuysen_field_coupling_factor": 48.5,
+    "bubble_percolation_uv_fraction": 0.88,
+    "total_staked_cosmic_dawn_capital_quadrillion_usd": 720.0,
+    "projected_annualized_yield_percent": 26.4,
+    "status": "COSMIC_DAWN_TOMOGRAPHY_OPTIMAL",
+    "active_reionization_vaults": 4
+  },
+  "vaults": [
+    {
+      "vault_id": "CR21-VAULT-WOUTHUYSEN-FIELD",
+      "astrophysical_regime": "LYMAN_ALPHA_RADIATIVE_COUPLING",
+      "redshift_slice_z": 15.5,
+      "brightness_temp_mk": -185.0,
+      "staked_capital_quadrillion_usd": 255.0,
+      "apy_percent": 26.8,
+      "status": "SPIN_EXCHANGE_PUMPING_ACCRETING"
+    },
+    {
+      "vault_id": "CR21-VAULT-LYMAN-ALPHA-BACKGROUND",
+      "astrophysical_regime": "POP_III_STELLAR_EMISSION_LINE",
+      "redshift_slice_z": 12.0,
+      "brightness_temp_mk": -145.0,
+      "staked_capital_quadrillion_usd": 175.0,
+      "apy_percent": 27.2,
+      "status": "IONIZATION_FRONT_ADVANCING"
+    },
+    {
+      "vault_id": "CR21-VAULT-BUBBLE-PERCOLATION-UV",
+      "astrophysical_regime": "HII_STR\u00d6MGREN_SPHERE_MERGER",
+      "redshift_slice_z": 8.5,
+      "brightness_temp_mk": -90.0,
+      "staked_capital_quadrillion_usd": 150.0,
+      "apy_percent": 25.5,
+      "status": "TOPOLOGICAL_PERCOLATION_HARVESTING"
+    },
+    {
+      "vault_id": "CR21-VAULT-SPIN-TEMP-COOLING",
+      "astrophysical_regime": "ADIABATIC_HUBBLE_EXPANSION_GAS",
+      "redshift_slice_z": 18.0,
+      "brightness_temp_mk": -220.0,
+      "staked_capital_quadrillion_usd": 140.0,
+      "apy_percent": 26.1,
+      "status": "COLD_IGM_DEEP_ABSORPTION_ACCRETING"
+    }
+  ],
+  "history": [
+    {
+      "stake_id": "CR21-STAKE-C9109017",
+      "vault_id": "CR21-VAULT-WOUTHUYSEN-FIELD",
+      "staked_volume_quadrillion_usd": 30.0,
+      "vault_total_staked_quadrillion_usd": 225.0,
+      "accrued_reionization_yield_apy": 26.8,
+      "timestamp": "2026-11-19T18:13:50.976975+00:00",
+      "status": "COSMIC_DAWN_CAPITAL_STAKED"
+    },
+    {
+      "stake_id": "CR21-STAKE-680E9192",
+      "vault_id": "CR21-VAULT-WOUTHUYSEN-FIELD",
+      "staked_volume_quadrillion_usd": 30.0,
+      "vault_total_staked_quadrillion_usd": 255.0,
+      "accrued_reionization_yield_apy": 26.8,
+      "timestamp": "2026-11-19T18:19:38.691886+00:00",
+      "status": "COSMIC_DAWN_CAPITAL_STAKED"
+    }
+  ]
+}
