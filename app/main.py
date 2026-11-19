@@ -389,6 +389,9 @@ from app.routers import (
     fibonacci_braid_routes,
     kerr_cft_sentinel_routes,
     hawking_area_dao_routes,
+    ryu_takayanagi_routes,
+    wald_entropy_routes,
+    cosmic_censorship_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -701,6 +704,9 @@ app.include_router(pbh_cluster_merger_routes.router)
 app.include_router(fibonacci_braid_routes.router)
 app.include_router(kerr_cft_sentinel_routes.router)
 app.include_router(hawking_area_dao_routes.router)
+app.include_router(ryu_takayanagi_routes.router)
+app.include_router(wald_entropy_routes.router)
+app.include_router(cosmic_censorship_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)
