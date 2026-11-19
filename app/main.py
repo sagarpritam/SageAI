@@ -383,6 +383,9 @@ from app.routers import (
     hoti_bismuth_routes,
     scft_bootstrap_routes,
     cosmic_neutrino_relic_routes,
+    majorana_nanowire_routes,
+    supersymmetric_localization_routes,
+    pbh_cluster_merger_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -689,6 +692,9 @@ app.include_router(bec_dark_energy_routes.router)
 app.include_router(hoti_bismuth_routes.router)
 app.include_router(scft_bootstrap_routes.router)
 app.include_router(cosmic_neutrino_relic_routes.router)
+app.include_router(majorana_nanowire_routes.router)
+app.include_router(supersymmetric_localization_routes.router)
+app.include_router(pbh_cluster_merger_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)
