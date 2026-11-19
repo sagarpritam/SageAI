@@ -374,6 +374,9 @@ from app.routers import (
     quantum_hall_skyrmion_routes,
     chiral_anomaly_wzw_routes,
     cosmic_reionization_21cm_routes,
+    quantum_spin_liquid_routes,
+    noncommutative_geometry_routes,
+    cosmic_inflation_tensor_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -671,6 +674,9 @@ app.include_router(baryon_asymmetry_dao_routes.router)
 app.include_router(quantum_hall_skyrmion_routes.router)
 app.include_router(chiral_anomaly_wzw_routes.router)
 app.include_router(cosmic_reionization_21cm_routes.router)
+app.include_router(quantum_spin_liquid_routes.router)
+app.include_router(noncommutative_geometry_routes.router)
+app.include_router(cosmic_inflation_tensor_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)
