@@ -1,0 +1,73 @@
+{
+  "crucible_id": "CRUCIBLE-ORION-KL-01",
+  "nebular_locus": "Orion Molecular Cloud 1 (OMC-1)",
+  "accretion_rate_solar_masses_yr": 0.045,
+  "core_confinement_field_tesla": 8450.0,
+  "total_protostellar_cores_ignited": 18,
+  "nucleosynthesis_efficiency_pct": 99.42,
+  "active_magnetic_pinches": 4,
+  "last_ignition_timestamp": "2026-11-18T21:53:52.506370+00:00",
+  "protostellar_cores": [
+    {
+      "core_id": "CORE-OMC1-ALPHA",
+      "core_name": "Theta1 Orionis Progenitor Alpha",
+      "mass_solar_masses": 12.4,
+      "core_temp_mega_kelvin": 45.5,
+      "magnetic_pinch_tesla": 8200.0,
+      "status": "STELLAR_NUCLEOSYNTHESIS_ACTIVE"
+    },
+    {
+      "core_id": "CORE-OMC1-BETA",
+      "core_name": "Becklin-Neugebauer Accretion Node",
+      "mass_solar_masses": 8.7,
+      "core_temp_mega_kelvin": 36.2,
+      "magnetic_pinch_tesla": 8200.0,
+      "status": "STELLAR_NUCLEOSYNTHESIS_ACTIVE"
+    },
+    {
+      "core_id": "CORE-OMC1-GAMMA",
+      "core_name": "Kleinmann-Low Deep Protostar",
+      "mass_solar_masses": 15.1,
+      "core_temp_mega_kelvin": 48.0,
+      "magnetic_pinch_tesla": 8900.0,
+      "status": "STELLAR_NUCLEOSYNTHESIS_ACTIVE"
+    },
+    {
+      "core_id": "CORE-OMC1-DELTA",
+      "core_name": "Trapezium Outflow Feeder",
+      "mass_solar_masses": 6.2,
+      "core_temp_mega_kelvin": 28.5,
+      "magnetic_pinch_tesla": 7800.0,
+      "status": "ACCRETION_STABILIZED"
+    }
+  ],
+  "ignition_history": [
+    {
+      "ignition_id": "IGN-OMC1-701",
+      "core_id": "CORE-OMC1-ALPHA",
+      "deuterium_feed_rate_kg_sec": 450.0,
+      "confinement_field_tesla": 8500.0,
+      "thermal_output_yottawatts": 1.25,
+      "status": "IGNITION_CONFIRMED",
+      "timestamp": "2026-11-19T03:10:00Z"
+    },
+    {
+      "ignition_id": "IGN-OMC1-702",
+      "core_id": "CORE-OMC1-ALPHA",
+      "deuterium_feed_rate_kg_sec": 450.0,
+      "confinement_field_tesla": 8500.0,
+      "thermal_output_yottawatts": 2.15,
+      "status": "IGNITION_CONFIRMED",
+      "timestamp": "2026-11-18T21:53:52.471448+00:00"
+    },
+    {
+      "ignition_id": "IGN-OMC1-703",
+      "core_id": "CORE-OMC1-ALPHA",
+      "deuterium_feed_rate_kg_sec": 300.0,
+      "confinement_field_tesla": 8200.0,
+      "thermal_output_yottawatts": 1.85,
+      "status": "IGNITION_CONFIRMED",
+      "timestamp": "2026-11-18T21:53:52.506370+00:00"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "exchange_id": "CSDE-KARDASHEV-MULTI-01",
+  "total_syndicated_debt_quadrillion_usd": 133.4,
+  "dark_energy_collateral_ratio": 2.85,
+  "cosmological_maturity_years": 1000000000000,
+  "average_coupon_rate_pct": 8.75,
+  "active_debt_facilities": 4,
+  "last_auction_timestamp": "2026-11-18T21:53:52.547734+00:00",
+  "debt_facilities": [
+    {
+      "facility_id": "CSDE-VIRGO-01",
+      "facility_name": "Virgo Supercluster Dark Energy Expansion Tranche",
+      "debt_issuance_quadrillion_usd": 47.0,
+      "coupon_rate_pct": 8.9,
+      "collateral_void_volume_mpc3": 150000.0,
+      "status": "SYNDICATED_INVESTMENT_GRADE"
+    },
+    {
+      "facility_id": "CSDE-LANI-02",
+      "facility_name": "Laniakea Great Attractor Gravitational Debt Note",
+      "debt_issuance_quadrillion_usd": 36.5,
+      "coupon_rate_pct": 8.4,
+      "collateral_void_volume_mpc3": 120000.0,
+      "status": "SYNDICATED_INVESTMENT_GRADE"
+    },
+    {
+      "facility_id": "CSDE-COMA-03",
+      "facility_name": "Coma Cluster Intracluster Medium Infrastructure Bond",
+      "debt_issuance_quadrillion_usd": 28.0,
+      "coupon_rate_pct": 9.1,
+      "collateral_void_volume_mpc3": 95000.0,
+      "status": "SYNDICATED_INVESTMENT_GRADE"
+    },
+    {
+      "facility_id": "CSDE-SHAPLEY-04",
+      "facility_name": "Shapley Supercluster Cosmological Expansion Syndication",
+      "debt_issuance_quadrillion_usd": 21.9,
+      "coupon_rate_pct": 8.6,
+      "collateral_void_volume_mpc3": 80000.0,
+      "status": "SYNDICATED_INVESTMENT_GRADE"
+    }
+  ],
+  "issuance_ledger": [
+    {
+      "issuance_id": "ISS-CSDE-301",
+      "facility_id": "CSDE-VIRGO-01",
+      "syndicated_capital_quadrillion_usd": 2.5,
+      "cleared_coupon_rate_pct": 8.9,
+      "resulting_total_debt_quadrillion_usd": 130.9,
+      "status": "AUCTION_CLEARED_SETTLED",
+      "timestamp": "2026-11-19T03:05:00Z"
+    },
+    {
+      "issuance_id": "ISS-CSDE-302",
+      "facility_id": "CSDE-VIRGO-01",
+      "syndicated_capital_quadrillion_usd": 3.0,
+      "cleared_coupon_rate_pct": 8.9,
+      "resulting_total_debt_quadrillion_usd": 131.4,
+      "status": "AUCTION_CLEARED_SETTLED",
+      "timestamp": "2026-11-18T21:53:52.530960+00:00"
+    },
+    {
+      "issuance_id": "ISS-CSDE-303",
+      "facility_id": "CSDE-VIRGO-01",
+      "syndicated_capital_quadrillion_usd": 2.0,
+      "cleared_coupon_rate_pct": 8.9,
+      "resulting_total_debt_quadrillion_usd": 133.4,
+      "status": "AUCTION_CLEARED_SETTLED",
+      "timestamp": "2026-11-18T21:53:52.547734+00:00"
+    }
+  ]
+}

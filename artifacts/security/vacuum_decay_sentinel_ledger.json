@@ -1,0 +1,69 @@
+{
+  "sentinel_id": "SENTINEL-VACUUM-DECAY-01",
+  "metastability_confidence_pct": 99.9999,
+  "higgs_quartic_coupling_lambda": 0.126,
+  "sub_planckian_barrier_gev": 1.2e+18,
+  "active_bubble_detectors": 4,
+  "nucleation_probability_per_hubble_volume": 1.4e-280,
+  "last_scan_timestamp": "2026-11-18T21:53:52.528136+00:00",
+  "bubble_detectors": [
+    {
+      "detector_id": "VDS-CORE-01",
+      "detector_name": "Planck-Scale Instanton Probe Alpha",
+      "sector": "Galactic Core Vacuum Domain",
+      "higgs_potential_delta_gev": 2e-05,
+      "bubble_radius_attometer": 0.002,
+      "status": "VACUUM_METASTABLE_SECURE"
+    },
+    {
+      "detector_id": "VDS-ORION-02",
+      "detector_name": "Orion Cloud Higgs Field Sentry",
+      "sector": "Orion Molecular Arm Sector",
+      "higgs_potential_delta_gev": 0.0002,
+      "bubble_radius_attometer": 0.001,
+      "status": "VACUUM_METASTABLE_SECURE"
+    },
+    {
+      "detector_id": "VDS-PERSEUS-03",
+      "detector_name": "Perseus False Vacuum Horizon Guard",
+      "sector": "Perseus Sector 8",
+      "higgs_potential_delta_gev": 0.0004,
+      "bubble_radius_attometer": 0.003,
+      "status": "VACUUM_METASTABLE_SECURE"
+    },
+    {
+      "detector_id": "VDS-VOID-04",
+      "detector_name": "Bo\u00f6tes Supervoid Deep Interferometer",
+      "sector": "Cosmic Void Sector Omega",
+      "higgs_potential_delta_gev": 0.0001,
+      "bubble_radius_attometer": 0.001,
+      "status": "VACUUM_METASTABLE_SECURE"
+    }
+  ],
+  "containment_events": [
+    {
+      "containment_id": "CNT-VAC-401",
+      "detector_id": "VDS-CORE-01",
+      "quench_field_intensity_gev": 45000.0,
+      "residual_instanton_action": 1840.5,
+      "status": "BUBBLE_NUCLEATION_QUENCHED",
+      "timestamp": "2026-11-19T03:12:00Z"
+    },
+    {
+      "containment_id": "CNT-VAC-402",
+      "detector_id": "VDS-CORE-01",
+      "quench_field_intensity_gev": 45000.0,
+      "residual_instanton_action": 2250.0,
+      "status": "BUBBLE_NUCLEATION_QUENCHED",
+      "timestamp": "2026-11-18T21:53:52.510555+00:00"
+    },
+    {
+      "containment_id": "CNT-VAC-403",
+      "detector_id": "VDS-CORE-01",
+      "quench_field_intensity_gev": 30000.0,
+      "residual_instanton_action": 2100.0,
+      "status": "BUBBLE_NUCLEATION_QUENCHED",
+      "timestamp": "2026-11-18T21:53:52.528136+00:00"
+    }
+  ]
+}

@@ -350,6 +350,9 @@ from app.routers import (
     galactic_core_hypergrid_routes,
     tachyonic_causal_perimeter_routes,
     trans_galactic_wealth_fund_routes,
+    stellar_crucible_routes,
+    vacuum_decay_sentinel_routes,
+    syndicated_debt_exchange_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -623,6 +626,9 @@ app.include_router(interstellar_entropy_dao_routes.router)
 app.include_router(galactic_core_hypergrid_routes.router)
 app.include_router(tachyonic_causal_perimeter_routes.router)
 app.include_router(trans_galactic_wealth_fund_routes.router)
+app.include_router(stellar_crucible_routes.router)
+app.include_router(vacuum_decay_sentinel_routes.router)
+app.include_router(syndicated_debt_exchange_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)
