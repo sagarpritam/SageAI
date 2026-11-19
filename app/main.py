@@ -380,6 +380,9 @@ from app.routers import (
     topological_crystalline_insulator_routes,
     supergravity_green_schwarz_routes,
     bec_dark_energy_routes,
+    hoti_bismuth_routes,
+    scft_bootstrap_routes,
+    cosmic_neutrino_relic_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -683,6 +686,9 @@ app.include_router(cosmic_inflation_tensor_routes.router)
 app.include_router(topological_crystalline_insulator_routes.router)
 app.include_router(supergravity_green_schwarz_routes.router)
 app.include_router(bec_dark_energy_routes.router)
+app.include_router(hoti_bismuth_routes.router)
+app.include_router(scft_bootstrap_routes.router)
+app.include_router(cosmic_neutrino_relic_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)
