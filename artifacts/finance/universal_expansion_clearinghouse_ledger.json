@@ -1,0 +1,49 @@
+{
+  "clearinghouse_id": "UEPC-HUBBLE-DECEL-01",
+  "hubble_constant_km_s_mpc": 67.4,
+  "dark_energy_equation_of_state_w": -1.02,
+  "cosmological_constant_lambda_m2": 1.11e-52,
+  "total_securitized_expansion_capital_quadrillion_usd": 340.0,
+  "expansion_repo_yield_apy": 13.85,
+  "active_derivative_tranches": 4,
+  "last_settlement_timestamp": "2026-11-19T21:05:00Z",
+  "derivative_tranches": [
+    {
+      "tranche_id": "UEPC-TRANCHE-HUBBLE-01",
+      "tranche_name": "Hubble Metric Acceleration Sovereign Facility",
+      "securitized_quadrillion_usd": 120.0,
+      "horizon_volume_gpc3": 415.0,
+      "yield_apy": 14.5,
+      "jurisdiction": "Cosmic Event Horizon Reserve",
+      "status": "ACTIVE_COLLATERALIZED"
+    },
+    {
+      "tranche_id": "UEPC-TRANCHE-DEUTSCH-02",
+      "tranche_name": "Deceleration Metric Arbitrage Note",
+      "securitized_quadrillion_usd": 95.0,
+      "horizon_volume_gpc3": 320.0,
+      "yield_apy": 13.9,
+      "jurisdiction": "Comoving Volume Treasury",
+      "status": "ACTIVE_COLLATERALIZED"
+    },
+    {
+      "tranche_id": "UEPC-TRANCHE-LAMBDA-03",
+      "tranche_name": "Vacuum Energy Density Perpetual Swap",
+      "securitized_quadrillion_usd": 75.0,
+      "horizon_volume_gpc3": 260.0,
+      "yield_apy": 13.2,
+      "jurisdiction": "Dark Energy Clearing Consortium",
+      "status": "ACTIVE_COLLATERALIZED"
+    },
+    {
+      "tranche_id": "UEPC-TRANCHE-COMOVING-04",
+      "tranche_name": "Super-Horizon Inflaton Liquidity Facility",
+      "securitized_quadrillion_usd": 50.0,
+      "horizon_volume_gpc3": 190.0,
+      "yield_apy": 14.8,
+      "jurisdiction": "Primordial Horizon Union",
+      "status": "ACTIVE_COLLATERALIZED"
+    }
+  ],
+  "auction_events": []
+}

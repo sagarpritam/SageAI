@@ -356,6 +356,9 @@ from app.routers import (
     cosmic_string_lens_routes,
     ctc_firewall_routes,
     dark_matter_halo_dao_routes,
+    quantum_foam_fabric_routes,
+    tachyon_anti_entropy_shield_routes,
+    universal_expansion_clearinghouse_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -635,6 +638,9 @@ app.include_router(syndicated_debt_exchange_routes.router)
 app.include_router(cosmic_string_lens_routes.router)
 app.include_router(ctc_firewall_routes.router)
 app.include_router(dark_matter_halo_dao_routes.router)
+app.include_router(quantum_foam_fabric_routes.router)
+app.include_router(tachyon_anti_entropy_shield_routes.router)
+app.include_router(universal_expansion_clearinghouse_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)
