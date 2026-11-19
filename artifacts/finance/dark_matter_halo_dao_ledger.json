@@ -1,0 +1,112 @@
+{
+  "dao_id": "DMH-SECURITIZATION-DAO-01",
+  "total_underwritten_halo_mass_m_sun": 1450000000000.0,
+  "virial_velocity_dispersion_km_s": 225.0,
+  "total_securitized_capital_quadrillion_usd": 237.5,
+  "gravitational_repo_yield_apy": 11.45,
+  "active_halo_tranches": 4,
+  "last_issuance_timestamp": "2026-11-19T15:33:52.591134+00:00",
+  "halo_tranches": [
+    {
+      "tranche_id": "DMH-CORE-NFW-01",
+      "tranche_name": "Navarro-Frenk-White Cuspidal Core Tranche",
+      "securitized_quadrillion_usd": 102.0,
+      "density_profile_rho0_msun_kpc3": 14000000.0,
+      "yield_apy": 12.2,
+      "jurisdiction": "Galactic Core Monetary Reserve",
+      "status": "ACTIVE_COLLATERALIZED"
+    },
+    {
+      "tranche_id": "DMH-INTER-BURK-02",
+      "tranche_name": "Burkert Intermediate Halo Density Bond",
+      "securitized_quadrillion_usd": 58.5,
+      "density_profile_rho0_msun_kpc3": 8200000.0,
+      "yield_apy": 11.5,
+      "jurisdiction": "Orion-Cygnus Sovereign Consortium",
+      "status": "ACTIVE_COLLATERALIZED"
+    },
+    {
+      "tranche_id": "DMH-OUTER-EIN-03",
+      "tranche_name": "Einasto Outer Virial Boundary Note",
+      "securitized_quadrillion_usd": 45.0,
+      "density_profile_rho0_msun_kpc3": 4500000.0,
+      "yield_apy": 10.8,
+      "jurisdiction": "Perseus Outer Arm Treasury",
+      "status": "ACTIVE_COLLATERALIZED"
+    },
+    {
+      "tranche_id": "DMH-SUBHALO-TID-04",
+      "tranche_name": "Magellanic Stream Tidal Subhalo Debenture",
+      "securitized_quadrillion_usd": 32.0,
+      "density_profile_rho0_msun_kpc3": 3100000.0,
+      "yield_apy": 11.0,
+      "jurisdiction": "Satellites Interstellar Union",
+      "status": "ACTIVE_COLLATERALIZED"
+    }
+  ],
+  "auction_history": [
+    {
+      "auction_id": "AUC-DMH-901",
+      "tranche_id": "DMH-CORE-NFW-01",
+      "allocated_capital_quadrillion_usd": 5.0,
+      "cleared_yield_apy": 12.2,
+      "resulting_securitized_total_quadrillion_usd": 215.5,
+      "status": "AUCTION_SETTLED_MINTED",
+      "timestamp": "2026-11-19T20:38:00Z"
+    },
+    {
+      "auction_id": "AUC-DMH-902",
+      "tranche_id": "DMH-CORE-NFW-01",
+      "allocated_capital_quadrillion_usd": 5.0,
+      "cleared_yield_apy": 12.2,
+      "resulting_securitized_total_quadrillion_usd": 215.5,
+      "status": "AUCTION_SETTLED_MINTED",
+      "timestamp": "2026-11-19T15:22:07.717164+00:00"
+    },
+    {
+      "auction_id": "AUC-DMH-903",
+      "tranche_id": "DMH-CORE-NFW-01",
+      "allocated_capital_quadrillion_usd": 4.0,
+      "cleared_yield_apy": 12.2,
+      "resulting_securitized_total_quadrillion_usd": 219.5,
+      "status": "AUCTION_SETTLED_MINTED",
+      "timestamp": "2026-11-19T15:22:07.728365+00:00"
+    },
+    {
+      "auction_id": "AUC-DMH-904",
+      "tranche_id": "DMH-CORE-NFW-01",
+      "allocated_capital_quadrillion_usd": 5.0,
+      "cleared_yield_apy": 12.2,
+      "resulting_securitized_total_quadrillion_usd": 224.5,
+      "status": "AUCTION_SETTLED_MINTED",
+      "timestamp": "2026-11-19T15:26:24.304873+00:00"
+    },
+    {
+      "auction_id": "AUC-DMH-905",
+      "tranche_id": "DMH-CORE-NFW-01",
+      "allocated_capital_quadrillion_usd": 4.0,
+      "cleared_yield_apy": 12.2,
+      "resulting_securitized_total_quadrillion_usd": 228.5,
+      "status": "AUCTION_SETTLED_MINTED",
+      "timestamp": "2026-11-19T15:26:24.315617+00:00"
+    },
+    {
+      "auction_id": "AUC-DMH-906",
+      "tranche_id": "DMH-CORE-NFW-01",
+      "allocated_capital_quadrillion_usd": 5.0,
+      "cleared_yield_apy": 12.2,
+      "resulting_securitized_total_quadrillion_usd": 233.5,
+      "status": "AUCTION_SETTLED_MINTED",
+      "timestamp": "2026-11-19T15:33:52.579199+00:00"
+    },
+    {
+      "auction_id": "AUC-DMH-907",
+      "tranche_id": "DMH-CORE-NFW-01",
+      "allocated_capital_quadrillion_usd": 4.0,
+      "cleared_yield_apy": 12.2,
+      "resulting_securitized_total_quadrillion_usd": 237.5,
+      "status": "AUCTION_SETTLED_MINTED",
+      "timestamp": "2026-11-19T15:33:52.591134+00:00"
+    }
+  ]
+}

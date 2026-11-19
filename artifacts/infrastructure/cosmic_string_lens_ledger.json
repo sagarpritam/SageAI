@@ -1,0 +1,109 @@
+{
+  "lens_grid_id": "CSLG-TOPOLOGICAL-01",
+  "string_tension_gmu": 1.25e-07,
+  "deficit_angle_arcsec": 2.15,
+  "angular_magnification_factor": 450.0,
+  "total_interferometer_baselines": 8,
+  "shear_detection_sensitivity_pct": 99.98,
+  "active_lensing_nodes": 4,
+  "last_calibration_timestamp": "2026-11-19T15:33:52.563954+00:00",
+  "lensing_nodes": [
+    {
+      "node_id": "CSLG-NODE-ALPHA",
+      "node_name": "Great Attractor Relativistic String Node",
+      "conical_deficit_arcsec": 2.25,
+      "magnification_power": 570.0,
+      "angular_resolution_microarcsec": 0.015,
+      "status": "LENSING_COHERENT_ALIGNED"
+    },
+    {
+      "node_id": "CSLG-NODE-BETA",
+      "node_name": "Perseus Cuspidal Loop Array",
+      "conical_deficit_arcsec": 2.12,
+      "magnification_power": 440.0,
+      "angular_resolution_microarcsec": 0.018,
+      "status": "LENSING_COHERENT_ALIGNED"
+    },
+    {
+      "node_id": "CSLG-NODE-GAMMA",
+      "node_name": "Shapley Deep Shear Interferometer",
+      "conical_deficit_arcsec": 2.25,
+      "magnification_power": 510.0,
+      "angular_resolution_microarcsec": 0.012,
+      "status": "LENSING_COHERENT_ALIGNED"
+    },
+    {
+      "node_id": "CSLG-NODE-DELTA",
+      "node_name": "Local Void Deflection Sentry",
+      "conical_deficit_arcsec": 2.05,
+      "magnification_power": 390.0,
+      "angular_resolution_microarcsec": 0.022,
+      "status": "CALIBRATION_SYNCHRONIZED"
+    }
+  ],
+  "shear_events": [
+    {
+      "event_id": "SHR-CSLG-801",
+      "node_id": "CSLG-NODE-ALPHA",
+      "target_quasar": "3C 273 Relativistic Jet Ingress",
+      "deflection_arcsec": 2.18,
+      "magnification_achieved": 480.0,
+      "status": "SHEAR_MAPPED_CONFIRMED",
+      "timestamp": "2026-11-19T20:25:00Z"
+    },
+    {
+      "event_id": "SHR-CSLG-802",
+      "node_id": "CSLG-NODE-ALPHA",
+      "target_quasar": "3C 273 Relativistic Jet Ingress",
+      "deflection_arcsec": 2.18,
+      "magnification_achieved": 495.0,
+      "status": "SHEAR_MAPPED_CONFIRMED",
+      "timestamp": "2026-11-19T15:22:07.686503+00:00"
+    },
+    {
+      "event_id": "SHR-CSLG-803",
+      "node_id": "CSLG-NODE-ALPHA",
+      "target_quasar": "3C 273 Relativistic Jet Ingress",
+      "deflection_arcsec": 2.25,
+      "magnification_achieved": 510.0,
+      "status": "SHEAR_MAPPED_CONFIRMED",
+      "timestamp": "2026-11-19T15:22:07.700491+00:00"
+    },
+    {
+      "event_id": "SHR-CSLG-804",
+      "node_id": "CSLG-NODE-ALPHA",
+      "target_quasar": "3C 273 Relativistic Jet Ingress",
+      "deflection_arcsec": 2.18,
+      "magnification_achieved": 525.0,
+      "status": "SHEAR_MAPPED_CONFIRMED",
+      "timestamp": "2026-11-19T15:26:24.267775+00:00"
+    },
+    {
+      "event_id": "SHR-CSLG-805",
+      "node_id": "CSLG-NODE-ALPHA",
+      "target_quasar": "3C 273 Relativistic Jet Ingress",
+      "deflection_arcsec": 2.25,
+      "magnification_achieved": 540.0,
+      "status": "SHEAR_MAPPED_CONFIRMED",
+      "timestamp": "2026-11-19T15:26:24.281973+00:00"
+    },
+    {
+      "event_id": "SHR-CSLG-806",
+      "node_id": "CSLG-NODE-ALPHA",
+      "target_quasar": "3C 273 Relativistic Jet Ingress",
+      "deflection_arcsec": 2.18,
+      "magnification_achieved": 555.0,
+      "status": "SHEAR_MAPPED_CONFIRMED",
+      "timestamp": "2026-11-19T15:33:52.549244+00:00"
+    },
+    {
+      "event_id": "SHR-CSLG-807",
+      "node_id": "CSLG-NODE-ALPHA",
+      "target_quasar": "3C 273 Relativistic Jet Ingress",
+      "deflection_arcsec": 2.25,
+      "magnification_achieved": 570.0,
+      "status": "SHEAR_MAPPED_CONFIRMED",
+      "timestamp": "2026-11-19T15:33:52.563954+00:00"
+    }
+  ]
+}

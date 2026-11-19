@@ -353,6 +353,9 @@ from app.routers import (
     stellar_crucible_routes,
     vacuum_decay_sentinel_routes,
     syndicated_debt_exchange_routes,
+    cosmic_string_lens_routes,
+    ctc_firewall_routes,
+    dark_matter_halo_dao_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -629,6 +632,9 @@ app.include_router(trans_galactic_wealth_fund_routes.router)
 app.include_router(stellar_crucible_routes.router)
 app.include_router(vacuum_decay_sentinel_routes.router)
 app.include_router(syndicated_debt_exchange_routes.router)
+app.include_router(cosmic_string_lens_routes.router)
+app.include_router(ctc_firewall_routes.router)
+app.include_router(dark_matter_halo_dao_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)
