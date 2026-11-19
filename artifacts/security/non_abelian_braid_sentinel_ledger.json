@@ -1,0 +1,67 @@
+{
+  "posture": {
+    "sentinel_id": "NAAS-TOPOLOGICAL-BRAID-01",
+    "quantum_hall_filling_factor": "5/2",
+    "anyon_statistics": "NON_ABELIAN_FIBONACCI_ISING",
+    "topological_gap_kelvin": 0.52,
+    "decoherence_suppression_factor": 1e-12,
+    "eavesdropping_rejection_db": -112.5,
+    "braid_unitary_fidelity_percent": 99.99999,
+    "status": "FAULT_TOLERANT_BRAID_PROTECTED",
+    "active_majorana_clusters": 4
+  },
+  "clusters": [
+    {
+      "cluster_id": "NAAS-CLUSTER-KITAEV-NANOWIRE",
+      "heterostructure": "InAs-Al-SUPERCONDUCTOR-HYBRID",
+      "majorana_zero_modes": 4,
+      "braid_generator": "SIGMA_1_SIGMA_2_BRAID",
+      "topological_qubits": 2,
+      "parity_readout_status": "ZERO_BIAS_CONDUCTANCE_PEAK_LOCKED"
+    },
+    {
+      "cluster_id": "NAAS-CLUSTER-FIBONACCI-GOLDEN",
+      "heterostructure": "BILAYER-FQHE-nu-12-5",
+      "majorana_zero_modes": 6,
+      "braid_generator": "UNIVERSAL_GOLDEN_RATIO_GATE",
+      "topological_qubits": 3,
+      "parity_readout_status": "NON_ABELIAN_FUSION_CHANNELS_STABLE"
+    },
+    {
+      "cluster_id": "NAAS-CLUSTER-MOORE-READ-PFAFFIAN",
+      "heterostructure": "GaAs-AlGaAs-2DEG-HIGH-MOBILITY",
+      "majorana_zero_modes": 8,
+      "braid_generator": "PFAFFIAN_ISOBARIC_PHASE_GATE",
+      "topological_qubits": 4,
+      "parity_readout_status": "FRACTIONAL_CHARGE_e_OVER_4_SECURED"
+    },
+    {
+      "cluster_id": "NAAS-CLUSTER-READ-REZAYI-PARAFERMION",
+      "heterostructure": "Z3-PARAFERMION-TOPOLOGICAL-INSULATOR",
+      "majorana_zero_modes": 6,
+      "braid_generator": "CLIFFORD_PLUS_T_FAULT_TOLERANT",
+      "topological_qubits": 3,
+      "parity_readout_status": "ENTANGLEMENT_WITNESS_CONFIRMED"
+    }
+  ],
+  "history": [
+    {
+      "weave_id": "NAAS-WEAVE-D9282222",
+      "cluster_id": "NAAS-CLUSTER-KITAEV-NANOWIRE",
+      "braid_cycles": 24,
+      "topological_invariance_fidelity_percent": 99.999995,
+      "decoherence_leakage_db": -114.8,
+      "timestamp": "2026-11-19T17:57:07.405424+00:00",
+      "status": "BRAID_UNITARY_WEAVED"
+    },
+    {
+      "weave_id": "NAAS-WEAVE-F0BFBA43",
+      "cluster_id": "NAAS-CLUSTER-KITAEV-NANOWIRE",
+      "braid_cycles": 24,
+      "topological_invariance_fidelity_percent": 99.999995,
+      "decoherence_leakage_db": -114.8,
+      "timestamp": "2026-11-19T18:05:35.175910+00:00",
+      "status": "BRAID_UNITARY_WEAVED"
+    }
+  ]
+}

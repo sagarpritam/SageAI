@@ -368,6 +368,9 @@ from app.routers import (
     axion_string_backbone_routes,
     unparticle_sentinel_routes,
     nuclear_pasta_dao_routes,
+    gravitational_wave_interferometer_routes,
+    non_abelian_braid_sentinel_routes,
+    baryon_asymmetry_dao_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -659,6 +662,9 @@ app.include_router(pbh_evaporation_clearinghouse_routes.router)
 app.include_router(axion_string_backbone_routes.router)
 app.include_router(unparticle_sentinel_routes.router)
 app.include_router(nuclear_pasta_dao_routes.router)
+app.include_router(gravitational_wave_interferometer_routes.router)
+app.include_router(non_abelian_braid_sentinel_routes.router)
+app.include_router(baryon_asymmetry_dao_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)

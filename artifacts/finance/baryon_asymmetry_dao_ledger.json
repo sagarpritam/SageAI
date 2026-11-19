@@ -1,0 +1,72 @@
+{
+  "summary": {
+    "dao_id": "BAID-PRIMORDIAL-LEPTOGENESIS-01",
+    "baryon_to_photon_ratio_eta_b": 6.1e-10,
+    "tensor_to_scalar_ratio_r": 0.028,
+    "inflationary_energy_scale_gev": 1e+16,
+    "sakharov_conditions_verified": true,
+    "electroweak_sphaleron_rate_per_sec": 3.4e+21,
+    "total_staked_inflationary_capital_quadrillion_usd": 670.0,
+    "projected_annualized_yield_percent": 24.8,
+    "status": "COSMIC_LEPTOGENESIS_DAO_OPTIMAL",
+    "active_baryogenesis_vaults": 4
+  },
+  "vaults": [
+    {
+      "vault_id": "BAID-VAULT-THERMAL-LEPTOGENESIS",
+      "mechanism": "HEAVY_RIGHT_HANDED_MAJORANA_DECAY",
+      "mass_scale_gev": 10000000000.0,
+      "cp_violation_epsilon": 1.2e-06,
+      "staked_capital_quadrillion_usd": 235.0,
+      "apy_percent": 24.2,
+      "status": "OUT_OF_EQUILIBRIUM_DECAY_ACCRETING"
+    },
+    {
+      "vault_id": "BAID-VAULT-AFFLECK-DINE-CONDENSATE",
+      "mechanism": "SUPERSYMMETRIC_FLAT_DIRECTION_CONDENSATE",
+      "mass_scale_gev": 100000000000000.0,
+      "cp_violation_epsilon": 4.5e-05,
+      "staked_capital_quadrillion_usd": 155.0,
+      "apy_percent": 25.6,
+      "status": "B_BALL_COHERENT_OSCILLATION_ACCRETING"
+    },
+    {
+      "vault_id": "BAID-VAULT-ELECTROWEAK-SPHALERON",
+      "mechanism": "CHIRAL_ANOMALY_B_PLUS_L_VIOLATION",
+      "mass_scale_gev": 240.0,
+      "cp_violation_epsilon": 8.9e-07,
+      "staked_capital_quadrillion_usd": 140.0,
+      "apy_percent": 23.8,
+      "status": "SPHALERON_TRANSITION_HARVESTING"
+    },
+    {
+      "vault_id": "BAID-VAULT-AXION-INFLATON-COUPLING",
+      "mechanism": "CHERN_SIMONS_FERMION_PRODUCTION",
+      "mass_scale_gev": 1e+16,
+      "cp_violation_epsilon": 0.00021,
+      "staked_capital_quadrillion_usd": 140.0,
+      "apy_percent": 25.8,
+      "status": "PARITY_VIOLATING_GAUGE_EXCITATION"
+    }
+  ],
+  "history": [
+    {
+      "stake_id": "BAID-STAKE-897C6A70",
+      "vault_id": "BAID-VAULT-THERMAL-LEPTOGENESIS",
+      "staked_volume_quadrillion_usd": 25.0,
+      "vault_total_staked_quadrillion_usd": 210.0,
+      "accrued_inflationary_yield_apy": 24.2,
+      "timestamp": "2026-11-19T17:57:07.410861+00:00",
+      "status": "INFLATIONARY_CAPITAL_STAKED"
+    },
+    {
+      "stake_id": "BAID-STAKE-07C7A9C0",
+      "vault_id": "BAID-VAULT-THERMAL-LEPTOGENESIS",
+      "staked_volume_quadrillion_usd": 25.0,
+      "vault_total_staked_quadrillion_usd": 235.0,
+      "accrued_inflationary_yield_apy": 24.2,
+      "timestamp": "2026-11-19T18:05:35.177528+00:00",
+      "status": "INFLATIONARY_CAPITAL_STAKED"
+    }
+  ]
+}
