@@ -377,6 +377,9 @@ from app.routers import (
     quantum_spin_liquid_routes,
     noncommutative_geometry_routes,
     cosmic_inflation_tensor_routes,
+    topological_crystalline_insulator_routes,
+    supergravity_green_schwarz_routes,
+    bec_dark_energy_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -677,6 +680,9 @@ app.include_router(cosmic_reionization_21cm_routes.router)
 app.include_router(quantum_spin_liquid_routes.router)
 app.include_router(noncommutative_geometry_routes.router)
 app.include_router(cosmic_inflation_tensor_routes.router)
+app.include_router(topological_crystalline_insulator_routes.router)
+app.include_router(supergravity_green_schwarz_routes.router)
+app.include_router(bec_dark_energy_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)
