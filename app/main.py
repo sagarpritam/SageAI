@@ -392,6 +392,9 @@ from app.routers import (
     ryu_takayanagi_routes,
     wald_entropy_routes,
     cosmic_censorship_routes,
+    modular_kms_routes,
+    casimir_polder_routes,
+    chiral_anomaly_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -707,6 +710,9 @@ app.include_router(hawking_area_dao_routes.router)
 app.include_router(ryu_takayanagi_routes.router)
 app.include_router(wald_entropy_routes.router)
 app.include_router(cosmic_censorship_routes.router)
+app.include_router(modular_kms_routes.router)
+app.include_router(casimir_polder_routes.router)
+app.include_router(chiral_anomaly_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)
