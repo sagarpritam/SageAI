@@ -1,0 +1,50 @@
+{
+  "switch_id": "QAHS-CHERN-INSULATOR-01",
+  "chern_number": 1,
+  "quantized_hall_conductance_e2_over_h": 1.0,
+  "longitudinal_resistance_ohms": 0.0,
+  "external_magnetic_field_tesla": 0.0,
+  "curie_temperature_kelvin": 142.5,
+  "backscattering_suppression_ratio": 1.84e-12,
+  "edge_channel_transmission_fidelity_pct": 99.99999,
+  "active_edge_channels": 4,
+  "chiral_edge_channels": [
+    {
+      "channel_id": "QAHS-CHANNEL-CHIRAL-01",
+      "channel_name": "Ingress North Boundary Edge",
+      "chirality_direction": "CLOCKWISE_RIGHT_MOVER",
+      "fermi_velocity_m_per_s": 520000.0,
+      "conductance_microsiemens": 38.74,
+      "qubit_crypto_packet_throughput_gbps": 1580.0,
+      "status": "CHIRAL_COMMUTATED_BALLISTIC"
+    },
+    {
+      "channel_id": "QAHS-CHANNEL-CHIRAL-02",
+      "channel_name": "Egress South Boundary Edge",
+      "chirality_direction": "CLOCKWISE_RIGHT_MOVER",
+      "fermi_velocity_m_per_s": 520000.0,
+      "conductance_microsiemens": 38.74,
+      "qubit_crypto_packet_throughput_gbps": 1280.0,
+      "status": "DISSIPATIONLESS_LOCKED"
+    },
+    {
+      "channel_id": "QAHS-CHANNEL-CHIRAL-03",
+      "channel_name": "Zero-Trust East Gate Boundary Edge",
+      "chirality_direction": "COUNTER_CLOCKWISE_LEFT_MOVER",
+      "fermi_velocity_m_per_s": 515000.0,
+      "conductance_microsiemens": 38.74,
+      "qubit_crypto_packet_throughput_gbps": 1150.0,
+      "status": "DISSIPATIONLESS_LOCKED"
+    },
+    {
+      "channel_id": "QAHS-CHANNEL-CHIRAL-04",
+      "channel_name": "Inter-Mesh West Router Boundary Edge",
+      "chirality_direction": "COUNTER_CLOCKWISE_LEFT_MOVER",
+      "fermi_velocity_m_per_s": 515000.0,
+      "conductance_microsiemens": 38.74,
+      "qubit_crypto_packet_throughput_gbps": 1150.0,
+      "status": "DISSIPATIONLESS_LOCKED"
+    }
+  ],
+  "last_chiral_commutation_epoch": "2026-11-19T16:22:01.096403+00:00"
+}

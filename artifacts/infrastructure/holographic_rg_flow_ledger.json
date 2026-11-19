@@ -1,0 +1,50 @@
+{
+  "substrate_id": "HRGF-ADS-CFT-RADIAL-01",
+  "conformal_boundary_dimension": 4,
+  "bulk_spacetime_dimension": 5,
+  "ads_curvature_radius_meters": 1.616e-35,
+  "c_theorem_central_charge_ratio": 1.482,
+  "dilaton_potential_v_min": -3.0,
+  "holographic_beta_function_residual": 1.15e-14,
+  "radial_flow_stability_pct": 99.99994,
+  "active_radial_slices": 4,
+  "bulk_radial_slices": [
+    {
+      "slice_id": "HRGF-SLICE-UV-BOUNDARY",
+      "slice_depth_z_coordinate": 0.001,
+      "dilaton_field_phi": 0.042,
+      "metric_warp_factor_a_z": 1050.0,
+      "central_charge_c": 128.5,
+      "rg_flow_energy_scale_gev": 1e+19,
+      "status": "DILATON_RECALIBRATED_OPTIMAL"
+    },
+    {
+      "slice_id": "HRGF-SLICE-INTERMEDIATE-ALPHA",
+      "slice_depth_z_coordinate": 0.25,
+      "dilaton_field_phi": 0.385,
+      "metric_warp_factor_a_z": 4.0,
+      "central_charge_c": 112.4,
+      "rg_flow_energy_scale_gev": 2500000000000000.0,
+      "status": "RUNNING_DILATON_STABLE"
+    },
+    {
+      "slice_id": "HRGF-SLICE-INTERMEDIATE-BETA",
+      "slice_depth_z_coordinate": 0.65,
+      "dilaton_field_phi": 0.892,
+      "metric_warp_factor_a_z": 1.538,
+      "central_charge_c": 98.7,
+      "rg_flow_energy_scale_gev": 5000000000.0,
+      "status": "RUNNING_DILATON_STABLE"
+    },
+    {
+      "slice_id": "HRGF-SLICE-IR-HORIZON",
+      "slice_depth_z_coordinate": 1.0,
+      "dilaton_field_phi": 1.414,
+      "metric_warp_factor_a_z": 1.0,
+      "central_charge_c": 86.7,
+      "rg_flow_energy_scale_gev": 100.0,
+      "status": "IR_CONFINED_STABLE"
+    }
+  ],
+  "last_radial_stabilization_cycle": "2026-11-19T16:22:01.089017+00:00"
+}

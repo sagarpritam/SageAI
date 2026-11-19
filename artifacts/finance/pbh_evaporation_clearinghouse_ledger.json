@@ -1,0 +1,53 @@
+{
+  "exchange_id": "PBHE-HAWKING-DECAY-01",
+  "average_pbh_mass_kg": 125000000000.0,
+  "hawking_temperature_kelvin": 982000000000.0,
+  "runaway_evaporation_luminosity_watts": 2.45e+17,
+  "entropy_exhaustion_time_horizon_years": 42.5,
+  "total_securitized_evaporation_capital_quadrillion_usd": 510.0,
+  "annualized_decay_spread_apy": 18.4,
+  "active_evaporation_tranches": 4,
+  "evaporation_tranches": [
+    {
+      "tranche_id": "PBHE-TRANCHE-ULTRAFAST-BURST",
+      "tranche_name": "Final-Stage Sub-Second Gamma Flash Tranche",
+      "pbh_mass_range_kg": "1.0e9 - 1.0e10",
+      "hawking_temp_kelvin": 122000000000000.0,
+      "notional_hedged_quadrillion_usd": 170.0,
+      "derivative_coupon_yield_apy": 24.5,
+      "risk_rating": "AAA-PRIMORDIAL",
+      "status": "HEDGE_AUCTION_CLEARED_CONFIRMED"
+    },
+    {
+      "tranche_id": "PBHE-TRANCHE-CENTURY-DECAY",
+      "tranche_name": "Decadal Hawking Steady Decay Tranche",
+      "pbh_mass_range_kg": "1.0e10 - 5.0e10",
+      "hawking_temp_kelvin": 24500000000000.0,
+      "notional_hedged_quadrillion_usd": 140.0,
+      "derivative_coupon_yield_apy": 19.2,
+      "risk_rating": "AA-COSMIC",
+      "status": "SETTLED_HEDGED"
+    },
+    {
+      "tranche_id": "PBHE-TRANCHE-MILLENNIAL-HORIZON",
+      "tranche_name": "Millennial Primordial Horizon Preservation Tranche",
+      "pbh_mass_range_kg": "5.0e10 - 1.5e11",
+      "hawking_temp_kelvin": 8180000000000.0,
+      "notional_hedged_quadrillion_usd": 120.0,
+      "derivative_coupon_yield_apy": 16.5,
+      "risk_rating": "A-RELIC",
+      "status": "SETTLED_HEDGED"
+    },
+    {
+      "tranche_id": "PBHE-TRANCHE-EQUATORIAL-RESERVE",
+      "tranche_name": "Equatorial Accretion Backstop Liquidity Tranche",
+      "pbh_mass_range_kg": "1.5e11 - 5.0e11",
+      "hawking_temp_kelvin": 2730000000000.0,
+      "notional_hedged_quadrillion_usd": 100.0,
+      "derivative_coupon_yield_apy": 13.4,
+      "risk_rating": "AA-COSMIC",
+      "status": "SETTLED_HEDGED"
+    }
+  ],
+  "last_settlement_epoch": "2026-11-19T16:22:01.102627+00:00"
+}

@@ -362,6 +362,9 @@ from app.routers import (
     topological_quantum_memory_routes,
     vacuum_birefringence_cloak_routes,
     cosmic_neutrino_dex_routes,
+    holographic_rg_flow_routes,
+    quantum_anomalous_hall_routes,
+    pbh_evaporation_clearinghouse_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -647,6 +650,9 @@ app.include_router(universal_expansion_clearinghouse_routes.router)
 app.include_router(topological_quantum_memory_routes.router)
 app.include_router(vacuum_birefringence_cloak_routes.router)
 app.include_router(cosmic_neutrino_dex_routes.router)
+app.include_router(holographic_rg_flow_routes.router)
+app.include_router(quantum_anomalous_hall_routes.router)
+app.include_router(pbh_evaporation_clearinghouse_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)
