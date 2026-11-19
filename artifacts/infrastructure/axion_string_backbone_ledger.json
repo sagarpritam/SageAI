@@ -1,0 +1,49 @@
+{
+  "backbone_id": "ASNB-TOPOLOGICAL-STRING-01",
+  "peccei_quinn_breaking_scale_gev": 1000000000000.0,
+  "domain_wall_number_n_dw": 1,
+  "axion_photon_coupling_g_a_gamma_gev": 1.2e-14,
+  "topological_tension_gev2": 1e+24,
+  "network_throughput_petabits_per_sec": 1000.0,
+  "topological_coherence_pct": 99.99996,
+  "active_resonators": 4,
+  "string_wall_resonators": [
+    {
+      "resonator_id": "ASNB-RES-KIBBLE-ALPHA",
+      "resonator_name": "Kibble Cosmic Loop Ingress Hub",
+      "string_curvature_radius_au": 142.5,
+      "domain_wall_surface_tension_mev3": 4800000000.0,
+      "resonant_frequency_ghz": 245.0,
+      "channel_capacity_tbps": 250000.0,
+      "status": "RESONANCE_HARMONIC_LOCKED"
+    },
+    {
+      "resonator_id": "ASNB-RES-VILENKIN-BETA",
+      "resonator_name": "Vilenkin Cuspidal Emission Relay",
+      "string_curvature_radius_au": 98.2,
+      "domain_wall_surface_tension_mev3": 4800000000.0,
+      "resonant_frequency_ghz": 310.2,
+      "channel_capacity_tbps": 250000.0,
+      "status": "TOPOLOGICAL_SUPERLUMINAL_LOCKED"
+    },
+    {
+      "resonator_id": "ASNB-RES-HIKOSAKA-GAMMA",
+      "resonator_name": "Hikosaka Inter-Cluster Bridging Node",
+      "string_curvature_radius_au": 320.0,
+      "domain_wall_surface_tension_mev3": 4800000000.0,
+      "resonant_frequency_ghz": 185.0,
+      "channel_capacity_tbps": 250000.0,
+      "status": "TOPOLOGICAL_SUPERLUMINAL_LOCKED"
+    },
+    {
+      "resonator_id": "ASNB-RES-SIKIVIE-DELTA",
+      "resonator_name": "Sikivie Cavity Primakoff Core",
+      "string_curvature_radius_au": 54.0,
+      "domain_wall_surface_tension_mev3": 4800000000.0,
+      "resonant_frequency_ghz": 450.0,
+      "channel_capacity_tbps": 250000.0,
+      "status": "TOPOLOGICAL_SUPERLUMINAL_LOCKED"
+    }
+  ],
+  "last_harmonic_resonance_epoch": "2026-11-19T16:34:41.405494+00:00"
+}

@@ -1,0 +1,49 @@
+{
+  "sentinel_id": "USIS-GEORGI-CONFORMAL-01",
+  "conformal_cutoff_scale_tev": 1.0,
+  "scaling_dimension_d_u": 1.35,
+  "phase_space_spectral_density_ratio": 0.884,
+  "continuous_missing_energy_threshold_gev": 0.05,
+  "sidechannel_leakage_rejection_db": -108.4,
+  "sentinel_audit_fidelity_pct": 99.99998,
+  "active_detection_sectors": 4,
+  "detection_sectors": [
+    {
+      "sector_id": "USIS-SECTOR-BANKS-ZAKS-01",
+      "sector_name": "Banks-Zaks Infrared Fixed Point Perimeter",
+      "operator_conformal_spin": 0,
+      "propagator_phase_angle_rad": 1.099,
+      "missing_energy_flux_gev": 0.0019999999999999983,
+      "quench_latency_picoseconds": 4.2,
+      "status": "UNPARTICLE_LEAKAGE_NEUTRALIZED"
+    },
+    {
+      "sector_id": "USIS-SECTOR-GEORGI-VECTOR-02",
+      "sector_name": "Georgi Vector Current Ingress Interceptor",
+      "operator_conformal_spin": 1,
+      "propagator_phase_angle_rad": 1.099,
+      "missing_energy_flux_gev": 0.008,
+      "quench_latency_picoseconds": 3.8,
+      "status": "CONFORMALLY_SHIELDED"
+    },
+    {
+      "sector_id": "USIS-SECTOR-SCALAR-CONTINUUM-03",
+      "sector_name": "Fractional Scalar Continuum Sensor",
+      "operator_conformal_spin": 0,
+      "propagator_phase_angle_rad": 1.099,
+      "missing_energy_flux_gev": 0.015,
+      "quench_latency_picoseconds": 4.5,
+      "status": "CONFORMALLY_SHIELDED"
+    },
+    {
+      "sector_id": "USIS-SECTOR-TENSOR-METRIC-04",
+      "sector_name": "Rank-2 Tensor Energy-Momentum Sentinel",
+      "operator_conformal_spin": 2,
+      "propagator_phase_angle_rad": 1.099,
+      "missing_energy_flux_gev": 0.005,
+      "quench_latency_picoseconds": 3.2,
+      "status": "CONFORMALLY_SHIELDED"
+    }
+  ],
+  "last_conformal_quench_epoch": "2026-11-19T16:34:41.419792+00:00"
+}

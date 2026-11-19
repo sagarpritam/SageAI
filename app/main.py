@@ -365,6 +365,9 @@ from app.routers import (
     holographic_rg_flow_routes,
     quantum_anomalous_hall_routes,
     pbh_evaporation_clearinghouse_routes,
+    axion_string_backbone_routes,
+    unparticle_sentinel_routes,
+    nuclear_pasta_dao_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -653,6 +656,9 @@ app.include_router(cosmic_neutrino_dex_routes.router)
 app.include_router(holographic_rg_flow_routes.router)
 app.include_router(quantum_anomalous_hall_routes.router)
 app.include_router(pbh_evaporation_clearinghouse_routes.router)
+app.include_router(axion_string_backbone_routes.router)
+app.include_router(unparticle_sentinel_routes.router)
+app.include_router(nuclear_pasta_dao_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)
