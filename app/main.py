@@ -416,6 +416,9 @@ from app.routers import (
     lsm_spinon_routes,
     jackiw_rebbi_routes,
     sen_entropy_routes,
+    laughlin_quasiparticle_routes,
+    goldstone_wilczek_routes,
+    mock_modular_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -755,6 +758,9 @@ app.include_router(modave_attractor_routes.router)
 app.include_router(lsm_spinon_routes.router)
 app.include_router(jackiw_rebbi_routes.router)
 app.include_router(sen_entropy_routes.router)
+app.include_router(laughlin_quasiparticle_routes.router)
+app.include_router(goldstone_wilczek_routes.router)
+app.include_router(mock_modular_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)
