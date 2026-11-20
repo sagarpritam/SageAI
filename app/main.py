@@ -398,6 +398,9 @@ from app.routers import (
     grover_oracle_routes,
     aharonov_bohm_routes,
     penrose_process_routes,
+    berry_holonomic_routes,
+    wheeler_eraser_routes,
+    hawking_evaporation_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -719,6 +722,9 @@ app.include_router(chiral_anomaly_routes.router)
 app.include_router(grover_oracle_routes.router)
 app.include_router(aharonov_bohm_routes.router)
 app.include_router(penrose_process_routes.router)
+app.include_router(berry_holonomic_routes.router)
+app.include_router(wheeler_eraser_routes.router)
+app.include_router(hawking_evaporation_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)
