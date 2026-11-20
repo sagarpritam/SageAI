@@ -404,6 +404,9 @@ from app.routers import (
     bec_superfluid_routes,
     fqhe_anyonic_routes,
     holo_screening_routes,
+    anyon_topological_routes,
+    majorana_parity_routes,
+    ryu_takayanagi_dao_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -731,6 +734,9 @@ app.include_router(hawking_evaporation_routes.router)
 app.include_router(bec_superfluid_routes.router)
 app.include_router(fqhe_anyonic_routes.router)
 app.include_router(holo_screening_routes.router)
+app.include_router(anyon_topological_routes.router)
+app.include_router(majorana_parity_routes.router)
+app.include_router(ryu_takayanagi_dao_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)
