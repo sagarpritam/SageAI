@@ -395,6 +395,9 @@ from app.routers import (
     modular_kms_routes,
     casimir_polder_routes,
     chiral_anomaly_routes,
+    grover_oracle_routes,
+    aharonov_bohm_routes,
+    penrose_process_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -713,6 +716,9 @@ app.include_router(cosmic_censorship_routes.router)
 app.include_router(modular_kms_routes.router)
 app.include_router(casimir_polder_routes.router)
 app.include_router(chiral_anomaly_routes.router)
+app.include_router(grover_oracle_routes.router)
+app.include_router(aharonov_bohm_routes.router)
+app.include_router(penrose_process_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)
