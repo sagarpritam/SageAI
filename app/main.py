@@ -401,6 +401,9 @@ from app.routers import (
     berry_holonomic_routes,
     wheeler_eraser_routes,
     hawking_evaporation_routes,
+    bec_superfluid_routes,
+    fqhe_anyonic_routes,
+    holo_screening_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -725,6 +728,9 @@ app.include_router(penrose_process_routes.router)
 app.include_router(berry_holonomic_routes.router)
 app.include_router(wheeler_eraser_routes.router)
 app.include_router(hawking_evaporation_routes.router)
+app.include_router(bec_superfluid_routes.router)
+app.include_router(fqhe_anyonic_routes.router)
+app.include_router(holo_screening_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)
