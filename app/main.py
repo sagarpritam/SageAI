@@ -413,6 +413,9 @@ from app.routers import (
     spinor_bec_routes,
     witten_dyon_routes,
     modave_attractor_routes,
+    lsm_spinon_routes,
+    jackiw_rebbi_routes,
+    sen_entropy_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -749,6 +752,9 @@ app.include_router(swampland_cobordism_routes.router)
 app.include_router(spinor_bec_routes.router)
 app.include_router(witten_dyon_routes.router)
 app.include_router(modave_attractor_routes.router)
+app.include_router(lsm_spinon_routes.router)
+app.include_router(jackiw_rebbi_routes.router)
+app.include_router(sen_entropy_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)
