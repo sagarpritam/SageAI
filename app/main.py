@@ -407,6 +407,9 @@ from app.routers import (
     anyon_topological_routes,
     majorana_parity_routes,
     ryu_takayanagi_dao_routes,
+    topological_defect_routes,
+    chiral_abj_routes,
+    swampland_cobordism_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -737,6 +740,9 @@ app.include_router(holo_screening_routes.router)
 app.include_router(anyon_topological_routes.router)
 app.include_router(majorana_parity_routes.router)
 app.include_router(ryu_takayanagi_dao_routes.router)
+app.include_router(topological_defect_routes.router)
+app.include_router(chiral_abj_routes.router)
+app.include_router(swampland_cobordism_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)
