@@ -434,6 +434,9 @@ from app.routers import (
     morava_k_theory_routes,
     aps_eta_routes,
     grothendieck_serre_routes,
+    voevodsky_slice_routes,
+    connes_spectral_routes,
+    geometric_langlands_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -791,6 +794,9 @@ app.include_router(donaldson_thomas_routes.router)
 app.include_router(morava_k_theory_routes.router)
 app.include_router(aps_eta_routes.router)
 app.include_router(grothendieck_serre_routes.router)
+app.include_router(voevodsky_slice_routes.router)
+app.include_router(connes_spectral_routes.router)
+app.include_router(geometric_langlands_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)
