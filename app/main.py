@@ -419,6 +419,9 @@ from app.routers import (
     laughlin_quasiparticle_routes,
     goldstone_wilczek_routes,
     mock_modular_routes,
+    derived_morita_routes,
+    aps_boundary_routes,
+    drinfeld_center_routes,
     moore_read_routes,
     tknn_chern_routes,
     osv_topological_routes,
@@ -779,6 +782,9 @@ app.include_router(sen_entropy_routes.router)
 app.include_router(laughlin_quasiparticle_routes.router)
 app.include_router(goldstone_wilczek_routes.router)
 app.include_router(mock_modular_routes.router)
+app.include_router(derived_morita_routes.router)
+app.include_router(aps_boundary_routes.router)
+app.include_router(drinfeld_center_routes.router)
 app.include_router(moore_read_routes.router)
 app.include_router(tknn_chern_routes.router)
 app.include_router(osv_topological_routes.router)

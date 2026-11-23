@@ -5,7 +5,7 @@
     "jeans_scale_astronomical_kpc": 1.4,
     "gross_pitaevskii_quantum_pressure_ratio": 1.0,
     "dark_energy_equation_of_state_w": -1.0,
-    "total_staked_superfluid_capital_quadrillion_usd": 780.0,
+    "total_staked_superfluid_capital_quadrillion_usd": 840.0,
     "projected_annualized_yield_percent": 29.5,
     "status": "MACROSCOPIC_BEC_SUPERFLUID_OPTIMAL",
     "active_condensate_vaults": 4
@@ -15,7 +15,7 @@
       "vault_id": "FUZZY-AXION-SOLITON-CORE",
       "condensate_phase": "Macroscopic Fuzzy Axion Core Condensate",
       "healing_length_parsecs": 350.0,
-      "staked_capital_quadrillion_usd": 250.0,
+      "staked_capital_quadrillion_usd": 310.0,
       "target_annual_yield_apy": 31.0,
       "status": "SOLITON_CORE_COHERENT"
     },
@@ -45,6 +45,24 @@
     }
   ],
   "stakes": [
+    {
+      "stake_id": "BECDE-STAKE-E92F78D4",
+      "vault_id": "FUZZY-AXION-SOLITON-CORE",
+      "staked_volume_quadrillion_usd": 30.0,
+      "vault_total_staked_quadrillion_usd": 310.0,
+      "accrued_superfluid_yield_apy": 31.0,
+      "timestamp": "2026-11-23T19:32:41.066857+00:00",
+      "status": "SUPERFLUID_CAPITAL_STAKED"
+    },
+    {
+      "stake_id": "BECDE-STAKE-3DCF7429",
+      "vault_id": "FUZZY-AXION-SOLITON-CORE",
+      "staked_volume_quadrillion_usd": 30.0,
+      "vault_total_staked_quadrillion_usd": 280.0,
+      "accrued_superfluid_yield_apy": 31.0,
+      "timestamp": "2026-11-23T19:31:39.489378+00:00",
+      "status": "SUPERFLUID_CAPITAL_STAKED"
+    },
     {
       "stake_id": "BECDE-STAKE-AC339663",
       "vault_id": "FUZZY-AXION-SOLITON-CORE",

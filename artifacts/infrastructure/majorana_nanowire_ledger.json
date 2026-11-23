@@ -47,6 +47,24 @@
   ],
   "shuttles": [
     {
+      "shuttle_id": "MZM-SHUTTLE-A694E0CE",
+      "channel_id": "INAS-AL-NANOWIRE-ALPHA",
+      "gate_voltage_bias_mv": 45.0,
+      "braiding_angle_rad": 1.5708,
+      "braiding_fidelity": 0.999999,
+      "timestamp": "2026-11-23T19:32:42.027340+00:00",
+      "status": "MZM_BRAID_CYCLE_COMPLETED"
+    },
+    {
+      "shuttle_id": "MZM-SHUTTLE-D82F4066",
+      "channel_id": "INAS-AL-NANOWIRE-ALPHA",
+      "gate_voltage_bias_mv": 45.0,
+      "braiding_angle_rad": 1.5708,
+      "braiding_fidelity": 0.999999,
+      "timestamp": "2026-11-23T19:31:39.598456+00:00",
+      "status": "MZM_BRAID_CYCLE_COMPLETED"
+    },
+    {
       "shuttle_id": "MZM-SHUTTLE-F652794A",
       "channel_id": "INAS-AL-NANOWIRE-ALPHA",
       "gate_voltage_bias_mv": 45.0,

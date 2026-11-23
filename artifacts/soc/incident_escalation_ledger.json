@@ -1,5 +1,75 @@
 [
   {
+    "incident_id": "INC-2026-9502",
+    "title": "Edge POP-US-EAST Adaptive Kerberoasting Surge Contained",
+    "severity": "CRITICAL",
+    "status": "CONTAINED",
+    "target_asset": "POP-US-EAST (Ashburn / IAD)",
+    "threat_actor": "APT-FIN8",
+    "mitre_techniques": [
+      "T1110.003",
+      "T1558.003"
+    ],
+    "containment_latency_ms": 8.4,
+    "ebpf_rule_applied": "XDP_DROP_RATE_CLAMP_V8",
+    "slack_broadcast": {
+      "channel": "#soc-critical",
+      "ts": "1795462331.003",
+      "delivered": true,
+      "broadcast_summary": "[CRITICAL] Incident INC-2026-9502 dispatched: Edge POP-US-EAST Adaptive Kerberoasting Surge Contained on POP-US-EAST (Ashburn / IAD) contained in 8.4ms"
+    },
+    "pagerduty_escalation": {
+      "incident_key": "PD-INC-2026-9502",
+      "status": "triggered",
+      "urgency": "high",
+      "assignee": "Autonomous SOC Incident Commander (AI + On-Call CISO)"
+    },
+    "nist_ir_category": "NIST SP 800-61 Rev. 2 / Computer Security Incident Handling",
+    "compliance_tags": [
+      "SOC2-CC7.3",
+      "ISO27001-A.16.1",
+      "PCI-DSS-Req12"
+    ],
+    "created_at": 1795462331.9310498,
+    "resolved_at": 1795462331.9394498,
+    "merkle_record_hash": "d883973726f48372b42f8ecdc3ec8fa2abcb49a4fefadcc3808ee12bb09beaf7"
+  },
+  {
+    "incident_id": "INC-2026-9501",
+    "title": "Edge POP-US-EAST Adaptive Kerberoasting Surge Contained",
+    "severity": "CRITICAL",
+    "status": "CONTAINED",
+    "target_asset": "POP-US-EAST (Ashburn / IAD)",
+    "threat_actor": "APT-FIN8",
+    "mitre_techniques": [
+      "T1110.003",
+      "T1558.003"
+    ],
+    "containment_latency_ms": 8.4,
+    "ebpf_rule_applied": "XDP_DYNAMIC_CLAMP_V9",
+    "slack_broadcast": {
+      "channel": "#soc-critical",
+      "ts": "1795462294.003",
+      "delivered": true,
+      "broadcast_summary": "[CRITICAL] Incident INC-2026-9501 dispatched: Edge POP-US-EAST Adaptive Kerberoasting Surge Contained on POP-US-EAST (Ashburn / IAD) contained in 8.4ms"
+    },
+    "pagerduty_escalation": {
+      "incident_key": "PD-INC-2026-9501",
+      "status": "triggered",
+      "urgency": "high",
+      "assignee": "Autonomous SOC Incident Commander (AI + On-Call CISO)"
+    },
+    "nist_ir_category": "NIST SP 800-61 Rev. 2 / Computer Security Incident Handling",
+    "compliance_tags": [
+      "SOC2-CC7.3",
+      "ISO27001-A.16.1",
+      "PCI-DSS-Req12"
+    ],
+    "created_at": 1795462294.6440935,
+    "resolved_at": 1795462294.6524935,
+    "merkle_record_hash": "af9f29b96f66197ad93abcf8a1e41cd5ca727c6fd5c2c3bf739198b012a90a1f"
+  },
+  {
     "incident_id": "INC-2026-9500",
     "title": "POP-EU-WEST TLS Replay Intercepted",
     "severity": "CRITICAL",

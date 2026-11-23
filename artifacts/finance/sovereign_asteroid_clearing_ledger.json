@@ -9,7 +9,7 @@
   "participating_aerospace_smelters": 16,
   "active_orbital_assay_drones": 32,
   "spectral_survey_verification_standard": "SmassII-M Type Asteroid Optical Polarimetry",
-  "last_custodial_assay_timestamp": "2026-11-19T00:36:00Z",
+  "last_custodial_assay_timestamp": "2026-11-23T19:32:29.235137+00:00",
   "asteroids": [
     {
       "asteroid_id": "nea-1986-da-01",
@@ -66,6 +66,28 @@
       "nickel_tons_allocated": 42000.0,
       "smelter_counterparty": "Tokyo Orbital Foundry & Space Manufacturing Consortium",
       "timestamp": "2026-11-19T00:36:00Z",
+      "status": "ASTEROID_OFFTAKE_VOUCHER_SETTLED"
+    },
+    {
+      "receipt_id": "AST-VCHR-BB2DA45B",
+      "asteroid_id": "nea-1986-da-01",
+      "asteroid_name": "Asteroid (3554) Amun M-Type Core 01",
+      "settlement_usd": 85000000.0,
+      "platinum_tons_allocated": 35.0,
+      "nickel_tons_allocated": 42000.0,
+      "smelter_counterparty": "Tokyo Orbital Foundry & Space Manufacturing Consortium",
+      "timestamp": "2026-11-23T19:31:37.806868+00:00",
+      "status": "ASTEROID_OFFTAKE_VOUCHER_SETTLED"
+    },
+    {
+      "receipt_id": "AST-VCHR-70AA1FE6",
+      "asteroid_id": "nea-1986-da-01",
+      "asteroid_name": "Asteroid (3554) Amun M-Type Core 01",
+      "settlement_usd": 85000000.0,
+      "platinum_tons_allocated": 35.0,
+      "nickel_tons_allocated": 42000.0,
+      "smelter_counterparty": "Tokyo Orbital Foundry & Space Manufacturing Consortium",
+      "timestamp": "2026-11-23T19:32:29.235137+00:00",
       "status": "ASTEROID_OFFTAKE_VOUCHER_SETTLED"
     }
   ]

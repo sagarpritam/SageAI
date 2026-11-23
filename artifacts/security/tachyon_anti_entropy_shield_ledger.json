@@ -1,16 +1,16 @@
 {
   "shield_id": "TAES-NONHERMITIAN-PT-01",
-  "pt_symmetry_breaking_threshold_gev": 9.42e18,
-  "negative_entropy_rate_j_k_sec": -6.85e26,
-  "tachyon_condensate_density_gev_m3": 4.15e22,
+  "pt_symmetry_breaking_threshold_gev": 9.42e+18,
+  "negative_entropy_rate_j_k_sec": -6.85e+26,
+  "tachyon_condensate_density_gev_m3": 4.15e+22,
   "decoherence_damping_factor_pct": 99.9994,
   "active_shield_sectors": 4,
-  "last_quench_timestamp": "2026-11-19T21:05:00Z",
+  "last_quench_timestamp": "2026-11-23T19:32:35.768432+00:00",
   "shield_sectors": [
     {
       "sector_id": "TAES-SECTOR-PRIME",
       "sector_name": "Galactic Central PT-Symmetric Aegis",
-      "condensate_pressure_gpa": 7.8e15,
+      "condensate_pressure_gpa": 7800000000000000.0,
       "entropy_suppression_pct": 99.9998,
       "non_unitary_quench_rate_mhz": 420.5,
       "status": "PT_SYMMETRIC_UNBROKEN"
@@ -18,7 +18,7 @@
     {
       "sector_id": "TAES-SECTOR-INNER",
       "sector_name": "Inner Spiral Arm Tachyon Matrix",
-      "condensate_pressure_gpa": 6.2e15,
+      "condensate_pressure_gpa": 6200000000000000.0,
       "entropy_suppression_pct": 99.9992,
       "non_unitary_quench_rate_mhz": 380.2,
       "status": "PT_SYMMETRIC_UNBROKEN"
@@ -26,7 +26,7 @@
     {
       "sector_id": "TAES-SECTOR-PERSEUS",
       "sector_name": "Perseus Quadrant Condensate Field",
-      "condensate_pressure_gpa": 5.9e15,
+      "condensate_pressure_gpa": 5900000000000000.0,
       "entropy_suppression_pct": 99.9989,
       "non_unitary_quench_rate_mhz": 365.0,
       "status": "PT_SYMMETRIC_UNBROKEN"
@@ -34,11 +34,30 @@
     {
       "sector_id": "TAES-SECTOR-VOID",
       "sector_name": "Outer Void Decoupling Perimeter",
-      "condensate_pressure_gpa": 4.8e15,
+      "condensate_pressure_gpa": 4800000000000000.0,
       "entropy_suppression_pct": 99.9985,
       "non_unitary_quench_rate_mhz": 310.8,
       "status": "CALIBRATION_SYNCHRONIZED"
     }
   ],
-  "quench_events": []
+  "quench_events": [
+    {
+      "event_id": "TAES-QNC-0001",
+      "sector_id": "TAES-SECTOR-PRIME",
+      "quench_mode": "NON_HERMITIAN_PT_SYMMETRIC",
+      "delta_entropy_j_k": -2.5e+24,
+      "decoherence_quenched_pct": 99.9998,
+      "status": "DECOHERENCE_QUENCHED_SECURE",
+      "timestamp": "2026-11-23T19:31:38.722185+00:00"
+    },
+    {
+      "event_id": "TAES-QNC-0002",
+      "sector_id": "TAES-SECTOR-PRIME",
+      "quench_mode": "NON_HERMITIAN_PT_SYMMETRIC",
+      "delta_entropy_j_k": -2.5e+24,
+      "decoherence_quenched_pct": 99.9998,
+      "status": "DECOHERENCE_QUENCHED_SECURE",
+      "timestamp": "2026-11-23T19:32:35.768418+00:00"
+    }
+  ]
 }

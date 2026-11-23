@@ -2,7 +2,7 @@
   "dao_id": "NEKRASOV-INSTANTON-DAO-01",
   "dao_name": "Nekrasov Instanton Partition Function & Omega-Background Arbitrage DAO",
   "status": "ARBITRAGE_ACTIVE",
-  "total_staked_nekrasov_capital_quadrillion_usd": 1650.0,
+  "total_staked_nekrasov_capital_quadrillion_usd": 1750.0,
   "projected_annualized_yield_percent": 60.0,
   "prepotential_convergence_percent": 99.99999,
   "active_nekrasov_vaults": 4,
@@ -10,7 +10,7 @@
     {
       "vault_id": "NEKRASOV-OMEGA-CORE-ALPHA",
       "vault_name": "Omega-Background Equivariant Localization Core",
-      "allocated_capital_quadrillion_usd": 600.0,
+      "allocated_capital_quadrillion_usd": 700.0,
       "projected_yield_apy_percent": 60.0,
       "prepotential_convergence": 0.9999999,
       "status": "STAKE_EXPANDED_NEKRASOV"
@@ -67,6 +67,24 @@
       "projected_yield_apy_percent": 60.0,
       "status": "STAKED",
       "timestamp": "2026-11-23T15:59:36.498834+00:00"
+    },
+    {
+      "stake_id": "NEKRASOV-STAKE-C08CD923",
+      "vault_id": "NEKRASOV-OMEGA-CORE-ALPHA",
+      "staked_volume_quadrillion_usd": 50.0,
+      "total_staked_nekrasov_capital_quadrillion_usd": 1700.0,
+      "projected_yield_apy_percent": 60.0,
+      "status": "STAKED",
+      "timestamp": "2026-11-23T19:31:44.176181+00:00"
+    },
+    {
+      "stake_id": "NEKRASOV-STAKE-FCB54B04",
+      "vault_id": "NEKRASOV-OMEGA-CORE-ALPHA",
+      "staked_volume_quadrillion_usd": 50.0,
+      "total_staked_nekrasov_capital_quadrillion_usd": 1750.0,
+      "projected_yield_apy_percent": 60.0,
+      "status": "STAKED",
+      "timestamp": "2026-11-23T19:32:52.084179+00:00"
     }
   ]
 }

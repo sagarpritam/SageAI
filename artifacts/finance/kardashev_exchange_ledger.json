@@ -3,12 +3,12 @@
   "status": "BASEL_V_ENERGY_DERIVATIVES_TRADING_ACTIVE",
   "regulatory_treaty": "Basel V Inter-Stellar Kardashev Energy Accord",
   "total_open_interest_usd": 64500000000.0,
-  "cleared_daily_volume_usd": 18200000000.0,
+  "cleared_daily_volume_usd": 19655000000.0,
   "notional_energy_underwritten_petawatt_hours": 1420.0,
   "sol_flux_beaming_collateral_ratio_pct": 152.8,
   "participating_sovereign_trading_desks": 32,
   "systemic_clearing_liquidity_usd": 42000000000.0,
-  "last_clearing_settlement_timestamp": "2026-11-19T02:27:00Z",
+  "last_clearing_settlement_timestamp": "2026-11-23T19:32:31.736736+00:00",
   "contracts": [
     {
       "contract_id": "kex-contract-dyson-01",
@@ -68,6 +68,34 @@
       "counterparty": "Global Planetary Grid Syndicate",
       "timestamp": "2026-11-19T02:25:00Z",
       "status": "KARDASHEV_TRADE_CLEARED"
+    },
+    {
+      "trade_id": "kex-trade-2f8fcdc2",
+      "contract_id": "kex-contract-dyson-01",
+      "symbol": "DYS-140G-PWH",
+      "contract_name": "Dyson 140 GHz Microwave Spot PWh",
+      "contracts_cleared": 1500,
+      "cleared_pwh": 15.0,
+      "settlement_usd": 727500000.0,
+      "margin_locked_usd": 109125000.0,
+      "counterparty": "Global Planetary Grid Syndicate",
+      "timestamp": "2026-11-23T19:31:38.274415+00:00",
+      "status": "KARDASHEV_TRADE_CLEARED",
+      "success": true
+    },
+    {
+      "trade_id": "kex-trade-a2f5307d",
+      "contract_id": "kex-contract-dyson-01",
+      "symbol": "DYS-140G-PWH",
+      "contract_name": "Dyson 140 GHz Microwave Spot PWh",
+      "contracts_cleared": 1500,
+      "cleared_pwh": 15.0,
+      "settlement_usd": 727500000.0,
+      "margin_locked_usd": 109125000.0,
+      "counterparty": "Global Planetary Grid Syndicate",
+      "timestamp": "2026-11-23T19:32:31.736736+00:00",
+      "status": "KARDASHEV_TRADE_CLEARED",
+      "success": true
     }
   ]
 }

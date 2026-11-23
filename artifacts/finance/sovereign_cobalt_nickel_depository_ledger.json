@@ -3,13 +3,13 @@
   "status": "SEABED_NODULE_CRITICAL_MINERALS_ACTIVE",
   "total_stock_cobalt_nickel_tons": 40000.0,
   "depository_valuation_usd": 3200000000.0,
-  "cleared_hedging_volume_usd": 1410000000.0,
+  "cleared_hedging_volume_usd": 1540000000.0,
   "cobalt_metric_tons": 8500.0,
   "nickel_class1_metric_tons": 31500.0,
   "nodule_provenance": "Clarion-Clipperton Zone (CCZ) ISA Certified",
   "participating_battery_gigafactories": 22,
   "average_ore_grade_combined_pct": 3.25,
-  "last_depository_audit_timestamp": "2026-11-18T18:05:32.064142+00:00",
+  "last_depository_audit_timestamp": "2026-11-23T19:32:27.283643+00:00",
   "vaults": [
     {
       "vault_id": "nodule-vault-manzanillo-01",
@@ -81,6 +81,26 @@
       "cobalt_tons_allocated": 75.0,
       "nickel_tons_allocated": 325.0,
       "timestamp": "2026-11-18T18:05:32.064142+00:00",
+      "status": "BATTERY_MINERALS_HEDGING_SETTLED"
+    },
+    {
+      "event_id": "NODULE-SETTLE-F06FB226",
+      "vault_id": "nodule-vault-manzanillo-01",
+      "vault_name": "Pacific Coast Deep Marine Minerals Depository 01",
+      "settlement_usd": 65000000.0,
+      "cobalt_tons_allocated": 75.0,
+      "nickel_tons_allocated": 325.0,
+      "timestamp": "2026-11-23T19:31:37.612799+00:00",
+      "status": "BATTERY_MINERALS_HEDGING_SETTLED"
+    },
+    {
+      "event_id": "NODULE-SETTLE-F05873C2",
+      "vault_id": "nodule-vault-manzanillo-01",
+      "vault_name": "Pacific Coast Deep Marine Minerals Depository 01",
+      "settlement_usd": 65000000.0,
+      "cobalt_tons_allocated": 75.0,
+      "nickel_tons_allocated": 325.0,
+      "timestamp": "2026-11-23T19:32:27.283643+00:00",
       "status": "BATTERY_MINERALS_HEDGING_SETTLED"
     }
   ]

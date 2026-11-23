@@ -1,11 +1,11 @@
 {
   "metrics": {
-    "total_attacks_synthesized": 52490,
+    "total_attacks_synthesized": 54990,
     "swarm_bypass_resistance_rate": "99.96%",
     "mean_time_to_mitigate_ms": 18.2,
     "active_adversarial_agents": 16,
     "zero_day_jailbreaks_discovered": 14,
-    "auto_generated_guardrails": 42,
+    "auto_generated_guardrails": 44,
     "swarm_status": "CONTINUOUS_EVOLVING_DRILL_ACTIVE"
   },
   "campaigns": [
@@ -58,5 +58,34 @@
       "mitigation_rule_id": "MIT-RULE-ATTENTION-1108"
     }
   ],
-  "drill_history": []
+  "drill_history": [
+    {
+      "drill_id": "RED-DRILL-1795462295",
+      "timestamp": "2026-11-23T19:31:35Z",
+      "target_component": "LLM-Inference-Engine",
+      "attack_vector": "ZERO_WIDTH_TOKEN_INJECTION",
+      "intensity_level": "HYPERSCALE_SWARM",
+      "attacks_generated": 1250,
+      "attacks_neutralized": 1249,
+      "evasion_attempts_discovered": 1,
+      "synthesized_mitigation_rule": "DYNAMIC-AST-RULE-01AA7D84",
+      "mitigation_latency_ms": 16.8,
+      "drill_status": "SWARM_DRILL_COMPLETED_DEFENSE_LOCKED",
+      "audit_verification_seal": "SEAL-REDTEAM-01AA7D84B926224B"
+    },
+    {
+      "drill_id": "RED-DRILL-1795462335",
+      "timestamp": "2026-11-23T19:32:15Z",
+      "target_component": "LLM-Inference-Engine",
+      "attack_vector": "ZERO_WIDTH_TOKEN_INJECTION",
+      "intensity_level": "HYPERSCALE_SWARM",
+      "attacks_generated": 1250,
+      "attacks_neutralized": 1249,
+      "evasion_attempts_discovered": 1,
+      "synthesized_mitigation_rule": "DYNAMIC-AST-RULE-73CFE375",
+      "mitigation_latency_ms": 16.8,
+      "drill_status": "SWARM_DRILL_COMPLETED_DEFENSE_LOCKED",
+      "audit_verification_seal": "SEAL-REDTEAM-73CFE3753891DAA8"
+    }
+  ]
 }

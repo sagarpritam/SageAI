@@ -7,10 +7,10 @@
       "spiffe_id": "spiffe://sageai.io/ns/identity-mesh/sa/auth-service-sa",
       "cgroup_v2_id": "cg-28491",
       "wireguard_peer": "wg-peer-useast-01",
-      "policy_state": "ENFORCING_ALLOW_EGRESS",
+      "policy_state": "QUARANTINED_EBPF_REJECT_ALL",
       "packets_scanned": 849200,
       "drops_24h": 142,
-      "status": "HEALTHY_ATTESTED"
+      "status": "ISOLATED_QUARANTINE"
     },
     {
       "pod_id": "pod-payment-gateway-9c41a",
@@ -67,11 +67,37 @@
     "spiffe_attestation_rate_pct": 100.0,
     "wireguard_mtls_links": 5,
     "packet_inspection_overhead_ns": 14.8,
-    "lateral_movement_attempts_blocked_24h": 2558,
+    "lateral_movement_attempts_blocked_24h": 2560,
     "mesh_status": "ACTIVE_KERNEL_ENFORCING",
-    "last_synced_at": 1794933929
+    "last_synced_at": 1795462334
   },
   "isolation_history": [
+    {
+      "isolation_id": "ISO-EBPF-334540",
+      "pod_id": "pod-auth-api-7b89f",
+      "namespace": "identity-mesh",
+      "cgroup_v2_id": "cg-28491",
+      "action": "KERNEL_CGROUP_REJECT_ALL_ENFORCED",
+      "ebpf_filter": "XDP_DROP_ALL_LATERAL",
+      "reason": "LATERAL_MOVEMENT_SUSPECTED",
+      "merkle_seal": "647a953dde826664448410e56adc31fa61ead7f49afed8795608f853655476af",
+      "containment_latency_us": 42.5,
+      "timestamp": 1795462334,
+      "status": "POD_QUARANTINED_SUCCESSFULLY"
+    },
+    {
+      "isolation_id": "ISO-EBPF-294829",
+      "pod_id": "pod-adversary-canary-6f11c",
+      "namespace": "honeynet-quarantine",
+      "cgroup_v2_id": "cg-77812",
+      "action": "KERNEL_CGROUP_REJECT_ALL_ENFORCED",
+      "ebpf_filter": "XDP_DROP_ALL_LATERAL",
+      "reason": "E2E_LATERAL_PROBE",
+      "merkle_seal": "f9663f8f680c5a9cf0268bb15e2234533122bb37482a787c3256bd1cb1d1469d",
+      "containment_latency_us": 42.5,
+      "timestamp": 1795462294,
+      "status": "POD_QUARANTINED_SUCCESSFULLY"
+    },
     {
       "isolation_id": "ISO-EBPF-929153",
       "pod_id": "pod-adversary-canary-6f11c",

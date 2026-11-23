@@ -8,7 +8,7 @@
     "dscr_ratio": 4.82,
     "active_syndicate_institutions": 6,
     "covenant_compliance_status": "FULL_COMPLIANCE",
-    "last_coupon_settlement": "2026-11-17T16:45:29.067761+00:00"
+    "last_coupon_settlement": "2026-11-23T19:32:16.933154+00:00"
   },
   "tranches": [
     {
@@ -46,6 +46,30 @@
     }
   ],
   "issuance_history": [
+    {
+      "receipt_id": "iss-66791bd0",
+      "tranche_id": "tranche-sn-03",
+      "note_name": "Series 2026-C High-Yield Sovereign Facility",
+      "amount_issued_usd": 10000000.0,
+      "timestamp": "2026-11-23T19:32:16.933154+00:00",
+      "clearing_agent": "DTC / Euroclear Institutional Clearing",
+      "dscr_ratio_post_issuance": 4.65,
+      "covenant_status": "VERIFIED_COMPLIANT",
+      "settlement_wire_reference": "FEDWIRE-BNK-DB5F2764E0",
+      "status": "SETTLED_FUNDS_CLEARED"
+    },
+    {
+      "receipt_id": "iss-4c6827f9",
+      "tranche_id": "tranche-sn-03",
+      "note_name": "Series 2026-C High-Yield Sovereign Facility",
+      "amount_issued_usd": 10000000.0,
+      "timestamp": "2026-11-23T19:31:35.773611+00:00",
+      "clearing_agent": "DTC / Euroclear Institutional Clearing",
+      "dscr_ratio_post_issuance": 4.65,
+      "covenant_status": "VERIFIED_COMPLIANT",
+      "settlement_wire_reference": "FEDWIRE-BNK-88AA890967",
+      "status": "SETTLED_FUNDS_CLEARED"
+    },
     {
       "receipt_id": "iss-c2bcb312",
       "tranche_id": "tranche-sn-03",

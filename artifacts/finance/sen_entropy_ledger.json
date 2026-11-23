@@ -2,7 +2,7 @@
   "dao_id": "SEN-ENTROPY-DAO-01",
   "dao_name": "Ashoke Sen Quantum Entropy Function Extremal Microstate Arbitrage DAO",
   "status": "ARBITRAGE_ACTIVE",
-  "total_staked_entropy_capital_quadrillion_usd": 1410.0,
+  "total_staked_entropy_capital_quadrillion_usd": 1510.0,
   "projected_annualized_yield_percent": 52.0,
   "attractor_entropy_index": 0.99999,
   "active_entropy_vaults": 4,
@@ -10,7 +10,7 @@
     {
       "vault_id": "SEN-ENTROPY-FUNCTION-CORE",
       "vault_name": "Sen Quantum Horizon Legendre Transform Core",
-      "allocated_capital_quadrillion_usd": 420.0,
+      "allocated_capital_quadrillion_usd": 520.0,
       "projected_yield_apy_percent": 52.0,
       "attractor_depth": 0.99999,
       "status": "STAKE_EXPANDED_ENTROPY"
@@ -49,6 +49,24 @@
       "projected_yield_apy_percent": 52.0,
       "status": "STAKED",
       "timestamp": "2026-11-20T22:11:40.078867+00:00"
+    },
+    {
+      "stake_id": "SEN-STAKE-56604733",
+      "vault_id": "SEN-ENTROPY-FUNCTION-CORE",
+      "staked_volume_quadrillion_usd": 50.0,
+      "total_staked_entropy_capital_quadrillion_usd": 1460.0,
+      "projected_yield_apy_percent": 52.0,
+      "status": "STAKED",
+      "timestamp": "2026-11-23T19:31:40.452640+00:00"
+    },
+    {
+      "stake_id": "SEN-STAKE-321820C9",
+      "vault_id": "SEN-ENTROPY-FUNCTION-CORE",
+      "staked_volume_quadrillion_usd": 50.0,
+      "total_staked_entropy_capital_quadrillion_usd": 1510.0,
+      "projected_yield_apy_percent": 52.0,
+      "status": "STAKED",
+      "timestamp": "2026-11-23T19:32:49.336392+00:00"
     }
   ]
 }

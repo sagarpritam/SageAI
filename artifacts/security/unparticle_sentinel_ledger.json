@@ -13,7 +13,7 @@
       "sector_name": "Banks-Zaks Infrared Fixed Point Perimeter",
       "operator_conformal_spin": 0,
       "propagator_phase_angle_rad": 1.099,
-      "missing_energy_flux_gev": 0.0019999999999999983,
+      "missing_energy_flux_gev": 0.001,
       "quench_latency_picoseconds": 4.2,
       "status": "UNPARTICLE_LEAKAGE_NEUTRALIZED"
     },
@@ -45,5 +45,5 @@
       "status": "CONFORMALLY_SHIELDED"
     }
   ],
-  "last_conformal_quench_epoch": "2026-11-19T16:34:41.419792+00:00"
+  "last_conformal_quench_epoch": "2026-11-23T19:32:37.866753+00:00"
 }

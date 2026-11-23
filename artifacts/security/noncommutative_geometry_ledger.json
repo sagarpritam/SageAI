@@ -42,6 +42,14 @@
       "dirac_eigenvalue_cutoff_gev": 8000000000000000.0,
       "spectral_action_joules": 6.5e-12,
       "status": "FERMIONIC_SIGNS_PRESERVED"
+    },
+    {
+      "manifold_id": "CONNES-STANDARD-MODEL",
+      "spacetime_geometry": "DYNAMIC_NONCOMMUTATIVE_MANIFOLD",
+      "gauge_algebra": "DYNAMIC_SPECTRAL_ALGEBRA",
+      "dirac_eigenvalue_cutoff_gev": 1e+16,
+      "spectral_action_joules": 4e-12,
+      "status": "SPECTRAL_ACTION_COMPUTED"
     }
   ],
   "history": [
@@ -63,6 +71,26 @@
       "dixmier_rejection_db": -120.5,
       "spectral_fidelity_percent": 99.999995,
       "timestamp": "2026-11-19T18:59:37.133486+00:00",
+      "status": "SPECTRAL_ACTION_SEALED"
+    },
+    {
+      "spectral_eval_id": "NCGS-EVAL-CF7DDB28",
+      "manifold_id": "CONNES-STANDARD-MODEL",
+      "cutoff_scale_gev": 1e+16,
+      "spectral_action_joules": 4e-12,
+      "dixmier_rejection_db": -120.5,
+      "spectral_fidelity_percent": 99.999995,
+      "timestamp": "2026-11-23T19:31:39.257260+00:00",
+      "status": "SPECTRAL_ACTION_SEALED"
+    },
+    {
+      "spectral_eval_id": "NCGS-EVAL-8E6B57D1",
+      "manifold_id": "NCGS-MANIFOLD-CONNES-SM",
+      "cutoff_scale_gev": 1e+16,
+      "spectral_action_joules": 4.8e-12,
+      "dixmier_rejection_db": -120.5,
+      "spectral_fidelity_percent": 99.999995,
+      "timestamp": "2026-11-23T19:32:40.116424+00:00",
       "status": "SPECTRAL_ACTION_SEALED"
     }
   ]

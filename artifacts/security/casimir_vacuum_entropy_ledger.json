@@ -4,11 +4,11 @@
   "cavity_architecture": "Sub-10nm Dynamic Casimir Graphene-Gold Microcavity Array",
   "operating_gap_nanometers": 7.4,
   "entropy_sampling_rate_gbps": 120.0,
-  "vacuum_negative_energy_density_j_m3": -1.85e-6,
+  "vacuum_negative_energy_density_j_m3": -1.85e-06,
   "active_microcavity_dies": 64,
   "quantum_indeterminacy_purity_pct": 99.99999,
   "thermal_noise_suppression_db": 84.5,
-  "last_entropy_sample_timestamp": "2026-11-19T00:46:00Z",
+  "last_entropy_sample_timestamp": "2026-11-23T19:32:29.450708+00:00",
   "cavities": [
     {
       "cavity_id": "casimir-die-zurich-01",
@@ -57,6 +57,26 @@
       "quantum_entropy_hash": "0x9E71F028CBA4128038592A418EFD1047285918239017F4A89CDE32049182CBAE",
       "status": "VACUUM_ENTROPY_HARVESTED",
       "timestamp": "2026-11-19T00:46:00Z"
+    },
+    {
+      "event_id": "CASIMIR-SMP-127552D2",
+      "cavity_id": "casimir-die-zurich-01",
+      "cavity_name": "Zurich Quantum Vacuum Metrology Die 01",
+      "entropy_bits_sampled": 4096,
+      "vacuum_field_fluctuation_microvolts": 14.8,
+      "quantum_entropy_hash": "0XCC2BB6733CD24286AB521D2F3854E2058CADAC22B6E541319A22ECCFA22AF39E",
+      "status": "VACUUM_ENTROPY_HARVESTED",
+      "timestamp": "2026-11-23T19:31:37.938289+00:00"
+    },
+    {
+      "event_id": "CASIMIR-SMP-D7881AE6",
+      "cavity_id": "casimir-die-zurich-01",
+      "cavity_name": "Zurich Quantum Vacuum Metrology Die 01",
+      "entropy_bits_sampled": 8192,
+      "vacuum_field_fluctuation_microvolts": 14.8,
+      "quantum_entropy_hash": "0XF68FD422992A4027B6934036F470D41565A6E5E9B83C46FFA3F8CECF8C4DBFFE",
+      "status": "VACUUM_ENTROPY_HARVESTED",
+      "timestamp": "2026-11-23T19:32:29.450708+00:00"
     }
   ]
 }

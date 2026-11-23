@@ -57,7 +57,23 @@
       "chromatic_fidelity": 0.99999999,
       "status": "MODULATED",
       "timestamp": "2026-11-23T16:13:51.974028+00:00"
+    },
+    {
+      "modulation_id": "MORAVA-MOD-050CDF75",
+      "channel_id": "MORAVA-K3-CHROMATIC-ALPHA",
+      "formal_group_bias_rad": 1.4142,
+      "chromatic_fidelity": 0.99999999,
+      "status": "MODULATED",
+      "timestamp": "2026-11-23T19:31:44.258545+00:00"
+    },
+    {
+      "modulation_id": "MORAVA-MOD-83E6CEF2",
+      "channel_id": "MORAVA-K3-CHROMATIC-ALPHA",
+      "formal_group_bias_rad": 1.4142,
+      "chromatic_fidelity": 0.99999999,
+      "status": "MODULATED",
+      "timestamp": "2026-11-23T19:32:52.982737+00:00"
     }
   ],
-  "last_updated": "2026-11-23T16:13:51.974035+00:00"
+  "last_updated": "2026-11-23T19:32:52.982745+00:00"
 }

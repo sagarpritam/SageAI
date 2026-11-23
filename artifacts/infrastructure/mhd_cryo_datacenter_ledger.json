@@ -10,7 +10,7 @@
   "cooling_pue": 1.012,
   "moving_mechanical_parts": 0,
   "acoustic_stealth_db": 14.2,
-  "last_modulation_timestamp": "2026-11-18T12:00:00Z",
+  "last_modulation_timestamp": "2026-11-23T19:32:21.148687+00:00",
   "pods": [
     {
       "pod_id": "pod-mhd-abyssal-01",
@@ -18,8 +18,8 @@
       "depth_m": 3250,
       "compute_capacity_mw": 45.0,
       "coolant_temp_c": -42.8,
-      "flow_rate_m3_s": 380.0,
-      "magnetic_field_t": 8.6,
+      "flow_rate_m3_s": 393.4,
+      "magnetic_field_t": 8.8,
       "status": "SUPERCONDUCTING_LOCKED"
     },
     {
@@ -54,6 +54,24 @@
     }
   ],
   "pump_modulation_records": [
+    {
+      "receipt_id": "MHD-PUMP-1795462341",
+      "pod_id": "pod-mhd-abyssal-01",
+      "target_magnetic_field_tesla": 8.8,
+      "seawater_volumetric_flow_m3_s": 393.4,
+      "coolant_delta_c": -0.6,
+      "timestamp": "2026-11-23T19:32:21.148687+00:00",
+      "status": "MHD_CONVECTION_OPTIMIZED"
+    },
+    {
+      "receipt_id": "MHD-PUMP-1795462296",
+      "pod_id": "pod-mhd-abyssal-01",
+      "target_magnetic_field_tesla": 8.8,
+      "seawater_volumetric_flow_m3_s": 393.4,
+      "coolant_delta_c": -0.6,
+      "timestamp": "2026-11-23T19:31:36.581928+00:00",
+      "status": "MHD_CONVECTION_OPTIMIZED"
+    },
     {
       "receipt_id": "MHD-MOD-001",
       "pod_id": "pod-mhd-abyssal-01",

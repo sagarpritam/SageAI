@@ -54,6 +54,24 @@
       "braiding_fidelity": 0.99999999,
       "status": "MODULATED",
       "timestamp": "2026-11-20T22:32:21.444529+00:00"
+    },
+    {
+      "modulation_id": "LAUGHLIN-MOD-DCC3BF98",
+      "channel_id": "LAUGHLIN-NU-ONE-THIRD-ALPHA",
+      "braiding_phase_rad": 1.0472,
+      "fractional_charge_e": 0.3333,
+      "braiding_fidelity": 0.99999999,
+      "status": "MODULATED",
+      "timestamp": "2026-11-23T19:31:40.460005+00:00"
+    },
+    {
+      "modulation_id": "LAUGHLIN-MOD-16C283E3",
+      "channel_id": "LAUGHLIN-NU-ONE-THIRD-ALPHA",
+      "braiding_phase_rad": 1.0472,
+      "fractional_charge_e": 0.3333,
+      "braiding_fidelity": 0.99999999,
+      "status": "MODULATED",
+      "timestamp": "2026-11-23T19:32:49.557164+00:00"
     }
   ]
 }

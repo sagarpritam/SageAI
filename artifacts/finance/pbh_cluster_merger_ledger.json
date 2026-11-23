@@ -5,7 +5,7 @@
     "qcd_transition_horizon_mass_msun": 1.0,
     "sub_solar_mass_fraction_fpbh": 0.08,
     "merger_rate_per_gpc3_yr": 4200.0,
-    "total_staked_merger_capital_quadrillion_usd": 930.0,
+    "total_staked_merger_capital_quadrillion_usd": 1010.0,
     "projected_annualized_yield_percent": 32.5,
     "status": "PBH_MERGER_CLUSTER_YIELD_OPTIMAL",
     "active_merger_vaults": 4
@@ -15,7 +15,7 @@
       "vault_id": "QCD-PHASE-SUB-SOLAR",
       "merger_regime": "QCD Transition Sub-Solar Mass Window (0.1 - 1.0 M_sun)",
       "chirp_mass_msun": 0.45,
-      "staked_capital_quadrillion_usd": 340.0,
+      "staked_capital_quadrillion_usd": 420.0,
       "target_annual_yield_apy": 34.0,
       "status": "SUB_SOLAR_MERGERS_ACTIVE"
     },
@@ -45,6 +45,24 @@
     }
   ],
   "stakes": [
+    {
+      "stake_id": "PBHM-STAKE-E96E673C",
+      "vault_id": "QCD-PHASE-SUB-SOLAR",
+      "staked_volume_quadrillion_usd": 40.0,
+      "vault_total_staked_quadrillion_usd": 420.0,
+      "accrued_merger_yield_apy": 34.0,
+      "timestamp": "2026-11-23T19:32:42.396012+00:00",
+      "status": "PBH_MERGER_CAPITAL_STAKED"
+    },
+    {
+      "stake_id": "PBHM-STAKE-375DAE88",
+      "vault_id": "QCD-PHASE-SUB-SOLAR",
+      "staked_volume_quadrillion_usd": 40.0,
+      "vault_total_staked_quadrillion_usd": 380.0,
+      "accrued_merger_yield_apy": 34.0,
+      "timestamp": "2026-11-23T19:31:39.606770+00:00",
+      "status": "PBH_MERGER_CAPITAL_STAKED"
+    },
     {
       "stake_id": "PBHM-STAKE-ABB5FBB4",
       "vault_id": "QCD-PHASE-SUB-SOLAR",

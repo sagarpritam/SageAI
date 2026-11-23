@@ -8,7 +8,7 @@
   "supported_exascale_qubits": 100000,
   "cryocooler_pue": 1.006,
   "active_adr_stages": 6,
-  "last_demagnetization_cycle_timestamp": "2026-11-18T17:43:23.161774+00:00",
+  "last_demagnetization_cycle_timestamp": "2026-11-23T19:32:25.171183+00:00",
   "stages": [
     {
       "stage_id": "cadr-stage-4k-pulse",
@@ -96,6 +96,24 @@
       "field_ramp_t_per_s": 0.25,
       "base_temp_mk": 15.0,
       "timestamp": "2026-11-18T17:43:23.161774+00:00",
+      "status": "CADR_ENTROPY_REDUCED"
+    },
+    {
+      "event_id": "CADR-DEMAG-7115CF",
+      "stage_id": "cadr-stage-15mk-faa",
+      "stage_name": "Final Salt-Pill FAA Stage (15 mK)",
+      "field_ramp_t_per_s": 0.25,
+      "base_temp_mk": 15.0,
+      "timestamp": "2026-11-23T19:31:37.251846+00:00",
+      "status": "CADR_ENTROPY_REDUCED"
+    },
+    {
+      "event_id": "CADR-DEMAG-B79230",
+      "stage_id": "cadr-stage-15mk-faa",
+      "stage_name": "Final Salt-Pill FAA Stage (15 mK)",
+      "field_ramp_t_per_s": 0.25,
+      "base_temp_mk": 15.0,
+      "timestamp": "2026-11-23T19:32:25.171183+00:00",
       "status": "CADR_ENTROPY_REDUCED"
     }
   ]

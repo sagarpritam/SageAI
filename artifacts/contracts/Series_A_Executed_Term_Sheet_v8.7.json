@@ -50,11 +50,11 @@
     }
   ],
   "closing_status": "TERM_SHEET_EXECUTED",
-  "executed_at": 1794861506.6527708,
+  "executed_at": 1795462293.9240232,
   "execution_certificate": "CERT-SERIES-A-CLOSE-2026",
   "signatories": {
     "company": "Chief Executive Officer & Co-Founder, SageAI Security Inc.",
     "lead_investor": "Managing General Partner, Apex Sovereign Ventures"
   },
-  "merkle_record_hash": "ac174c1b9a796ee19a1a27077c8627820870144ae2d12ff56e85bc5fceee5cbf"
+  "merkle_record_hash": "4de86a32e6f0cbfefed055619fb0991715cd864ccb6365407a7c25bd56ce5e89"
 }

@@ -8,7 +8,7 @@
   "daily_variation_margin_settled_usd": 24500000.0,
   "clearinghouse_collateral_ratio_pct": 220.24,
   "isda_credit_derivatives_standard": "2014 ISDA Sovereign Credit Derivatives Protocol (Zero-Knowledge Verified)",
-  "last_settlement_timestamp": "2026-11-18T12:00:00Z",
+  "last_settlement_timestamp": "2026-11-23T19:32:21.321122+00:00",
   "swaps": [
     {
       "swap_id": "cds-g10-sovereign-basket",
@@ -16,7 +16,7 @@
       "gross_notional_usd": 4500000000.0,
       "tenor": "5Y",
       "spread_bps": 28.5,
-      "margin_collateral_usd": 650000000.0,
+      "margin_collateral_usd": 680000000.0,
       "clearing_status": "FULLY_COLLATERALIZED",
       "rating": "AAA"
     },
@@ -52,6 +52,24 @@
     }
   ],
   "margin_rebalance_records": [
+    {
+      "receipt_id": "CDS-REBAL-1795462341",
+      "swap_id": "cds-g10-sovereign-basket",
+      "rebalance_action": "MULTILATERAL_NETTING_COMPRESSION",
+      "variation_margin_applied_usd": 15000000.0,
+      "collateral_ratio_post_rebalance_pct": 225.8,
+      "timestamp": "2026-11-23T19:32:21.321122+00:00",
+      "status": "COLLATERAL_MARGIN_OPTIMIZED"
+    },
+    {
+      "receipt_id": "CDS-REBAL-1795462296",
+      "swap_id": "cds-g10-sovereign-basket",
+      "rebalance_action": "MULTILATERAL_NETTING_COMPRESSION",
+      "variation_margin_applied_usd": 15000000.0,
+      "collateral_ratio_post_rebalance_pct": 225.8,
+      "timestamp": "2026-11-23T19:31:36.591152+00:00",
+      "status": "COLLATERAL_MARGIN_OPTIMIZED"
+    },
     {
       "receipt_id": "CDS-REBAL-001",
       "swap_id": "cds-g10-sovereign-basket",

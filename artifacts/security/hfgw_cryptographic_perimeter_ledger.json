@@ -8,7 +8,7 @@
   "active_cavity_nodes": 16,
   "spacetime_curvature_jitter_rad": 4.1e-18,
   "electromagnetic_shielding_penetration_pct": 100.0,
-  "last_beacon_pulse_timestamp": "2026-11-19T00:26:00Z",
+  "last_beacon_pulse_timestamp": "2026-11-23T19:32:28.177569+00:00",
   "interferometers": [
     {
       "node_id": "hfgw-node-geneva-cern-01",
@@ -16,7 +16,7 @@
       "location": "Geneva, Switzerland (CERN Deep Vault)",
       "cavity_length_meters": 120.0,
       "resonance_frequency_ghz": 2.45,
-      "q_factor": 4.8e10,
+      "q_factor": 48000000000.0,
       "strain_resolution": "1.1e-31 /sqrt(Hz)",
       "status": "RESONANT_CRYPTO_ACTIVE"
     },
@@ -25,8 +25,8 @@
       "name": "Kamioka Subterranean Cryogenic Gravitational Transceiver",
       "location": "Hida, Gifu Prefecture, Japan",
       "cavity_length_meters": 95.0,
-      "resonance_frequency_ghz": 2.80,
-      "q_factor": 5.2e10,
+      "resonance_frequency_ghz": 2.8,
+      "q_factor": 52000000000.0,
       "strain_resolution": "0.9e-31 /sqrt(Hz)",
       "status": "RESONANT_CRYPTO_ACTIVE"
     },
@@ -35,8 +35,8 @@
       "name": "Sanford Underground Spacetime Strain Array",
       "location": "Lead, South Dakota, USA (4850L Cavern)",
       "cavity_length_meters": 150.0,
-      "resonance_frequency_ghz": 2.10,
-      "q_factor": 6.1e10,
+      "resonance_frequency_ghz": 2.1,
+      "q_factor": 61000000000.0,
       "strain_resolution": "1.3e-31 /sqrt(Hz)",
       "status": "RESONANT_CRYPTO_ACTIVE"
     },
@@ -45,8 +45,8 @@
       "name": "Karoo SAAO Cryogenic Graviton Resonator",
       "location": "Sutherland Plateau, Northern Cape, South Africa",
       "cavity_length_meters": 80.0,
-      "resonance_frequency_ghz": 3.10,
-      "q_factor": 4.5e10,
+      "resonance_frequency_ghz": 3.1,
+      "q_factor": 45000000000.0,
       "strain_resolution": "1.4e-31 /sqrt(Hz)",
       "status": "RESONANT_CRYPTO_ACTIVE"
     }
@@ -60,6 +60,26 @@
       "beacon_entropy_bits": 4096,
       "spacetime_metric_hash": "0x7F4A89CDE32049182CBAEE718910AFBD8271038592A418EFD104728591823901",
       "timestamp": "2026-11-19T00:26:00Z",
+      "status": "SPACETIME_BEACON_EMITTED"
+    },
+    {
+      "event_id": "HFGW-BCN-F9191766",
+      "node_id": "hfgw-node-geneva-cern-01",
+      "node_name": "Geneva Underground High-Q Microwave Cavity Beacon",
+      "strain_perturbation_h": 1.2e-31,
+      "beacon_entropy_bits": 4096,
+      "spacetime_metric_hash": "0X0CF9747C4D684BE8A09B89E4F7A66CF985846C0BAD11426E9AAF6FCD35168244",
+      "timestamp": "2026-11-23T19:31:37.718639+00:00",
+      "status": "SPACETIME_BEACON_EMITTED"
+    },
+    {
+      "event_id": "HFGW-BCN-E8613C09",
+      "node_id": "hfgw-node-geneva-cern-01",
+      "node_name": "Geneva Underground High-Q Microwave Cavity Beacon",
+      "strain_perturbation_h": 1.2e-31,
+      "beacon_entropy_bits": 4096,
+      "spacetime_metric_hash": "0X83856E47EFC140C49E7F6340CDBCCAAE5A0D79C3913A4A7BBA043EC9AD0B2A29",
+      "timestamp": "2026-11-23T19:32:28.177569+00:00",
       "status": "SPACETIME_BEACON_EMITTED"
     }
   ]

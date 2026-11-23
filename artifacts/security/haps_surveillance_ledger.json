@@ -8,7 +8,7 @@
   "sigint_spectrum_coverage_ghz": "0.1 - 40.0 GHz Ultra-Wideband",
   "resolution_ground_gsd_cm": 4.5,
   "coverage_aperture_sq_km": 450000.0,
-  "last_tasking_timestamp": "2026-11-18T14:00:00Z",
+  "last_tasking_timestamp": "2026-11-23T19:32:21.536764+00:00",
   "platforms": [
     {
       "platform_id": "haps-station-alpha-va",
@@ -52,6 +52,22 @@
     }
   ],
   "tasking_records": [
+    {
+      "receipt_id": "HAPS-TASK-1795462341",
+      "platform_id": "haps-station-alpha-va",
+      "target_corridor": "Ashburn Hyperscale East Coast Corridor",
+      "sensor_aperture": "40GHz RF SIGINT & Synthetic Aperture Radar",
+      "timestamp": "2026-11-23T19:32:21.536764+00:00",
+      "status": "HAPS_ORBIT_RECONNAISSANCE_LOCKED"
+    },
+    {
+      "receipt_id": "HAPS-TASK-1795462296",
+      "platform_id": "haps-station-alpha-va",
+      "target_corridor": "Ashburn Hyperscale East Coast Corridor",
+      "sensor_aperture": "40GHz RF SIGINT & Synthetic Aperture Radar",
+      "timestamp": "2026-11-23T19:31:36.600750+00:00",
+      "status": "HAPS_ORBIT_RECONNAISSANCE_LOCKED"
+    },
     {
       "receipt_id": "HAPS-TASK-001",
       "platform_id": "haps-station-alpha-va",

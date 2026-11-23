@@ -18,7 +18,7 @@
       "tier": "Strategic Tier-1",
       "nda_status": "FULLY_EXECUTED_MUTUAL",
       "cleanroom_clearance": "LEVEL_4_FULL_ALGO_AUDIT",
-      "last_access": "2026-11-17T17:40:00Z",
+      "last_access": "2026-11-23T19:32:15Z",
       "diligence_focus": "eBPF Kernel Mesh & Anycast BGP Guard",
       "watermark_id": "WM-CSCO-9912"
     },
@@ -53,5 +53,30 @@
       "watermark_id": "WM-MSFT-4029"
     }
   ],
-  "sealed_disclosures": []
+  "sealed_disclosures": [
+    {
+      "disclosure_id": "MNA-VDR-1795462295",
+      "timestamp": "2026-11-23T19:31:35Z",
+      "acquirer_id": "ACQ-CISCO-CORP-DEV",
+      "acquirer_name": "Cisco Systems Corporate Development",
+      "access_level": "LEVEL_4_FULL_ALGO_AUDIT",
+      "validity_hours": 48,
+      "ephemeral_watermark_hash": "WM-B863BBA2F33E",
+      "merkle_asset_tree_root": "0x8f7a9411bc43f11e99824c084e72a44d1830e9d1bf7726a45b3f2081c7e239b2",
+      "cleanroom_status": "SEALED_EPHEMERAL_TOKEN_ISSUED",
+      "audit_compliance_seal": "SEAL-MNA-B863BBA2F33ECE2C"
+    },
+    {
+      "disclosure_id": "MNA-VDR-1795462335",
+      "timestamp": "2026-11-23T19:32:15Z",
+      "acquirer_id": "ACQ-CISCO-CORP-DEV",
+      "acquirer_name": "Cisco Systems Corporate Development",
+      "access_level": "LEVEL_4_FULL_ALGO_AUDIT",
+      "validity_hours": 48,
+      "ephemeral_watermark_hash": "WM-9310752AD696",
+      "merkle_asset_tree_root": "0x8f7a9411bc43f11e99824c084e72a44d1830e9d1bf7726a45b3f2081c7e239b2",
+      "cleanroom_status": "SEALED_EPHEMERAL_TOKEN_ISSUED",
+      "audit_compliance_seal": "SEAL-MNA-9310752AD696DFD6"
+    }
+  ]
 }

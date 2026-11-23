@@ -61,6 +61,22 @@
       "itinerant_majorana_fidelity": 0.99999999,
       "status": "MODULATED",
       "timestamp": "2026-11-23T15:36:55.769791+00:00"
+    },
+    {
+      "modulation_id": "KITAEV-MOD-324F2F41",
+      "channel_id": "KITAEV-DIRAC-CONE-ALPHA",
+      "flux_bias_rad": 0.5236,
+      "itinerant_majorana_fidelity": 0.99999999,
+      "status": "MODULATED",
+      "timestamp": "2026-11-23T19:31:44.191503+00:00"
+    },
+    {
+      "modulation_id": "KITAEV-MOD-9EC754FC",
+      "channel_id": "KITAEV-DIRAC-CONE-ALPHA",
+      "flux_bias_rad": 0.5236,
+      "itinerant_majorana_fidelity": 0.99999999,
+      "status": "MODULATED",
+      "timestamp": "2026-11-23T19:32:50.932144+00:00"
     }
   ]
 }

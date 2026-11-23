@@ -1,17 +1,17 @@
 {
   "fund_id": "TGWF-RESERVE-SOV-01",
-  "aum_quadrillion_usd": 49.3,
+  "aum_quadrillion_usd": 51.8,
   "sovereign_governance": "Intergalactic Monetary Union (IMU)",
   "relativistic_arbitrage_yield_apy": 14.85,
   "time_dilation_hedging_ratio": 1.95,
   "multiverse_synthetic_reserves_pct": 38.4,
   "active_sovereign_tranches": 4,
-  "last_rebalance_timestamp": "2026-11-18T21:48:57.253379+00:00",
+  "last_rebalance_timestamp": "2026-11-23T19:32:33.897253+00:00",
   "sovereign_tranches": [
     {
       "tranche_id": "TGWF-CORE-01",
       "tranche_name": "Galactic Core High-Spin Energy Debentures",
-      "allocation_quadrillion_usd": 20.0,
+      "allocation_quadrillion_usd": 22.5,
       "relativistic_beta": 0.45,
       "yield_apy": 16.2,
       "jurisdiction": "Sagittarius Central Clearinghouse",
@@ -72,6 +72,24 @@
       "resulting_aum_quadrillion_usd": 49.3,
       "status": "EXECUTED_CONFIRMED",
       "timestamp": "2026-11-18T21:48:57.253379+00:00"
+    },
+    {
+      "rebalance_id": "REB-TGWF-104",
+      "target_tranche_id": "TGWF-CORE-01",
+      "rebalance_capital_quadrillion_usd": 1.25,
+      "target_arbitrage_yield_apy": 16.2,
+      "resulting_aum_quadrillion_usd": 50.55,
+      "status": "EXECUTED_CONFIRMED",
+      "timestamp": "2026-11-23T19:31:38.437191+00:00"
+    },
+    {
+      "rebalance_id": "REB-TGWF-105",
+      "target_tranche_id": "TGWF-CORE-01",
+      "rebalance_capital_quadrillion_usd": 1.25,
+      "target_arbitrage_yield_apy": 16.2,
+      "resulting_aum_quadrillion_usd": 51.8,
+      "status": "EXECUTED_CONFIRMED",
+      "timestamp": "2026-11-23T19:32:33.897253+00:00"
     }
   ]
 }

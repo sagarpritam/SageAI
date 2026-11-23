@@ -8,7 +8,7 @@
   "solar_luminosity_intercept_pct": 3.85,
   "star_system_delta_v_per_megayear_km_s": 42.5,
   "active_statite_mirror_arrays": 16,
-  "last_thrust_modulation_timestamp": "2026-11-18T21:25:21.824954+00:00",
+  "last_thrust_modulation_timestamp": "2026-11-23T19:32:32.066445+00:00",
   "mirrors": [
     {
       "mirror_id": "mirror-helios-north-01",
@@ -97,6 +97,32 @@
       "albedo_efficiency_pct": 99.98,
       "trajectory_vector_arcsec": 0.042,
       "timestamp": "2026-11-18T21:25:21.824954+00:00",
+      "status": "STELLAR_THRUST_VECTOR_MODULATED",
+      "success": true
+    },
+    {
+      "modulation_id": "shkadov-mod-914cc2fb",
+      "mirror_id": "mirror-helios-north-01",
+      "mirror_name": "North Solar Polar Statite Reflector",
+      "duration_hours": 72.0,
+      "thrust_output_meganewtons": 462.5,
+      "total_impulse_newton_seconds": 119880000000000.0,
+      "albedo_efficiency_pct": 99.98,
+      "trajectory_vector_arcsec": 0.042,
+      "timestamp": "2026-11-23T19:31:38.263998+00:00",
+      "status": "STELLAR_THRUST_VECTOR_MODULATED",
+      "success": true
+    },
+    {
+      "modulation_id": "shkadov-mod-03945c97",
+      "mirror_id": "mirror-helios-north-01",
+      "mirror_name": "North Solar Polar Statite Reflector",
+      "duration_hours": 72.0,
+      "thrust_output_meganewtons": 462.5,
+      "total_impulse_newton_seconds": 119880000000000.0,
+      "albedo_efficiency_pct": 99.98,
+      "trajectory_vector_arcsec": 0.042,
+      "timestamp": "2026-11-23T19:32:32.066445+00:00",
       "status": "STELLAR_THRUST_VECTOR_MODULATED",
       "success": true
     }

@@ -6,10 +6,10 @@
   "injection_altitude_km": 22.0,
   "radiative_forcing_offset_w_per_m2": -1.45,
   "active_drone_fleets": 16,
-  "total_dispersed_calcite_metric_tons": 18760.0,
+  "total_dispersed_calcite_metric_tons": 19000.0,
   "ozone_depletion_potential": 0.0,
   "global_albedo_delta_pct": 0.024,
-  "last_dispersal_cycle_timestamp": "2026-11-18T18:21:24.065565+00:00",
+  "last_dispersal_cycle_timestamp": "2026-11-23T19:32:27.686683+00:00",
   "fleets": [
     {
       "fleet_id": "aerosol-fleet-equatorial-01",
@@ -87,6 +87,24 @@
       "dispersed_calcite_tons": 120.0,
       "forcing_reduction_mw_per_m2": 1450.0,
       "timestamp": "2026-11-18T18:21:24.065565+00:00",
+      "status": "ALBEDO_MODIFICATION_DISPERSED"
+    },
+    {
+      "event_id": "ALBEDO-DISP-A8451F54",
+      "fleet_id": "aerosol-fleet-equatorial-01",
+      "fleet_name": "Equatorial Stratospheric Solar UAS Wing 01",
+      "dispersed_calcite_tons": 120.0,
+      "forcing_reduction_mw_per_m2": 1450.0,
+      "timestamp": "2026-11-23T19:31:37.622144+00:00",
+      "status": "ALBEDO_MODIFICATION_DISPERSED"
+    },
+    {
+      "event_id": "ALBEDO-DISP-0AE55AF3",
+      "fleet_id": "aerosol-fleet-equatorial-01",
+      "fleet_name": "Equatorial Stratospheric Solar UAS Wing 01",
+      "dispersed_calcite_tons": 120.0,
+      "forcing_reduction_mw_per_m2": 1450.0,
+      "timestamp": "2026-11-23T19:32:27.686683+00:00",
       "status": "ALBEDO_MODIFICATION_DISPERSED"
     }
   ]

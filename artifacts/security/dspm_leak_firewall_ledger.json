@@ -1,10 +1,10 @@
 {
   "metrics": {
     "total_prompts_scanned": 1428590,
-    "pii_secrets_intercepted": 2841,
+    "pii_secrets_intercepted": 2843,
     "in_memory_redaction_latency_us": 0.38,
     "leak_prevention_rate": "99.998%",
-    "active_quarantine_zones": 3,
+    "active_quarantine_zones": 5,
     "compliance_alignment": {
       "gdpr_art_9": "ENFORCED",
       "hipaa_164_312": "ENFORCED",
@@ -21,9 +21,9 @@
       "detection_type": "AWS_SECRET_ACCESS_KEY",
       "masked_sample": "AKIA****************[REDACTED_BY_SAGE_DSPM]",
       "origin_workload": "rag-query-pipeline-prod",
-      "status": "INTERCEPTED_AND_REDACTED",
+      "status": "QUARANTINED_AND_PURGED",
       "policy_rule": "DSPM-POL-01-CLOUD-SECRETS",
-      "action_taken": "IN_MEMORY_ZERO_COPY_REDACT"
+      "action_taken": "KERNEL_RING_BUFFER_ZEROED"
     },
     {
       "id": "DSPM-FND-8822",
@@ -62,5 +62,26 @@
       "action_taken": "DATASET_ROW_ISOLATED"
     }
   ],
-  "sanitization_history": []
+  "sanitization_history": [
+    {
+      "receipt_id": "DSPM-SAN-1795462295",
+      "timestamp": "2026-11-23T19:31:35Z",
+      "source_channel": "LLM-Inference-Prompt-Stream",
+      "target_finding_id": "DSPM-FND-8821",
+      "memory_purge_enforced": true,
+      "redacted_token_hash": "ba81ad2c90b6a9115cb685d3d71afba526625ecd748967d9c9b3441d65ab1b2d",
+      "quarantine_status": "BUFFER_SANITIZED_AND_LOCKED",
+      "audit_compliance_seal": "SEAL-DSPM-BA81AD2C90B6A911"
+    },
+    {
+      "receipt_id": "DSPM-SAN-1795462335",
+      "timestamp": "2026-11-23T19:32:15Z",
+      "source_channel": "LLM-Inference-Prompt-Stream",
+      "target_finding_id": "DSPM-FND-8821",
+      "memory_purge_enforced": true,
+      "redacted_token_hash": "342743dc06f2ce73619ff35d203b7080cbbb12fd210a164d00eda4723a39c1ef",
+      "quarantine_status": "BUFFER_SANITIZED_AND_LOCKED",
+      "audit_compliance_seal": "SEAL-DSPM-342743DC06F2CE73"
+    }
+  ]
 }

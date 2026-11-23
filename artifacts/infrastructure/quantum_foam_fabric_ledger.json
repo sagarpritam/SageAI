@@ -1,19 +1,19 @@
 {
   "fabric_id": "QFWF-WHEELER-PLNK-01",
   "planck_length_meters": 1.616255e-35,
-  "quantum_foam_density_g_cm3": 1.0e94,
-  "foam_topological_genus_rate_hz": 4.85e43,
-  "entanglement_bandwidth_qbits_sec": 1.25e45,
+  "quantum_foam_density_g_cm3": 1e+94,
+  "foam_topological_genus_rate_hz": 4.85e+43,
+  "entanglement_bandwidth_qbits_sec": 1.25e+45,
   "throat_diameter_planck_units": 1.42,
   "active_micro_wormhole_nodes": 4,
-  "last_coherence_sync": "2026-11-19T21:05:00Z",
+  "last_coherence_sync": "2026-11-23T19:32:35.530206+00:00",
   "wormhole_nodes": [
     {
       "node_id": "QFWF-NODE-ALPHA",
       "node_name": "Wheeler Planck Fluctuation Gate Alpha",
       "topological_genus": 840,
       "throat_stability_pct": 99.998,
-      "flux_throughput_yotta_qbits": 580.0,
+      "flux_throughput_yotta_qbits": 650.0,
       "status": "FOAM_TOPOLOGY_COHERENT"
     },
     {
@@ -41,5 +41,24 @@
       "status": "CALIBRATION_SYNCHRONIZED"
     }
   ],
-  "stabilization_events": []
+  "stabilization_events": [
+    {
+      "event_id": "QFWF-EVT-0001",
+      "node_id": "QFWF-NODE-ALPHA",
+      "target_flux_yotta_qbits": 650.0,
+      "flux_stabilization_planck": 1.45,
+      "throat_stability_pct": 99.999,
+      "status": "THROAT_TOPOLOGICALLY_STABILIZED",
+      "timestamp": "2026-11-23T19:31:38.684172+00:00"
+    },
+    {
+      "event_id": "QFWF-EVT-0002",
+      "node_id": "QFWF-NODE-ALPHA",
+      "target_flux_yotta_qbits": 650.0,
+      "flux_stabilization_planck": 1.45,
+      "throat_stability_pct": 99.999,
+      "status": "THROAT_TOPOLOGICALLY_STABILIZED",
+      "timestamp": "2026-11-23T19:32:35.530194+00:00"
+    }
+  ]
 }

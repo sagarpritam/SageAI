@@ -8,7 +8,7 @@
   "scanned_mantle_depth_km": 42.5,
   "active_detector_clusters": 36,
   "tomographic_snr_db": 91.4,
-  "last_mantle_scan_timestamp": "2026-11-19T01:45:00Z",
+  "last_mantle_scan_timestamp": "2026-11-23T19:32:30.078007+00:00",
   "detectors": [
     {
       "detector_id": "detector-cerro-tololo-01",
@@ -63,6 +63,34 @@
       "cavity_volume_m3": 450000.0,
       "timestamp": "2026-11-19T01:40:00Z",
       "status": "MUON_MANTLE_SCANNED"
+    },
+    {
+      "scan_id": "muon-scan-8008ae42",
+      "detector_id": "detector-cerro-tololo-01",
+      "detector_name": "Cerro Tololo Sub-Surface Array",
+      "target_depth_km": 38.5,
+      "beam_energy_gev": 1500.0,
+      "scattering_angle_milliradians": 2.38,
+      "density_anomaly_sigma": 6.8,
+      "cavity_volume_m3": 520000.0,
+      "spatial_resolution_fm": 0.84,
+      "timestamp": "2026-11-23T19:31:37.929257+00:00",
+      "status": "MUON_MANTLE_SCANNED",
+      "success": true
+    },
+    {
+      "scan_id": "muon-scan-77a617ae",
+      "detector_id": "detector-cerro-tololo-01",
+      "detector_name": "Cerro Tololo Sub-Surface Array",
+      "target_depth_km": 38.5,
+      "beam_energy_gev": 1500.0,
+      "scattering_angle_milliradians": 2.38,
+      "density_anomaly_sigma": 6.8,
+      "cavity_volume_m3": 520000.0,
+      "spatial_resolution_fm": 0.84,
+      "timestamp": "2026-11-23T19:32:30.078007+00:00",
+      "status": "MUON_MANTLE_SCANNED",
+      "success": true
     }
   ]
 }

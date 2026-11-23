@@ -8,7 +8,7 @@
   "quantum_bit_error_rate_pct": 0.42,
   "active_metropolitan_rings": 12,
   "backscattering_suppression_db": 62.5,
-  "last_key_routing_timestamp": "2026-11-18T18:21:24.055091+00:00",
+  "last_key_routing_timestamp": "2026-11-23T19:32:27.488608+00:00",
   "waveguides": [
     {
       "waveguide_id": "topo-guide-london-dc-01",
@@ -86,6 +86,24 @@
       "session_key_bits": 512,
       "suppression_db": 62.5,
       "timestamp": "2026-11-18T18:21:24.055091+00:00",
+      "status": "TOPOLOGICAL_KEY_DISPATCHED"
+    },
+    {
+      "event_id": "TOPO-QKD-F08D0E90",
+      "waveguide_id": "topo-wvg-nyc-wallst-01",
+      "waveguide_name": "topo-wvg-nyc-wallst-01",
+      "session_key_bits": 512,
+      "suppression_db": 62.5,
+      "timestamp": "2026-11-23T19:31:37.635504+00:00",
+      "status": "TOPOLOGICAL_KEY_DISPATCHED"
+    },
+    {
+      "event_id": "TOPO-QKD-4D4934EC",
+      "waveguide_id": "topo-wvg-nyc-wallst-01",
+      "waveguide_name": "topo-wvg-nyc-wallst-01",
+      "session_key_bits": 512,
+      "suppression_db": 62.5,
+      "timestamp": "2026-11-23T19:32:27.488608+00:00",
       "status": "TOPOLOGICAL_KEY_DISPATCHED"
     }
   ]

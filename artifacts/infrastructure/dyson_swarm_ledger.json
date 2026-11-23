@@ -9,7 +9,7 @@
   "active_collector_satellites": 1250000,
   "target_planetary_rectennas": 16,
   "orbital_pointing_accuracy_microrad": 0.015,
-  "last_energy_beam_timestamp": "2026-11-19T01:57:00Z",
+  "last_energy_beam_timestamp": "2026-11-23T19:32:30.974863+00:00",
   "collectors": [
     {
       "collector_id": "swarm-ring-inner-01",
@@ -24,7 +24,7 @@
     {
       "collector_id": "swarm-ring-mid-02",
       "name": "Mid-Sol Polar Arc Beta",
-      "location": "0.32 AU Inclined 45° Solar Arc",
+      "location": "0.32 AU Inclined 45\u00b0 Solar Arc",
       "power_capacity_petawatts": 30.0,
       "rectenna_target": "Atacama High Rectenna Grid",
       "frequency_ghz": 140.0,
@@ -64,6 +64,32 @@
       "gyrotron_thermal_margin_pct": 88.4,
       "timestamp": "2026-11-19T01:54:00Z",
       "status": "MICROWAVE_ENERGY_BEAMED"
+    },
+    {
+      "beam_id": "beam-pulse-eb9a0a33",
+      "collector_id": "swarm-ring-inner-01",
+      "collector_name": "Inner Mercury Perihelion Ring Alpha",
+      "target_rectenna": "Sahara Desert Planetary Rectenna",
+      "beam_duration_seconds": 3600.0,
+      "power_output_petawatts": 35.0,
+      "energy_transferred_terajoules": 420000.0,
+      "gyrotron_thermal_margin_pct": 89.2,
+      "timestamp": "2026-11-23T19:31:38.206668+00:00",
+      "status": "MICROWAVE_ENERGY_BEAMED",
+      "success": true
+    },
+    {
+      "beam_id": "beam-pulse-d982b902",
+      "collector_id": "swarm-ring-inner-01",
+      "collector_name": "Inner Mercury Perihelion Ring Alpha",
+      "target_rectenna": "Sahara Desert Planetary Rectenna",
+      "beam_duration_seconds": 3600.0,
+      "power_output_petawatts": 35.0,
+      "energy_transferred_terajoules": 420000.0,
+      "gyrotron_thermal_margin_pct": 89.2,
+      "timestamp": "2026-11-23T19:32:30.974863+00:00",
+      "status": "MICROWAVE_ENERGY_BEAMED",
+      "success": true
     }
   ]
 }

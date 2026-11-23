@@ -46,6 +46,24 @@
   ],
   "tunings": [
     {
+      "tuning_id": "HOTI-TUNE-A159FF94",
+      "channel_id": "BISMUTH-HINGE-01",
+      "hinge_bias_potential_mv": 15.0,
+      "corner_confinement_ratio": 0.999999,
+      "optical_phase_shift_rad": 1.5705,
+      "timestamp": "2026-11-23T19:32:41.329087+00:00",
+      "status": "CORNER_MODE_TUNED_LOCKED"
+    },
+    {
+      "tuning_id": "HOTI-TUNE-E741CA60",
+      "channel_id": "BISMUTH-HINGE-01",
+      "hinge_bias_potential_mv": 15.0,
+      "corner_confinement_ratio": 0.999999,
+      "optical_phase_shift_rad": 1.5705,
+      "timestamp": "2026-11-23T19:31:39.577282+00:00",
+      "status": "CORNER_MODE_TUNED_LOCKED"
+    },
+    {
       "tuning_id": "HOTI-TUNE-9A67F31A",
       "channel_id": "BISMUTH-HINGE-01",
       "hinge_bias_potential_mv": 15.0,

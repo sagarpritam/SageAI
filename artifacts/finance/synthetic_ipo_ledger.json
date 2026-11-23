@@ -13,7 +13,7 @@
   "greenshoe_overallotment_shares": 652174,
   "greenshoe_stabilization_active": true,
   "gross_proceeds_usd": 149999997.0,
-  "last_clearing_timestamp": "2026-11-18T16:21:44.685231+00:00",
+  "last_clearing_timestamp": "2026-11-23T19:32:19.080163+00:00",
   "order_book": [
     {
       "bid_id": "bid-dutch-801",
@@ -57,6 +57,26 @@
     }
   ],
   "settlement_receipts": [
+    {
+      "receipt_id": "IPO-SETTLE-1795462339",
+      "timestamp": "2026-11-23T19:32:19.080163+00:00",
+      "clearing_price_usd": 34.5,
+      "total_shares_distributed": 4347826,
+      "gross_capital_raised_usd": 149999997.0,
+      "dtcc_fast_eligible": true,
+      "merkle_distribution_root": "0x9421dc2f7193091117b9fae8f4caed942c79df56",
+      "status": "CLEARING_FINALIZED_DTCC_LOCKED"
+    },
+    {
+      "receipt_id": "IPO-SETTLE-1795462296",
+      "timestamp": "2026-11-23T19:31:36.235737+00:00",
+      "clearing_price_usd": 34.5,
+      "total_shares_distributed": 4347826,
+      "gross_capital_raised_usd": 149999997.0,
+      "dtcc_fast_eligible": true,
+      "merkle_distribution_root": "0x6dbc746625632a2006e532cbeccb038a746c4669",
+      "status": "CLEARING_FINALIZED_DTCC_LOCKED"
+    },
     {
       "receipt_id": "IPO-SETTLE-1795018904",
       "timestamp": "2026-11-18T16:21:44.685231+00:00",

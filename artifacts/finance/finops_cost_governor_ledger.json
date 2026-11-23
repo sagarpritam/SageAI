@@ -1,10 +1,10 @@
 {
   "telemetry": {
-    "hourly_burn_usd": 18.42,
+    "hourly_burn_usd": 18.07,
     "daily_burn_usd": 442.08,
     "cost_per_scan_usd": 0.0034,
     "target_cost_per_scan_usd": 0.005,
-    "gross_margin_pct": 81.4,
+    "gross_margin_pct": 82.4,
     "gross_margin_floor_pct": 78.0,
     "margin_buffer_bps": 340,
     "h100_gpu_utilization_pct": 94.2,
@@ -51,12 +51,39 @@
       "name": "Azure Cosmos Multi-Region Vector Index",
       "provider": "Azure (eastus2)",
       "resource_type": "Cosmos DB Autoscale RU/s",
-      "cost_per_hour_usd": 1.25,
+      "cost_per_hour_usd": 0.9,
       "utilization_pct": 62.4,
       "cost_per_scan_usd": 0.0002,
-      "efficiency_tier": "REBALANCING_RECOMMENDED",
+      "efficiency_tier": "OPTIMAL",
       "auto_scale_mode": "BURST_CAPACITY_ENABLED"
     }
   ],
-  "optimization_history": []
+  "optimization_history": [
+    {
+      "receipt_id": "FINOPS-OPT-1795462295",
+      "timestamp": "2026-11-23T19:31:35Z",
+      "workload_id": "WKL-AZURE-VECTOR-STORE",
+      "workload_name": "Azure Cosmos Multi-Region Vector Index",
+      "action_executed": "RIGHTSIZE_AND_THROTTLE",
+      "throttle_budget_pct": 15.0,
+      "cost_reduction_achieved_usd": 0.19,
+      "projected_annual_savings_usd": 1664.4,
+      "gross_margin_impact_bps": 45,
+      "governor_status": "UNIT_ECONOMICS_RIGHTSIZED",
+      "finops_verification_seal": "SEAL-FINOPS-63E091FD35474CAA"
+    },
+    {
+      "receipt_id": "FINOPS-OPT-1795462335",
+      "timestamp": "2026-11-23T19:32:15Z",
+      "workload_id": "WKL-AZURE-VECTOR-STORE",
+      "workload_name": "Azure Cosmos Multi-Region Vector Index",
+      "action_executed": "RIGHTSIZE_AND_THROTTLE",
+      "throttle_budget_pct": 15.0,
+      "cost_reduction_achieved_usd": 0.16,
+      "projected_annual_savings_usd": 1401.6,
+      "gross_margin_impact_bps": 45,
+      "governor_status": "UNIT_ECONOMICS_RIGHTSIZED",
+      "finops_verification_seal": "SEAL-FINOPS-EC25DB053D000CC1"
+    }
+  ]
 }

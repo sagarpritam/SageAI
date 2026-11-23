@@ -2,7 +2,7 @@
   "dao_id": "VAFA-WITTEN-DAO-01",
   "dao_name": "Vafa-Witten S-Duality Topological Partition Function Arbitrage DAO",
   "status": "ARBITRAGE_ACTIVE",
-  "total_staked_vafa_witten_capital_quadrillion_usd": 1550.0,
+  "total_staked_vafa_witten_capital_quadrillion_usd": 1650.0,
   "projected_annualized_yield_percent": 58.0,
   "instanton_sheaf_convergence_percent": 99.9999,
   "active_vafa_witten_vaults": 4,
@@ -10,7 +10,7 @@
     {
       "vault_id": "VAFA-WITTEN-CORE-ALPHA",
       "vault_name": "N=4 SYM Topological Twist Core",
-      "allocated_capital_quadrillion_usd": 530.0,
+      "allocated_capital_quadrillion_usd": 630.0,
       "projected_yield_apy_percent": 58.0,
       "instanton_convergence": 0.999999,
       "status": "STAKE_EXPANDED_VAFA_WITTEN"
@@ -58,6 +58,24 @@
       "projected_yield_apy_percent": 58.0,
       "status": "STAKED",
       "timestamp": "2026-11-23T15:36:55.811355+00:00"
+    },
+    {
+      "stake_id": "VAFA-STAKE-15802228",
+      "vault_id": "VAFA-WITTEN-CORE-ALPHA",
+      "staked_volume_quadrillion_usd": 50.0,
+      "total_staked_vafa_witten_capital_quadrillion_usd": 1600.0,
+      "projected_yield_apy_percent": 58.0,
+      "status": "STAKED",
+      "timestamp": "2026-11-23T19:31:44.277815+00:00"
+    },
+    {
+      "stake_id": "VAFA-STAKE-41395135",
+      "vault_id": "VAFA-WITTEN-CORE-ALPHA",
+      "staked_volume_quadrillion_usd": 50.0,
+      "total_staked_vafa_witten_capital_quadrillion_usd": 1650.0,
+      "projected_yield_apy_percent": 58.0,
+      "status": "STAKED",
+      "timestamp": "2026-11-23T19:32:51.390843+00:00"
     }
   ]
 }

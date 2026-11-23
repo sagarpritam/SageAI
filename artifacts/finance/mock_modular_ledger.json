@@ -2,7 +2,7 @@
   "dao_id": "MOCK-MODULAR-DAO-01",
   "dao_name": "Dabholkar-Gopakumar-Murthy Non-Holomorphic Mock Modular Form Arbitrage DAO",
   "status": "ARBITRAGE_ACTIVE",
-  "total_staked_mock_modular_capital_quadrillion_usd": 1465.0,
+  "total_staked_mock_modular_capital_quadrillion_usd": 1575.0,
   "projected_annualized_yield_percent": 54.0,
   "mock_shadow_convergence_percent": 99.999,
   "active_mock_modular_vaults": 4,
@@ -10,7 +10,7 @@
     {
       "vault_id": "DGM-MOCK-MODULAR-CORE",
       "vault_name": "Dabholkar-Gopakumar-Murthy Shadow Completion Core",
-      "allocated_capital_quadrillion_usd": 445.0,
+      "allocated_capital_quadrillion_usd": 555.0,
       "projected_yield_apy_percent": 54.0,
       "mock_shadow_convergence": 0.99999,
       "status": "STAKE_EXPANDED_MOCK_MODULAR"
@@ -49,6 +49,24 @@
       "projected_yield_apy_percent": 54.0,
       "status": "STAKED",
       "timestamp": "2026-11-20T22:32:21.469121+00:00"
+    },
+    {
+      "stake_id": "MOCK-STAKE-E8A17F44",
+      "vault_id": "DGM-MOCK-MODULAR-CORE",
+      "staked_volume_quadrillion_usd": 55.0,
+      "total_staked_mock_modular_capital_quadrillion_usd": 1520.0,
+      "projected_yield_apy_percent": 54.0,
+      "status": "STAKED",
+      "timestamp": "2026-11-23T19:31:40.520414+00:00"
+    },
+    {
+      "stake_id": "MOCK-STAKE-870F84E4",
+      "vault_id": "DGM-MOCK-MODULAR-CORE",
+      "staked_volume_quadrillion_usd": 55.0,
+      "total_staked_mock_modular_capital_quadrillion_usd": 1575.0,
+      "projected_yield_apy_percent": 54.0,
+      "status": "STAKED",
+      "timestamp": "2026-11-23T19:32:50.008906+00:00"
     }
   ]
 }

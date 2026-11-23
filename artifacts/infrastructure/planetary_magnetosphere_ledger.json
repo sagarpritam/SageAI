@@ -3,18 +3,18 @@
   "status": "GEO_MAGNETIC_INDUCTION_STABILIZED",
   "superconductor_material": "Yttrium Barium Copper Oxide (YBCO) High-Tc Tape",
   "orbital_induction_altitude_km": 1250.0,
-  "magnetic_dipole_moment_t_m3": 4.8e15,
+  "magnetic_dipole_moment_t_m3": 4800000000000000.0,
   "deflected_solar_wind_flux_pct": 98.6,
   "atmospheric_loss_rate_reduction_pct": 99.1,
   "active_superconducting_loop_nodes": 24,
   "stored_magnetic_energy_terajoules": 850.0,
   "cryogenic_cooling_temp_kelvin": 65.0,
-  "last_field_modulation_timestamp": "2026-11-19T00:46:00Z",
+  "last_field_modulation_timestamp": "2026-11-23T19:32:29.650481+00:00",
   "coils": [
     {
       "coil_id": "mag-coil-equatorial-alpha-01",
       "name": "Equatorial Apex Superconducting Ring 01",
-      "orbital_plane": "Equatorial (0.0° Inclination)",
+      "orbital_plane": "Equatorial (0.0\u00b0 Inclination)",
       "current_capacity_megaamps": 12.5,
       "magnetic_field_strength_tesla": 8.2,
       "cryocooling_efficiency_cop": 0.18,
@@ -23,7 +23,7 @@
     {
       "coil_id": "mag-coil-polar-meridian-02",
       "name": "Northern Auroral Cusp Diverter Coil 02",
-      "orbital_plane": "Polar Meridian (88.5° Inclination)",
+      "orbital_plane": "Polar Meridian (88.5\u00b0 Inclination)",
       "current_capacity_megaamps": 9.8,
       "magnetic_field_strength_tesla": 6.8,
       "cryocooling_efficiency_cop": 0.16,
@@ -32,7 +32,7 @@
     {
       "coil_id": "mag-coil-austral-cusp-03",
       "name": "Southern Auroral Shielding Ring 03",
-      "orbital_plane": "Polar Meridian (91.5° Inclination)",
+      "orbital_plane": "Polar Meridian (91.5\u00b0 Inclination)",
       "current_capacity_megaamps": 9.8,
       "magnetic_field_strength_tesla": 6.8,
       "cryocooling_efficiency_cop": 0.16,
@@ -41,7 +41,7 @@
     {
       "coil_id": "mag-coil-inclined-stabilizer-04",
       "name": "Mid-Latitude Geosynchronous Dynamo Link 04",
-      "orbital_plane": "Inclined (45.0° Inclination)",
+      "orbital_plane": "Inclined (45.0\u00b0 Inclination)",
       "current_capacity_megaamps": 11.2,
       "magnetic_field_strength_tesla": 7.5,
       "cryocooling_efficiency_cop": 0.17,
@@ -58,6 +58,26 @@
       "solar_wind_pressure_npa": 3.8,
       "status": "MAGNETOSPHERE_FIELD_STABILIZED",
       "timestamp": "2026-11-19T00:46:00Z"
+    },
+    {
+      "event_id": "MAG-MOD-4CCEF1D3",
+      "coil_id": "mag-coil-equatorial-alpha-01",
+      "coil_name": "Equatorial Apex Superconducting Ring 01",
+      "current_delta_megaamps": 2.5,
+      "deflection_boundary_km": 18200.0,
+      "solar_wind_pressure_npa": 3.8,
+      "status": "MAGNETOSPHERE_FIELD_STABILIZED",
+      "timestamp": "2026-11-23T19:31:38.000739+00:00"
+    },
+    {
+      "event_id": "MAG-MOD-EC750DA2",
+      "coil_id": "mag-coil-equatorial-alpha-01",
+      "coil_name": "Equatorial Apex Superconducting Ring 01",
+      "current_delta_megaamps": 2.5,
+      "deflection_boundary_km": 18200.0,
+      "solar_wind_pressure_npa": 3.8,
+      "status": "MAGNETOSPHERE_FIELD_STABILIZED",
+      "timestamp": "2026-11-23T19:32:29.650481+00:00"
     }
   ]
 }

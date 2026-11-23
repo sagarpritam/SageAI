@@ -4,11 +4,11 @@
   "quantum_channel_type": "Tachyonic Phase-Velocity Non-Local Teleportation",
   "effective_propagation_velocity_c": 8500.0,
   "entanglement_fidelity_pct": 99.9998,
-  "packet_loss_ratio": 1e-7,
+  "packet_loss_ratio": 1e-07,
   "active_probe_beacons": 48,
   "deep_space_range_au": 125.0,
   "sub_planckian_jitter_as": 4.2,
-  "last_telemetry_verification_timestamp": "2026-11-19T01:57:00Z",
+  "last_telemetry_verification_timestamp": "2026-11-23T19:32:30.736401+00:00",
   "nodes": [
     {
       "node_id": "node-voyager-nexus-01",
@@ -62,6 +62,32 @@
       "phase_shift_radians": 0.00012,
       "timestamp": "2026-11-19T01:52:00Z",
       "status": "TACHYON_LINK_VERIFIED"
+    },
+    {
+      "verification_id": "tachyon-ver-1bd17c0a",
+      "node_id": "node-voyager-nexus-01",
+      "node_name": "Voyager Nexus Deep Probe",
+      "packets_verified": 65536,
+      "latency_picoseconds": 820.0,
+      "fidelity_pct": 99.9999,
+      "phase_shift_radians": 0.00011,
+      "throughput_tbps": 45.0,
+      "timestamp": "2026-11-23T19:31:38.021826+00:00",
+      "status": "TACHYON_LINK_VERIFIED",
+      "success": true
+    },
+    {
+      "verification_id": "tachyon-ver-cd04c832",
+      "node_id": "node-voyager-nexus-01",
+      "node_name": "Voyager Nexus Deep Probe",
+      "packets_verified": 65536,
+      "latency_picoseconds": 820.0,
+      "fidelity_pct": 99.9999,
+      "phase_shift_radians": 0.00011,
+      "throughput_tbps": 45.0,
+      "timestamp": "2026-11-23T19:32:30.736401+00:00",
+      "status": "TACHYON_LINK_VERIFIED",
+      "success": true
     }
   ]
 }

@@ -13,7 +13,7 @@
       "tranche_name": "Final-Stage Sub-Second Gamma Flash Tranche",
       "pbh_mass_range_kg": "1.0e9 - 1.0e10",
       "hawking_temp_kelvin": 122000000000000.0,
-      "notional_hedged_quadrillion_usd": 170.0,
+      "notional_hedged_quadrillion_usd": 200.0,
       "derivative_coupon_yield_apy": 24.5,
       "risk_rating": "AAA-PRIMORDIAL",
       "status": "HEDGE_AUCTION_CLEARED_CONFIRMED"
@@ -49,5 +49,5 @@
       "status": "SETTLED_HEDGED"
     }
   ],
-  "last_settlement_epoch": "2026-11-19T16:22:01.102627+00:00"
+  "last_settlement_epoch": "2026-11-23T19:32:37.383257+00:00"
 }

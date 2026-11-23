@@ -50,6 +50,24 @@
   ],
   "modulations": [
     {
+      "modulation_id": "TCIB-MOD-63880288",
+      "channel_id": "SNTE-SURFACE-001",
+      "piezoelectric_strain_percent": 0.05,
+      "dirac_cone_shift_ev": 0.002,
+      "measured_velocity_km_s": 520.75,
+      "timestamp": "2026-11-23T19:32:40.592352+00:00",
+      "status": "MIRROR_SYMMETRY_MODULATED_LOCKED"
+    },
+    {
+      "modulation_id": "TCIB-MOD-64B29CC5",
+      "channel_id": "SNTE-SURFACE-001",
+      "piezoelectric_strain_percent": 0.05,
+      "dirac_cone_shift_ev": 0.002,
+      "measured_velocity_km_s": 520.75,
+      "timestamp": "2026-11-23T19:31:39.517733+00:00",
+      "status": "MIRROR_SYMMETRY_MODULATED_LOCKED"
+    },
+    {
       "modulation_id": "TCIB-MOD-60B3562A",
       "channel_id": "SNTE-SURFACE-001",
       "piezoelectric_strain_percent": 0.05,

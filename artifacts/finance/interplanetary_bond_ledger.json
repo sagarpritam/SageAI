@@ -3,13 +3,13 @@
   "status": "INTERPLANETARY_SOVEREIGN_DEBT_ACTIVE",
   "regulatory_standard": "Basel IV Solar System Sovereign Credit Accord",
   "total_issued_bonds_usd": 24500000000.0,
-  "active_cds_hedging_volume_usd": 8200000000.0,
+  "active_cds_hedging_volume_usd": 8700000000.0,
   "weighted_average_coupon_pct": 3.85,
   "sovereign_backing_reserve_usd": 31200000000.0,
   "lunar_isotope_collateral_ratio_pct": 138.4,
   "participating_sovereign_syndicates": 19,
   "systemic_default_probability_pct": 0.0004,
-  "last_debt_auction_timestamp": "2026-11-19T01:45:00Z",
+  "last_debt_auction_timestamp": "2026-11-23T19:32:30.498882+00:00",
   "tranches": [
     {
       "tranche_id": "bond-tranche-luna-01",
@@ -67,6 +67,32 @@
       "tenor_years": 5,
       "timestamp": "2026-11-19T01:43:00Z",
       "status": "INTERPLANETARY_CDS_SEALED"
+    },
+    {
+      "cds_id": "cds-deal-9966ca61",
+      "tranche_id": "bond-tranche-luna-01",
+      "tranche_name": "Lunar Polar Infrastructure Sovereign 10Y",
+      "notional_insured_usd": 250000000.0,
+      "spread_bps": 18.5,
+      "counterparty": "Sovereign Orbital Syndicate Bank",
+      "tenor_years": 5,
+      "collateral_ratio_pct": 142.5,
+      "timestamp": "2026-11-23T19:31:38.036817+00:00",
+      "status": "INTERPLANETARY_CDS_SEALED",
+      "success": true
+    },
+    {
+      "cds_id": "cds-deal-4b5fab8a",
+      "tranche_id": "bond-tranche-luna-01",
+      "tranche_name": "Lunar Polar Infrastructure Sovereign 10Y",
+      "notional_insured_usd": 250000000.0,
+      "spread_bps": 18.5,
+      "counterparty": "Sovereign Orbital Syndicate Bank",
+      "tenor_years": 5,
+      "collateral_ratio_pct": 142.5,
+      "timestamp": "2026-11-23T19:32:30.498882+00:00",
+      "status": "INTERPLANETARY_CDS_SEALED",
+      "success": true
     }
   ]
 }

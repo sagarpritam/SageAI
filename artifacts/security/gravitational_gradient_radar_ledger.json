@@ -5,10 +5,10 @@
   "strain_sensitivity_h_per_sqrt_hz": 1.2e-21,
   "laser_wavelength_nm": 1064.0,
   "mass_gradient_resolution_eotvos": 0.0014,
-  "tracked_stealth_mass_vectors": 68,
+  "tracked_stealth_mass_vectors": 70,
   "active_interferometer_constellations": 3,
   "inertial_navigation_drift_arcsec_yr": 0.0004,
-  "last_gradient_sweep_timestamp": "2026-11-18T18:05:32.105678+00:00",
+  "last_gradient_sweep_timestamp": "2026-11-23T19:32:25.588296+00:00",
   "apertures": [
     {
       "aperture_id": "grav-sat-lagrange-l1",
@@ -96,6 +96,26 @@
       "mass_signatures_resolved": 4,
       "gradient_resolution_eotvos": 0.0014,
       "timestamp": "2026-11-18T18:05:32.105678+00:00",
+      "status": "GRAVITATIONAL_ANOMALY_RESOLVED"
+    },
+    {
+      "event_id": "GRAV-SWEEP-6476704B",
+      "aperture_id": "grav-sat-lagrange-l1",
+      "aperture_name": "Deep-Space Interferometer Core L1-Alpha",
+      "sector": "Cislunar High-Mass Transit Vector",
+      "mass_signatures_resolved": 4,
+      "gradient_resolution_eotvos": 0.0014,
+      "timestamp": "2026-11-23T19:31:37.484629+00:00",
+      "status": "GRAVITATIONAL_ANOMALY_RESOLVED"
+    },
+    {
+      "event_id": "GRAV-SWEEP-58E27224",
+      "aperture_id": "grav-sat-lagrange-l1",
+      "aperture_name": "Deep-Space Interferometer Core L1-Alpha",
+      "sector": "Cislunar High-Mass Transit Vector",
+      "mass_signatures_resolved": 4,
+      "gradient_resolution_eotvos": 0.0014,
+      "timestamp": "2026-11-23T19:32:25.588296+00:00",
       "status": "GRAVITATIONAL_ANOMALY_RESOLVED"
     }
   ]

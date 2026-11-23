@@ -1,5 +1,37 @@
 [
   {
+    "attestation_token_id": "HW-ATTEST-2026-1795462333",
+    "node_id": "ENCLAVE-SGX-US-EAST",
+    "pop_id": "POP-US-EAST",
+    "enclave_type": "INTEL_SGX",
+    "hardware_platform": "Intel Xeon Platinum 8480+ (Sapphire Rapids)",
+    "quote_signature": "434d768084932aa04599058f1d8089233988a41ecd11e039c150522fa4dcab17",
+    "pcr0_verified": "66430f9edcc4271247ab2a25ccc7c699f951748236a371f17cf1c40c0937cc74",
+    "verification_latency_ms": 14.8,
+    "status": "PASSED_CRYPTOGRAPHICALLY_VERIFIED",
+    "secrets_locked": [
+      "TLS_1.3_PRIVATE_KEYS",
+      "KERBEROS_KDC_SESSION_KEYS"
+    ],
+    "attested_at": 1795462333.1183383
+  },
+  {
+    "attestation_token_id": "HW-ATTEST-2026-1795462294",
+    "node_id": "ENCLAVE-SGX-US-EAST",
+    "pop_id": "POP-US-EAST",
+    "enclave_type": "INTEL_SGX",
+    "hardware_platform": "Intel Xeon Platinum 8480+ (Sapphire Rapids)",
+    "quote_signature": "2adaf275fab54d367bb34f1f2fe7b313cae10f4a228ca05fac474c56f28c5bf8",
+    "pcr0_verified": "66430f9edcc4271247ab2a25ccc7c699f951748236a371f17cf1c40c0937cc74",
+    "verification_latency_ms": 14.8,
+    "status": "PASSED_CRYPTOGRAPHICALLY_VERIFIED",
+    "secrets_locked": [
+      "TLS_1.3_PRIVATE_KEYS",
+      "KERBEROS_KDC_SESSION_KEYS"
+    ],
+    "attested_at": 1795462294.8582869
+  },
+  {
     "attestation_token_id": "HW-ATTEST-2026-1794867522",
     "node_id": "ENCLAVE-NITRO-EU-WEST",
     "pop_id": "POP-EU-WEST",

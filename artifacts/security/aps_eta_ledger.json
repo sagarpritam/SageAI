@@ -58,7 +58,25 @@
       "aps_stability": 0.999999999999,
       "status": "CLAMPED",
       "timestamp": "2026-11-23T16:13:51.993657+00:00"
+    },
+    {
+      "clamp_id": "APS-CLAMP-EF559DC7",
+      "sector_id": "APS-SPECTRAL-CORE-ALPHA",
+      "spectral_bias_rad": 0.7071,
+      "effective_rejection_db": -168.0,
+      "aps_stability": 0.999999999999,
+      "status": "CLAMPED",
+      "timestamp": "2026-11-23T19:31:44.186470+00:00"
+    },
+    {
+      "clamp_id": "APS-CLAMP-C7FD47FD",
+      "sector_id": "APS-SPECTRAL-CORE-ALPHA",
+      "spectral_bias_rad": 0.7071,
+      "effective_rejection_db": -168.0,
+      "aps_stability": 0.999999999999,
+      "status": "CLAMPED",
+      "timestamp": "2026-11-23T19:32:53.150225+00:00"
     }
   ],
-  "last_updated": "2026-11-23T16:13:51.993663+00:00"
+  "last_updated": "2026-11-23T19:32:53.150232+00:00"
 }

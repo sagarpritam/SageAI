@@ -6,7 +6,7 @@
     "inflationary_energy_scale_gev": 1e+16,
     "sakharov_conditions_verified": true,
     "electroweak_sphaleron_rate_per_sec": 3.4e+21,
-    "total_staked_inflationary_capital_quadrillion_usd": 670.0,
+    "total_staked_inflationary_capital_quadrillion_usd": 715.0,
     "projected_annualized_yield_percent": 24.8,
     "status": "COSMIC_LEPTOGENESIS_DAO_OPTIMAL",
     "active_baryogenesis_vaults": 4
@@ -17,7 +17,7 @@
       "mechanism": "HEAVY_RIGHT_HANDED_MAJORANA_DECAY",
       "mass_scale_gev": 10000000000.0,
       "cp_violation_epsilon": 1.2e-06,
-      "staked_capital_quadrillion_usd": 235.0,
+      "staked_capital_quadrillion_usd": 280.0,
       "apy_percent": 24.2,
       "status": "OUT_OF_EQUILIBRIUM_DECAY_ACCRETING"
     },
@@ -66,6 +66,24 @@
       "vault_total_staked_quadrillion_usd": 235.0,
       "accrued_inflationary_yield_apy": 24.2,
       "timestamp": "2026-11-19T18:05:35.177528+00:00",
+      "status": "INFLATIONARY_CAPITAL_STAKED"
+    },
+    {
+      "stake_id": "BAID-STAKE-B8606CE0",
+      "vault_id": "BAID-VAULT-THERMAL-LEPTOGENESIS",
+      "staked_volume_quadrillion_usd": 25.0,
+      "vault_total_staked_quadrillion_usd": 260.0,
+      "accrued_inflationary_yield_apy": 24.2,
+      "timestamp": "2026-11-23T19:31:39.144503+00:00",
+      "status": "INFLATIONARY_CAPITAL_STAKED"
+    },
+    {
+      "stake_id": "BAID-STAKE-B1FFA99C",
+      "vault_id": "BAID-VAULT-THERMAL-LEPTOGENESIS",
+      "staked_volume_quadrillion_usd": 20.0,
+      "vault_total_staked_quadrillion_usd": 280.0,
+      "accrued_inflationary_yield_apy": 24.2,
+      "timestamp": "2026-11-23T19:32:38.796385+00:00",
       "status": "INFLATIONARY_CAPITAL_STAKED"
     }
   ]

@@ -17,8 +17,8 @@
       "constellation_pair": "SC1-SC2-HELIOCENTRIC",
       "length_km": 2500000.0,
       "laser_power_w": 2.0,
-      "carrier_phase_offset_rad": 8e-05,
-      "photodiode_shot_noise_relative": 2.7e-05,
+      "carrier_phase_offset_rad": 1e-05,
+      "photodiode_shot_noise_relative": 2.5e-05,
       "gravitational_sensor_status": "DRAG_FREE_TEST_MASS_FLOATING"
     },
     {
@@ -66,6 +66,24 @@
       "phase_noise_rejection_db": -120.2,
       "optical_coherence_percent": 99.99998,
       "timestamp": "2026-11-19T18:05:35.169746+00:00",
+      "status": "PHASE_LOCK_SYNCHRONIZED"
+    },
+    {
+      "tuning_id": "GWIS-TUNE-E706DD4C",
+      "arm_id": "GWIS-ARM-LISA-ALPHA",
+      "carrier_phase_offset_rad": 6e-05,
+      "phase_noise_rejection_db": -120.2,
+      "optical_coherence_percent": 99.99998,
+      "timestamp": "2026-11-23T19:31:39.108044+00:00",
+      "status": "PHASE_LOCK_SYNCHRONIZED"
+    },
+    {
+      "tuning_id": "GWIS-TUNE-96F05C91",
+      "arm_id": "GWIS-ARM-LISA-ALPHA",
+      "carrier_phase_offset_rad": 1e-05,
+      "phase_noise_rejection_db": -120.2,
+      "optical_coherence_percent": 99.99998,
+      "timestamp": "2026-11-23T19:32:38.330935+00:00",
       "status": "PHASE_LOCK_SYNCHRONIZED"
     }
   ]

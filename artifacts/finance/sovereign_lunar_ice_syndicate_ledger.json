@@ -10,12 +10,12 @@
   "ice_purity_pct": 99.85,
   "participating_lunar_orbital_gateways": 14,
   "supported_deep_space_missions": 36,
-  "last_custodial_audit_timestamp": "2026-11-19T00:26:00Z",
+  "last_custodial_audit_timestamp": "2026-11-23T19:32:28.624869+00:00",
   "reserves": [
     {
       "reserve_id": "lunar-ice-res-shackleton-01",
       "name": "Shackleton Rim Cryogenic Volatile Silo 01",
-      "location": "Moon South Pole (89.9°S, 0.0°E)",
+      "location": "Moon South Pole (89.9\u00b0S, 0.0\u00b0E)",
       "extracted_water_ice_tons": 38000.0,
       "stored_lh2_tons": 4222.0,
       "valuation_usd": 2150000000.0,
@@ -25,7 +25,7 @@
     {
       "reserve_id": "lunar-ice-res-cabeus-02",
       "name": "Cabeus Crater Sub-Surface Ice Harvester 02",
-      "location": "Moon South Pole (84.9°S, 35.5°W)",
+      "location": "Moon South Pole (84.9\u00b0S, 35.5\u00b0W)",
       "extracted_water_ice_tons": 26000.0,
       "stored_lh2_tons": 2888.0,
       "valuation_usd": 1500000000.0,
@@ -35,7 +35,7 @@
     {
       "reserve_id": "lunar-ice-res-faustini-03",
       "name": "Faustini Deep Shadow Liquidity Depot 03",
-      "location": "Moon South Pole (87.3°S, 77.0°E)",
+      "location": "Moon South Pole (87.3\u00b0S, 77.0\u00b0E)",
       "extracted_water_ice_tons": 14000.0,
       "stored_lh2_tons": 1555.0,
       "valuation_usd": 800000000.0,
@@ -45,7 +45,7 @@
     {
       "reserve_id": "lunar-ice-res-shoemaker-04",
       "name": "Shoemaker Crater Sovereign Propellant Reserve 04",
-      "location": "Moon South Pole (88.1°S, 45.9°E)",
+      "location": "Moon South Pole (88.1\u00b0S, 45.9\u00b0E)",
       "extracted_water_ice_tons": 7000.0,
       "stored_lh2_tons": 779.0,
       "valuation_usd": 400000000.0,
@@ -63,6 +63,28 @@
       "equivalent_lh2_tons": 83.3,
       "mission_counterparty": "Artemis Gateway Deep Space Transit Fleet 03",
       "timestamp": "2026-11-19T00:26:00Z",
+      "status": "LUNAR_HYDRATION_FORWARD_SETTLED"
+    },
+    {
+      "event_id": "LUNAR-ICE-CLR-AF71D855",
+      "reserve_id": "lunar-ice-res-shackleton-01",
+      "reserve_name": "Shackleton Rim Cryogenic Volatile Silo 01",
+      "settlement_usd": 45000000.0,
+      "water_ice_metric_tons_allocated": 750.0,
+      "equivalent_lh2_tons": 83.3,
+      "mission_counterparty": "Artemis Gateway Deep Space Transit Fleet 03",
+      "timestamp": "2026-11-23T19:31:37.750469+00:00",
+      "status": "LUNAR_HYDRATION_FORWARD_SETTLED"
+    },
+    {
+      "event_id": "LUNAR-ICE-CLR-A2A08D53",
+      "reserve_id": "lunar-ice-res-shackleton-01",
+      "reserve_name": "Shackleton Rim Cryogenic Volatile Silo 01",
+      "settlement_usd": 45000000.0,
+      "water_ice_metric_tons_allocated": 750.0,
+      "equivalent_lh2_tons": 83.3,
+      "mission_counterparty": "Artemis Gateway Deep Space Transit Fleet 03",
+      "timestamp": "2026-11-23T19:32:28.624869+00:00",
       "status": "LUNAR_HYDRATION_FORWARD_SETTLED"
     }
   ]

@@ -8,14 +8,14 @@
   "active_graser_turrets": 12,
   "targeting_tracking_jitter_microrad": 0.08,
   "atmospheric_penetration_bloom_suppression_pct": 99.4,
-  "last_intercept_test_timestamp": "2026-11-19T00:36:00Z",
+  "last_intercept_test_timestamp": "2026-11-23T19:32:28.786208+00:00",
   "emitters": [
     {
       "emitter_id": "graser-emitter-maunakea-01",
       "name": "Mauna Kea High-Altitude Gamma-Ray Defense Station 01",
       "location": "Hawaii, USA (Elevation 4,207 m)",
       "storage_capacity_nanograms_positrons": 85.0,
-      "coherent_flux_density_w_cm2": 4.2e14,
+      "coherent_flux_density_w_cm2": 420000000000000.0,
       "optical_cavity_type": "Relativistic Bragg Crystal Reflector",
       "status": "ARMED_AND_READY"
     },
@@ -24,7 +24,7 @@
       "name": "Chajnantor Plateau Annihilation Directed Energy Array 02",
       "location": "Atacama Desert, Chile (Elevation 5,100 m)",
       "storage_capacity_nanograms_positrons": 120.0,
-      "coherent_flux_density_w_cm2": 5.8e14,
+      "coherent_flux_density_w_cm2": 580000000000000.0,
       "optical_cavity_type": "Relativistic Bragg Crystal Reflector",
       "status": "ARMED_AND_READY"
     },
@@ -33,7 +33,7 @@
       "name": "Pic du Midi High-Energy Graser Sentinel 03",
       "location": "Pyrenees, France (Elevation 2,877 m)",
       "storage_capacity_nanograms_positrons": 65.0,
-      "coherent_flux_density_w_cm2": 3.9e14,
+      "coherent_flux_density_w_cm2": 390000000000000.0,
       "optical_cavity_type": "Relativistic Bragg Crystal Reflector",
       "status": "ARMED_AND_READY"
     },
@@ -42,7 +42,7 @@
       "name": "Namib Escarpment Southern Hemisphere Graser 04",
       "location": "Khomas Highland, Namibia (Elevation 2,350 m)",
       "storage_capacity_nanograms_positrons": 75.0,
-      "coherent_flux_density_w_cm2": 4.5e14,
+      "coherent_flux_density_w_cm2": 450000000000000.0,
       "optical_cavity_type": "Relativistic Bragg Crystal Reflector",
       "status": "ARMED_AND_READY"
     }
@@ -58,6 +58,30 @@
       "coherent_511kev_megajoules": 780.0,
       "target_ablation_status": "HYPERSONIC_TARGET_VAPORIZED",
       "timestamp": "2026-11-19T00:36:00Z",
+      "status": "COHERENT_GRASER_PULSE_FIRED"
+    },
+    {
+      "event_id": "GRASER-PLS-EA238C8A",
+      "emitter_id": "graser-emitter-maunakea-01",
+      "emitter_name": "Mauna Kea High-Altitude Gamma-Ray Defense Station 01",
+      "target_azimuth_deg": 142.5,
+      "target_elevation_deg": 68.2,
+      "positrons_annihilated_picograms": 450.0,
+      "coherent_511kev_megajoules": 780.0,
+      "target_ablation_status": "HYPERSONIC_TARGET_VAPORIZED",
+      "timestamp": "2026-11-23T19:31:37.758668+00:00",
+      "status": "COHERENT_GRASER_PULSE_FIRED"
+    },
+    {
+      "event_id": "GRASER-PLS-7ED1C087",
+      "emitter_id": "graser-emitter-maunakea-01",
+      "emitter_name": "Mauna Kea High-Altitude Gamma-Ray Defense Station 01",
+      "target_azimuth_deg": 142.5,
+      "target_elevation_deg": 68.2,
+      "positrons_annihilated_picograms": 450.0,
+      "coherent_511kev_megajoules": 780.0,
+      "target_ablation_status": "HYPERSONIC_TARGET_VAPORIZED",
+      "timestamp": "2026-11-23T19:32:28.786208+00:00",
       "status": "COHERENT_GRASER_PULSE_FIRED"
     }
   ]

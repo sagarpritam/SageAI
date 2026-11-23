@@ -53,16 +53,46 @@
   ],
   "metrics": {
     "total_db_nodes": 5,
-    "raft_term": 54,
+    "raft_term": 56,
     "current_leader_id": "db-node-gcp-uscent1",
     "raft_quorum_status": "HEALTHY_3_OF_5",
     "rpo_seconds": 0.0,
     "rto_failover_sla_ms": 12.0,
-    "committed_wal_index": 970182,
+    "committed_wal_index": 973862,
     "immutable_worm_sync_status": "CONTINUOUS_REPLICATED",
-    "last_synced_at": 1794933929
+    "last_synced_at": 1795462334
   },
   "evacuation_history": [
+    {
+      "evacuation_id": "EVAC-RAFT-334718",
+      "evacuated_region": "us-east-1",
+      "demoted_node": "db-node-gcp-uscent1",
+      "promoted_leader": "db-node-gcp-uscent1",
+      "promoted_provider": "Google Cloud Spanner",
+      "new_raft_term": 56,
+      "wal_commit_index": 973862,
+      "failover_duration_ms": 8.4,
+      "rto_sla_ceiling_ms": 12.0,
+      "worm_merkle_seal": "37ea8c2b17dab2466633f9c7643925d1120cb82917c69b7f5264ca191fc6163c",
+      "reason": "AWS_AZ_BROWNOUT_DETECTED",
+      "timestamp": 1795462334,
+      "status": "CHAOS_FAILOVER_ACCOMPLISHED"
+    },
+    {
+      "evacuation_id": "EVAC-RAFT-294715",
+      "evacuated_region": "us-east-1",
+      "demoted_node": "db-node-gcp-uscent1",
+      "promoted_leader": "db-node-gcp-uscent1",
+      "promoted_provider": "Google Cloud Spanner",
+      "new_raft_term": 55,
+      "wal_commit_index": 972022,
+      "failover_duration_ms": 8.4,
+      "rto_sla_ceiling_ms": 12.0,
+      "worm_merkle_seal": "539ff42e5622806ef372d3dc1d585eadc613af78c949ee3af9d44c0b93ae55f9",
+      "reason": "E2E_CHAOS_TEST",
+      "timestamp": 1795462294,
+      "status": "CHAOS_FAILOVER_ACCOMPLISHED"
+    },
     {
       "evacuation_id": "EVAC-RAFT-929192",
       "evacuated_region": "us-east-1",

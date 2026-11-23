@@ -10,7 +10,7 @@
   "active_datacenter_load_mw": 420.0,
   "cooling_water_loop": "CLOSED_LOOP_TRITIUM_HEAT_EXCHANGER",
   "power_usage_effectiveness_pue": 1.018,
-  "last_modulation_timestamp": "2026-11-18T14:00:00Z",
+  "last_modulation_timestamp": "2026-11-23T19:32:21.750426+00:00",
   "reactors": [
     {
       "reactor_id": "reactor-torus-alpha-01",
@@ -18,7 +18,7 @@
       "core_temp_m_c": 146.2,
       "toroidal_field_tesla": 13.6,
       "fusion_q_gain": 14.5,
-      "net_output_mw": 130.0,
+      "net_output_mw": 136.5,
       "tritium_breeding_ratio": 1.15,
       "status": "BURNING_PLASMA_LOCKED"
     },
@@ -54,6 +54,24 @@
     }
   ],
   "plasma_modulation_records": [
+    {
+      "receipt_id": "FUS-MOD-1795462341",
+      "reactor_id": "reactor-torus-alpha-01",
+      "magnetic_field_tesla": 13.6,
+      "plasma_throttle_pct": 105.0,
+      "net_output_mw": 136.5,
+      "timestamp": "2026-11-23T19:32:21.750426+00:00",
+      "status": "TOROIDAL_PLASMA_MODULATION_APPLIED"
+    },
+    {
+      "receipt_id": "FUS-MOD-1795462296",
+      "reactor_id": "reactor-torus-alpha-01",
+      "magnetic_field_tesla": 13.6,
+      "plasma_throttle_pct": 95.0,
+      "net_output_mw": 123.5,
+      "timestamp": "2026-11-23T19:31:36.586324+00:00",
+      "status": "TOROIDAL_PLASMA_MODULATION_APPLIED"
+    },
     {
       "receipt_id": "FUS-MOD-001",
       "reactor_id": "reactor-torus-alpha-01",

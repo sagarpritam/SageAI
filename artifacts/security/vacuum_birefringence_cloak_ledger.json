@@ -1,44 +1,71 @@
 {
   "cloak_id": "VBCL-HEISENBERG-EULER-01",
-  "critical_schwinger_field_tesla": 4.41e9,
+  "critical_schwinger_field_tesla": 4410000000.0,
   "vacuum_birefringence_delta_n": 3.65e-10,
   "radar_cross_section_attenuation_db": -98.5,
   "gamma_absorption_polarization_pct": 99.9998,
   "active_cloak_nodes": 4,
-  "last_polarization_cycle": "2026-11-19T21:20:00Z",
+  "last_polarization_cycle": "2026-11-23T19:32:36.395161+00:00",
   "cloak_nodes": [
     {
       "node_id": "VBCL-NODE-PRIME",
       "node_name": "Galactic Command QED Birefringence Array",
-      "magnetic_field_tesla": 2.45e9,
-      "optical_depth_warping": 4.8e-8,
+      "magnetic_field_tesla": 2750000000.0,
+      "optical_depth_warping": 4.8e-08,
       "attenuation_db": -104.2,
       "status": "VACUUM_POLARIZATION_LOCKED"
     },
     {
       "node_id": "VBCL-NODE-DEFENSE",
       "node_name": "Perimeter Schwinger Polarizer Node",
-      "magnetic_field_tesla": 2.15e9,
-      "optical_depth_warping": 4.2e-8,
+      "magnetic_field_tesla": 2150000000.0,
+      "optical_depth_warping": 4.2e-08,
       "attenuation_db": -99.5,
       "status": "VACUUM_POLARIZATION_LOCKED"
     },
     {
       "node_id": "VBCL-NODE-NEXUS",
       "node_name": "Tachyonic Refractive Warp Emitter",
-      "magnetic_field_tesla": 1.95e9,
-      "optical_depth_warping": 3.8e-8,
+      "magnetic_field_tesla": 1950000000.0,
+      "optical_depth_warping": 3.8e-08,
       "attenuation_db": -96.8,
       "status": "VACUUM_POLARIZATION_LOCKED"
     },
     {
       "node_id": "VBCL-NODE-HORIZON",
       "node_name": "Event Horizon Shadow Mask Sentry",
-      "magnetic_field_tesla": 1.65e9,
-      "optical_depth_warping": 3.1e-8,
+      "magnetic_field_tesla": 1650000000.0,
+      "optical_depth_warping": 3.1e-08,
       "attenuation_db": -93.5,
       "status": "CALIBRATION_SYNCHRONIZED"
+    },
+    {
+      "node_id": "VBSC-NODE-BOW-01",
+      "node_name": "Dynamic Cloak Node VBSC-NODE-BOW-01",
+      "magnetic_field_tesla": 2600000000.0,
+      "optical_depth_warping": 4.5e-08,
+      "attenuation_db": -101.5,
+      "status": "VACUUM_POLARIZATION_LOCKED"
     }
   ],
-  "modulation_events": []
+  "modulation_events": [
+    {
+      "event_id": "VBCL-MOD-0001",
+      "node_id": "VBSC-NODE-BOW-01",
+      "target_field_tesla": 2600000000.0,
+      "delta_n_achieved": 4.1e-10,
+      "attenuation_achieved_db": -105.8,
+      "status": "VACUUM_POLARIZATION_MODULATED",
+      "timestamp": "2026-11-23T19:31:38.665396+00:00"
+    },
+    {
+      "event_id": "VBCL-MOD-0002",
+      "node_id": "VBCL-NODE-PRIME",
+      "target_field_tesla": 2750000000.0,
+      "delta_n_achieved": 4.35e-10,
+      "attenuation_achieved_db": -105.8,
+      "status": "VACUUM_POLARIZATION_MODULATED",
+      "timestamp": "2026-11-23T19:32:36.395149+00:00"
+    }
+  ]
 }

@@ -5,13 +5,13 @@
   "sub_planckian_barrier_gev": 1.2e+18,
   "active_bubble_detectors": 4,
   "nucleation_probability_per_hubble_volume": 1.4e-280,
-  "last_scan_timestamp": "2026-11-18T21:53:52.528136+00:00",
+  "last_scan_timestamp": "2026-11-23T19:32:34.317437+00:00",
   "bubble_detectors": [
     {
       "detector_id": "VDS-CORE-01",
       "detector_name": "Planck-Scale Instanton Probe Alpha",
       "sector": "Galactic Core Vacuum Domain",
-      "higgs_potential_delta_gev": 2e-05,
+      "higgs_potential_delta_gev": 1e-05,
       "bubble_radius_attometer": 0.002,
       "status": "VACUUM_METASTABLE_SECURE"
     },
@@ -64,6 +64,22 @@
       "residual_instanton_action": 2100.0,
       "status": "BUBBLE_NUCLEATION_QUENCHED",
       "timestamp": "2026-11-18T21:53:52.528136+00:00"
+    },
+    {
+      "containment_id": "CNT-VAC-404",
+      "detector_id": "VDS-CORE-01",
+      "quench_field_intensity_gev": 45000.0,
+      "residual_instanton_action": 2250.0,
+      "status": "BUBBLE_NUCLEATION_QUENCHED",
+      "timestamp": "2026-11-23T19:31:38.676236+00:00"
+    },
+    {
+      "containment_id": "CNT-VAC-405",
+      "detector_id": "VDS-CORE-01",
+      "quench_field_intensity_gev": 45000.0,
+      "residual_instanton_action": 2250.0,
+      "status": "BUBBLE_NUCLEATION_QUENCHED",
+      "timestamp": "2026-11-23T19:32:34.317437+00:00"
     }
   ]
 }

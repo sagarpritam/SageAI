@@ -5,14 +5,14 @@
   "active_detector_arrays": 4,
   "monitored_ctc_hotspots": 12,
   "chronoclasm_dampening_readiness_pct": 99.96,
-  "last_incident_timestamp": "2026-11-18T21:48:57.239359+00:00",
+  "last_incident_timestamp": "2026-11-23T19:32:33.639813+00:00",
   "detector_arrays": [
     {
       "array_id": "TCP-SGR-01",
       "array_name": "Ergosphere Causal Horizon Sentry",
       "sector": "Galactic Core Sector 0",
       "sterile_neutrino_flux_gev": 4200000.0,
-      "causal_drift_femtosec": 0.0005,
+      "causal_drift_femtosec": 0.0001,
       "status": "SECURE_NOMINAL"
     },
     {
@@ -67,6 +67,24 @@
       "residual_drift_femtosec": 0.0005,
       "status": "SUPPRESSED_NEUTRALIZED",
       "timestamp": "2026-11-18T21:48:57.239359+00:00"
+    },
+    {
+      "event_id": "MIT-CAUSAL-104",
+      "array_id": "TCP-SGR-01",
+      "anomaly_type": "Closed Timelike Curve Metric Perturbation",
+      "dampening_energy_terajoules": 840.5,
+      "residual_drift_femtosec": 0.0003,
+      "status": "SUPPRESSED_NEUTRALIZED",
+      "timestamp": "2026-11-23T19:31:38.428532+00:00"
+    },
+    {
+      "event_id": "MIT-CAUSAL-105",
+      "array_id": "TCP-SGR-01",
+      "anomaly_type": "Closed Timelike Curve Metric Perturbation",
+      "dampening_energy_terajoules": 840.5,
+      "residual_drift_femtosec": 0.0001,
+      "status": "SUPPRESSED_NEUTRALIZED",
+      "timestamp": "2026-11-23T19:32:33.639813+00:00"
     }
   ]
 }

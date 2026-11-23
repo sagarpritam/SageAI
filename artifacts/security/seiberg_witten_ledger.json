@@ -67,6 +67,24 @@
       "sw_stability": 0.999999999999,
       "status": "CLAMPED",
       "timestamp": "2026-11-23T15:59:36.479898+00:00"
+    },
+    {
+      "clamp_id": "SW-CLAMP-B7189C42",
+      "sector_id": "SEIBERG-WITTEN-CORE-ALPHA",
+      "spinc_flux_rad": 1.5708,
+      "effective_rejection_db": -164.0,
+      "sw_stability": 0.999999999999,
+      "status": "CLAMPED",
+      "timestamp": "2026-11-23T19:31:44.241416+00:00"
+    },
+    {
+      "clamp_id": "SW-CLAMP-6BDA1479",
+      "sector_id": "SEIBERG-WITTEN-CORE-ALPHA",
+      "spinc_flux_rad": 1.5708,
+      "effective_rejection_db": -164.0,
+      "sw_stability": 0.999999999999,
+      "status": "CLAMPED",
+      "timestamp": "2026-11-23T19:32:51.859245+00:00"
     }
   ]
 }

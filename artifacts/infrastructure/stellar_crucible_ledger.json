@@ -3,17 +3,17 @@
   "nebular_locus": "Orion Molecular Cloud 1 (OMC-1)",
   "accretion_rate_solar_masses_yr": 0.045,
   "core_confinement_field_tesla": 8450.0,
-  "total_protostellar_cores_ignited": 18,
+  "total_protostellar_cores_ignited": 20,
   "nucleosynthesis_efficiency_pct": 99.42,
   "active_magnetic_pinches": 4,
-  "last_ignition_timestamp": "2026-11-18T21:53:52.506370+00:00",
+  "last_ignition_timestamp": "2026-11-23T19:32:34.133518+00:00",
   "protostellar_cores": [
     {
       "core_id": "CORE-OMC1-ALPHA",
       "core_name": "Theta1 Orionis Progenitor Alpha",
       "mass_solar_masses": 12.4,
-      "core_temp_mega_kelvin": 45.5,
-      "magnetic_pinch_tesla": 8200.0,
+      "core_temp_mega_kelvin": 48.5,
+      "magnetic_pinch_tesla": 8500.0,
       "status": "STELLAR_NUCLEOSYNTHESIS_ACTIVE"
     },
     {
@@ -68,6 +68,24 @@
       "thermal_output_yottawatts": 1.85,
       "status": "IGNITION_CONFIRMED",
       "timestamp": "2026-11-18T21:53:52.506370+00:00"
+    },
+    {
+      "ignition_id": "IGN-OMC1-704",
+      "core_id": "CORE-OMC1-ALPHA",
+      "deuterium_feed_rate_kg_sec": 450.0,
+      "confinement_field_tesla": 8500.0,
+      "thermal_output_yottawatts": 2.15,
+      "status": "IGNITION_CONFIRMED",
+      "timestamp": "2026-11-23T19:31:38.461591+00:00"
+    },
+    {
+      "ignition_id": "IGN-OMC1-705",
+      "core_id": "CORE-OMC1-ALPHA",
+      "deuterium_feed_rate_kg_sec": 450.0,
+      "confinement_field_tesla": 8500.0,
+      "thermal_output_yottawatts": 2.15,
+      "status": "IGNITION_CONFIRMED",
+      "timestamp": "2026-11-23T19:32:34.133518+00:00"
     }
   ]
 }

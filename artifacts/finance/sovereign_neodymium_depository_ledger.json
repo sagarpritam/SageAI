@@ -3,13 +3,13 @@
   "status": "RARE_EARTH_PERMANENT_MAGNET_CUSTODY_ACTIVE",
   "total_stock_ndfeb_metric_tons": 12000.0,
   "depository_valuation_usd": 4800000000.0,
-  "allocated_forward_offtake_usd": 2175000000.0,
+  "allocated_forward_offtake_usd": 2345000000.0,
   "dysprosium_terbium_heavy_fraction_pct": 14.5,
   "licensed_strategic_vaults": 4,
   "participating_turbine_defense_oems": 28,
   "remanence_br_tesla": 1.48,
   "coercivity_hcj_ka_per_m": 2400.0,
-  "last_depository_audit_timestamp": "2026-11-18T18:05:32.095229+00:00",
+  "last_depository_audit_timestamp": "2026-11-23T19:32:26.636638+00:00",
   "vaults": [
     {
       "vault_id": "ndfeb-depot-rotterdam-01",
@@ -87,6 +87,24 @@
       "settlement_usd": 85000000.0,
       "ndfeb_metric_tons_allocated": 212.5,
       "timestamp": "2026-11-18T18:05:32.095229+00:00",
+      "status": "PERMANENT_MAGNET_OFFTAKE_SETTLED"
+    },
+    {
+      "event_id": "NDFEB-SETTLE-0E2F0390",
+      "vault_id": "ndfeb-depot-rotterdam-01",
+      "vault_name": "Port of Rotterdam Strategic Critical Minerals Vault 01",
+      "settlement_usd": 85000000.0,
+      "ndfeb_metric_tons_allocated": 212.5,
+      "timestamp": "2026-11-23T19:31:37.580719+00:00",
+      "status": "PERMANENT_MAGNET_OFFTAKE_SETTLED"
+    },
+    {
+      "event_id": "NDFEB-SETTLE-6918C607",
+      "vault_id": "ndfeb-depot-rotterdam-01",
+      "vault_name": "Port of Rotterdam Strategic Critical Minerals Vault 01",
+      "settlement_usd": 85000000.0,
+      "ndfeb_metric_tons_allocated": 212.5,
+      "timestamp": "2026-11-23T19:32:26.636638+00:00",
       "status": "PERMANENT_MAGNET_OFFTAKE_SETTLED"
     }
   ]

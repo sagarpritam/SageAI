@@ -4,12 +4,12 @@
   "total_iridium_troy_oz": 15000.0,
   "total_platinum_troy_oz": 65000.0,
   "depository_valuation_usd": 3600000000.0,
-  "cleared_pem_electrolyzer_hedging_usd": 1656000000.0,
+  "cleared_pem_electrolyzer_hedging_usd": 1706000000.0,
   "iridium_purity_pct": 99.99,
   "platinum_purity_pct": 99.995,
   "participating_electrolyzer_giga_grids": 18,
   "supported_green_h2_capacity_gw": 24.5,
-  "last_depository_audit_timestamp": "2026-11-18T18:21:24.075954+00:00",
+  "last_depository_audit_timestamp": "2026-11-23T19:32:27.918075+00:00",
   "vaults": [
     {
       "vault_id": "pgm-vault-zurich-freeport-01",
@@ -91,6 +91,26 @@
       "iridium_oz_allocated": 300.0,
       "platinum_oz_allocated": 1200.0,
       "timestamp": "2026-11-18T18:21:24.075954+00:00",
+      "status": "HYDROGEN_CATALYST_FORWARD_SETTLED"
+    },
+    {
+      "event_id": "PGM-CLR-2143CA89",
+      "vault_id": "pgm-vault-zurich-01",
+      "vault_name": "pgm-vault-zurich-01",
+      "settlement_usd": 25000000.0,
+      "iridium_oz_allocated": 250.0,
+      "platinum_oz_allocated": 1000.0,
+      "timestamp": "2026-11-23T19:31:37.647342+00:00",
+      "status": "HYDROGEN_CATALYST_FORWARD_SETTLED"
+    },
+    {
+      "event_id": "PGM-CLR-9076C52F",
+      "vault_id": "pgm-vault-zurich-01",
+      "vault_name": "pgm-vault-zurich-01",
+      "settlement_usd": 25000000.0,
+      "iridium_oz_allocated": 250.0,
+      "platinum_oz_allocated": 1000.0,
+      "timestamp": "2026-11-23T19:32:27.918075+00:00",
       "status": "HYDROGEN_CATALYST_FORWARD_SETTLED"
     }
   ]

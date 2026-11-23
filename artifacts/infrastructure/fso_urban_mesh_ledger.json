@@ -16,7 +16,7 @@
       "distance_km": 14.2,
       "link_capacity_tbps": 4.8,
       "measured_latency_us": 47.3,
-      "optical_snr_db": 40.2,
+      "optical_snr_db": 41.2,
       "beam_steering_status": "LOCKED_SUB_MICRORADIAN",
       "status": "OPERATIONAL_ULTRA_LOW_LATENCY"
     },
@@ -52,6 +52,26 @@
     }
   ],
   "calibration_records": [
+    {
+      "receipt_id": "FSO-CALIB-1795462340",
+      "link_id": "fso-link-nyse-nj",
+      "wavefront_correction_mode": "DEFORMABLE_MIRROR_CLOSED_LOOP",
+      "residual_jitter_urad": 0.06,
+      "packet_loss_rate": "1e-12",
+      "calibrated_snr_db": 41.2,
+      "timestamp": "2026-11-23T19:32:20.159826+00:00",
+      "status": "ADAPTIVE_OPTICS_LOCKED"
+    },
+    {
+      "receipt_id": "FSO-CALIB-1795462296",
+      "link_id": "fso-link-nyse-nj",
+      "wavefront_correction_mode": "DEFORMABLE_MIRROR_CLOSED_LOOP",
+      "residual_jitter_urad": 0.06,
+      "packet_loss_rate": "1e-12",
+      "calibrated_snr_db": 40.7,
+      "timestamp": "2026-11-23T19:31:36.454189+00:00",
+      "status": "ADAPTIVE_OPTICS_LOCKED"
+    },
     {
       "receipt_id": "FSO-CALIB-1795018904",
       "link_id": "fso-link-nyse-nj",

@@ -47,6 +47,26 @@
   ],
   "cancellations": [
     {
+      "cancellation_id": "SGGS-CANCEL-B0C57D31",
+      "manifold_id": "E8-XE8-HETEROTIC-STRING",
+      "differential_form_order": 12,
+      "factored_x4_norm": 1.42e-15,
+      "factored_x8_norm": 3.81e-28,
+      "residual_anomaly": 0.0,
+      "timestamp": "2026-11-23T19:32:40.835880+00:00",
+      "status": "ANOMALY_POLYNOMIAL_CANCELLED"
+    },
+    {
+      "cancellation_id": "SGGS-CANCEL-7EF4858E",
+      "manifold_id": "E8-XE8-HETEROTIC-STRING",
+      "differential_form_order": 12,
+      "factored_x4_norm": 1.42e-15,
+      "factored_x8_norm": 3.81e-28,
+      "residual_anomaly": 0.0,
+      "timestamp": "2026-11-23T19:31:39.495399+00:00",
+      "status": "ANOMALY_POLYNOMIAL_CANCELLED"
+    },
+    {
       "cancellation_id": "SGGS-CANCEL-30793E53",
       "manifold_id": "E8-XE8-HETEROTIC-STRING",
       "differential_form_order": 12,

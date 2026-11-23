@@ -5,7 +5,7 @@
     "relic_neutrino_number_density_cm3": 336.0,
     "effective_neutrino_species_n_eff": 3.044,
     "ptolemy_capture_cross_section_cm2": 3.8e-45,
-    "total_staked_relic_capital_quadrillion_usd": 835.0,
+    "total_staked_relic_capital_quadrillion_usd": 905.0,
     "projected_annualized_yield_percent": 31.0,
     "status": "PRIMORDIAL_CNB_YIELD_OPTIMAL",
     "active_relic_vaults": 4
@@ -15,7 +15,7 @@
       "vault_id": "PRIMORDIAL-DECOUPLING-1S",
       "relic_channel": "Big-Bang Neutrino Decoupling (t ~ 1s)",
       "neutrino_energy_mev": 0.000168,
-      "staked_capital_quadrillion_usd": 275.0,
+      "staked_capital_quadrillion_usd": 345.0,
       "target_annual_yield_apy": 32.5,
       "status": "FREE_STREAMING_COHERENT"
     },
@@ -45,6 +45,24 @@
     }
   ],
   "stakes": [
+    {
+      "stake_id": "CNBR-STAKE-3C24300C",
+      "vault_id": "PRIMORDIAL-DECOUPLING-1S",
+      "staked_volume_quadrillion_usd": 35.0,
+      "vault_total_staked_quadrillion_usd": 345.0,
+      "accrued_relic_yield_apy": 32.5,
+      "timestamp": "2026-11-23T19:32:41.806951+00:00",
+      "status": "RELIC_NEUTRINO_CAPITAL_STAKED"
+    },
+    {
+      "stake_id": "CNBR-STAKE-C4D886A5",
+      "vault_id": "PRIMORDIAL-DECOUPLING-1S",
+      "staked_volume_quadrillion_usd": 35.0,
+      "vault_total_staked_quadrillion_usd": 310.0,
+      "accrued_relic_yield_apy": 32.5,
+      "timestamp": "2026-11-23T19:31:39.537426+00:00",
+      "status": "RELIC_NEUTRINO_CAPITAL_STAKED"
+    },
     {
       "stake_id": "CNBR-STAKE-3EF97FE5",
       "vault_id": "PRIMORDIAL-DECOUPLING-1S",

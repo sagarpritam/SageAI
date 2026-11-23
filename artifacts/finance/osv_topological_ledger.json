@@ -2,7 +2,7 @@
   "dao_id": "OSV-TOPOLOGICAL-DAO-01",
   "dao_name": "Ooguri-Strominger-Vafa Topological String Partition Function Arbitrage DAO",
   "status": "ARBITRAGE_ACTIVE",
-  "total_staked_osv_capital_quadrillion_usd": 1500.0,
+  "total_staked_osv_capital_quadrillion_usd": 1600.0,
   "projected_annualized_yield_percent": 56.0,
   "topological_string_convergence_percent": 99.999,
   "active_osv_vaults": 4,
@@ -10,7 +10,7 @@
     {
       "vault_id": "OSV-PARTITION-FUNCTION-CORE",
       "vault_name": "OSV Black Hole Microstate Partition Core",
-      "allocated_capital_quadrillion_usd": 500.0,
+      "allocated_capital_quadrillion_usd": 600.0,
       "projected_yield_apy_percent": 56.0,
       "topological_string_convergence": 0.99999,
       "status": "STAKE_EXPANDED_OSV_STRING"
@@ -58,6 +58,24 @@
       "projected_yield_apy_percent": 56.0,
       "status": "STAKED",
       "timestamp": "2026-11-23T15:15:41.493749+00:00"
+    },
+    {
+      "stake_id": "OSV-STAKE-8BCCD8EA",
+      "vault_id": "OSV-PARTITION-FUNCTION-CORE",
+      "staked_volume_quadrillion_usd": 50.0,
+      "total_staked_osv_capital_quadrillion_usd": 1550.0,
+      "projected_yield_apy_percent": 56.0,
+      "status": "STAKED",
+      "timestamp": "2026-11-23T19:31:44.270101+00:00"
+    },
+    {
+      "stake_id": "OSV-STAKE-E1B5A2A7",
+      "vault_id": "OSV-PARTITION-FUNCTION-CORE",
+      "staked_volume_quadrillion_usd": 50.0,
+      "total_staked_osv_capital_quadrillion_usd": 1600.0,
+      "projected_yield_apy_percent": 56.0,
+      "status": "STAKED",
+      "timestamp": "2026-11-23T19:32:50.709184+00:00"
     }
   ]
 }
