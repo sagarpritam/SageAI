@@ -422,6 +422,9 @@ from app.routers import (
     moore_read_routes,
     tknn_chern_routes,
     osv_topological_routes,
+    kitaev_honeycomb_routes,
+    axion_wilczek_routes,
+    vafa_witten_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -767,6 +770,9 @@ app.include_router(mock_modular_routes.router)
 app.include_router(moore_read_routes.router)
 app.include_router(tknn_chern_routes.router)
 app.include_router(osv_topological_routes.router)
+app.include_router(kitaev_honeycomb_routes.router)
+app.include_router(axion_wilczek_routes.router)
+app.include_router(vafa_witten_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)
