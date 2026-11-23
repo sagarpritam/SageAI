@@ -431,6 +431,9 @@ from app.routers import (
     fukaya_category_routes,
     khovanov_homology_routes,
     donaldson_thomas_routes,
+    morava_k_theory_routes,
+    aps_eta_routes,
+    grothendieck_serre_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -785,6 +788,9 @@ app.include_router(nekrasov_instanton_routes.router)
 app.include_router(fukaya_category_routes.router)
 app.include_router(khovanov_homology_routes.router)
 app.include_router(donaldson_thomas_routes.router)
+app.include_router(morava_k_theory_routes.router)
+app.include_router(aps_eta_routes.router)
+app.include_router(grothendieck_serre_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)
