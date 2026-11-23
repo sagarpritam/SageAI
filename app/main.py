@@ -428,6 +428,9 @@ from app.routers import (
     haag_kastler_routes,
     seiberg_witten_routes,
     nekrasov_instanton_routes,
+    fukaya_category_routes,
+    khovanov_homology_routes,
+    donaldson_thomas_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -779,6 +782,9 @@ app.include_router(vafa_witten_routes.router)
 app.include_router(haag_kastler_routes.router)
 app.include_router(seiberg_witten_routes.router)
 app.include_router(nekrasov_instanton_routes.router)
+app.include_router(fukaya_category_routes.router)
+app.include_router(khovanov_homology_routes.router)
+app.include_router(donaldson_thomas_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)

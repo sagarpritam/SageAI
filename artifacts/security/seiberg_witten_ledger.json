@@ -58,6 +58,15 @@
       "sw_stability": 0.999999999999,
       "status": "CLAMPED",
       "timestamp": "2026-11-23T15:50:37.406037+00:00"
+    },
+    {
+      "clamp_id": "SW-CLAMP-947B30BD",
+      "sector_id": "SEIBERG-WITTEN-CORE-ALPHA",
+      "spinc_flux_rad": 1.5708,
+      "effective_rejection_db": -164.0,
+      "sw_stability": 0.999999999999,
+      "status": "CLAMPED",
+      "timestamp": "2026-11-23T15:59:36.479898+00:00"
     }
   ]
 }

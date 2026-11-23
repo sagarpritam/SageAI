@@ -1,69 +1,34 @@
-"""
-FastAPI Router for Capability 155: Donaldson-Thomas Invariant & Coherent Sheaf Moduli Shield.
-"""
-
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter
 from pydantic import BaseModel, Field
-
-from app.services.donaldson_thomas_sheaf.donaldson_thomas_sheaf import (
-    get_donaldson_thomas_sheaf_shield,
-)
+from typing import Optional
+from app.services.finance.donaldson_thomas_dao import donaldson_thomas_service
 
 router = APIRouter(
-    prefix="/api/donaldson-thomas-sheaf",
-    tags=["Capability 155: Donaldson-Thomas Sheaf Shield"],
+    prefix="/api/finance/donaldson-thomas-dao",
+    tags=["Donaldson-Thomas Invariant & Cohomological Hall Algebra Arbitrage DAO"],
 )
 
 
-class SealDonaldsonThomasRequest(BaseModel):
-    sheaf_id: str = Field(
-        ..., description="ID of the DT coherent sheaf moduli configuration"
-    )
-    sheaf_rank: int = Field(
-        default=3, ge=1, le=16, description="Coherent sheaf Mukai vector rank"
-    )
-    chern_degree: int = Field(
-        default=6, ge=2, le=64, description="Chern character degree cutoff"
-    )
-    stability_chamber_depth: int = Field(
-        default=8,
-        ge=2,
-        le=32,
-        description="Bridgeland stability chamber wall-crossing depth",
-    )
-    dt_gain: float = Field(
-        default=1.6,
-        ge=0.85,
-        le=2.5,
-        description="Joyce-Song motivic Hall algebra gain multiplier",
+class StakeDtRequest(BaseModel):
+    vault_id: str = Field(..., description="Target Donaldson-Thomas vault identifier")
+    stake_volume_quadrillion_usd: Optional[float] = Field(
+        50.0, description="Capital allocation volume in Quadrillion USD"
     )
 
 
-@router.get("/sheaves")
-async def list_dt_sheaves():
-    """List registered DT coherent sheaf moduli configurations."""
-    sh = get_donaldson_thomas_sheaf_shield()
-    return {"sheaves": sh.get_sheaves()}
+@router.get("/summary")
+async def get_dt_summary():
+    return donaldson_thomas_service.get_summary()
 
 
-@router.post("/seal-dt")
-async def seal_dt_route(request: SealDonaldsonThomasRequest):
-    """Seal Joyce-Song wall-crossing and lock motivic Hall algebra commutators."""
-    sh = get_donaldson_thomas_sheaf_shield()
-    try:
-        return sh.seal_donaldson_thomas(
-            sheaf_id=request.sheaf_id,
-            sheaf_rank=request.sheaf_rank,
-            chern_degree=request.chern_degree,
-            stability_chamber_depth=request.stability_chamber_depth,
-            dt_gain=request.dt_gain,
-        )
-    except ValueError as e:
-        raise HTTPException(status_code=404, detail=str(e))
+@router.get("/vaults")
+async def list_dt_vaults():
+    return donaldson_thomas_service.list_vaults()
 
 
-@router.get("/metrics")
-async def get_dt_metrics_route():
-    """Return aggregate Donaldson-Thomas Sheaf Shield telemetry."""
-    sh = get_donaldson_thomas_sheaf_shield()
-    return sh.get_dt_metrics()
+@router.post("/stake")
+async def stake_dt_capital(request: StakeDtRequest):
+    return donaldson_thomas_service.stake_dt_capital(
+        vault_id=request.vault_id,
+        stake_volume_quadrillion_usd=request.stake_volume_quadrillion_usd if request.stake_volume_quadrillion_usd is not None else 50.0,
+    )
