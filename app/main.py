@@ -425,6 +425,9 @@ from app.routers import (
     kitaev_honeycomb_routes,
     axion_wilczek_routes,
     vafa_witten_routes,
+    haag_kastler_routes,
+    seiberg_witten_routes,
+    nekrasov_instanton_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -773,6 +776,9 @@ app.include_router(osv_topological_routes.router)
 app.include_router(kitaev_honeycomb_routes.router)
 app.include_router(axion_wilczek_routes.router)
 app.include_router(vafa_witten_routes.router)
+app.include_router(haag_kastler_routes.router)
+app.include_router(seiberg_witten_routes.router)
+app.include_router(nekrasov_instanton_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)
