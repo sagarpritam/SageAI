@@ -8,7 +8,7 @@
   "active_probe_beacons": 48,
   "deep_space_range_au": 125.0,
   "sub_planckian_jitter_as": 4.2,
-  "last_telemetry_verification_timestamp": "2026-11-23T19:32:30.736401+00:00",
+  "last_telemetry_verification_timestamp": "2026-11-23T20:15:47.783303+00:00",
   "nodes": [
     {
       "node_id": "node-voyager-nexus-01",
@@ -86,6 +86,32 @@
       "phase_shift_radians": 0.00011,
       "throughput_tbps": 45.0,
       "timestamp": "2026-11-23T19:32:30.736401+00:00",
+      "status": "TACHYON_LINK_VERIFIED",
+      "success": true
+    },
+    {
+      "verification_id": "tachyon-ver-aaa4a1a7",
+      "node_id": "node-voyager-nexus-01",
+      "node_name": "Voyager Nexus Deep Probe",
+      "packets_verified": 65536,
+      "latency_picoseconds": 820.0,
+      "fidelity_pct": 99.9999,
+      "phase_shift_radians": 0.00011,
+      "throughput_tbps": 45.0,
+      "timestamp": "2026-11-23T20:15:23.937873+00:00",
+      "status": "TACHYON_LINK_VERIFIED",
+      "success": true
+    },
+    {
+      "verification_id": "tachyon-ver-4476209f",
+      "node_id": "node-voyager-nexus-01",
+      "node_name": "Voyager Nexus Deep Probe",
+      "packets_verified": 65536,
+      "latency_picoseconds": 820.0,
+      "fidelity_pct": 99.9999,
+      "phase_shift_radians": 0.00011,
+      "throughput_tbps": 45.0,
+      "timestamp": "2026-11-23T20:15:47.783303+00:00",
       "status": "TACHYON_LINK_VERIFIED",
       "success": true
     }

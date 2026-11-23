@@ -76,7 +76,25 @@
       "reidemeister_stability": 0.999999999999,
       "status": "CLAMPED",
       "timestamp": "2026-11-23T19:32:52.586575+00:00"
+    },
+    {
+      "clamp_id": "KHOVANOV-CLAMP-6CA55307",
+      "sector_id": "KHOVANOV-CORE-ALPHA",
+      "crossing_mutation_rad": 0.7854,
+      "effective_rejection_db": -166.0,
+      "reidemeister_stability": 0.999999999999,
+      "status": "CLAMPED",
+      "timestamp": "2026-11-23T20:15:25.631320+00:00"
+    },
+    {
+      "clamp_id": "KHOVANOV-CLAMP-50F95AFD",
+      "sector_id": "KHOVANOV-CORE-ALPHA",
+      "crossing_mutation_rad": 0.7854,
+      "effective_rejection_db": -166.0,
+      "reidemeister_stability": 0.999999999999,
+      "status": "CLAMPED",
+      "timestamp": "2026-11-23T20:16:08.019478+00:00"
     }
   ],
-  "last_updated": "2026-11-23T19:32:52.586586+00:00"
+  "last_updated": "2026-11-23T20:16:08.019491+00:00"
 }

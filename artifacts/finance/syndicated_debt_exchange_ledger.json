@@ -1,16 +1,16 @@
 {
   "exchange_id": "CSDE-KARDASHEV-MULTI-01",
-  "total_syndicated_debt_quadrillion_usd": 138.4,
+  "total_syndicated_debt_quadrillion_usd": 143.4,
   "dark_energy_collateral_ratio": 2.85,
   "cosmological_maturity_years": 1000000000000,
   "average_coupon_rate_pct": 8.75,
   "active_debt_facilities": 4,
-  "last_auction_timestamp": "2026-11-23T19:32:34.587830+00:00",
+  "last_auction_timestamp": "2026-11-23T20:15:51.956514+00:00",
   "debt_facilities": [
     {
       "facility_id": "CSDE-VIRGO-01",
       "facility_name": "Virgo Supercluster Dark Energy Expansion Tranche",
-      "debt_issuance_quadrillion_usd": 52.0,
+      "debt_issuance_quadrillion_usd": 57.0,
       "coupon_rate_pct": 8.9,
       "collateral_void_volume_mpc3": 150000.0,
       "status": "SYNDICATED_INVESTMENT_GRADE"
@@ -85,6 +85,24 @@
       "resulting_total_debt_quadrillion_usd": 138.4,
       "status": "AUCTION_CLEARED_SETTLED",
       "timestamp": "2026-11-23T19:32:34.587830+00:00"
+    },
+    {
+      "issuance_id": "ISS-CSDE-306",
+      "facility_id": "CSDE-VIRGO-01",
+      "syndicated_capital_quadrillion_usd": 2.5,
+      "cleared_coupon_rate_pct": 8.9,
+      "resulting_total_debt_quadrillion_usd": 140.9,
+      "status": "AUCTION_CLEARED_SETTLED",
+      "timestamp": "2026-11-23T20:15:24.286281+00:00"
+    },
+    {
+      "issuance_id": "ISS-CSDE-307",
+      "facility_id": "CSDE-VIRGO-01",
+      "syndicated_capital_quadrillion_usd": 2.5,
+      "cleared_coupon_rate_pct": 8.9,
+      "resulting_total_debt_quadrillion_usd": 143.4,
+      "status": "AUCTION_CLEARED_SETTLED",
+      "timestamp": "2026-11-23T20:15:51.956514+00:00"
     }
   ]
 }

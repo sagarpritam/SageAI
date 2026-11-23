@@ -9,7 +9,7 @@
   "active_superconducting_loop_nodes": 24,
   "stored_magnetic_energy_terajoules": 850.0,
   "cryogenic_cooling_temp_kelvin": 65.0,
-  "last_field_modulation_timestamp": "2026-11-23T19:32:29.650481+00:00",
+  "last_field_modulation_timestamp": "2026-11-23T20:15:46.686612+00:00",
   "coils": [
     {
       "coil_id": "mag-coil-equatorial-alpha-01",
@@ -78,6 +78,26 @@
       "solar_wind_pressure_npa": 3.8,
       "status": "MAGNETOSPHERE_FIELD_STABILIZED",
       "timestamp": "2026-11-23T19:32:29.650481+00:00"
+    },
+    {
+      "event_id": "MAG-MOD-A5358402",
+      "coil_id": "mag-coil-equatorial-alpha-01",
+      "coil_name": "Equatorial Apex Superconducting Ring 01",
+      "current_delta_megaamps": 2.5,
+      "deflection_boundary_km": 18200.0,
+      "solar_wind_pressure_npa": 3.8,
+      "status": "MAGNETOSPHERE_FIELD_STABILIZED",
+      "timestamp": "2026-11-23T20:15:23.690399+00:00"
+    },
+    {
+      "event_id": "MAG-MOD-52236C73",
+      "coil_id": "mag-coil-equatorial-alpha-01",
+      "coil_name": "Equatorial Apex Superconducting Ring 01",
+      "current_delta_megaamps": 2.5,
+      "deflection_boundary_km": 18200.0,
+      "solar_wind_pressure_npa": 3.8,
+      "status": "MAGNETOSPHERE_FIELD_STABILIZED",
+      "timestamp": "2026-11-23T20:15:46.686612+00:00"
     }
   ]
 }

@@ -2,7 +2,7 @@
   "dao_id": "DRINFELD-CENTER-DAO-01",
   "dao_name": "Drinfeld Center Modular Tensor Category DAO",
   "status": "ARBITRAGE_ACTIVE",
-  "total_staked_drinfeld_capital_quadrillion_usd": 1950.0,
+  "total_staked_drinfeld_capital_quadrillion_usd": 2100.0,
   "projected_annualized_yield_percent": 67.5,
   "s_matrix_unitarity_percent": 99.99999,
   "active_drinfeld_vaults": 4,
@@ -10,7 +10,7 @@
     {
       "vault_id": "DRINFELD-CENTER-ALPHA",
       "category_type": "Z_C-MODULAR-TENSOR-CENTER",
-      "staked_capital_quadrillion_usd": 900.0,
+      "staked_capital_quadrillion_usd": 1050.0,
       "projected_yield_apy_percent": 68.0,
       "quantum_dimension_phase": "UNITARY-BRAID-ALIGNED",
       "status": "ACTIVE"
@@ -41,6 +41,33 @@
     }
   ],
   "stakes": [
+    {
+      "stake_id": "DRINFELD-STAKE-CE097836",
+      "vault_id": "DRINFELD-CENTER-ALPHA",
+      "staked_volume_quadrillion_usd": 50.0,
+      "total_staked_drinfeld_capital_quadrillion_usd": 2100.0,
+      "projected_yield_apy_percent": 68.0,
+      "status": "CAPITAL_STAKED",
+      "timestamp": "2026-11-23T20:16:10.198200+00:00"
+    },
+    {
+      "stake_id": "DRINFELD-STAKE-993AE61F",
+      "vault_id": "DRINFELD-CENTER-ALPHA",
+      "staked_volume_quadrillion_usd": 50.0,
+      "total_staked_drinfeld_capital_quadrillion_usd": 2050.0,
+      "projected_yield_apy_percent": 68.0,
+      "status": "CAPITAL_STAKED",
+      "timestamp": "2026-11-23T20:15:25.933590+00:00"
+    },
+    {
+      "stake_id": "DRINFELD-STAKE-AE9F02DB",
+      "vault_id": "DRINFELD-CENTER-ALPHA",
+      "staked_volume_quadrillion_usd": 50.0,
+      "total_staked_drinfeld_capital_quadrillion_usd": 2000.0,
+      "projected_yield_apy_percent": 68.0,
+      "status": "CAPITAL_STAKED",
+      "timestamp": "2026-11-23T19:36:36.724518+00:00"
+    },
     {
       "stake_id": "DRINFELD-STAKE-5626916F",
       "vault_id": "DRINFELD-CENTER-ALPHA",

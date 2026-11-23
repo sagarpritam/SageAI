@@ -2,7 +2,7 @@
   "dao_id": "GROTHENDIECK-SERRE-DAO-01",
   "dao_name": "Grothendieck-Serre Principal Bundle Torsor Arbitrage DAO",
   "status": "ARBITRAGE_ACTIVE",
-  "total_staked_torsor_capital_quadrillion_usd": 1800.0,
+  "total_staked_torsor_capital_quadrillion_usd": 1900.0,
   "projected_annualized_yield_percent": 64.0,
   "local_triviality_convergence_percent": 99.99999,
   "active_torsor_vaults": 4,
@@ -10,7 +10,7 @@
     {
       "vault_id": "GROTHENDIECK-SERRE-CORE-ALPHA",
       "torsor_type": "REDUCTIVE-GROUP-GL_N",
-      "staked_capital_quadrillion_usd": 600.0,
+      "staked_capital_quadrillion_usd": 700.0,
       "projected_yield_apy_percent": 64.5,
       "nisnevich_topology_phase": "TRIVIAL-LOCALLY",
       "status": "ACTIVE"
@@ -76,7 +76,25 @@
       "projected_yield_apy_percent": 64.0,
       "status": "STAKED",
       "timestamp": "2026-11-23T19:32:53.319239+00:00"
+    },
+    {
+      "stake_id": "TORSOR-STAKE-6EE5AD8E",
+      "vault_id": "GROTHENDIECK-SERRE-CORE-ALPHA",
+      "staked_volume_quadrillion_usd": 50.0,
+      "total_staked_torsor_capital_quadrillion_usd": 1850.0,
+      "projected_yield_apy_percent": 64.0,
+      "status": "STAKED",
+      "timestamp": "2026-11-23T20:15:25.807580+00:00"
+    },
+    {
+      "stake_id": "TORSOR-STAKE-68D5C81F",
+      "vault_id": "GROTHENDIECK-SERRE-CORE-ALPHA",
+      "staked_volume_quadrillion_usd": 50.0,
+      "total_staked_torsor_capital_quadrillion_usd": 1900.0,
+      "projected_yield_apy_percent": 64.0,
+      "status": "STAKED",
+      "timestamp": "2026-11-23T20:16:08.883695+00:00"
     }
   ],
-  "last_updated": "2026-11-23T19:32:53.319248+00:00"
+  "last_updated": "2026-11-23T20:16:08.883706+00:00"
 }

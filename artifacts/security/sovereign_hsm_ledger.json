@@ -178,5 +178,25 @@
     "execution_duration_ms": 11.4,
     "tamper_reactive_status": "ALL_REGISTERS_OVERWRITTEN_WITH_ENTROPY",
     "timestamp": 1795462334.1663978
+  },
+  {
+    "wipe_id": "HSM-WIPE-1795464922",
+    "operator": "CISO-E2E-TEST",
+    "shredded_shards_count": 5,
+    "zeroization_hash": "3c880dca9bcab239a8e814472de5106f24d060f395ca8e7eba6c4c4428d34697",
+    "action": "CRYPTOGRAPHIC_KEY_ZEROIZATION",
+    "execution_duration_ms": 11.4,
+    "tamper_reactive_status": "ALL_REGISTERS_OVERWRITTEN_WITH_ENTROPY",
+    "timestamp": 1795464922.3268056
+  },
+  {
+    "wipe_id": "HSM-WIPE-1795464931",
+    "operator": "CISO-EXECUTIVE-PANIC",
+    "shredded_shards_count": 5,
+    "zeroization_hash": "029095f4aeb03c7cef0f4f1251b9d07f7fb404b83f9d02f787ffb079cad53adf",
+    "action": "CRYPTOGRAPHIC_KEY_ZEROIZATION",
+    "execution_duration_ms": 11.4,
+    "tamper_reactive_status": "ALL_REGISTERS_OVERWRITTEN_WITH_ENTROPY",
+    "timestamp": 1795464931.1325045
   }
 ]

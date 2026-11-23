@@ -80,6 +80,24 @@
       "decoherence_leakage_db": -114.8,
       "timestamp": "2026-11-23T19:32:38.549700+00:00",
       "status": "BRAID_UNITARY_WEAVED"
+    },
+    {
+      "weave_id": "NAAS-WEAVE-78877F5E",
+      "cluster_id": "NAAS-CLUSTER-KITAEV-NANOWIRE",
+      "braid_cycles": 24,
+      "topological_invariance_fidelity_percent": 99.999995,
+      "decoherence_leakage_db": -114.8,
+      "timestamp": "2026-11-23T20:15:24.623485+00:00",
+      "status": "BRAID_UNITARY_WEAVED"
+    },
+    {
+      "weave_id": "NAAS-WEAVE-8D8B38C9",
+      "cluster_id": "NAAS-CLUSTER-KITAEV-NANOWIRE",
+      "braid_cycles": 16,
+      "topological_invariance_fidelity_percent": 99.999995,
+      "decoherence_leakage_db": -114.8,
+      "timestamp": "2026-11-23T20:15:55.736104+00:00",
+      "status": "BRAID_UNITARY_WEAVED"
     }
   ]
 }

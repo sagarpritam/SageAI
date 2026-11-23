@@ -42,6 +42,33 @@
   ],
   "clamps": [
     {
+      "clamp_id": "APS-CLAMP-FDD4CADF",
+      "sector_id": "APS-BOUNDARY-ALPHA",
+      "spectral_cutoff_rad": 0.31415,
+      "effective_rejection_db": -175.0,
+      "boundary_stability": 0.999999999999,
+      "status": "BOUNDARY_ETA_CLAMPED",
+      "timestamp": "2026-11-23T20:16:09.985766+00:00"
+    },
+    {
+      "clamp_id": "APS-CLAMP-DCEEC1E5",
+      "sector_id": "APS-BOUNDARY-ALPHA",
+      "spectral_cutoff_rad": 0.31415,
+      "effective_rejection_db": -175.0,
+      "boundary_stability": 0.999999999999,
+      "status": "BOUNDARY_ETA_CLAMPED",
+      "timestamp": "2026-11-23T20:15:25.926068+00:00"
+    },
+    {
+      "clamp_id": "APS-CLAMP-F2C17678",
+      "sector_id": "APS-BOUNDARY-ALPHA",
+      "spectral_cutoff_rad": 0.31415,
+      "effective_rejection_db": -175.0,
+      "boundary_stability": 0.999999999999,
+      "status": "BOUNDARY_ETA_CLAMPED",
+      "timestamp": "2026-11-23T19:36:36.702289+00:00"
+    },
+    {
       "clamp_id": "APS-CLAMP-D521E420",
       "sector_id": "APS-BOUNDARY-ALPHA",
       "spectral_cutoff_rad": 0.31415,

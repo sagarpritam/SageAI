@@ -8,7 +8,7 @@
   "synthetic_aperture_scan_radius_km": 450.0,
   "active_radar_apertures": 12,
   "detected_low_observable_signatures": 28,
-  "last_airspace_scan_timestamp": "2026-11-23T19:32:23.857975+00:00",
+  "last_airspace_scan_timestamp": "2026-11-23T20:15:40.667564+00:00",
   "apertures": [
     {
       "aperture_id": "thz-aperture-thule",
@@ -148,6 +148,26 @@
       "targets_de_cloaked": 4,
       "ram_penetration_cm": 4.8,
       "timestamp": "2026-11-23T19:32:23.857975+00:00",
+      "status": "COUNTER_STEALTH_APERTURE_ENGAGED"
+    },
+    {
+      "event_id": "THZ-SCAN-A985A1",
+      "aperture_id": "thz-aperture-thule",
+      "aperture_name": "Thule Arctic Quantum Radar Site 01",
+      "scan_sector": "Arctic High-Latitude Ingress Corridor",
+      "targets_de_cloaked": 4,
+      "ram_penetration_cm": 4.8,
+      "timestamp": "2026-11-23T20:15:23.321769+00:00",
+      "status": "COUNTER_STEALTH_APERTURE_ENGAGED"
+    },
+    {
+      "event_id": "THZ-SCAN-B776D3",
+      "aperture_id": "thz-aperture-thule",
+      "aperture_name": "Thule Arctic Quantum Radar Site 01",
+      "scan_sector": "Arctic High-Latitude Ingress Corridor",
+      "targets_de_cloaked": 4,
+      "ram_penetration_cm": 4.8,
+      "timestamp": "2026-11-23T20:15:40.667564+00:00",
       "status": "COUNTER_STEALTH_APERTURE_ENGAGED"
     }
   ]

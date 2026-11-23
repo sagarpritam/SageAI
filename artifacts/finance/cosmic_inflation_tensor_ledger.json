@@ -5,7 +5,7 @@
     "tensor_spectral_index_n_t": -0.003,
     "energy_scale_inflation_gev": 1.2e+16,
     "b_mode_lensing_subtraction_db": -32.5,
-    "total_staked_polarization_capital_quadrillion_usd": 845.0,
+    "total_staked_polarization_capital_quadrillion_usd": 920.0,
     "projected_annualized_yield_percent": 28.0,
     "status": "PRIMORDIAL_GRAVITATIONAL_DAO_OPTIMAL",
     "active_polarization_vaults": 4
@@ -16,7 +16,7 @@
       "polarization_signature": "CMB_QUADRUPOLE_RECOMBINATION_PEAK",
       "multipole_moment_l": 80,
       "tensor_amplitude_uk2": 0.045,
-      "staked_capital_quadrillion_usd": 305.0,
+      "staked_capital_quadrillion_usd": 330.0,
       "apy_percent": 28.5,
       "status": "PRIMORDIAL_GW_YIELD_HARVESTING"
     },
@@ -52,7 +52,7 @@
       "polarization_signature": "DYNAMIC_INFLATIONARY_POLARIZATION",
       "multipole_moment_l": 100,
       "tensor_amplitude_uk2": 0.035,
-      "staked_capital_quadrillion_usd": 50.0,
+      "staked_capital_quadrillion_usd": 100.0,
       "apy_percent": 28.0,
       "status": "DYNAMIC_POLARIZATION_ACTIVE"
     }
@@ -92,6 +92,24 @@
       "vault_total_staked_quadrillion_usd": 305.0,
       "accrued_tensor_yield_apy": 28.5,
       "timestamp": "2026-11-23T19:32:40.353369+00:00",
+      "status": "POLARIZATION_CAPITAL_STAKED"
+    },
+    {
+      "stake_id": "CITM-STAKE-EA5E6B02",
+      "vault_id": "PRIMORDIAL-B-MODE-INFLATON",
+      "staked_volume_quadrillion_usd": 50.0,
+      "vault_total_staked_quadrillion_usd": 100.0,
+      "accrued_tensor_yield_apy": 28.0,
+      "timestamp": "2026-11-23T20:15:24.687854+00:00",
+      "status": "POLARIZATION_CAPITAL_STAKED"
+    },
+    {
+      "stake_id": "CITM-STAKE-135CB7E2",
+      "vault_id": "CITM-VAULT-PRIMORDIAL-INFLATON",
+      "staked_volume_quadrillion_usd": 25.0,
+      "vault_total_staked_quadrillion_usd": 330.0,
+      "accrued_tensor_yield_apy": 28.5,
+      "timestamp": "2026-11-23T20:15:57.268168+00:00",
       "status": "POLARIZATION_CAPITAL_STAKED"
     }
   ]

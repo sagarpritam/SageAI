@@ -362,5 +362,33 @@
     "rotation_status": "KEY_ROTATED_SUCCESSFULLY",
     "hndl_resistance_status": "HNDL_EXFILTRATION_PREVENTED",
     "timestamp": 1795462333.6116457
+  },
+  {
+    "rotation_id": "PQC-ROT-POP-US-EAST-1795464922",
+    "pop_id": "POP-US-EAST",
+    "pop_name": "US East (Ashburn - IAD)",
+    "kem_algorithm": "ML-KEM-1024 (FIPS 203)",
+    "dsa_algorithm": "ML-DSA-87 / Dilithium-5 (FIPS 204)",
+    "hybrid_cipher_suite": "X25519Kyber768Draft00 + ML-KEM-1024 Dual Hybrid",
+    "new_public_key_fingerprint": "42c5f2096bb1be24bbbf96d38aa2ea32fbc6ce4dd159830641f7ddb4927f6cb9",
+    "encapsulation_token": "ENCAP-MLKEM-aea6bd38b92c762a",
+    "ntt_transform_latency_us": 13.01,
+    "rotation_status": "KEY_ROTATED_SUCCESSFULLY",
+    "hndl_resistance_status": "HNDL_EXFILTRATION_PREVENTED",
+    "timestamp": 1795464922.3114593
+  },
+  {
+    "rotation_id": "PQC-ROT-POP-US-EAST-1795464930",
+    "pop_id": "POP-US-EAST",
+    "pop_name": "US East (Ashburn - IAD)",
+    "kem_algorithm": "ML-KEM-1024 (FIPS 203)",
+    "dsa_algorithm": "ML-DSA-87 / Dilithium-5 (FIPS 204)",
+    "hybrid_cipher_suite": "X25519Kyber768Draft00 + ML-KEM-1024 Dual Hybrid",
+    "new_public_key_fingerprint": "b2e9c58dbc1d1cee0eba8a92ab141ed32587a9351b921edf5eb33d3c9c577364",
+    "encapsulation_token": "ENCAP-MLKEM-ab5298a415d483a9",
+    "ntt_transform_latency_us": 10.84,
+    "rotation_status": "KEY_ROTATED_SUCCESSFULLY",
+    "hndl_resistance_status": "HNDL_EXFILTRATION_PREVENTED",
+    "timestamp": 1795464930.6396523
   }
 ]

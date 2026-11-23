@@ -12,7 +12,7 @@
       "phase_name": "Spherical Nuclei Gnocchi Droplet Vault",
       "baryon_density_fm3": 0.035,
       "proton_fraction_y_p": 0.12,
-      "staked_capital_quadrillion_usd": 246.0,
+      "staked_capital_quadrillion_usd": 282.0,
       "phase_yield_apy": 26.5,
       "shear_resilience_rating": "AAA-CRUSTAL",
       "status": "STAKE_POOLED_ACTIVE"
@@ -48,5 +48,5 @@
       "status": "COMPACTION_YIELD_OPTIMAL"
     }
   ],
-  "last_compaction_rebalance_epoch": "2026-11-23T19:32:38.083724+00:00"
+  "last_compaction_rebalance_epoch": "2026-11-23T20:15:55.290505+00:00"
 }

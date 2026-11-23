@@ -4,11 +4,11 @@
   "treaty_framework": "Basel VII Interstellar Environmental & Thermodynamic Accord",
   "underwritten_offset_collateral_usd": 320000000000.0,
   "neutralized_thermal_waste_petawatts": 12500.0,
-  "daily_entropy_cleared_terajoules": 157000000.0,
+  "daily_entropy_cleared_terajoules": 181000000.0,
   "molecular_cloud_carbon_sequestration_gt": 450.0,
   "active_participating_sovereign_daos": 42,
   "entropy_debit_credit_ratio": 1.45,
-  "last_entropy_retirement_timestamp": "2026-11-23T19:32:33.171206+00:00",
+  "last_entropy_retirement_timestamp": "2026-11-23T20:15:50.625637+00:00",
   "vaults": [
     {
       "vault_id": "vault-orion-cloud-01",
@@ -117,6 +117,30 @@
       "offset_certificate_id": "CERT-BASEL7-D9CC42",
       "carbon_equivalent_sequestration_megatons": 5400.0,
       "timestamp": "2026-11-23T19:32:33.171206+00:00",
+      "status": "ENTROPY_OFFSET_RETIRED_SEALED",
+      "success": true
+    },
+    {
+      "retirement_id": "dao-retire-896e621b",
+      "vault_id": "vault-orion-cloud-01",
+      "vault_name": "Orion Molecular Cloud Thermal Sink Vault",
+      "entropy_retired_petajoules": 12000.0,
+      "settlement_usd": 222000000.0,
+      "offset_certificate_id": "CERT-BASEL7-8E0256",
+      "carbon_equivalent_sequestration_megatons": 5400.0,
+      "timestamp": "2026-11-23T20:15:24.067322+00:00",
+      "status": "ENTROPY_OFFSET_RETIRED_SEALED",
+      "success": true
+    },
+    {
+      "retirement_id": "dao-retire-004aad35",
+      "vault_id": "vault-orion-cloud-01",
+      "vault_name": "Orion Molecular Cloud Thermal Sink Vault",
+      "entropy_retired_petajoules": 12000.0,
+      "settlement_usd": 222000000.0,
+      "offset_certificate_id": "CERT-BASEL7-863FA3",
+      "carbon_equivalent_sequestration_megatons": 5400.0,
+      "timestamp": "2026-11-23T20:15:50.625637+00:00",
       "status": "ENTROPY_OFFSET_RETIRED_SEALED",
       "success": true
     }

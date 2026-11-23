@@ -5,7 +5,7 @@
   "tachyon_condensate_density_gev_m3": 4.15e+22,
   "decoherence_damping_factor_pct": 99.9994,
   "active_shield_sectors": 4,
-  "last_quench_timestamp": "2026-11-23T19:32:35.768432+00:00",
+  "last_quench_timestamp": "2026-11-23T20:15:53.090996+00:00",
   "shield_sectors": [
     {
       "sector_id": "TAES-SECTOR-PRIME",
@@ -58,6 +58,24 @@
       "decoherence_quenched_pct": 99.9998,
       "status": "DECOHERENCE_QUENCHED_SECURE",
       "timestamp": "2026-11-23T19:32:35.768418+00:00"
+    },
+    {
+      "event_id": "TAES-QNC-0003",
+      "sector_id": "TAES-SECTOR-PRIME",
+      "quench_mode": "NON_HERMITIAN_PT_SYMMETRIC",
+      "delta_entropy_j_k": -2.5e+24,
+      "decoherence_quenched_pct": 99.9998,
+      "status": "DECOHERENCE_QUENCHED_SECURE",
+      "timestamp": "2026-11-23T20:15:24.261829+00:00"
+    },
+    {
+      "event_id": "TAES-QNC-0004",
+      "sector_id": "TAES-SECTOR-PRIME",
+      "quench_mode": "NON_HERMITIAN_PT_SYMMETRIC",
+      "delta_entropy_j_k": -2.5e+24,
+      "decoherence_quenched_pct": 99.9998,
+      "status": "DECOHERENCE_QUENCHED_SECURE",
+      "timestamp": "2026-11-23T20:15:53.090984+00:00"
     }
   ]
 }

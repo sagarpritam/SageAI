@@ -9,7 +9,7 @@
   "forward_hedge_ratio_pct": 100.0,
   "central_bank_repo_facilities": 4,
   "daily_carry_income_usd": 24580.0,
-  "last_rebalance_timestamp": "2026-11-23T19:32:19.724315+00:00",
+  "last_rebalance_timestamp": "2026-11-23T20:15:36.583556+00:00",
   "positions": [
     {
       "position_id": "pos-carry-usd-jpy",
@@ -53,6 +53,24 @@
     }
   ],
   "rebalance_receipts": [
+    {
+      "receipt_id": "FX-REBAL-1795464936",
+      "timestamp": "2026-11-23T20:15:36.583556+00:00",
+      "rebalance_action": "Rolled Forward Hedge on USD/JPY (Long USD Yield / Short JPY Funding) (+12 bps yield optimization)",
+      "notional_rolled_usd": 75000000.0,
+      "net_fx_delta": "0.00 USD (Zero Delta)",
+      "cls_settlement_seal": "0xfe798b6709a55ed3eaf3b2ad2b5e07c31a26",
+      "status": "REBALANCE_SETTLED_ZERO_DELTA"
+    },
+    {
+      "receipt_id": "FX-REBAL-1795464922",
+      "timestamp": "2026-11-23T20:15:22.982839+00:00",
+      "rebalance_action": "Rolled Forward Hedge on USD/JPY (Long USD Yield / Short JPY Funding) (+12 bps yield optimization)",
+      "notional_rolled_usd": 75000000.0,
+      "net_fx_delta": "0.00 USD (Zero Delta)",
+      "cls_settlement_seal": "0x4a00c167d81882c2943d4548ab9c2baa8ef9",
+      "status": "REBALANCE_SETTLED_ZERO_DELTA"
+    },
     {
       "receipt_id": "FX-REBAL-1795462339",
       "timestamp": "2026-11-23T19:32:19.724315+00:00",

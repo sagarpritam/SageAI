@@ -73,7 +73,23 @@
       "maslov_fidelity": 0.99999999,
       "status": "MODULATED",
       "timestamp": "2026-11-23T19:32:52.327171+00:00"
+    },
+    {
+      "modulation_id": "FUKAYA-MOD-803493B4",
+      "channel_id": "FUKAYA-LAGRANGIAN-ALPHA",
+      "symplectic_flux_rad": 1.618,
+      "maslov_fidelity": 0.99999999,
+      "status": "MODULATED",
+      "timestamp": "2026-11-23T20:15:25.620228+00:00"
+    },
+    {
+      "modulation_id": "FUKAYA-MOD-2CADE8A1",
+      "channel_id": "FUKAYA-LAGRANGIAN-ALPHA",
+      "symplectic_flux_rad": 1.618,
+      "maslov_fidelity": 0.99999999,
+      "status": "MODULATED",
+      "timestamp": "2026-11-23T20:16:07.786725+00:00"
     }
   ],
-  "last_updated": "2026-11-23T19:32:52.327182+00:00"
+  "last_updated": "2026-11-23T20:16:07.786736+00:00"
 }

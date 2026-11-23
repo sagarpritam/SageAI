@@ -8,7 +8,7 @@
   "zero_knowledge_verifier_type": "Plonk / Groth16 Recursive SNARK",
   "open_poam_items_count": 0,
   "proof_generation_latency_ms": 320,
-  "last_proof_verification_timestamp": "2026-11-23T19:32:18.602395+00:00",
+  "last_proof_verification_timestamp": "2026-11-23T20:15:35.502415+00:00",
   "controls": [
     {
       "control_id": "AC-2",
@@ -48,6 +48,26 @@
     }
   ],
   "audit_proofs": [
+    {
+      "proof_id": "ZK-CONMON-1795464935",
+      "timestamp": "2026-11-23T20:15:35.502415+00:00",
+      "target_control": "ALL_325_HIGH_CONTROLS",
+      "snark_curve": "BN254",
+      "public_input_hash": "0xb2bf5d1319f72bdf2a325535ddc6635c",
+      "zk_proof_hex": "0xcb2004ac688bddcabe02987beac24cbaff00bf958b7e727df06772e38e498c0c",
+      "verification_result": "VALID_ZERO_KNOWLEDGE_ATTESTATION",
+      "auditor_notified": "3PAO_GOV_AUTHORIZING_OFFICIAL"
+    },
+    {
+      "proof_id": "ZK-CONMON-1795464922",
+      "timestamp": "2026-11-23T20:15:22.766279+00:00",
+      "target_control": "AC-2",
+      "snark_curve": "BN254",
+      "public_input_hash": "0x94b08ed7035dc8a7b78a4ed689a518b4",
+      "zk_proof_hex": "0x61093944df43b08c3d49bd79a7cfe4fcc2a0074144f6ea365619122457f0266f",
+      "verification_result": "VALID_ZERO_KNOWLEDGE_ATTESTATION",
+      "auditor_notified": "3PAO_GOV_AUTHORIZING_OFFICIAL"
+    },
     {
       "proof_id": "ZK-CONMON-1795462338",
       "timestamp": "2026-11-23T19:32:18.602395+00:00",
@@ -225,16 +245,6 @@
       "snark_curve": "BN254",
       "public_input_hash": "0xb3772d607ba0efca43e4cabe3c2d50bb",
       "zk_proof_hex": "0x2b7fad14a92179fe35555d3faa47a9a17168efe9cf6385d57d5f7679405bc383",
-      "verification_result": "VALID_ZERO_KNOWLEDGE_ATTESTATION",
-      "auditor_notified": "3PAO_GOV_AUTHORIZING_OFFICIAL"
-    },
-    {
-      "proof_id": "ZK-CONMON-9081",
-      "timestamp": "2026-11-17T22:30:00Z",
-      "target_control": "ALL_325_HIGH_CONTROLS",
-      "snark_curve": "BN254",
-      "public_input_hash": "0x4f89b1c2049e81aa7b82f09923184ec9",
-      "zk_proof_hex": "0x38e129fc8821ad...9841ab7",
       "verification_result": "VALID_ZERO_KNOWLEDGE_ATTESTATION",
       "auditor_notified": "3PAO_GOV_AUTHORIZING_OFFICIAL"
     }

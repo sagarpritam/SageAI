@@ -440,6 +440,9 @@ from app.routers import (
     voevodsky_slice_routes,
     connes_spectral_routes,
     geometric_langlands_routes,
+    lurie_topos_routes,
+    kontsevich_formality_routes,
+    wrt_tqft_routes,
     tenant_isolation_routes,
     tenant_portal_routes,
     telemetry_routes,
@@ -803,6 +806,9 @@ app.include_router(grothendieck_serre_routes.router)
 app.include_router(voevodsky_slice_routes.router)
 app.include_router(connes_spectral_routes.router)
 app.include_router(geometric_langlands_routes.router)
+app.include_router(lurie_topos_routes.router)
+app.include_router(kontsevich_formality_routes.router)
+app.include_router(wrt_tqft_routes.router)
 app.include_router(payment_routes.router)
 app.include_router(posture_routes.router)
 app.include_router(posture_routes.compliance_router)

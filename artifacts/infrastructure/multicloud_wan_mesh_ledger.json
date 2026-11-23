@@ -1,8 +1,8 @@
 {
   "telemetry": {
-    "inter_cloud_latency_ms": 7.4,
+    "inter_cloud_latency_ms": 7.0,
     "inter_cloud_sla_ms": 8.5,
-    "monthly_egress_cost_avoided_usd": 51150.0,
+    "monthly_egress_cost_avoided_usd": 54050.0,
     "active_overlay_links": 6,
     "bgp_evpn_peering_health_pct": 100.0,
     "packet_jitter_ms": 0.08,
@@ -78,6 +78,30 @@
       "bgp_convergence_latency_ms": 3.4,
       "mesh_status": "BGP_EVPN_PATHS_CONVERGED_ZERO_EGRESS",
       "audit_verification_seal": "SEAL-WAN-4C0409399B95456D"
+    },
+    {
+      "optimization_id": "WAN-OPT-1795464922",
+      "timestamp": "2026-11-23T20:15:22Z",
+      "routing_policy": "ZERO_EGRESS_LOWEST_LATENCY",
+      "rebalance_ratio_pct": 30.0,
+      "routes_optimized_count": 4,
+      "latency_reduction_ms": 0.45,
+      "monthly_projected_savings_usd": 49700.0,
+      "bgp_convergence_latency_ms": 3.4,
+      "mesh_status": "BGP_EVPN_PATHS_CONVERGED_ZERO_EGRESS",
+      "audit_verification_seal": "SEAL-WAN-0FBA9466EA39451D"
+    },
+    {
+      "optimization_id": "WAN-OPT-1795464933",
+      "timestamp": "2026-11-23T20:15:33Z",
+      "routing_policy": "ZERO_EGRESS_LOWEST_LATENCY",
+      "rebalance_ratio_pct": 30.0,
+      "routes_optimized_count": 4,
+      "latency_reduction_ms": 0.45,
+      "monthly_projected_savings_usd": 49700.0,
+      "bgp_convergence_latency_ms": 3.4,
+      "mesh_status": "BGP_EVPN_PATHS_CONVERGED_ZERO_EGRESS",
+      "audit_verification_seal": "SEAL-WAN-25AC0B55D7CEEE96"
     }
   ]
 }

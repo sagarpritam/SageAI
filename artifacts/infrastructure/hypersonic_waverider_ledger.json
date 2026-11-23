@@ -9,7 +9,7 @@
   "daily_payload_capacity_metric_tons": 380.0,
   "thermal_protection_system": "Ultra-High Temperature Zirconium Diboride (ZrB2-SiC)",
   "successful_orbital_reentry_rate_pct": 100.0,
-  "last_flight_dispatch_timestamp": "2026-11-23T19:32:28.371204+00:00",
+  "last_flight_dispatch_timestamp": "2026-11-23T20:15:45.366459+00:00",
   "corridors": [
     {
       "corridor_id": "waverider-corridor-tokyo-frankfurt-01",
@@ -86,6 +86,30 @@
       "mach_velocity": 14.2,
       "flight_time_minutes": 38.5,
       "timestamp": "2026-11-23T19:32:28.371204+00:00",
+      "status": "HYPERSONIC_PAYLOAD_DISPATCHED"
+    },
+    {
+      "event_id": "WAVERIDER-DSP-36201705",
+      "corridor_id": "waverider-corridor-tokyo-frankfurt-01",
+      "corridor_name": "Trans-Polar Hyper-Express 01",
+      "airframe_name": "WaveRider Valkyrie-01",
+      "payload_tons": 15.0,
+      "cargo_manifest": "High-Priority Quantum ASICs & Relativistic Payload",
+      "mach_velocity": 14.2,
+      "flight_time_minutes": 38.5,
+      "timestamp": "2026-11-23T20:15:23.633437+00:00",
+      "status": "HYPERSONIC_PAYLOAD_DISPATCHED"
+    },
+    {
+      "event_id": "WAVERIDER-DSP-84CECE7C",
+      "corridor_id": "waverider-corridor-tokyo-frankfurt-01",
+      "corridor_name": "Trans-Polar Hyper-Express 01",
+      "airframe_name": "WaveRider Valkyrie-01",
+      "payload_tons": 15.0,
+      "cargo_manifest": "High-Priority Quantum ASICs & Relativistic Payload",
+      "mach_velocity": 14.2,
+      "flight_time_minutes": 38.5,
+      "timestamp": "2026-11-23T20:15:45.366459+00:00",
       "status": "HYPERSONIC_PAYLOAD_DISPATCHED"
     }
   ]

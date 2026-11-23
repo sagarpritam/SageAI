@@ -2,15 +2,15 @@
   "dao_id": "DMH-SECURITIZATION-DAO-01",
   "total_underwritten_halo_mass_m_sun": 1450000000000.0,
   "virial_velocity_dispersion_km_s": 225.0,
-  "total_securitized_capital_quadrillion_usd": 247.5,
+  "total_securitized_capital_quadrillion_usd": 257.5,
   "gravitational_repo_yield_apy": 11.45,
   "active_halo_tranches": 4,
-  "last_issuance_timestamp": "2026-11-23T19:32:35.295109+00:00",
+  "last_issuance_timestamp": "2026-11-23T20:15:52.616979+00:00",
   "halo_tranches": [
     {
       "tranche_id": "DMH-CORE-NFW-01",
       "tranche_name": "Navarro-Frenk-White Cuspidal Core Tranche",
-      "securitized_quadrillion_usd": 112.0,
+      "securitized_quadrillion_usd": 122.0,
       "density_profile_rho0_msun_kpc3": 14000000.0,
       "yield_apy": 12.2,
       "jurisdiction": "Galactic Core Monetary Reserve",
@@ -125,6 +125,24 @@
       "resulting_securitized_total_quadrillion_usd": 247.5,
       "status": "AUCTION_SETTLED_MINTED",
       "timestamp": "2026-11-23T19:32:35.295109+00:00"
+    },
+    {
+      "auction_id": "AUC-DMH-910",
+      "tranche_id": "DMH-CORE-NFW-01",
+      "allocated_capital_quadrillion_usd": 5.0,
+      "cleared_yield_apy": 12.2,
+      "resulting_securitized_total_quadrillion_usd": 252.5,
+      "status": "AUCTION_SETTLED_MINTED",
+      "timestamp": "2026-11-23T20:15:24.307678+00:00"
+    },
+    {
+      "auction_id": "AUC-DMH-911",
+      "tranche_id": "DMH-CORE-NFW-01",
+      "allocated_capital_quadrillion_usd": 5.0,
+      "cleared_yield_apy": 12.2,
+      "resulting_securitized_total_quadrillion_usd": 257.5,
+      "status": "AUCTION_SETTLED_MINTED",
+      "timestamp": "2026-11-23T20:15:52.616979+00:00"
     }
   ]
 }

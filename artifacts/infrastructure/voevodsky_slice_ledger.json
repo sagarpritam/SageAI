@@ -153,7 +153,23 @@
       "motivic_fidelity": 0.99999999,
       "status": "MODULATED",
       "timestamp": "2026-11-23T19:32:53.486172+00:00"
+    },
+    {
+      "modulation_id": "SLICE-MOD-5EBA9AC3",
+      "channel_id": "VOEVODSKY-SLICE-ALPHA",
+      "slice_weight_bias_rad": 1.4142,
+      "motivic_fidelity": 0.99999999,
+      "status": "MODULATED",
+      "timestamp": "2026-11-23T20:15:25.805961+00:00"
+    },
+    {
+      "modulation_id": "SLICE-MOD-D8CCA58D",
+      "channel_id": "VOEVODSKY-SLICE-ALPHA",
+      "slice_weight_bias_rad": 1.4142,
+      "motivic_fidelity": 0.99999999,
+      "status": "MODULATED",
+      "timestamp": "2026-11-23T20:16:09.102025+00:00"
     }
   ],
-  "last_updated": "2026-11-23T19:32:53.486182+00:00"
+  "last_updated": "2026-11-23T20:16:09.102035+00:00"
 }

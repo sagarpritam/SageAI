@@ -47,6 +47,24 @@
   ],
   "solves": [
     {
+      "solve_id": "SCFT-SOLVE-9AC5020D",
+      "sector_id": "MINIMAL-ARGYRES-DOUGLAS",
+      "polynomial_vector_derivative_order": 24,
+      "primal_objective_error": 1.12e-28,
+      "dual_objective_error": 8.94e-29,
+      "timestamp": "2026-11-23T20:15:58.419463+00:00",
+      "status": "CROSSING_BOUNDS_EXTREMAL_VERIFIED"
+    },
+    {
+      "solve_id": "SCFT-SOLVE-646890C9",
+      "sector_id": "MINIMAL-ARGYRES-DOUGLAS",
+      "polynomial_vector_derivative_order": 24,
+      "primal_objective_error": 1.12e-28,
+      "dual_objective_error": 8.94e-29,
+      "timestamp": "2026-11-23T20:15:24.891848+00:00",
+      "status": "CROSSING_BOUNDS_EXTREMAL_VERIFIED"
+    },
+    {
       "solve_id": "SCFT-SOLVE-259CC67D",
       "sector_id": "MINIMAL-ARGYRES-DOUGLAS",
       "polynomial_vector_derivative_order": 24,

@@ -83,6 +83,26 @@
       "attenuation_rejection_db": -118.2,
       "timestamp": "2026-11-23T19:32:39.271033+00:00",
       "status": "WZW_COCYCLE_EVALUATED_SEALED"
+    },
+    {
+      "evaluation_id": "CAWS-EVAL-B6617EB7",
+      "manifold_id": "CAWS-MANIFOLD-SU3-CHIRAL",
+      "differential_order": 5,
+      "winding_number": 3,
+      "cocycle_cancellation_fidelity_percent": 99.999995,
+      "attenuation_rejection_db": -118.2,
+      "timestamp": "2026-11-23T20:15:24.654662+00:00",
+      "status": "WZW_COCYCLE_EVALUATED_SEALED"
+    },
+    {
+      "evaluation_id": "CAWS-EVAL-3499238F",
+      "manifold_id": "CAWS-MANIFOLD-SU3-CHIRAL",
+      "differential_order": 5,
+      "winding_number": 3,
+      "cocycle_cancellation_fidelity_percent": 99.999995,
+      "attenuation_rejection_db": -118.2,
+      "timestamp": "2026-11-23T20:15:56.387646+00:00",
+      "status": "WZW_COCYCLE_EVALUATED_SEALED"
     }
   ]
 }

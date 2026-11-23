@@ -3,15 +3,15 @@
   "hubble_constant_km_s_mpc": 67.4,
   "dark_energy_equation_of_state_w": -1.02,
   "cosmological_constant_lambda_m2": 1.11e-52,
-  "total_securitized_expansion_capital_quadrillion_usd": 370.0,
+  "total_securitized_expansion_capital_quadrillion_usd": 400.0,
   "expansion_repo_yield_apy": 13.85,
   "active_derivative_tranches": 4,
-  "last_settlement_timestamp": "2026-11-23T19:32:35.969725+00:00",
+  "last_settlement_timestamp": "2026-11-23T20:15:53.352459+00:00",
   "derivative_tranches": [
     {
       "tranche_id": "UEPC-TRANCHE-HUBBLE-01",
       "tranche_name": "Hubble Metric Acceleration Sovereign Facility",
-      "securitized_quadrillion_usd": 150.0,
+      "securitized_quadrillion_usd": 180.0,
       "horizon_volume_gpc3": 415.0,
       "yield_apy": 14.5,
       "jurisdiction": "Cosmic Event Horizon Reserve",
@@ -63,6 +63,24 @@
       "resulting_securitized_total_quadrillion_usd": 370.0,
       "status": "EXPANSION_DERIVATIVES_SETTLED_CLEARED",
       "timestamp": "2026-11-23T19:32:35.969717+00:00"
+    },
+    {
+      "auction_id": "AUC-EXP-0003",
+      "tranche_id": "UEPC-TRANCHE-HUBBLE-01",
+      "allocated_capital_quadrillion_usd": 15.0,
+      "cleared_yield_apy": 14.5,
+      "resulting_securitized_total_quadrillion_usd": 385.0,
+      "status": "EXPANSION_DERIVATIVES_SETTLED_CLEARED",
+      "timestamp": "2026-11-23T20:15:24.321134+00:00"
+    },
+    {
+      "auction_id": "AUC-EXP-0004",
+      "tranche_id": "UEPC-TRANCHE-HUBBLE-01",
+      "allocated_capital_quadrillion_usd": 15.0,
+      "cleared_yield_apy": 14.5,
+      "resulting_securitized_total_quadrillion_usd": 400.0,
+      "status": "EXPANSION_DERIVATIVES_SETTLED_CLEARED",
+      "timestamp": "2026-11-23T20:15:53.352450+00:00"
     }
   ]
 }

@@ -2,7 +2,7 @@
   "dao_id": "LANGLANDS-AUTOMORPHIC-DAO-01",
   "dao_name": "Geometric Langlands Automorphic Hecke Eigensheaf DAO",
   "status": "ARBITRAGE_ACTIVE",
-  "total_staked_langlands_capital_quadrillion_usd": 2350.0,
+  "total_staked_langlands_capital_quadrillion_usd": 2450.0,
   "projected_annualized_yield_percent": 66.0,
   "hecke_eigensheaf_convergence_percent": 99.99999,
   "active_langlands_vaults": 4,
@@ -10,7 +10,7 @@
     {
       "vault_id": "LANGLANDS-AUTOMORPHIC-ALPHA",
       "functor_type": "D-MOD-BUN_G-CATEGORICAL",
-      "staked_capital_quadrillion_usd": 1130.0,
+      "staked_capital_quadrillion_usd": 1230.0,
       "projected_yield_apy_percent": 66.5,
       "hecke_eigen_phase": "EIGENSHEAF-CONVERGED",
       "status": "ACTIVE"
@@ -166,7 +166,25 @@
       "projected_yield_apy_percent": 66.0,
       "status": "STAKED",
       "timestamp": "2026-11-23T19:32:53.816249+00:00"
+    },
+    {
+      "stake_id": "LANGLANDS-STAKE-239FFFA7",
+      "vault_id": "LANGLANDS-AUTOMORPHIC-ALPHA",
+      "staked_volume_quadrillion_usd": 50.0,
+      "total_staked_langlands_capital_quadrillion_usd": 2400.0,
+      "projected_yield_apy_percent": 66.0,
+      "status": "STAKED",
+      "timestamp": "2026-11-23T20:15:25.920027+00:00"
+    },
+    {
+      "stake_id": "LANGLANDS-STAKE-251A603D",
+      "vault_id": "LANGLANDS-AUTOMORPHIC-ALPHA",
+      "staked_volume_quadrillion_usd": 50.0,
+      "total_staked_langlands_capital_quadrillion_usd": 2450.0,
+      "projected_yield_apy_percent": 66.0,
+      "status": "STAKED",
+      "timestamp": "2026-11-23T20:16:09.566150+00:00"
     }
   ],
-  "last_updated": "2026-11-23T19:32:53.816257+00:00"
+  "last_updated": "2026-11-23T20:16:09.566160+00:00"
 }

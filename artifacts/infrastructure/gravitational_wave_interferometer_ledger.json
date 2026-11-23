@@ -18,7 +18,7 @@
       "length_km": 2500000.0,
       "laser_power_w": 2.0,
       "carrier_phase_offset_rad": 1e-05,
-      "photodiode_shot_noise_relative": 2.5e-05,
+      "photodiode_shot_noise_relative": 2.3e-05,
       "gravitational_sensor_status": "DRAG_FREE_TEST_MASS_FLOATING"
     },
     {
@@ -84,6 +84,24 @@
       "phase_noise_rejection_db": -120.2,
       "optical_coherence_percent": 99.99998,
       "timestamp": "2026-11-23T19:32:38.330935+00:00",
+      "status": "PHASE_LOCK_SYNCHRONIZED"
+    },
+    {
+      "tuning_id": "GWIS-TUNE-A5B88137",
+      "arm_id": "GWIS-ARM-LISA-ALPHA",
+      "carrier_phase_offset_rad": 1e-05,
+      "phase_noise_rejection_db": -120.2,
+      "optical_coherence_percent": 99.99998,
+      "timestamp": "2026-11-23T20:15:24.634388+00:00",
+      "status": "PHASE_LOCK_SYNCHRONIZED"
+    },
+    {
+      "tuning_id": "GWIS-TUNE-11AD0943",
+      "arm_id": "GWIS-ARM-LISA-ALPHA",
+      "carrier_phase_offset_rad": 1e-05,
+      "phase_noise_rejection_db": -120.2,
+      "optical_coherence_percent": 99.99998,
+      "timestamp": "2026-11-23T20:15:55.519592+00:00",
       "status": "PHASE_LOCK_SYNCHRONIZED"
     }
   ]

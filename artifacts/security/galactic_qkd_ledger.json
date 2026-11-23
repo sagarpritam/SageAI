@@ -7,8 +7,8 @@
   "quantum_key_distribution_rate_gbps": 480.0,
   "active_stellar_sectors": 64,
   "eavesdropping_qber_threshold_pct": 0.0002,
-  "total_distributed_keys": 450006000000,
-  "last_key_distribution_timestamp": "2026-11-23T19:32:32.923031+00:00",
+  "total_distributed_keys": 450008000000,
+  "last_key_distribution_timestamp": "2026-11-23T20:15:50.425929+00:00",
   "constellations": [
     {
       "constellation_id": "const-sol-centauri-arc",
@@ -129,6 +129,34 @@
       "eavesdropping_detected": false,
       "key_exchange_cipher": "One-Time Pad Vernam Reversible QKD",
       "timestamp": "2026-11-23T19:32:32.923031+00:00",
+      "status": "GALACTIC_KEYS_DISTRIBUTED",
+      "success": true
+    },
+    {
+      "distribution_id": "qkd-dist-b5e0dd91",
+      "constellation_id": "const-sol-centauri-arc",
+      "constellation_name": "Sol-Alpha Centauri Local Interstellar Arc",
+      "target_sector": "Sector 001 (Solar Neighborhood)",
+      "keys_distributed": 1000000,
+      "qber_pct": 0.0001,
+      "bell_fidelity_pct": 99.9998,
+      "eavesdropping_detected": false,
+      "key_exchange_cipher": "One-Time Pad Vernam Reversible QKD",
+      "timestamp": "2026-11-23T20:15:23.986150+00:00",
+      "status": "GALACTIC_KEYS_DISTRIBUTED",
+      "success": true
+    },
+    {
+      "distribution_id": "qkd-dist-f557ecdf",
+      "constellation_id": "const-sol-centauri-arc",
+      "constellation_name": "Sol-Alpha Centauri Local Interstellar Arc",
+      "target_sector": "Sector 001 (Solar Neighborhood)",
+      "keys_distributed": 1000000,
+      "qber_pct": 0.0001,
+      "bell_fidelity_pct": 99.9998,
+      "eavesdropping_detected": false,
+      "key_exchange_cipher": "One-Time Pad Vernam Reversible QKD",
+      "timestamp": "2026-11-23T20:15:50.425929+00:00",
       "status": "GALACTIC_KEYS_DISTRIBUTED",
       "success": true
     }

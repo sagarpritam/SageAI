@@ -166,7 +166,25 @@
       "cyclic_stability": 0.999999999999,
       "status": "CLAMPED",
       "timestamp": "2026-11-23T19:32:53.651704+00:00"
+    },
+    {
+      "clamp_id": "CONNES-CLAMP-E2EF2F52",
+      "sector_id": "CONNES-SPECTRAL-CORE-ALPHA",
+      "dirac_cutoff_rad": 0.618,
+      "effective_rejection_db": -170.0,
+      "cyclic_stability": 0.999999999999,
+      "status": "CLAMPED",
+      "timestamp": "2026-11-23T20:15:25.801979+00:00"
+    },
+    {
+      "clamp_id": "CONNES-CLAMP-028BD6BE",
+      "sector_id": "CONNES-SPECTRAL-CORE-ALPHA",
+      "dirac_cutoff_rad": 0.618,
+      "effective_rejection_db": -170.0,
+      "cyclic_stability": 0.999999999999,
+      "status": "CLAMPED",
+      "timestamp": "2026-11-23T20:16:09.333324+00:00"
     }
   ],
-  "last_updated": "2026-11-23T19:32:53.651713+00:00"
+  "last_updated": "2026-11-23T20:16:09.333332+00:00"
 }

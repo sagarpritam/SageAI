@@ -9,7 +9,7 @@
   "collateral_pool_in_escrow_usd": 4200000000.0,
   "counterparty_slippage_bps": 0.0,
   "compliance_standard": "BIS Innovation Hub Project mBridge / ISO 20022 Multi-CBDC Standard",
-  "last_settlement_timestamp": "2026-11-23T19:32:21.968266+00:00",
+  "last_settlement_timestamp": "2026-11-23T20:15:39.065201+00:00",
   "corridors": [
     {
       "corridor_id": "corridor-usd-fednow-eur",
@@ -53,6 +53,26 @@
     }
   ],
   "transfer_records": [
+    {
+      "receipt_id": "CBDC-TX-1795464939",
+      "corridor_id": "corridor-usd-fednow-eur",
+      "settled_amount_usd": 50000000.0,
+      "source_currency": "Digital USD",
+      "destination_currency": "Digital EUR",
+      "latency_ms": 11.8,
+      "timestamp": "2026-11-23T20:15:39.065201+00:00",
+      "status": "ATOMIC_PVP_SETTLED_FINAL"
+    },
+    {
+      "receipt_id": "CBDC-TX-1795464923",
+      "corridor_id": "corridor-usd-fednow-eur",
+      "settled_amount_usd": 50000000.0,
+      "source_currency": "Digital USD",
+      "destination_currency": "Digital EUR",
+      "latency_ms": 11.8,
+      "timestamp": "2026-11-23T20:15:23.039589+00:00",
+      "status": "ATOMIC_PVP_SETTLED_FINAL"
+    },
     {
       "receipt_id": "CBDC-TX-1795462341",
       "corridor_id": "corridor-usd-fednow-eur",

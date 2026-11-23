@@ -10,7 +10,7 @@
   "ice_purity_pct": 99.85,
   "participating_lunar_orbital_gateways": 14,
   "supported_deep_space_missions": 36,
-  "last_custodial_audit_timestamp": "2026-11-23T19:32:28.624869+00:00",
+  "last_custodial_audit_timestamp": "2026-11-23T20:15:45.600057+00:00",
   "reserves": [
     {
       "reserve_id": "lunar-ice-res-shackleton-01",
@@ -85,6 +85,28 @@
       "equivalent_lh2_tons": 83.3,
       "mission_counterparty": "Artemis Gateway Deep Space Transit Fleet 03",
       "timestamp": "2026-11-23T19:32:28.624869+00:00",
+      "status": "LUNAR_HYDRATION_FORWARD_SETTLED"
+    },
+    {
+      "event_id": "LUNAR-ICE-CLR-863AE261",
+      "reserve_id": "lunar-ice-res-shackleton-01",
+      "reserve_name": "Shackleton Rim Cryogenic Volatile Silo 01",
+      "settlement_usd": 45000000.0,
+      "water_ice_metric_tons_allocated": 750.0,
+      "equivalent_lh2_tons": 83.3,
+      "mission_counterparty": "Artemis Gateway Deep Space Transit Fleet 03",
+      "timestamp": "2026-11-23T20:15:23.701806+00:00",
+      "status": "LUNAR_HYDRATION_FORWARD_SETTLED"
+    },
+    {
+      "event_id": "LUNAR-ICE-CLR-F903A1DA",
+      "reserve_id": "lunar-ice-res-shackleton-01",
+      "reserve_name": "Shackleton Rim Cryogenic Volatile Silo 01",
+      "settlement_usd": 45000000.0,
+      "water_ice_metric_tons_allocated": 750.0,
+      "equivalent_lh2_tons": 83.3,
+      "mission_counterparty": "Artemis Gateway Deep Space Transit Fleet 03",
+      "timestamp": "2026-11-23T20:15:45.600057+00:00",
       "status": "LUNAR_HYDRATION_FORWARD_SETTLED"
     }
   ]

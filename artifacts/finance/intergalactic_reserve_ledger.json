@@ -3,12 +3,12 @@
   "status": "BASEL_VI_INTERGALACTIC_CLEARING_ACTIVE",
   "regulatory_framework": "Basel VI Intergalactic Multi-Stellar Accord",
   "total_underwritten_liquidity_usd": 240000000000.0,
-  "daily_cleared_volume_usd": 84200000000.0,
+  "daily_cleared_volume_usd": 94200000000.0,
   "multi_stellar_collateral_ratio_pct": 184.6,
   "participating_stellar_empires": 18,
   "sovereign_intergalactic_reserve_tokens": 1200000000.0,
   "relativistic_time_dilation_hedging_alpha": 0.0042,
-  "last_intergalactic_settlement_timestamp": "2026-11-23T19:32:32.235283+00:00",
+  "last_intergalactic_settlement_timestamp": "2026-11-23T20:15:49.698826+00:00",
   "pools": [
     {
       "pool_id": "pool-sol-alpha-centauri-01",
@@ -129,6 +129,34 @@
       "tenor_years": 4.37,
       "dilation_hedge_alpha": 0.0042,
       "timestamp": "2026-11-23T19:32:32.235283+00:00",
+      "status": "INTERGALACTIC_SETTLEMENT_CLEARED",
+      "success": true
+    },
+    {
+      "settlement_id": "ir-settle-0232332b",
+      "pool_id": "pool-sol-alpha-centauri-01",
+      "pool_name": "Sol-Alpha Centauri Relativistic Settlement Pool",
+      "counterparty": "Rigil Kentaurus Sovereign Treasury",
+      "settlement_usd": 5000000000.0,
+      "minted_reserve_tokens": 25000000.0,
+      "collateral_locked_usd": 9230000000.0,
+      "tenor_years": 4.37,
+      "dilation_hedge_alpha": 0.0042,
+      "timestamp": "2026-11-23T20:15:23.988671+00:00",
+      "status": "INTERGALACTIC_SETTLEMENT_CLEARED",
+      "success": true
+    },
+    {
+      "settlement_id": "ir-settle-d5179bf3",
+      "pool_id": "pool-sol-alpha-centauri-01",
+      "pool_name": "Sol-Alpha Centauri Relativistic Settlement Pool",
+      "counterparty": "Rigil Kentaurus Sovereign Treasury",
+      "settlement_usd": 5000000000.0,
+      "minted_reserve_tokens": 25000000.0,
+      "collateral_locked_usd": 9230000000.0,
+      "tenor_years": 4.37,
+      "dilation_hedge_alpha": 0.0042,
+      "timestamp": "2026-11-23T20:15:49.698826+00:00",
       "status": "INTERGALACTIC_SETTLEMENT_CLEARED",
       "success": true
     }

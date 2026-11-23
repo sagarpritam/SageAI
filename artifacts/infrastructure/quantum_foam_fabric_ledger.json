@@ -6,7 +6,7 @@
   "entanglement_bandwidth_qbits_sec": 1.25e+45,
   "throat_diameter_planck_units": 1.42,
   "active_micro_wormhole_nodes": 4,
-  "last_coherence_sync": "2026-11-23T19:32:35.530206+00:00",
+  "last_coherence_sync": "2026-11-23T20:15:52.850298+00:00",
   "wormhole_nodes": [
     {
       "node_id": "QFWF-NODE-ALPHA",
@@ -59,6 +59,24 @@
       "throat_stability_pct": 99.999,
       "status": "THROAT_TOPOLOGICALLY_STABILIZED",
       "timestamp": "2026-11-23T19:32:35.530194+00:00"
+    },
+    {
+      "event_id": "QFWF-EVT-0003",
+      "node_id": "QFWF-NODE-ALPHA",
+      "target_flux_yotta_qbits": 650.0,
+      "flux_stabilization_planck": 1.45,
+      "throat_stability_pct": 99.999,
+      "status": "THROAT_TOPOLOGICALLY_STABILIZED",
+      "timestamp": "2026-11-23T20:15:24.307565+00:00"
+    },
+    {
+      "event_id": "QFWF-EVT-0004",
+      "node_id": "QFWF-NODE-ALPHA",
+      "target_flux_yotta_qbits": 650.0,
+      "flux_stabilization_planck": 1.45,
+      "throat_stability_pct": 99.999,
+      "status": "THROAT_TOPOLOGICALLY_STABILIZED",
+      "timestamp": "2026-11-23T20:15:52.850289+00:00"
     }
   ]
 }

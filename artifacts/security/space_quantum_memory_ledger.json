@@ -8,7 +8,7 @@
   "orbital_repeater_nodes": 18,
   "active_optical_memory_cells": 72,
   "qber_post_buffer_pct": 0.82,
-  "last_buffer_swap_timestamp": "2026-11-23T19:32:24.480956+00:00",
+  "last_buffer_swap_timestamp": "2026-11-23T20:15:41.283077+00:00",
   "nodes": [
     {
       "node_id": "sqm-node-leo-alpha",
@@ -122,6 +122,24 @@
       "buffered_bits": 4096,
       "fidelity_pct": 98.9,
       "timestamp": "2026-11-23T19:32:24.480956+00:00",
+      "status": "ORBITAL_QUANTUM_BUFFER_LOCKED"
+    },
+    {
+      "event_id": "SQM-BUF-3607FD",
+      "node_id": "sqm-node-leo-alpha",
+      "node_name": "Orbital Quantum Repeater Node Alpha (LEO 650km)",
+      "buffered_bits": 4096,
+      "fidelity_pct": 98.9,
+      "timestamp": "2026-11-23T20:15:23.327144+00:00",
+      "status": "ORBITAL_QUANTUM_BUFFER_LOCKED"
+    },
+    {
+      "event_id": "SQM-BUF-597069",
+      "node_id": "sqm-node-leo-alpha",
+      "node_name": "Orbital Quantum Repeater Node Alpha (LEO 650km)",
+      "buffered_bits": 4096,
+      "fidelity_pct": 98.9,
+      "timestamp": "2026-11-23T20:15:41.283077+00:00",
       "status": "ORBITAL_QUANTUM_BUFFER_LOCKED"
     }
   ]

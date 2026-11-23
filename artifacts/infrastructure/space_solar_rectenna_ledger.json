@@ -8,7 +8,7 @@
   "atmospheric_penetration_loss_pct": 1.8,
   "delivered_terrestrial_power_gw": 10.2,
   "active_rectenna_farms": 8,
-  "last_beam_steering_timestamp": "2026-11-23T19:32:23.213608+00:00",
+  "last_beam_steering_timestamp": "2026-11-23T20:15:40.094674+00:00",
   "arrays": [
     {
       "array_id": "rectenna-mojave-alpha",
@@ -130,6 +130,24 @@
       "phased_array_phase_shift_deg": 14.8,
       "power_delivered_gw": 2.95,
       "timestamp": "2026-11-23T19:32:23.213608+00:00",
+      "status": "MICROWAVE_BEAM_VECTOR_OPTIMIZED"
+    },
+    {
+      "event_id": "SBSP-STEER-0B6C32",
+      "array_id": "rectenna-mojave-alpha",
+      "array_name": "Mojave Desert Terrestrial Rectenna Array Alpha",
+      "phased_array_phase_shift_deg": 14.8,
+      "power_delivered_gw": 2.95,
+      "timestamp": "2026-11-23T20:15:23.355544+00:00",
+      "status": "MICROWAVE_BEAM_VECTOR_OPTIMIZED"
+    },
+    {
+      "event_id": "SBSP-STEER-B60D01",
+      "array_id": "rectenna-mojave-alpha",
+      "array_name": "Mojave Desert Terrestrial Rectenna Array Alpha",
+      "phased_array_phase_shift_deg": 14.8,
+      "power_delivered_gw": 2.95,
+      "timestamp": "2026-11-23T20:15:40.094674+00:00",
       "status": "MICROWAVE_BEAM_VECTOR_OPTIMIZED"
     }
   ]

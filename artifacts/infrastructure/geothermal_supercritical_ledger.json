@@ -9,7 +9,7 @@
   "closed_loop_binary_efficiency_pct": 42.8,
   "datacenter_pue": 1.008,
   "active_supercritical_wells": 16,
-  "last_thermal_cycle_timestamp": "2026-11-23T19:32:24.638079+00:00",
+  "last_thermal_cycle_timestamp": "2026-11-23T20:15:41.498006+00:00",
   "wells": [
     {
       "well_id": "well-reykjanes-deep-01",
@@ -119,6 +119,24 @@
       "flow_rate_kg_s": 65.0,
       "net_power_mw": 740.0,
       "timestamp": "2026-11-23T19:32:24.638079+00:00",
+      "status": "SUPERCRITICAL_TURBINE_OPTIMIZED"
+    },
+    {
+      "event_id": "GEO-MOD-CCAC63",
+      "well_id": "well-reykjanes-deep-01",
+      "well_name": "Reykjanes Peninsula Deep Magma Well 01",
+      "flow_rate_kg_s": 65.0,
+      "net_power_mw": 740.0,
+      "timestamp": "2026-11-23T20:15:23.307975+00:00",
+      "status": "SUPERCRITICAL_TURBINE_OPTIMIZED"
+    },
+    {
+      "event_id": "GEO-MOD-7947F0",
+      "well_id": "well-reykjanes-deep-01",
+      "well_name": "Reykjanes Peninsula Deep Magma Well 01",
+      "flow_rate_kg_s": 65.0,
+      "net_power_mw": 740.0,
+      "timestamp": "2026-11-23T20:15:41.498006+00:00",
       "status": "SUPERCRITICAL_TURBINE_OPTIMIZED"
     }
   ]

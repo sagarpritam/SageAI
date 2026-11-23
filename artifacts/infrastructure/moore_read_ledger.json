@@ -81,6 +81,24 @@
       "majorana_braiding_fidelity": 0.99999999,
       "status": "MODULATED",
       "timestamp": "2026-11-23T19:32:50.249407+00:00"
+    },
+    {
+      "modulation_id": "MOORE-READ-MOD-9CA1D218",
+      "channel_id": "PFAFFIAN-MAJORANA-ALPHA",
+      "majorana_phase_rad": 0.7854,
+      "fractional_charge_e": 0.25,
+      "majorana_braiding_fidelity": 0.99999999,
+      "status": "MODULATED",
+      "timestamp": "2026-11-23T20:15:25.533407+00:00"
+    },
+    {
+      "modulation_id": "MOORE-READ-MOD-89AFDF3F",
+      "channel_id": "PFAFFIAN-MAJORANA-ALPHA",
+      "majorana_phase_rad": 0.7854,
+      "fractional_charge_e": 0.25,
+      "majorana_braiding_fidelity": 0.99999999,
+      "status": "MODULATED",
+      "timestamp": "2026-11-23T20:16:06.183571+00:00"
     }
   ]
 }

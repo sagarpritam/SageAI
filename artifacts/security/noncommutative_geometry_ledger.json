@@ -92,6 +92,26 @@
       "spectral_fidelity_percent": 99.999995,
       "timestamp": "2026-11-23T19:32:40.116424+00:00",
       "status": "SPECTRAL_ACTION_SEALED"
+    },
+    {
+      "spectral_eval_id": "NCGS-EVAL-FD8AD43F",
+      "manifold_id": "CONNES-STANDARD-MODEL",
+      "cutoff_scale_gev": 1e+16,
+      "spectral_action_joules": 4e-12,
+      "dixmier_rejection_db": -120.5,
+      "spectral_fidelity_percent": 99.999995,
+      "timestamp": "2026-11-23T20:15:24.684702+00:00",
+      "status": "SPECTRAL_ACTION_SEALED"
+    },
+    {
+      "spectral_eval_id": "NCGS-EVAL-17A2135C",
+      "manifold_id": "NCGS-MANIFOLD-CONNES-SM",
+      "cutoff_scale_gev": 1e+16,
+      "spectral_action_joules": 4.8e-12,
+      "dixmier_rejection_db": -120.5,
+      "spectral_fidelity_percent": 99.999995,
+      "timestamp": "2026-11-23T20:15:57.046937+00:00",
+      "status": "SPECTRAL_ACTION_SEALED"
     }
   ]
 }

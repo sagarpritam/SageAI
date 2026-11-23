@@ -8,7 +8,7 @@
   "active_graser_turrets": 12,
   "targeting_tracking_jitter_microrad": 0.08,
   "atmospheric_penetration_bloom_suppression_pct": 99.4,
-  "last_intercept_test_timestamp": "2026-11-23T19:32:28.786208+00:00",
+  "last_intercept_test_timestamp": "2026-11-23T20:15:45.833571+00:00",
   "emitters": [
     {
       "emitter_id": "graser-emitter-maunakea-01",
@@ -82,6 +82,30 @@
       "coherent_511kev_megajoules": 780.0,
       "target_ablation_status": "HYPERSONIC_TARGET_VAPORIZED",
       "timestamp": "2026-11-23T19:32:28.786208+00:00",
+      "status": "COHERENT_GRASER_PULSE_FIRED"
+    },
+    {
+      "event_id": "GRASER-PLS-4AF6A633",
+      "emitter_id": "graser-emitter-maunakea-01",
+      "emitter_name": "Mauna Kea High-Altitude Gamma-Ray Defense Station 01",
+      "target_azimuth_deg": 142.5,
+      "target_elevation_deg": 68.2,
+      "positrons_annihilated_picograms": 450.0,
+      "coherent_511kev_megajoules": 780.0,
+      "target_ablation_status": "HYPERSONIC_TARGET_VAPORIZED",
+      "timestamp": "2026-11-23T20:15:23.645568+00:00",
+      "status": "COHERENT_GRASER_PULSE_FIRED"
+    },
+    {
+      "event_id": "GRASER-PLS-161BEB0C",
+      "emitter_id": "graser-emitter-maunakea-01",
+      "emitter_name": "Mauna Kea High-Altitude Gamma-Ray Defense Station 01",
+      "target_azimuth_deg": 142.5,
+      "target_elevation_deg": 68.2,
+      "positrons_annihilated_picograms": 450.0,
+      "coherent_511kev_megajoules": 780.0,
+      "target_ablation_status": "HYPERSONIC_TARGET_VAPORIZED",
+      "timestamp": "2026-11-23T20:15:45.833571+00:00",
       "status": "COHERENT_GRASER_PULSE_FIRED"
     }
   ]

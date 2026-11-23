@@ -15,7 +15,7 @@
       "ribbon_id": "QSLB-RIBBON-KITAEV-ALPHA",
       "material_phase": "ALPHA_RUCL3_HONEYCOMB",
       "majorana_velocity_km_s": 380.0,
-      "flux_vortices_count": 28,
+      "flux_vortices_count": 32,
       "chiral_edge_width_nm": 4.5,
       "status": "FRACTIONALIZED_CHIRAL_LOCKED"
     },
@@ -47,7 +47,7 @@
       "ribbon_id": "KITAEV-HONEYCOMB-ALPHA",
       "material_phase": "DYNAMIC_KITAEV_RIBBON",
       "majorana_velocity_km_s": 400.0,
-      "flux_vortices_count": 20,
+      "flux_vortices_count": 24,
       "chiral_edge_width_nm": 5.0,
       "status": "DYNAMIC_MAJORANA_PINNED"
     }
@@ -87,6 +87,24 @@
       "flux_vortices_stabilized": 28,
       "edge_mode_velocity_km_s": 380.0,
       "timestamp": "2026-11-23T19:32:39.786705+00:00",
+      "status": "VISON_VORTEX_TUNED_LOCKED"
+    },
+    {
+      "tuning_id": "QSLB-TUNE-54C736CD",
+      "ribbon_id": "KITAEV-HONEYCOMB-ALPHA",
+      "flux_quantum_bias": 0.5,
+      "flux_vortices_stabilized": 24,
+      "edge_mode_velocity_km_s": 400.0,
+      "timestamp": "2026-11-23T20:15:24.672555+00:00",
+      "status": "VISON_VORTEX_TUNED_LOCKED"
+    },
+    {
+      "tuning_id": "QSLB-TUNE-10F7625B",
+      "ribbon_id": "QSLB-RIBBON-KITAEV-ALPHA",
+      "flux_quantum_bias": 0.5,
+      "flux_vortices_stabilized": 32,
+      "edge_mode_velocity_km_s": 380.0,
+      "timestamp": "2026-11-23T20:15:56.828265+00:00",
       "status": "VISON_VORTEX_TUNED_LOCKED"
     }
   ]

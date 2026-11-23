@@ -1,5 +1,31 @@
 [
   {
+    "event_id": "DIVERT-EVT-1795464929",
+    "transit_id": "TRANSIT-AS174-COGENT",
+    "provider_name": "Cogent Communications",
+    "target_pop": "POP-US-EAST",
+    "backup_ixp": "Equinix IX Ashburn",
+    "action": "BGP_COMMUNITY_PATH_PREPEND",
+    "reason": "Autonomous jitter threshold violation (>15ms)",
+    "convergence_time_ms": 28.4,
+    "sla_met": true,
+    "merkle_record_hash": "86752f0c578bacb0f9891f099c4fd0d3d6e7b34d68e0e597ef51966ab054ea53",
+    "diverted_at": 1795464929.9844327
+  },
+  {
+    "event_id": "DIVERT-EVT-1795464922",
+    "transit_id": "TRANSIT-AS174-COGENT",
+    "provider_name": "Cogent Communications",
+    "target_pop": "POP-US-EAST",
+    "backup_ixp": "Equinix IX Ashburn",
+    "action": "BGP_COMMUNITY_PATH_PREPEND",
+    "reason": "Simulated transit jitter spike",
+    "convergence_time_ms": 28.4,
+    "sla_met": true,
+    "merkle_record_hash": "205e3a9c211ec132e0eb4c4560c08e0cfd074e6a89dd8e75587c791b544a1298",
+    "diverted_at": 1795464922.2394333
+  },
+  {
     "event_id": "DIVERT-EVT-1795462332",
     "transit_id": "TRANSIT-AS174-COGENT",
     "provider_name": "Cogent Communications",

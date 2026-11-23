@@ -84,6 +84,22 @@
       "microcausality_fidelity": 0.99999999,
       "status": "MODULATED",
       "timestamp": "2026-11-23T19:32:51.622971+00:00"
+    },
+    {
+      "modulation_id": "HAAG-MOD-33F703F7",
+      "channel_id": "HAAG-CAUSAL-DIAMOND-ALPHA",
+      "diamond_volume_m3": 0.0125,
+      "microcausality_fidelity": 0.99999999,
+      "status": "MODULATED",
+      "timestamp": "2026-11-23T20:15:25.613658+00:00"
+    },
+    {
+      "modulation_id": "HAAG-MOD-E92553CF",
+      "channel_id": "HAAG-CAUSAL-DIAMOND-ALPHA",
+      "diamond_volume_m3": 0.0125,
+      "microcausality_fidelity": 0.99999999,
+      "status": "MODULATED",
+      "timestamp": "2026-11-23T20:16:07.161335+00:00"
     }
   ]
 }

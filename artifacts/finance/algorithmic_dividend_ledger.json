@@ -1,11 +1,11 @@
 {
   "pool": {
-    "total_pool_balance_usd": 1350000.0,
+    "total_pool_balance_usd": 850000.0,
     "annualized_distribution_yield_pct": 6.4,
     "retained_earnings_usd": 4200000.0,
     "sec_rule_144_compliance_status": "COMPLIANT_VOLUME_CAPPED",
     "irs_withholding_engine": "AUTOMATED_FORM_1099_DIV_ACTIVE",
-    "total_distributions_ytd_usd": 1250000.0,
+    "total_distributions_ytd_usd": 1750000.0,
     "currency": "USD"
   },
   "beneficiaries": [
@@ -72,6 +72,28 @@
       "tax_withholding_processed_usd": 31000.0,
       "disbursement_status": "DIVIDEND_WIRES_EXECUTED_CAP_TABLE_SETTLED",
       "audit_verification_seal": "SEAL-DIV-90C3CFB0AEC7CAF9"
+    },
+    {
+      "disbursement_id": "DIV-DISB-1795464922",
+      "timestamp": "2026-11-23T20:15:22Z",
+      "distribution_round": "Q4-2026-REGULAR-DIVIDEND",
+      "disburse_amount_usd": 250000.0,
+      "beneficiaries_settled_count": 4,
+      "sec_rule_144_volume_check": "VERIFIED_UNDER_1_PERCENT_OUTSTANDING_CAP",
+      "tax_withholding_processed_usd": 31000.0,
+      "disbursement_status": "DIVIDEND_WIRES_EXECUTED_CAP_TABLE_SETTLED",
+      "audit_verification_seal": "SEAL-DIV-95205DA8085B3F4B"
+    },
+    {
+      "disbursement_id": "DIV-DISB-1795464933",
+      "timestamp": "2026-11-23T20:15:33Z",
+      "distribution_round": "Q4-2026-REGULAR-DIVIDEND",
+      "disburse_amount_usd": 250000.0,
+      "beneficiaries_settled_count": 4,
+      "sec_rule_144_volume_check": "VERIFIED_UNDER_1_PERCENT_OUTSTANDING_CAP",
+      "tax_withholding_processed_usd": 31000.0,
+      "disbursement_status": "DIVIDEND_WIRES_EXECUTED_CAP_TABLE_SETTLED",
+      "audit_verification_seal": "SEAL-DIV-81E3177F465CA0EF"
     }
   ]
 }

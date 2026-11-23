@@ -8,7 +8,7 @@
   "swap_tenor_months": 12,
   "purity_grade_standard": "BATTERY_GRADE_99_5_PERCENT_LIOH_MONOHYDRATE",
   "participating_gigafactories": 18,
-  "last_reserve_swap_timestamp": "2026-11-23T19:32:25.388143+00:00",
+  "last_reserve_swap_timestamp": "2026-11-23T20:15:42.399647+00:00",
   "facilities": [
     {
       "facility_id": "lithium-depot-nevada-01",
@@ -118,6 +118,24 @@
       "swap_amount_usd": 150000000.0,
       "lithium_tons_allocated": 1948.1,
       "timestamp": "2026-11-23T19:32:25.388143+00:00",
+      "status": "LITHIUM_RESERVE_SWAP_EXECUTED"
+    },
+    {
+      "event_id": "LI-SWAP-1474F0",
+      "facility_id": "lithium-depot-nevada-01",
+      "facility_name": "Silver Peak Strategic Lithium Depot 01",
+      "swap_amount_usd": 150000000.0,
+      "lithium_tons_allocated": 1948.1,
+      "timestamp": "2026-11-23T20:15:23.359768+00:00",
+      "status": "LITHIUM_RESERVE_SWAP_EXECUTED"
+    },
+    {
+      "event_id": "LI-SWAP-F90AD6",
+      "facility_id": "lithium-depot-nevada-01",
+      "facility_name": "Silver Peak Strategic Lithium Depot 01",
+      "swap_amount_usd": 150000000.0,
+      "lithium_tons_allocated": 1948.1,
+      "timestamp": "2026-11-23T20:15:42.399647+00:00",
       "status": "LITHIUM_RESERVE_SWAP_EXECUTED"
     }
   ]

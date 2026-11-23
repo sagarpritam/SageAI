@@ -20,7 +20,7 @@
       "inference_throughput_tps": 4850,
       "laser_crosslinks_online": 4,
       "status": "NOMINAL_COMPUTE_ACTIVE",
-      "last_telemetry": "2026-11-23T19:32:19.488569+00:00"
+      "last_telemetry": "2026-11-23T20:15:36.384442+00:00"
     },
     {
       "node_id": "sat-compute-sspo-02",
@@ -57,6 +57,24 @@
     }
   ],
   "job_dispatches": [
+    {
+      "job_id": "ORB-DISPATCH-1795464936",
+      "timestamp": "2026-11-23T20:15:36.384442+00:00",
+      "target_node": "sat-compute-sspo-01",
+      "workload": "Real-Time Hyperspectral Earth Observation Inference",
+      "tokens_processed": 1450000,
+      "latency_downlink_ms": 14.2,
+      "status": "COMPLETED_IN_ORBIT"
+    },
+    {
+      "job_id": "ORB-DISPATCH-1795464922",
+      "timestamp": "2026-11-23T20:15:22.804834+00:00",
+      "target_node": "sat-compute-sspo-01",
+      "workload": "Real-Time Hyperspectral Earth Observation Inference",
+      "tokens_processed": 1450000,
+      "latency_downlink_ms": 14.2,
+      "status": "COMPLETED_IN_ORBIT"
+    },
     {
       "job_id": "ORB-DISPATCH-1795462339",
       "timestamp": "2026-11-23T19:32:19.488569+00:00",

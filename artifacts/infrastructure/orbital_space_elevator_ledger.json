@@ -9,7 +9,7 @@
   "geostationary_counterweight_mass_kt": 1500.0,
   "cost_reduction_over_rocketry_pct": 99.2,
   "active_climber_carriages": 6,
-  "last_transit_hoist_timestamp": "2026-11-23T19:32:27.072596+00:00",
+  "last_transit_hoist_timestamp": "2026-11-23T20:15:44.100436+00:00",
   "climbers": [
     {
       "climber_id": "climber-maglev-hyperion-01",
@@ -97,6 +97,26 @@
       "orbital_destination": "Geostationary Apex Anchor (35,786 km)",
       "transit_efficiency_pct": 99.2,
       "timestamp": "2026-11-23T19:32:27.072596+00:00",
+      "status": "ORBITAL_PAYLOAD_HOISTED"
+    },
+    {
+      "event_id": "ELEV-HOIST-4E757E64",
+      "climber_id": "climber-maglev-hyperion-01",
+      "climber_name": "Hyperion Heavy Cargo MagLev Climber 01",
+      "payload_metric_tons": 85.0,
+      "orbital_destination": "Geostationary Apex Anchor (35,786 km)",
+      "transit_efficiency_pct": 99.2,
+      "timestamp": "2026-11-23T20:15:23.659201+00:00",
+      "status": "ORBITAL_PAYLOAD_HOISTED"
+    },
+    {
+      "event_id": "ELEV-HOIST-613573F8",
+      "climber_id": "climber-maglev-hyperion-01",
+      "climber_name": "Hyperion Heavy Cargo MagLev Climber 01",
+      "payload_metric_tons": 85.0,
+      "orbital_destination": "Geostationary Apex Anchor (35,786 km)",
+      "transit_efficiency_pct": 99.2,
+      "timestamp": "2026-11-23T20:15:44.100436+00:00",
       "status": "ORBITAL_PAYLOAD_HOISTED"
     }
   ]

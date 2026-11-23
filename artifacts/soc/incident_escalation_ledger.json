@@ -1,5 +1,75 @@
 [
   {
+    "incident_id": "INC-2026-9504",
+    "title": "Edge POP-US-EAST Adaptive Kerberoasting Surge Contained",
+    "severity": "CRITICAL",
+    "status": "CONTAINED",
+    "target_asset": "POP-US-EAST (Ashburn / IAD)",
+    "threat_actor": "APT-FIN8",
+    "mitre_techniques": [
+      "T1110.003",
+      "T1558.003"
+    ],
+    "containment_latency_ms": 8.4,
+    "ebpf_rule_applied": "XDP_DROP_RATE_CLAMP_V8",
+    "slack_broadcast": {
+      "channel": "#soc-critical",
+      "ts": "1795464929.003",
+      "delivered": true,
+      "broadcast_summary": "[CRITICAL] Incident INC-2026-9504 dispatched: Edge POP-US-EAST Adaptive Kerberoasting Surge Contained on POP-US-EAST (Ashburn / IAD) contained in 8.4ms"
+    },
+    "pagerduty_escalation": {
+      "incident_key": "PD-INC-2026-9504",
+      "status": "triggered",
+      "urgency": "high",
+      "assignee": "Autonomous SOC Incident Commander (AI + On-Call CISO)"
+    },
+    "nist_ir_category": "NIST SP 800-61 Rev. 2 / Computer Security Incident Handling",
+    "compliance_tags": [
+      "SOC2-CC7.3",
+      "ISO27001-A.16.1",
+      "PCI-DSS-Req12"
+    ],
+    "created_at": 1795464929.178439,
+    "resolved_at": 1795464929.1868389,
+    "merkle_record_hash": "a2ff0a0484cc08698652b47f51e5aeb2d0981e2c4dba8a64f7a74b5763faea3d"
+  },
+  {
+    "incident_id": "INC-2026-9503",
+    "title": "Edge POP-US-EAST Adaptive Kerberoasting Surge Contained",
+    "severity": "CRITICAL",
+    "status": "CONTAINED",
+    "target_asset": "POP-US-EAST (Ashburn / IAD)",
+    "threat_actor": "APT-FIN8",
+    "mitre_techniques": [
+      "T1110.003",
+      "T1558.003"
+    ],
+    "containment_latency_ms": 8.4,
+    "ebpf_rule_applied": "XDP_DYNAMIC_CLAMP_V9",
+    "slack_broadcast": {
+      "channel": "#soc-critical",
+      "ts": "1795464922.003",
+      "delivered": true,
+      "broadcast_summary": "[CRITICAL] Incident INC-2026-9503 dispatched: Edge POP-US-EAST Adaptive Kerberoasting Surge Contained on POP-US-EAST (Ashburn / IAD) contained in 8.4ms"
+    },
+    "pagerduty_escalation": {
+      "incident_key": "PD-INC-2026-9503",
+      "status": "triggered",
+      "urgency": "high",
+      "assignee": "Autonomous SOC Incident Commander (AI + On-Call CISO)"
+    },
+    "nist_ir_category": "NIST SP 800-61 Rev. 2 / Computer Security Incident Handling",
+    "compliance_tags": [
+      "SOC2-CC7.3",
+      "ISO27001-A.16.1",
+      "PCI-DSS-Req12"
+    ],
+    "created_at": 1795464922.234993,
+    "resolved_at": 1795464922.243393,
+    "merkle_record_hash": "0e50b98609b21739ed3834514487eb352ca35698b3871f95f7754c2109502131"
+  },
+  {
     "incident_id": "INC-2026-9502",
     "title": "Edge POP-US-EAST Adaptive Kerberoasting Surge Contained",
     "severity": "CRITICAL",

@@ -1,5 +1,37 @@
 [
   {
+    "run_id": "RUN-SYNTH-1795464929",
+    "profile_id": "SYN_FLOOD_VOLUMETRIC",
+    "profile_name": "Volumetric TCP SYN Flood (L4)",
+    "target_pop": "POP-US-EAST",
+    "duration_sec": 0.0,
+    "peak_rps_achieved": 250000,
+    "total_packets_sent": 0,
+    "packets_scrubbed_by_ebpf": 0,
+    "mean_edge_latency_ms": 0.16,
+    "sla_preserved": true,
+    "bgp_flaps_observed": 1,
+    "status": "COMPLETED",
+    "merkle_record_hash": "b7a200a15b83fb9593b95cdfd2a30ecfc491834ebcdac622f8d1cb21c64dd6b5",
+    "completed_at": 1795464929.5662093
+  },
+  {
+    "run_id": "RUN-SYNTH-1795464922",
+    "profile_id": "SYN_FLOOD_VOLUMETRIC",
+    "profile_name": "Volumetric TCP SYN Flood (L4)",
+    "target_pop": "POP-US-EAST",
+    "duration_sec": 0.1,
+    "peak_rps_achieved": 250000,
+    "total_packets_sent": 25000,
+    "packets_scrubbed_by_ebpf": 24950,
+    "mean_edge_latency_ms": 0.16,
+    "sla_preserved": true,
+    "bgp_flaps_observed": 1,
+    "status": "COMPLETED",
+    "merkle_record_hash": "81a2621f9473e60844cab730677ae56a2487bd2d7d97f5655effad0ce576b729",
+    "completed_at": 1795464922.309957
+  },
+  {
     "run_id": "RUN-SYNTH-1795462332",
     "profile_id": "SYN_FLOOD_VOLUMETRIC",
     "profile_name": "Volumetric TCP SYN Flood (L4)",

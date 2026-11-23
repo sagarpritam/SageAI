@@ -80,6 +80,24 @@
       "chern_stability": 0.9999999999,
       "status": "CLAMPED",
       "timestamp": "2026-11-23T19:32:50.479235+00:00"
+    },
+    {
+      "clamp_id": "TKNN-CLAMP-DA381125",
+      "sector_id": "TKNN-FIRST-CHERN-ALPHA",
+      "chern_flux_rad": 1.5708,
+      "effective_rejection_db": -160.0,
+      "chern_stability": 0.9999999999,
+      "status": "CLAMPED",
+      "timestamp": "2026-11-23T20:15:25.587858+00:00"
+    },
+    {
+      "clamp_id": "TKNN-CLAMP-3D2740A8",
+      "sector_id": "TKNN-FIRST-CHERN-ALPHA",
+      "chern_flux_rad": 1.5708,
+      "effective_rejection_db": -160.0,
+      "chern_stability": 0.9999999999,
+      "status": "CLAMPED",
+      "timestamp": "2026-11-23T20:16:06.361348+00:00"
     }
   ]
 }

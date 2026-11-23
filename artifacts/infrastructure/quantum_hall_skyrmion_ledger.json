@@ -18,7 +18,7 @@
       "topological_charge_q": -1,
       "skyrmion_radius_nm": 18.5,
       "exchange_stiffness_mev": 4.2,
-      "microwave_resonance_q_factor": 1033180,
+      "microwave_resonance_q_factor": 1139080,
       "status": "TOPOLOGICALLY_STABILIZED"
     },
     {
@@ -84,6 +84,24 @@
       "achieved_q_factor": 1033180,
       "skyrmionic_coherence_percent": 99.999985,
       "timestamp": "2026-11-23T19:32:39.047984+00:00",
+      "status": "SPIN_PRECESSION_PUMPED"
+    },
+    {
+      "pumping_id": "QHSB-PUMP-A9392378",
+      "texture_id": "QHSB-TEXTURE-LATTICE-TRIANGULAR",
+      "pump_frequency_ghz": 14.5,
+      "achieved_q_factor": 1084839,
+      "skyrmionic_coherence_percent": 99.999985,
+      "timestamp": "2026-11-23T20:15:24.651873+00:00",
+      "status": "SPIN_PRECESSION_PUMPED"
+    },
+    {
+      "pumping_id": "QHSB-PUMP-BBDF6F76",
+      "texture_id": "QHSB-TEXTURE-LATTICE-TRIANGULAR",
+      "pump_frequency_ghz": 14.25,
+      "achieved_q_factor": 1139080,
+      "skyrmionic_coherence_percent": 99.999985,
+      "timestamp": "2026-11-23T20:15:56.165565+00:00",
       "status": "SPIN_PRECESSION_PUMPED"
     }
   ]

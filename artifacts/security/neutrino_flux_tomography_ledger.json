@@ -7,8 +7,8 @@
   "spatial_resolution_km": 12.5,
   "active_deep_cavern_observatories": 8,
   "detected_geoneutrino_events_per_day": 420.0,
-  "subterranean_density_anomalies_mapped": 38,
-  "last_tomography_inversion_timestamp": "2026-11-23T19:32:26.854617+00:00",
+  "subterranean_density_anomalies_mapped": 40,
+  "last_tomography_inversion_timestamp": "2026-11-23T20:15:43.882032+00:00",
   "observatories": [
     {
       "obs_id": "neutrino-obs-gran-sasso-01",
@@ -96,6 +96,26 @@
       "flux_rate_per_cm2_s": 4200000.0,
       "anomalies_resolved": 3,
       "timestamp": "2026-11-23T19:32:26.854617+00:00",
+      "status": "MANTLE_DENSITY_INVERSION_COMPLETED"
+    },
+    {
+      "event_id": "NEU-TOMO-2605F610",
+      "obs_id": "neutrino-obs-gran-sasso-01",
+      "obs_name": "Laboratori Nazionali del Gran Sasso Core",
+      "target_mantle_layer": "Core-Mantle Boundary D'' Layer",
+      "flux_rate_per_cm2_s": 4200000.0,
+      "anomalies_resolved": 3,
+      "timestamp": "2026-11-23T20:15:23.667412+00:00",
+      "status": "MANTLE_DENSITY_INVERSION_COMPLETED"
+    },
+    {
+      "event_id": "NEU-TOMO-402C06FC",
+      "obs_id": "neutrino-obs-gran-sasso-01",
+      "obs_name": "Laboratori Nazionali del Gran Sasso Core",
+      "target_mantle_layer": "Core-Mantle Boundary D'' Layer",
+      "flux_rate_per_cm2_s": 4200000.0,
+      "anomalies_resolved": 3,
+      "timestamp": "2026-11-23T20:15:43.882032+00:00",
       "status": "MANTLE_DENSITY_INVERSION_COMPLETED"
     }
   ]

@@ -250,5 +250,33 @@
     "dgcl_board_seal": "f9b2f86275ba383b5558a4174ddbaf32ab4b82493a967fa4f99e72c8eb56e58e",
     "status": "SECONDARY_LIQUIDITY_DISBURSED",
     "timestamp": 1795462334.344518
+  },
+  {
+    "exercise_id": "TENDER-EX-ESOP-001-1795464922",
+    "grant_id": "ESOP-001",
+    "employee_name": "Elena Rostova",
+    "role": "Principal Distributed Systems Architect",
+    "shares_tendered": 18000,
+    "preferred_share_price_usd": 6.0,
+    "strike_cost_deducted_usd": 8100.0,
+    "net_liquidity_disbursed_usd": 99900.0,
+    "settlement_rail": "FEDWIRE_INSTITUTIONAL_CLEARING",
+    "dgcl_board_seal": "cb462c0e4b7b129d41af1f31941fb90f35d2197d38854763f550a67a8ed54714",
+    "status": "SECONDARY_LIQUIDITY_DISBURSED",
+    "timestamp": 1795464922.3362553
+  },
+  {
+    "exercise_id": "TENDER-EX-GRANT-001-1795464931",
+    "grant_id": "GRANT-001",
+    "employee_name": "Elena Rostova",
+    "role": "Principal Distributed Systems Architect",
+    "shares_tendered": 18000,
+    "preferred_share_price_usd": 6.0,
+    "strike_cost_deducted_usd": 8100.0,
+    "net_liquidity_disbursed_usd": 99900.0,
+    "settlement_rail": "FEDWIRE_INSTITUTIONAL_CLEARING",
+    "dgcl_board_seal": "d4d95cc9b8b19e668fc5956bcbb339eb2cb75c367a888805111c5ab0b86ca0b9",
+    "status": "SECONDARY_LIQUIDITY_DISBURSED",
+    "timestamp": 1795464931.3390248
   }
 ]

@@ -70,6 +70,24 @@
       "baryon_conservation_fidelity": 0.999999999,
       "status": "CLAMPED",
       "timestamp": "2026-11-23T19:32:49.795312+00:00"
+    },
+    {
+      "clamp_id": "GW-CLAMP-64FD0B70",
+      "sector_id": "GOLDSTONE-WILCZEK-CORE-ALPHA",
+      "chiral_angle_rad": 1.5708,
+      "effective_rejection_db": -158.0,
+      "baryon_conservation_fidelity": 0.999999999,
+      "status": "CLAMPED",
+      "timestamp": "2026-11-23T20:15:25.561663+00:00"
+    },
+    {
+      "clamp_id": "GW-CLAMP-A4D8B352",
+      "sector_id": "GOLDSTONE-WILCZEK-CORE-ALPHA",
+      "chiral_angle_rad": 1.5708,
+      "effective_rejection_db": -158.0,
+      "baryon_conservation_fidelity": 0.999999999,
+      "status": "CLAMPED",
+      "timestamp": "2026-11-23T20:16:05.765034+00:00"
     }
   ]
 }

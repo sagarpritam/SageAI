@@ -54,6 +54,24 @@
   ],
   "modulation_records": [
     {
+      "receipt_id": "GEO-MOD-1795464937",
+      "borehole_id": "borehole-iceland-bh01",
+      "turbine_throttle_pct": 100.0,
+      "generator_output_mw": 65.0,
+      "pressure_relief_state": "CLOSED_OPTIMAL",
+      "timestamp": "2026-11-23T20:15:37.684983+00:00",
+      "status": "SUPERCRITICAL_MODULATION_APPLIED"
+    },
+    {
+      "receipt_id": "GEO-MOD-1795464922",
+      "borehole_id": "borehole-iceland-bh01",
+      "turbine_throttle_pct": 105.0,
+      "generator_output_mw": 68.2,
+      "pressure_relief_state": "CLOSED_OPTIMAL",
+      "timestamp": "2026-11-23T20:15:22.988267+00:00",
+      "status": "SUPERCRITICAL_MODULATION_APPLIED"
+    },
+    {
       "receipt_id": "GEO-MOD-1795462340",
       "borehole_id": "borehole-iceland-bh01",
       "turbine_throttle_pct": 100.0,

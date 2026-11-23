@@ -8,7 +8,7 @@
   "active_microcavity_dies": 64,
   "quantum_indeterminacy_purity_pct": 99.99999,
   "thermal_noise_suppression_db": 84.5,
-  "last_entropy_sample_timestamp": "2026-11-23T19:32:29.450708+00:00",
+  "last_entropy_sample_timestamp": "2026-11-23T20:15:46.464410+00:00",
   "cavities": [
     {
       "cavity_id": "casimir-die-zurich-01",
@@ -77,6 +77,26 @@
       "quantum_entropy_hash": "0XF68FD422992A4027B6934036F470D41565A6E5E9B83C46FFA3F8CECF8C4DBFFE",
       "status": "VACUUM_ENTROPY_HARVESTED",
       "timestamp": "2026-11-23T19:32:29.450708+00:00"
+    },
+    {
+      "event_id": "CASIMIR-SMP-A472F5B6",
+      "cavity_id": "casimir-die-zurich-01",
+      "cavity_name": "Zurich Quantum Vacuum Metrology Die 01",
+      "entropy_bits_sampled": 4096,
+      "vacuum_field_fluctuation_microvolts": 14.8,
+      "quantum_entropy_hash": "0XF68E7D2231984F2D82AE4996C9944C1EC0E801BD734A48BE902C0F2B5114A549",
+      "status": "VACUUM_ENTROPY_HARVESTED",
+      "timestamp": "2026-11-23T20:15:23.710276+00:00"
+    },
+    {
+      "event_id": "CASIMIR-SMP-3789325B",
+      "cavity_id": "casimir-die-zurich-01",
+      "cavity_name": "Zurich Quantum Vacuum Metrology Die 01",
+      "entropy_bits_sampled": 8192,
+      "vacuum_field_fluctuation_microvolts": 14.8,
+      "quantum_entropy_hash": "0X45107EBAAD73453E802F182A744E981BBD7848E7431B426BBF2F2767E22D17CE",
+      "status": "VACUUM_ENTROPY_HARVESTED",
+      "timestamp": "2026-11-23T20:15:46.464410+00:00"
     }
   ]
 }

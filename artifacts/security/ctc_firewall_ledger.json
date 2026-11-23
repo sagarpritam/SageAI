@@ -5,7 +5,7 @@
   "active_cauchy_horizons_monitored": 16,
   "sub_planckian_damping_arrays": 4,
   "causality_violation_quench_rate_pct": 99.995,
-  "last_interception_timestamp": "2026-11-23T19:32:35.085563+00:00",
+  "last_interception_timestamp": "2026-11-23T20:15:52.394336+00:00",
   "horizon_nodes": [
     {
       "horizon_id": "CTC-HORIZON-TIPLER",
@@ -121,6 +121,24 @@
       "instability_damping_pct": 99.999,
       "status": "CAUCHY_HORIZON_COLLAPSED_SECURE",
       "timestamp": "2026-11-23T19:32:35.085563+00:00"
+    },
+    {
+      "event_id": "CTC-INT-510",
+      "horizon_id": "CTC-HORIZON-TIPLER",
+      "violation_vector": "Retrocausal Closed Geodesic Incursion",
+      "backreaction_joules": 7.4e+35,
+      "instability_damping_pct": 99.999,
+      "status": "CAUCHY_HORIZON_COLLAPSED_SECURE",
+      "timestamp": "2026-11-23T20:15:24.297760+00:00"
+    },
+    {
+      "event_id": "CTC-INT-511",
+      "horizon_id": "CTC-HORIZON-TIPLER",
+      "violation_vector": "Retrocausal Closed Geodesic Incursion",
+      "backreaction_joules": 7.4e+35,
+      "instability_damping_pct": 99.999,
+      "status": "CAUCHY_HORIZON_COLLAPSED_SECURE",
+      "timestamp": "2026-11-23T20:15:52.394336+00:00"
     }
   ]
 }

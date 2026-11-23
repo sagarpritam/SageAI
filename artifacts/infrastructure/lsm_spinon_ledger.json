@@ -76,6 +76,24 @@
       "excitation_fidelity": 0.99999995,
       "status": "MODULATED",
       "timestamp": "2026-11-23T19:32:48.942745+00:00"
+    },
+    {
+      "modulation_id": "LSM-MOD-9A05668E",
+      "channel_id": "LSM-SPINON-EXCITATION-ALPHA",
+      "spinon_momentum_k_rad": 1.5708,
+      "adjusted_fermi_velocity_m_s": 1423562.0,
+      "excitation_fidelity": 0.99999995,
+      "status": "MODULATED",
+      "timestamp": "2026-11-23T20:15:25.346091+00:00"
+    },
+    {
+      "modulation_id": "LSM-MOD-236BA53D",
+      "channel_id": "LSM-SPINON-EXCITATION-ALPHA",
+      "spinon_momentum_k_rad": 1.5708,
+      "adjusted_fermi_velocity_m_s": 1423562.0,
+      "excitation_fidelity": 0.99999995,
+      "status": "MODULATED",
+      "timestamp": "2026-11-23T20:16:04.854019+00:00"
     }
   ]
 }

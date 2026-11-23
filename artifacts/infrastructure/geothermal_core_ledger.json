@@ -9,7 +9,7 @@
   "active_superconducting_moho_rings": 12,
   "mantle_borehole_cooling_cop": 14.8,
   "baseload_grid_injection_terawatts": 30.78,
-  "last_core_harvest_timestamp": "2026-11-23T19:32:31.564425+00:00",
+  "last_core_harvest_timestamp": "2026-11-23T20:15:48.751160+00:00",
   "rings": [
     {
       "ring_id": "ring-moho-pacific-01",
@@ -87,6 +87,32 @@
       "thermal_gradient_celsius_km": 72.0,
       "cooling_cop": 15.2,
       "timestamp": "2026-11-23T19:32:31.564425+00:00",
+      "status": "CORE_GEOTHERMAL_ENERGY_HARVESTED",
+      "success": true
+    },
+    {
+      "harvest_id": "core-harv-541e016b",
+      "ring_id": "ring-moho-pacific-01",
+      "ring_name": "Pacific Rim Moho Induction Ring",
+      "thermal_output_terawatts": 12.5,
+      "extraction_duration_hours": 24.0,
+      "energy_harvested_terajoules": 1620000.0,
+      "thermal_gradient_celsius_km": 72.0,
+      "cooling_cop": 15.2,
+      "timestamp": "2026-11-23T20:15:23.969384+00:00",
+      "status": "CORE_GEOTHERMAL_ENERGY_HARVESTED",
+      "success": true
+    },
+    {
+      "harvest_id": "core-harv-f7b50d2e",
+      "ring_id": "ring-moho-pacific-01",
+      "ring_name": "Pacific Rim Moho Induction Ring",
+      "thermal_output_terawatts": 12.5,
+      "extraction_duration_hours": 24.0,
+      "energy_harvested_terajoules": 1620000.0,
+      "thermal_gradient_celsius_km": 72.0,
+      "cooling_cop": 15.2,
+      "timestamp": "2026-11-23T20:15:48.751160+00:00",
       "status": "CORE_GEOTHERMAL_ENERGY_HARVESTED",
       "success": true
     }

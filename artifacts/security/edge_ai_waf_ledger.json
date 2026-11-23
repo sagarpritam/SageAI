@@ -250,5 +250,33 @@
     "ast_nodes_parsed": 14,
     "ebpf_action": "XDP_DROP_WITH_RESET",
     "timestamp": 1795462334.0012739
+  },
+  {
+    "fuzz_id": "WAF-FUZZ-1795464922",
+    "payload_type": "sqli",
+    "tested_payload": "' UNION SELECT 1, @@version, benchmark(50000000,MD5(1))-- -",
+    "ast_signature_hash": "0e0793dc5115d3f215b04660c847e4966381639be828e0601da40d9be3d37ffe",
+    "matched_rule_id": "WAF-AST-01",
+    "matched_rule_name": "SQLi Tokenizer & AST Grammar Validator",
+    "inspection_latency_us": 64.84,
+    "decision": "BLOCKED_AT_EDGE_XDP",
+    "threat_confidence_pct": 99.95,
+    "ast_nodes_parsed": 14,
+    "ebpf_action": "XDP_DROP_WITH_RESET",
+    "timestamp": 1795464922.3415277
+  },
+  {
+    "fuzz_id": "WAF-FUZZ-1795464930",
+    "payload_type": "SQL_INJECTION",
+    "tested_payload": "' UNION SELECT 1, @@version, benchmark(50000000,MD5(1))-- -",
+    "ast_signature_hash": "0e0793dc5115d3f215b04660c847e4966381639be828e0601da40d9be3d37ffe",
+    "matched_rule_id": "WAF-AST-01",
+    "matched_rule_name": "SQLi Tokenizer & AST Grammar Validator",
+    "inspection_latency_us": 48.43,
+    "decision": "BLOCKED_AT_EDGE_XDP",
+    "threat_confidence_pct": 99.95,
+    "ast_nodes_parsed": 14,
+    "ebpf_action": "XDP_DROP_WITH_RESET",
+    "timestamp": 1795464930.9311807
   }
 ]

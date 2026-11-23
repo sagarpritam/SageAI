@@ -2,7 +2,7 @@
   "dao_id": "DONALDSON-THOMAS-DAO-01",
   "dao_name": "Donaldson-Thomas Invariant & Cohomological Hall Algebra Arbitrage DAO",
   "status": "ARBITRAGE_ACTIVE",
-  "total_staked_dt_capital_quadrillion_usd": 1750.0,
+  "total_staked_dt_capital_quadrillion_usd": 1850.0,
   "projected_annualized_yield_percent": 62.0,
   "wall_crossing_convergence_percent": 99.99999,
   "active_dt_vaults": 4,
@@ -10,7 +10,7 @@
     {
       "vault_id": "DONALDSON-THOMAS-CORE-ALPHA",
       "invariant_type": "BEHREND-CONSTRUCTIBLE-NU",
-      "staked_capital_quadrillion_usd": 590.0,
+      "staked_capital_quadrillion_usd": 690.0,
       "projected_yield_apy_percent": 62.5,
       "wall_crossing_phase": "CHAMBER-A",
       "status": "ACTIVE"
@@ -76,7 +76,25 @@
       "projected_yield_apy_percent": 62.0,
       "status": "STAKED",
       "timestamp": "2026-11-23T19:32:52.817189+00:00"
+    },
+    {
+      "stake_id": "DT-STAKE-F4BE9B10",
+      "vault_id": "DONALDSON-THOMAS-CORE-ALPHA",
+      "staked_volume_quadrillion_usd": 50.0,
+      "total_staked_dt_capital_quadrillion_usd": 1800.0,
+      "projected_yield_apy_percent": 62.0,
+      "status": "STAKED",
+      "timestamp": "2026-11-23T20:15:25.808444+00:00"
+    },
+    {
+      "stake_id": "DT-STAKE-2FB147DC",
+      "vault_id": "DONALDSON-THOMAS-CORE-ALPHA",
+      "staked_volume_quadrillion_usd": 50.0,
+      "total_staked_dt_capital_quadrillion_usd": 1850.0,
+      "projected_yield_apy_percent": 62.0,
+      "status": "STAKED",
+      "timestamp": "2026-11-23T20:16:08.234031+00:00"
     }
   ],
-  "last_updated": "2026-11-23T19:32:52.817197+00:00"
+  "last_updated": "2026-11-23T20:16:08.234043+00:00"
 }

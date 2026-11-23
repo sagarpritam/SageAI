@@ -8,7 +8,7 @@
   "active_cavity_nodes": 16,
   "spacetime_curvature_jitter_rad": 4.1e-18,
   "electromagnetic_shielding_penetration_pct": 100.0,
-  "last_beacon_pulse_timestamp": "2026-11-23T19:32:28.177569+00:00",
+  "last_beacon_pulse_timestamp": "2026-11-23T20:15:45.147410+00:00",
   "interferometers": [
     {
       "node_id": "hfgw-node-geneva-cern-01",
@@ -80,6 +80,26 @@
       "beacon_entropy_bits": 4096,
       "spacetime_metric_hash": "0X83856E47EFC140C49E7F6340CDBCCAAE5A0D79C3913A4A7BBA043EC9AD0B2A29",
       "timestamp": "2026-11-23T19:32:28.177569+00:00",
+      "status": "SPACETIME_BEACON_EMITTED"
+    },
+    {
+      "event_id": "HFGW-BCN-F82241A3",
+      "node_id": "hfgw-node-geneva-cern-01",
+      "node_name": "Geneva Underground High-Q Microwave Cavity Beacon",
+      "strain_perturbation_h": 1.2e-31,
+      "beacon_entropy_bits": 4096,
+      "spacetime_metric_hash": "0X07C52FC087534FB7A725E1E131D113210A628AFA75754877B3DF61443330D453",
+      "timestamp": "2026-11-23T20:15:23.675462+00:00",
+      "status": "SPACETIME_BEACON_EMITTED"
+    },
+    {
+      "event_id": "HFGW-BCN-02028AB3",
+      "node_id": "hfgw-node-geneva-cern-01",
+      "node_name": "Geneva Underground High-Q Microwave Cavity Beacon",
+      "strain_perturbation_h": 1.2e-31,
+      "beacon_entropy_bits": 4096,
+      "spacetime_metric_hash": "0X2A85BECE675A4BF7B3EC22CA1D6326D14F659D275FF242369675C5A35347B6E7",
+      "timestamp": "2026-11-23T20:15:45.147410+00:00",
       "status": "SPACETIME_BEACON_EMITTED"
     }
   ]

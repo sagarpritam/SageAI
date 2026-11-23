@@ -8,7 +8,7 @@
   "cauchy_horizon_stability_pct": 99.9998,
   "active_stabilized_macro_gates": 8,
   "ctc_causality_violation_margin_sigma": 14.8,
-  "last_throat_stabilization_timestamp": "2026-11-23T19:32:32.435583+00:00",
+  "last_throat_stabilization_timestamp": "2026-11-23T20:15:49.957160+00:00",
   "gates": [
     {
       "gate_id": "gate-sol-centauri-nexus-01",
@@ -129,6 +129,34 @@
       "transit_capacity_megatons_sec": 1200.0,
       "chronology_protection_status": "LOCKED_NO_CTC",
       "timestamp": "2026-11-23T19:32:32.435583+00:00",
+      "status": "WORMHOLE_THROAT_STABILIZED",
+      "success": true
+    },
+    {
+      "stabilization_id": "wormhole-stab-649952a5",
+      "gate_id": "gate-sol-centauri-nexus-01",
+      "gate_name": "Sol-Alpha Centauri Transit Gate Alpha",
+      "endpoint_coordinates": "Alpha Centauri A Barycenter (4.37 ly)",
+      "throat_radius_m": 225.0,
+      "exotic_mass_injected_kg": 1500000000000000.0,
+      "cauchy_stability_pct": 99.9999,
+      "transit_capacity_megatons_sec": 1200.0,
+      "chronology_protection_status": "LOCKED_NO_CTC",
+      "timestamp": "2026-11-23T20:15:23.978254+00:00",
+      "status": "WORMHOLE_THROAT_STABILIZED",
+      "success": true
+    },
+    {
+      "stabilization_id": "wormhole-stab-34f637a1",
+      "gate_id": "gate-sol-centauri-nexus-01",
+      "gate_name": "Sol-Alpha Centauri Transit Gate Alpha",
+      "endpoint_coordinates": "Alpha Centauri A Barycenter (4.37 ly)",
+      "throat_radius_m": 225.0,
+      "exotic_mass_injected_kg": 1500000000000000.0,
+      "cauchy_stability_pct": 99.9999,
+      "transit_capacity_megatons_sec": 1200.0,
+      "chronology_protection_status": "LOCKED_NO_CTC",
+      "timestamp": "2026-11-23T20:15:49.957160+00:00",
       "status": "WORMHOLE_THROAT_STABILIZED",
       "success": true
     }

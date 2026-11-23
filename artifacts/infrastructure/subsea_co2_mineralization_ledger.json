@@ -9,7 +9,7 @@
   "active_offshore_wellheads": 16,
   "subterranean_basalt_formation_km2": 4500.0,
   "permanence_guarantee_years": 100000,
-  "last_injection_pulse_timestamp": "2026-11-23T19:32:26.480236+00:00",
+  "last_injection_pulse_timestamp": "2026-11-23T20:15:43.466648+00:00",
   "injection_wells": [
     {
       "well_id": "wellhead-reykjanes-ridge-01",
@@ -105,6 +105,24 @@
       "injected_co2_metric_tons": 5000.0,
       "mineralization_ratio_pct": 98.4,
       "timestamp": "2026-11-23T19:32:26.480236+00:00",
+      "status": "BASALTIC_MINERALIZATION_SEALED"
+    },
+    {
+      "event_id": "CO2-INJ-DD188462",
+      "well_id": "wellhead-reykjanes-ridge-01",
+      "well_name": "Reykjanes Ridge Offshore Basalt Well 01",
+      "injected_co2_metric_tons": 5000.0,
+      "mineralization_ratio_pct": 98.4,
+      "timestamp": "2026-11-23T20:15:23.684812+00:00",
+      "status": "BASALTIC_MINERALIZATION_SEALED"
+    },
+    {
+      "event_id": "CO2-INJ-D8E4B896",
+      "well_id": "wellhead-reykjanes-ridge-01",
+      "well_name": "Reykjanes Ridge Offshore Basalt Well 01",
+      "injected_co2_metric_tons": 5000.0,
+      "mineralization_ratio_pct": 98.4,
+      "timestamp": "2026-11-23T20:15:43.466648+00:00",
       "status": "BASALTIC_MINERALIZATION_SEALED"
     }
   ]

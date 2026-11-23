@@ -9,7 +9,7 @@
   "active_collector_satellites": 1250000,
   "target_planetary_rectennas": 16,
   "orbital_pointing_accuracy_microrad": 0.015,
-  "last_energy_beam_timestamp": "2026-11-23T19:32:30.974863+00:00",
+  "last_energy_beam_timestamp": "2026-11-23T20:15:48.007281+00:00",
   "collectors": [
     {
       "collector_id": "swarm-ring-inner-01",
@@ -88,6 +88,32 @@
       "energy_transferred_terajoules": 420000.0,
       "gyrotron_thermal_margin_pct": 89.2,
       "timestamp": "2026-11-23T19:32:30.974863+00:00",
+      "status": "MICROWAVE_ENERGY_BEAMED",
+      "success": true
+    },
+    {
+      "beam_id": "beam-pulse-b223e8df",
+      "collector_id": "swarm-ring-inner-01",
+      "collector_name": "Inner Mercury Perihelion Ring Alpha",
+      "target_rectenna": "Sahara Desert Planetary Rectenna",
+      "beam_duration_seconds": 3600.0,
+      "power_output_petawatts": 35.0,
+      "energy_transferred_terajoules": 420000.0,
+      "gyrotron_thermal_margin_pct": 89.2,
+      "timestamp": "2026-11-23T20:15:23.969510+00:00",
+      "status": "MICROWAVE_ENERGY_BEAMED",
+      "success": true
+    },
+    {
+      "beam_id": "beam-pulse-52223769",
+      "collector_id": "swarm-ring-inner-01",
+      "collector_name": "Inner Mercury Perihelion Ring Alpha",
+      "target_rectenna": "Sahara Desert Planetary Rectenna",
+      "beam_duration_seconds": 3600.0,
+      "power_output_petawatts": 35.0,
+      "energy_transferred_terajoules": 420000.0,
+      "gyrotron_thermal_margin_pct": 89.2,
+      "timestamp": "2026-11-23T20:15:48.007281+00:00",
       "status": "MICROWAVE_ENERGY_BEAMED",
       "success": true
     }

@@ -6,13 +6,13 @@
   "total_interferometer_baselines": 8,
   "shear_detection_sensitivity_pct": 99.98,
   "active_lensing_nodes": 4,
-  "last_calibration_timestamp": "2026-11-23T19:32:34.823560+00:00",
+  "last_calibration_timestamp": "2026-11-23T20:15:52.167856+00:00",
   "lensing_nodes": [
     {
       "node_id": "CSLG-NODE-ALPHA",
       "node_name": "Great Attractor Relativistic String Node",
       "conical_deficit_arcsec": 2.18,
-      "magnification_power": 600.0,
+      "magnification_power": 630.0,
       "angular_resolution_microarcsec": 0.015,
       "status": "LENSING_COHERENT_ALIGNED"
     },
@@ -122,6 +122,24 @@
       "magnification_achieved": 600.0,
       "status": "SHEAR_MAPPED_CONFIRMED",
       "timestamp": "2026-11-23T19:32:34.823560+00:00"
+    },
+    {
+      "event_id": "SHR-CSLG-810",
+      "node_id": "CSLG-NODE-ALPHA",
+      "target_quasar": "3C 273 Relativistic Jet Ingress",
+      "deflection_arcsec": 2.18,
+      "magnification_achieved": 615.0,
+      "status": "SHEAR_MAPPED_CONFIRMED",
+      "timestamp": "2026-11-23T20:15:24.309273+00:00"
+    },
+    {
+      "event_id": "SHR-CSLG-811",
+      "node_id": "CSLG-NODE-ALPHA",
+      "target_quasar": "3C 273 Relativistic Jet Ingress",
+      "deflection_arcsec": 2.18,
+      "magnification_achieved": 630.0,
+      "status": "SHEAR_MAPPED_CONFIRMED",
+      "timestamp": "2026-11-23T20:15:52.167856+00:00"
     }
   ]
 }

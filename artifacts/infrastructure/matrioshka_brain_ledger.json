@@ -8,7 +8,7 @@
   "nested_thermodynamic_delta_kelvin": 270.0,
   "planetary_simulations_active": 64,
   "active_optical_interconnect_petabits": 8500.0,
-  "last_computation_dispatch_timestamp": "2026-11-23T19:32:32.689345+00:00",
+  "last_computation_dispatch_timestamp": "2026-11-23T20:15:50.199793+00:00",
   "shells": [
     {
       "shell_id": "shell-tier-1-inner",
@@ -129,6 +129,34 @@
       "thermal_dissipation_megawatts": 42.8,
       "simulation_convergence_fidelity_pct": 99.9999,
       "timestamp": "2026-11-23T19:32:32.689345+00:00",
+      "status": "MATRIOSHKA_COMPUTATION_DISPATCHED",
+      "success": true
+    },
+    {
+      "dispatch_id": "matrioshka-disp-29856522",
+      "shell_id": "shell-tier-1-inner",
+      "shell_name": "Shell Alpha (Inner High-Temp Radiator)",
+      "operating_temp_kelvin": 320.0,
+      "flops_allocated_yotta": 250.0,
+      "landauer_efficiency_pct": 99.94,
+      "optical_qubits_engaged": 262144,
+      "thermal_dissipation_megawatts": 42.8,
+      "simulation_convergence_fidelity_pct": 99.9999,
+      "timestamp": "2026-11-23T20:15:23.968086+00:00",
+      "status": "MATRIOSHKA_COMPUTATION_DISPATCHED",
+      "success": true
+    },
+    {
+      "dispatch_id": "matrioshka-disp-1b7b1350",
+      "shell_id": "shell-tier-1-inner",
+      "shell_name": "Shell Alpha (Inner High-Temp Radiator)",
+      "operating_temp_kelvin": 320.0,
+      "flops_allocated_yotta": 250.0,
+      "landauer_efficiency_pct": 99.94,
+      "optical_qubits_engaged": 262144,
+      "thermal_dissipation_megawatts": 42.8,
+      "simulation_convergence_fidelity_pct": 99.9999,
+      "timestamp": "2026-11-23T20:15:50.199793+00:00",
       "status": "MATRIOSHKA_COMPUTATION_DISPATCHED",
       "success": true
     }

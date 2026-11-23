@@ -5,7 +5,7 @@
   "active_detector_arrays": 4,
   "monitored_ctc_hotspots": 12,
   "chronoclasm_dampening_readiness_pct": 99.96,
-  "last_incident_timestamp": "2026-11-23T19:32:33.639813+00:00",
+  "last_incident_timestamp": "2026-11-23T20:15:51.076121+00:00",
   "detector_arrays": [
     {
       "array_id": "TCP-SGR-01",
@@ -85,6 +85,24 @@
       "residual_drift_femtosec": 0.0001,
       "status": "SUPPRESSED_NEUTRALIZED",
       "timestamp": "2026-11-23T19:32:33.639813+00:00"
+    },
+    {
+      "event_id": "MIT-CAUSAL-106",
+      "array_id": "TCP-SGR-01",
+      "anomaly_type": "Closed Timelike Curve Metric Perturbation",
+      "dampening_energy_terajoules": 840.5,
+      "residual_drift_femtosec": 0.0001,
+      "status": "SUPPRESSED_NEUTRALIZED",
+      "timestamp": "2026-11-23T20:15:24.289438+00:00"
+    },
+    {
+      "event_id": "MIT-CAUSAL-107",
+      "array_id": "TCP-SGR-01",
+      "anomaly_type": "Closed Timelike Curve Metric Perturbation",
+      "dampening_energy_terajoules": 840.5,
+      "residual_drift_femtosec": 0.0001,
+      "status": "SUPPRESSED_NEUTRALIZED",
+      "timestamp": "2026-11-23T20:15:51.076121+00:00"
     }
   ]
 }

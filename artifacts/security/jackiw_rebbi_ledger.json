@@ -72,6 +72,24 @@
       "fermion_parity_fidelity": 0.99999999,
       "status": "CLAMPED",
       "timestamp": "2026-11-23T19:32:49.113354+00:00"
+    },
+    {
+      "clamp_id": "JACKIW-CLAMP-9E7FA12A",
+      "sector_id": "JACKIW-REBBI-ZERO-MODE-ALPHA",
+      "soliton_displacement_nm": 0.05,
+      "effective_rejection_db": -157.0,
+      "fermion_parity_fidelity": 0.99999999,
+      "status": "CLAMPED",
+      "timestamp": "2026-11-23T20:15:25.538551+00:00"
+    },
+    {
+      "clamp_id": "JACKIW-CLAMP-4E007E5A",
+      "sector_id": "JACKIW-REBBI-ZERO-MODE-ALPHA",
+      "soliton_displacement_nm": 0.05,
+      "effective_rejection_db": -157.0,
+      "fermion_parity_fidelity": 0.99999999,
+      "status": "CLAMPED",
+      "timestamp": "2026-11-23T20:16:05.103138+00:00"
     }
   ]
 }

@@ -43,6 +43,30 @@
   ],
   "modulations": [
     {
+      "modulation_id": "MORITA-MOD-4C22E650",
+      "channel_id": "DERIVED-MORITA-ALPHA",
+      "morita_bias_rad": 1.618,
+      "morita_fidelity": 0.99999999,
+      "status": "DERIVED_MORITA_MODULATED",
+      "timestamp": "2026-11-23T20:16:09.786477+00:00"
+    },
+    {
+      "modulation_id": "MORITA-MOD-F8CCB1D4",
+      "channel_id": "DERIVED-MORITA-ALPHA",
+      "morita_bias_rad": 1.618,
+      "morita_fidelity": 0.99999999,
+      "status": "DERIVED_MORITA_MODULATED",
+      "timestamp": "2026-11-23T20:15:25.927521+00:00"
+    },
+    {
+      "modulation_id": "MORITA-MOD-E95596A5",
+      "channel_id": "DERIVED-MORITA-ALPHA",
+      "morita_bias_rad": 1.618,
+      "morita_fidelity": 0.99999999,
+      "status": "DERIVED_MORITA_MODULATED",
+      "timestamp": "2026-11-23T19:36:36.671259+00:00"
+    },
+    {
       "modulation_id": "MORITA-MOD-CCA90F7C",
       "channel_id": "DERIVED-MORITA-ALPHA",
       "morita_bias_rad": 1.618,

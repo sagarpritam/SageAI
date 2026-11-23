@@ -5,7 +5,7 @@
   "sub_planckian_barrier_gev": 1.2e+18,
   "active_bubble_detectors": 4,
   "nucleation_probability_per_hubble_volume": 1.4e-280,
-  "last_scan_timestamp": "2026-11-23T19:32:34.317437+00:00",
+  "last_scan_timestamp": "2026-11-23T20:15:51.750518+00:00",
   "bubble_detectors": [
     {
       "detector_id": "VDS-CORE-01",
@@ -80,6 +80,22 @@
       "residual_instanton_action": 2250.0,
       "status": "BUBBLE_NUCLEATION_QUENCHED",
       "timestamp": "2026-11-23T19:32:34.317437+00:00"
+    },
+    {
+      "containment_id": "CNT-VAC-406",
+      "detector_id": "VDS-CORE-01",
+      "quench_field_intensity_gev": 45000.0,
+      "residual_instanton_action": 2250.0,
+      "status": "BUBBLE_NUCLEATION_QUENCHED",
+      "timestamp": "2026-11-23T20:15:24.266847+00:00"
+    },
+    {
+      "containment_id": "CNT-VAC-407",
+      "detector_id": "VDS-CORE-01",
+      "quench_field_intensity_gev": 45000.0,
+      "residual_instanton_action": 2250.0,
+      "status": "BUBBLE_NUCLEATION_QUENCHED",
+      "timestamp": "2026-11-23T20:15:51.750518+00:00"
     }
   ]
 }

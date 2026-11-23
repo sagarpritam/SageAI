@@ -2,14 +2,14 @@
   "mint_id": "isrc-algorithmic-mint-01",
   "status": "ENERGY_BACKED_ISRC_STANDARD_ACTIVE",
   "monetary_standard": "Basel IV Solar Flux Kilowatt-Hour Accord (1 ISRC = 100 MWh)",
-  "total_circulating_isrc": 590000000.0,
-  "circulating_valuation_usd": 29500000000.0,
+  "total_circulating_isrc": 600000000.0,
+  "circulating_valuation_usd": 30000000000.0,
   "backing_thermal_energy_petajoules": 208800.0,
   "sol_flux_beaming_reserve_gw": 58000.0,
   "interplanetary_clearing_liquidity_usd": 12500000000.0,
   "algorithmic_peg_deviation_pct": 0.0002,
   "participating_central_syndicate_banks": 24,
-  "last_minting_settlement_timestamp": "2026-11-23T19:32:31.200738+00:00",
+  "last_minting_settlement_timestamp": "2026-11-23T20:15:48.230735+00:00",
   "reserves": [
     {
       "vault_id": "isrc-vault-sol-01",
@@ -81,6 +81,30 @@
       "settlement_usd": 250000000.0,
       "peg_ratio": 50.0,
       "timestamp": "2026-11-23T19:32:31.200738+00:00",
+      "status": "ISRC_CURRENCY_MINTED",
+      "success": true
+    },
+    {
+      "mint_id": "mint-tx-93d0051b",
+      "vault_id": "isrc-vault-sol-01",
+      "vault_name": "Sol-Dyson Sovereign Energy Depository",
+      "minted_isrc": 5000000.0,
+      "energy_allocated_mwh": 500000000.0,
+      "settlement_usd": 250000000.0,
+      "peg_ratio": 50.0,
+      "timestamp": "2026-11-23T20:15:23.949720+00:00",
+      "status": "ISRC_CURRENCY_MINTED",
+      "success": true
+    },
+    {
+      "mint_id": "mint-tx-1ba8e4f2",
+      "vault_id": "isrc-vault-sol-01",
+      "vault_name": "Sol-Dyson Sovereign Energy Depository",
+      "minted_isrc": 5000000.0,
+      "energy_allocated_mwh": 500000000.0,
+      "settlement_usd": 250000000.0,
+      "peg_ratio": 50.0,
+      "timestamp": "2026-11-23T20:15:48.230735+00:00",
       "status": "ISRC_CURRENCY_MINTED",
       "success": true
     }
