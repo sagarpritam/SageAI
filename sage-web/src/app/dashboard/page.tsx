@@ -434,6 +434,10 @@ import { ChenDonaldsonSunStudio } from "@/components/ChenDonaldsonSunStudio";
 import { TianMabuchiStudio } from "@/components/TianMabuchiStudio";
 import { BbjVariationalStudio } from "@/components/BbjVariationalStudio";
 import { NoctilucentIceSupergridStudio } from "@/components/NoctilucentIceSupergridStudio";
+import { SzekelyhidiCalabiStudio } from "@/components/SzekelyhidiCalabiStudio";
+import { PaulTianCmStudio } from "@/components/PaulTianCmStudio";
+import { LiXuVolumeStudio } from "@/components/LiXuVolumeStudio";
+import { ThermosphericTidalStudio } from "@/components/ThermosphericTidalStudio";
 import PerelmanRicciFlowStudio from "@/components/PerelmanRicciFlowStudio";
 import GromovWittenStudio from "@/components/GromovWittenStudio";
 import QuillenDeterminantStudio from "@/components/QuillenDeterminantStudio";
@@ -600,6 +604,10 @@ const tabs = [
   { id: "tian-mabuchi", label: "Tian-Mabuchi K-Energy (Cap 282)", icon: Cpu },
   { id: "bbj-variational", label: "BBJ Variational (Cap 283)", icon: Flame },
   { id: "planetary-noctilucent-ice", label: "Noctilucent Ice (Option B W87)", icon: Atom },
+  { id: "szekelyhidi-calabi", label: "Szekelyhidi Calabi (Cap 284)", icon: ShieldCheck },
+  { id: "paul-tian-cm", label: "Paul-Tian CM (Cap 285)", icon: Cpu },
+  { id: "li-xu-volume", label: "Li-Xu Volume (Cap 286)", icon: Flame },
+  { id: "planetary-thermospheric-tidal", label: "Thermospheric Tidal (Option B W88)", icon: Atom },
   { id: "lurie-higher-topos-spectral", label: "Lurie Spectral (Cap 188)", icon: Layers },
   { id: "grr-baum-fulton-macpherson", label: "GRR Baum-Fulton (Cap 189)", icon: Shield },
   { id: "kazhdan-lusztig-hecke", label: "Kazhdan-Lusztig (Cap 190)", icon: Compass },
@@ -1202,6 +1210,10 @@ export default function DashboardPage() {
           {activeTab === "tian-mabuchi" && <TianMabuchiStudio />}
           {activeTab === "bbj-variational" && <BbjVariationalStudio />}
           {activeTab === "planetary-noctilucent-ice" && <NoctilucentIceSupergridStudio />}
+          {activeTab === "szekelyhidi-calabi" && <SzekelyhidiCalabiStudio />}
+          {activeTab === "paul-tian-cm" && <PaulTianCmStudio />}
+          {activeTab === "li-xu-volume" && <LiXuVolumeStudio />}
+          {activeTab === "planetary-thermospheric-tidal" && <ThermosphericTidalStudio />}
           {activeTab === "lurie-higher-topos-spectral" && <LurieToposStudio />}
           {activeTab === "grr-baum-fulton-macpherson" && <GRRBaumFultonStudio />}
           {activeTab === "kazhdan-lusztig-hecke" && <KazhdanLusztigStudio />}
