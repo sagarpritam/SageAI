@@ -438,6 +438,10 @@ import { SzekelyhidiCalabiStudio } from "@/components/SzekelyhidiCalabiStudio";
 import { PaulTianCmStudio } from "@/components/PaulTianCmStudio";
 import { LiXuVolumeStudio } from "@/components/LiXuVolumeStudio";
 import { ThermosphericTidalStudio } from "@/components/ThermosphericTidalStudio";
+import { HeinSunTangentStudio } from "@/components/HeinSunTangentStudio";
+import { LiuXuCubicStudio } from "@/components/LiuXuCubicStudio";
+import { AbbasiFanoStudio } from "@/components/AbbasiFanoStudio";
+import { LymanAlphaSupergridStudio } from "@/components/LymanAlphaSupergridStudio";
 import PerelmanRicciFlowStudio from "@/components/PerelmanRicciFlowStudio";
 import GromovWittenStudio from "@/components/GromovWittenStudio";
 import QuillenDeterminantStudio from "@/components/QuillenDeterminantStudio";
@@ -608,6 +612,10 @@ const tabs = [
   { id: "paul-tian-cm", label: "Paul-Tian CM (Cap 285)", icon: Cpu },
   { id: "li-xu-volume", label: "Li-Xu Volume (Cap 286)", icon: Flame },
   { id: "planetary-thermospheric-tidal", label: "Thermospheric Tidal (Option B W88)", icon: Atom },
+  { id: "hein-sun", label: "Hein-Sun Tangent (Cap 287)", icon: ShieldCheck },
+  { id: "liu-xu-cubic", label: "Liu-Xu Cubic (Cap 288)", icon: Cpu },
+  { id: "abbasi-fano", label: "Abbasi Fano (Cap 289)", icon: Flame },
+  { id: "planetary-lyman-alpha", label: "Lyman-Alpha (Option B W89)", icon: Atom },
   { id: "lurie-higher-topos-spectral", label: "Lurie Spectral (Cap 188)", icon: Layers },
   { id: "grr-baum-fulton-macpherson", label: "GRR Baum-Fulton (Cap 189)", icon: Shield },
   { id: "kazhdan-lusztig-hecke", label: "Kazhdan-Lusztig (Cap 190)", icon: Compass },
@@ -1214,6 +1222,10 @@ export default function DashboardPage() {
           {activeTab === "paul-tian-cm" && <PaulTianCmStudio />}
           {activeTab === "li-xu-volume" && <LiXuVolumeStudio />}
           {activeTab === "planetary-thermospheric-tidal" && <ThermosphericTidalStudio />}
+          {activeTab === "hein-sun" && <HeinSunTangentStudio />}
+          {activeTab === "liu-xu-cubic" && <LiuXuCubicStudio />}
+          {activeTab === "abbasi-fano" && <AbbasiFanoStudio />}
+          {activeTab === "planetary-lyman-alpha" && <LymanAlphaSupergridStudio />}
           {activeTab === "lurie-higher-topos-spectral" && <LurieToposStudio />}
           {activeTab === "grr-baum-fulton-macpherson" && <GRRBaumFultonStudio />}
           {activeTab === "kazhdan-lusztig-hecke" && <KazhdanLusztigStudio />}
