@@ -458,6 +458,10 @@ import MoriBendStudio from "@/components/MoriBendStudio";
 import ReidPagodaStudio from "@/components/ReidPagodaStudio";
 import CortiRigidityStudio from "@/components/CortiRigidityStudio";
 import ForeshockWhistlerStudio from "@/components/ForeshockWhistlerStudio";
+import SarkisovLinkStudio from "@/components/SarkisovLinkStudio";
+import IskovskikhManinQuarticStudio from "@/components/IskovskikhManinStudio";
+import ClemensGriffithsStudio from "@/components/ClemensGriffithsStudio";
+import SolarWindIcmeStudio from "@/components/SolarWindIcmeStudio";
 import PerelmanRicciFlowStudio from "@/components/PerelmanRicciFlowStudio";
 import GromovWittenStudio from "@/components/GromovWittenStudio";
 import QuillenDeterminantStudio from "@/components/QuillenDeterminantStudio";
@@ -648,6 +652,10 @@ const tabs = [
   { id: "reid-pagoda", label: "Reid Pagoda (Cap 300)", icon: Cpu },
   { id: "corti-rigidity", label: "Corti Rigidity (Cap 301)", icon: Flame },
   { id: "planetary-foreshock", label: "Foreshock Whistler (Option B W93)", icon: Atom },
+  { id: "sarkisov-link", label: "Sarkisov Link (Cap 302)", icon: ShieldCheck },
+  { id: "iskovskikh-manin", label: "Iskovskikh-Manin (Cap 303)", icon: Cpu },
+  { id: "clemens-griffiths", label: "Clemens-Griffiths (Cap 304)", icon: Flame },
+  { id: "planetary-icme", label: "Solar Wind ICME (Option B W94)", icon: Atom },
   { id: "lurie-higher-topos-spectral", label: "Lurie Spectral (Cap 188)", icon: Layers },
   { id: "grr-baum-fulton-macpherson", label: "GRR Baum-Fulton (Cap 189)", icon: Shield },
   { id: "kazhdan-lusztig-hecke", label: "Kazhdan-Lusztig (Cap 190)", icon: Compass },
@@ -1238,7 +1246,7 @@ export default function DashboardPage() {
           {activeTab === "campana-rc" && <CampanaRcStudio />}
           {activeTab === "debarre-fano" && <DebarreFanoStudio />}
           {activeTab === "planetary-abyssal-salinity" && <AbyssalSalinitySupergridStudio />}
-          {activeTab === "iskovskikh-manin" && <IskovskikhManinStudio />}
+          {activeTab === "iskovskikh-manin" && <IskovskikhManinQuarticStudio />}
           {activeTab === "pukhlikov-rigidity" && <PukhlikovRigidityStudio />}
           {activeTab === "cheltsov-alpha" && <CheltsovAlphaStudio />}
           {activeTab === "planetary-supercritical-brine" && <SupercriticalBrineStudio />}
@@ -1274,6 +1282,10 @@ export default function DashboardPage() {
           {activeTab === "reid-pagoda" && <ReidPagodaStudio />}
           {activeTab === "corti-rigidity" && <CortiRigidityStudio />}
           {activeTab === "planetary-foreshock" && <ForeshockWhistlerStudio />}
+          {activeTab === "sarkisov-link" && <SarkisovLinkStudio />}
+          {activeTab === "iskovskikh-manin" && <IskovskikhManinQuarticStudio />}
+          {activeTab === "clemens-griffiths" && <ClemensGriffithsStudio />}
+          {activeTab === "planetary-icme" && <SolarWindIcmeStudio />}
           {activeTab === "lurie-higher-topos-spectral" && <LurieToposStudio />}
           {activeTab === "grr-baum-fulton-macpherson" && <GRRBaumFultonStudio />}
           {activeTab === "kazhdan-lusztig-hecke" && <KazhdanLusztigStudio />}
