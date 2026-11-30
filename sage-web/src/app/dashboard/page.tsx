@@ -462,6 +462,10 @@ import SarkisovLinkStudio from "@/components/SarkisovLinkStudio";
 import IskovskikhManinQuarticStudio from "@/components/IskovskikhManinStudio";
 import ClemensGriffithsStudio from "@/components/ClemensGriffithsStudio";
 import SolarWindIcmeStudio from "@/components/SolarWindIcmeStudio";
+import ArtinMumfordStudio from "@/components/ArtinMumfordStudio";
+import VoisinCh0Studio from "@/components/VoisinCh0Studio";
+import CtPirutkaStudio from "@/components/CtPirutkaStudio";
+import HeliopausePickupStudio from "@/components/HeliopausePickupStudio";
 import PerelmanRicciFlowStudio from "@/components/PerelmanRicciFlowStudio";
 import GromovWittenStudio from "@/components/GromovWittenStudio";
 import QuillenDeterminantStudio from "@/components/QuillenDeterminantStudio";
@@ -656,6 +660,10 @@ const tabs = [
   { id: "iskovskikh-manin", label: "Iskovskikh-Manin (Cap 303)", icon: Cpu },
   { id: "clemens-griffiths", label: "Clemens-Griffiths (Cap 304)", icon: Flame },
   { id: "planetary-icme", label: "Solar Wind ICME (Option B W94)", icon: Atom },
+  { id: "artin-mumford", label: "Artin-Mumford (Cap 305)", icon: ShieldCheck },
+  { id: "voisin-ch0", label: "Voisin CH0 (Cap 306)", icon: Cpu },
+  { id: "ct-pirutka", label: "CT-Pirutka (Cap 307)", icon: Flame },
+  { id: "planetary-heliopause", label: "Heliopause Pickup (Option B W95)", icon: Atom },
   { id: "lurie-higher-topos-spectral", label: "Lurie Spectral (Cap 188)", icon: Layers },
   { id: "grr-baum-fulton-macpherson", label: "GRR Baum-Fulton (Cap 189)", icon: Shield },
   { id: "kazhdan-lusztig-hecke", label: "Kazhdan-Lusztig (Cap 190)", icon: Compass },
@@ -1286,6 +1294,10 @@ export default function DashboardPage() {
           {activeTab === "iskovskikh-manin" && <IskovskikhManinQuarticStudio />}
           {activeTab === "clemens-griffiths" && <ClemensGriffithsStudio />}
           {activeTab === "planetary-icme" && <SolarWindIcmeStudio />}
+          {activeTab === "artin-mumford" && <ArtinMumfordStudio />}
+          {activeTab === "voisin-ch0" && <VoisinCh0Studio />}
+          {activeTab === "ct-pirutka" && <CtPirutkaStudio />}
+          {activeTab === "planetary-heliopause" && <HeliopausePickupStudio />}
           {activeTab === "lurie-higher-topos-spectral" && <LurieToposStudio />}
           {activeTab === "grr-baum-fulton-macpherson" && <GRRBaumFultonStudio />}
           {activeTab === "kazhdan-lusztig-hecke" && <KazhdanLusztigStudio />}
