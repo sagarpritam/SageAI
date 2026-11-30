@@ -406,6 +406,10 @@ import { DubrovinFrobeniusStudio } from "@/components/DubrovinFrobeniusStudio";
 import { OkounkovPandharipandeStudio } from "@/components/OkounkovPandharipandeStudio";
 import { MaulikNekovarStudio } from "@/components/MaulikNekovarStudio";
 import { TelluricCurrentSupergridStudio } from "@/components/TelluricCurrentSupergridStudio";
+import { KontsevichManinGwStudio } from "@/components/KontsevichManinGwStudio";
+import { BehrendFantechiStudio } from "@/components/BehrendFantechiStudio";
+import { GraberPandharipandeStudio } from "@/components/GraberPandharipandeStudio";
+import { CmbCouplingSupergridStudio } from "@/components/CmbCouplingSupergridStudio";
 import PerelmanRicciFlowStudio from "@/components/PerelmanRicciFlowStudio";
 import GromovWittenStudio from "@/components/GromovWittenStudio";
 import QuillenDeterminantStudio from "@/components/QuillenDeterminantStudio";
@@ -544,6 +548,10 @@ const tabs = [
   { id: "okounkov-pandharipande", label: "Okounkov-Pandharipande (Cap 261)", icon: Cpu },
   { id: "maulik-nekovar", label: "Maulik-Nekovar DT/PT (Cap 262)", icon: Flame },
   { id: "planetary-telluric", label: "Telluric Current (Option B W80)", icon: Atom },
+  { id: "kontsevich-manin", label: "Kontsevich-Manin GW (Cap 263)", icon: ShieldCheck },
+  { id: "behrend-fantechi", label: "Behrend-Fantechi Cycle (Cap 264)", icon: Cpu },
+  { id: "graber-pandharipande", label: "Graber-Pandharipande (Cap 265)", icon: Flame },
+  { id: "planetary-cmb-coupling", label: "CMB Coupling (Option B W81)", icon: Atom },
   { id: "lurie-higher-topos-spectral", label: "Lurie Spectral (Cap 188)", icon: Layers },
   { id: "grr-baum-fulton-macpherson", label: "GRR Baum-Fulton (Cap 189)", icon: Shield },
   { id: "kazhdan-lusztig-hecke", label: "Kazhdan-Lusztig (Cap 190)", icon: Compass },
@@ -1118,6 +1126,10 @@ export default function DashboardPage() {
           {activeTab === "okounkov-pandharipande" && <OkounkovPandharipandeStudio />}
           {activeTab === "maulik-nekovar" && <MaulikNekovarStudio />}
           {activeTab === "planetary-telluric" && <TelluricCurrentSupergridStudio />}
+          {activeTab === "kontsevich-manin" && <KontsevichManinGwStudio />}
+          {activeTab === "behrend-fantechi" && <BehrendFantechiStudio />}
+          {activeTab === "graber-pandharipande" && <GraberPandharipandeStudio />}
+          {activeTab === "planetary-cmb-coupling" && <CmbCouplingSupergridStudio />}
           {activeTab === "lurie-higher-topos-spectral" && <LurieToposStudio />}
           {activeTab === "grr-baum-fulton-macpherson" && <GRRBaumFultonStudio />}
           {activeTab === "kazhdan-lusztig-hecke" && <KazhdanLusztigStudio />}
