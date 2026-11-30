@@ -402,6 +402,10 @@ import { KapustinOrlovBModelStudio } from "@/components/KapustinOrlovBModelStudi
 import { TelemanCohftStudio } from "@/components/TelemanCohftStudio";
 import { GiventalRMatrixStudio } from "@/components/GiventalRMatrixStudio";
 import { IonosphericAlfvenResonatorStudio } from "@/components/IonosphericAlfvenResonatorStudio";
+import { DubrovinFrobeniusStudio } from "@/components/DubrovinFrobeniusStudio";
+import { OkounkovPandharipandeStudio } from "@/components/OkounkovPandharipandeStudio";
+import { MaulikNekovarStudio } from "@/components/MaulikNekovarStudio";
+import { TelluricCurrentSupergridStudio } from "@/components/TelluricCurrentSupergridStudio";
 import PerelmanRicciFlowStudio from "@/components/PerelmanRicciFlowStudio";
 import GromovWittenStudio from "@/components/GromovWittenStudio";
 import QuillenDeterminantStudio from "@/components/QuillenDeterminantStudio";
@@ -536,6 +540,10 @@ const tabs = [
   { id: "teleman-cohft", label: "Teleman CohFT (Cap 258)", icon: Cpu },
   { id: "givental-r-matrix", label: "Givental R-Matrix (Cap 259)", icon: Flame },
   { id: "planetary-iar", label: "Ionospheric Alfven (Option B W79)", icon: Atom },
+  { id: "dubrovin-frobenius", label: "Dubrovin Frobenius (Cap 260)", icon: ShieldCheck },
+  { id: "okounkov-pandharipande", label: "Okounkov-Pandharipande (Cap 261)", icon: Cpu },
+  { id: "maulik-nekovar", label: "Maulik-Nekovar DT/PT (Cap 262)", icon: Flame },
+  { id: "planetary-telluric", label: "Telluric Current (Option B W80)", icon: Atom },
   { id: "lurie-higher-topos-spectral", label: "Lurie Spectral (Cap 188)", icon: Layers },
   { id: "grr-baum-fulton-macpherson", label: "GRR Baum-Fulton (Cap 189)", icon: Shield },
   { id: "kazhdan-lusztig-hecke", label: "Kazhdan-Lusztig (Cap 190)", icon: Compass },
@@ -1106,6 +1114,10 @@ export default function DashboardPage() {
           {activeTab === "teleman-cohft" && <TelemanCohftStudio />}
           {activeTab === "givental-r-matrix" && <GiventalRMatrixStudio />}
           {activeTab === "planetary-iar" && <IonosphericAlfvenResonatorStudio />}
+          {activeTab === "dubrovin-frobenius" && <DubrovinFrobeniusStudio />}
+          {activeTab === "okounkov-pandharipande" && <OkounkovPandharipandeStudio />}
+          {activeTab === "maulik-nekovar" && <MaulikNekovarStudio />}
+          {activeTab === "planetary-telluric" && <TelluricCurrentSupergridStudio />}
           {activeTab === "lurie-higher-topos-spectral" && <LurieToposStudio />}
           {activeTab === "grr-baum-fulton-macpherson" && <GRRBaumFultonStudio />}
           {activeTab === "kazhdan-lusztig-hecke" && <KazhdanLusztigStudio />}
