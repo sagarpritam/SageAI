@@ -442,6 +442,10 @@ import { HeinSunTangentStudio } from "@/components/HeinSunTangentStudio";
 import { LiuXuCubicStudio } from "@/components/LiuXuCubicStudio";
 import { AbbasiFanoStudio } from "@/components/AbbasiFanoStudio";
 import { LymanAlphaSupergridStudio } from "@/components/LymanAlphaSupergridStudio";
+import { ZhuangDestabilizationStudio } from "@/components/ZhuangDestabilizationStudio";
+import { XuZhuangFgStudio } from "@/components/XuZhuangFgStudio";
+import { HalpernLeistnerStudio } from "@/components/HalpernLeistnerStudio";
+import { PlasmasheetReconnectionStudio } from "@/components/PlasmasheetReconnectionStudio";
 import PerelmanRicciFlowStudio from "@/components/PerelmanRicciFlowStudio";
 import GromovWittenStudio from "@/components/GromovWittenStudio";
 import QuillenDeterminantStudio from "@/components/QuillenDeterminantStudio";
@@ -616,6 +620,10 @@ const tabs = [
   { id: "liu-xu-cubic", label: "Liu-Xu Cubic (Cap 288)", icon: Cpu },
   { id: "abbasi-fano", label: "Abbasi Fano (Cap 289)", icon: Flame },
   { id: "planetary-lyman-alpha", label: "Lyman-Alpha (Option B W89)", icon: Atom },
+  { id: "zhuang-destabilization", label: "Zhuang Destabilization (Cap 290)", icon: ShieldCheck },
+  { id: "xu-zhuang-fg", label: "Xu-Zhuang FG (Cap 291)", icon: Cpu },
+  { id: "halpern-leistner", label: "Halpern-Leistner Theta (Cap 292)", icon: Flame },
+  { id: "planetary-plasmasheet", label: "Plasmasheet (Option B W90)", icon: Atom },
   { id: "lurie-higher-topos-spectral", label: "Lurie Spectral (Cap 188)", icon: Layers },
   { id: "grr-baum-fulton-macpherson", label: "GRR Baum-Fulton (Cap 189)", icon: Shield },
   { id: "kazhdan-lusztig-hecke", label: "Kazhdan-Lusztig (Cap 190)", icon: Compass },
@@ -1226,6 +1234,10 @@ export default function DashboardPage() {
           {activeTab === "liu-xu-cubic" && <LiuXuCubicStudio />}
           {activeTab === "abbasi-fano" && <AbbasiFanoStudio />}
           {activeTab === "planetary-lyman-alpha" && <LymanAlphaSupergridStudio />}
+          {activeTab === "zhuang-destabilization" && <ZhuangDestabilizationStudio />}
+          {activeTab === "xu-zhuang-fg" && <XuZhuangFgStudio />}
+          {activeTab === "halpern-leistner" && <HalpernLeistnerStudio />}
+          {activeTab === "planetary-plasmasheet" && <PlasmasheetReconnectionStudio />}
           {activeTab === "lurie-higher-topos-spectral" && <LurieToposStudio />}
           {activeTab === "grr-baum-fulton-macpherson" && <GRRBaumFultonStudio />}
           {activeTab === "kazhdan-lusztig-hecke" && <KazhdanLusztigStudio />}
