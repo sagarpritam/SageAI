@@ -430,6 +430,10 @@ import { FujitaOdakaDeltaStudio } from "@/components/FujitaOdakaDeltaStudio";
 import { BlumLiuXuStudio } from "@/components/BlumLiuXuStudio";
 import { DonaldsonFutakiStudio } from "@/components/DonaldsonFutakiStudio";
 import { JetstreamKiteSupergridStudio } from "@/components/JetstreamKiteSupergridStudio";
+import { ChenDonaldsonSunStudio } from "@/components/ChenDonaldsonSunStudio";
+import { TianMabuchiStudio } from "@/components/TianMabuchiStudio";
+import { BbjVariationalStudio } from "@/components/BbjVariationalStudio";
+import { NoctilucentIceSupergridStudio } from "@/components/NoctilucentIceSupergridStudio";
 import PerelmanRicciFlowStudio from "@/components/PerelmanRicciFlowStudio";
 import GromovWittenStudio from "@/components/GromovWittenStudio";
 import QuillenDeterminantStudio from "@/components/QuillenDeterminantStudio";
@@ -592,6 +596,10 @@ const tabs = [
   { id: "blum-liu-xu", label: "Blum-Liu-Xu K-Moduli (Cap 279)", icon: Cpu },
   { id: "donaldson-futaki", label: "Donaldson-Futaki DF (Cap 280)", icon: Flame },
   { id: "planetary-jetstream-kite", label: "Jetstream Kite (Option B W86)", icon: Atom },
+  { id: "chen-donaldson-sun", label: "Chen-Donaldson-Sun (Cap 281)", icon: ShieldCheck },
+  { id: "tian-mabuchi", label: "Tian-Mabuchi K-Energy (Cap 282)", icon: Cpu },
+  { id: "bbj-variational", label: "BBJ Variational (Cap 283)", icon: Flame },
+  { id: "planetary-noctilucent-ice", label: "Noctilucent Ice (Option B W87)", icon: Atom },
   { id: "lurie-higher-topos-spectral", label: "Lurie Spectral (Cap 188)", icon: Layers },
   { id: "grr-baum-fulton-macpherson", label: "GRR Baum-Fulton (Cap 189)", icon: Shield },
   { id: "kazhdan-lusztig-hecke", label: "Kazhdan-Lusztig (Cap 190)", icon: Compass },
@@ -1190,6 +1198,10 @@ export default function DashboardPage() {
           {activeTab === "blum-liu-xu" && <BlumLiuXuStudio />}
           {activeTab === "donaldson-futaki" && <DonaldsonFutakiStudio />}
           {activeTab === "planetary-jetstream-kite" && <JetstreamKiteSupergridStudio />}
+          {activeTab === "chen-donaldson-sun" && <ChenDonaldsonSunStudio />}
+          {activeTab === "tian-mabuchi" && <TianMabuchiStudio />}
+          {activeTab === "bbj-variational" && <BbjVariationalStudio />}
+          {activeTab === "planetary-noctilucent-ice" && <NoctilucentIceSupergridStudio />}
           {activeTab === "lurie-higher-topos-spectral" && <LurieToposStudio />}
           {activeTab === "grr-baum-fulton-macpherson" && <GRRBaumFultonStudio />}
           {activeTab === "kazhdan-lusztig-hecke" && <KazhdanLusztigStudio />}

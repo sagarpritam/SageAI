@@ -1,8 +1,8 @@
-export const PLATFORM_VERSION = "12.6.0";
+export const PLATFORM_VERSION = "12.7.0";
 export const PLATFORM_MILESTONE = "Kac-Moody Affine Shield, Frenkel-Ben-Zvi VOA Barrier, Borcherds Moonshine Firewall & Planetary Plasmapause Supergrid";
 export const PLATFORM_WAVES_RANGE = "Waves 1–77";
 export const PLATFORM_CAPABILITIES_COUNT = 253;
-export const PLATFORM_DASHBOARD_MODULES_COUNT = 366;
+export const PLATFORM_DASHBOARD_MODULES_COUNT = 370;
 export const PLATFORM_FASTAPI_ROUTES_COUNT = 1236;
 export const PLATFORM_NEXT_API_ROUTES_COUNT = 1003;
 
