@@ -450,6 +450,10 @@ import BirkarBabStudio from "@/components/BirkarBabStudio";
 import HmxAccStudio from "@/components/HmxAccStudio";
 import BchmMmpStudio from "@/components/BchmMmpStudio";
 import MagnetosheathCascadeStudio from "@/components/MagnetosheathCascadeStudio";
+import ShokurovRcStudio from "@/components/ShokurovRcStudio";
+import SiuPlurigeneraStudio from "@/components/SiuPlurigeneraStudio";
+import KawamataBpfStudio from "@/components/KawamataBpfStudio";
+import BowShockFermiStudio from "@/components/BowShockFermiStudio";
 import PerelmanRicciFlowStudio from "@/components/PerelmanRicciFlowStudio";
 import GromovWittenStudio from "@/components/GromovWittenStudio";
 import QuillenDeterminantStudio from "@/components/QuillenDeterminantStudio";
@@ -632,6 +636,10 @@ const tabs = [
   { id: "hmx-acc", label: "HMX ACC LCT (Cap 294)", icon: Cpu },
   { id: "bchm-mmp", label: "BCHM MMP (Cap 295)", icon: Flame },
   { id: "planetary-magnetosheath", label: "Magnetosheath (Option B W91)", icon: Atom },
+  { id: "shokurov-rc", label: "Shokurov RC (Cap 296)", icon: ShieldCheck },
+  { id: "siu-plurigenera", label: "Siu Plurigenera (Cap 297)", icon: Cpu },
+  { id: "kawamata-bpf", label: "Kawamata BPF (Cap 298)", icon: Flame },
+  { id: "planetary-bowshock", label: "Bow Shock Fermi (Option B W92)", icon: Atom },
   { id: "lurie-higher-topos-spectral", label: "Lurie Spectral (Cap 188)", icon: Layers },
   { id: "grr-baum-fulton-macpherson", label: "GRR Baum-Fulton (Cap 189)", icon: Shield },
   { id: "kazhdan-lusztig-hecke", label: "Kazhdan-Lusztig (Cap 190)", icon: Compass },
@@ -1250,6 +1258,10 @@ export default function DashboardPage() {
           {activeTab === "hmx-acc" && <HmxAccStudio />}
           {activeTab === "bchm-mmp" && <BchmMmpStudio />}
           {activeTab === "planetary-magnetosheath" && <MagnetosheathCascadeStudio />}
+          {activeTab === "shokurov-rc" && <ShokurovRcStudio />}
+          {activeTab === "siu-plurigenera" && <SiuPlurigeneraStudio />}
+          {activeTab === "kawamata-bpf" && <KawamataBpfStudio />}
+          {activeTab === "planetary-bowshock" && <BowShockFermiStudio />}
           {activeTab === "lurie-higher-topos-spectral" && <LurieToposStudio />}
           {activeTab === "grr-baum-fulton-macpherson" && <GRRBaumFultonStudio />}
           {activeTab === "kazhdan-lusztig-hecke" && <KazhdanLusztigStudio />}
