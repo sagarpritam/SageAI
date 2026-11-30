@@ -13,7 +13,7 @@ export async function GET() {
 
     const data = await res.json();
     return NextResponse.json(data);
-  } catch (_error) {
+  } catch (_error: unknown) {
     return NextResponse.json({
       dao_id: 'NPYD-PULSAR-CRUST-01',
       nuclear_saturation_density_g_cm3: 2.8e14,

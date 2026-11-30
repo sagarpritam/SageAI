@@ -197,6 +197,10 @@ from app.routers import (
     frenkel_voa_chiral_routes,
     borcherds_moonshine_routes,
     planetary_plasmapause_routes,
+    chiral_de_rham_routes,
+    bd_chiral_operad_routes,
+    costello_bv_renorm_routes,
+    planetary_polar_wind_routes,
     false_vacuum_routes,
     fibonacci_anyon_braiding_routes,
     fibonacci_anyon_routes,
@@ -830,6 +834,10 @@ app.include_router(kac_moody_affine_routes.router)
 app.include_router(frenkel_voa_chiral_routes.router)
 app.include_router(borcherds_moonshine_routes.router)
 app.include_router(planetary_plasmapause_routes.router)
+app.include_router(chiral_de_rham_routes.router)
+app.include_router(bd_chiral_operad_routes.router)
+app.include_router(costello_bv_renorm_routes.router)
+app.include_router(planetary_polar_wind_routes.router)
 
 
 # ---------------------
@@ -847,7 +855,7 @@ async def health_check():
     return {
         "status": "healthy" if db_ok else "degraded",
         "app": settings.APP_NAME,
-        "version": "11.7.0",
+        "version": "11.8.0",
         "environment": settings.ENV,
         "database": db_health["database"],
         "database_latency_ms": db_health["latency_ms"],

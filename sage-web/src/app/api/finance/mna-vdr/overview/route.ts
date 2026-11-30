@@ -23,7 +23,7 @@ export async function GET() {
       const data = await safeUpstreamJson<typeof FALLBACK_OVERVIEW>(res, FALLBACK_OVERVIEW);
       return NextResponse.json(data);
     }
-  } catch (e) {
+  } catch (e: unknown) {
     console.warn("Using fallback M&A overview:", e);
   }
   return NextResponse.json(FALLBACK_OVERVIEW);

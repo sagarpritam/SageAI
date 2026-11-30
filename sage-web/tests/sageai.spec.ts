@@ -527,12 +527,12 @@ test.describe('SageAI Web E2E Test Suite', () => {
     expect(download.suggestedFilename()).toContain('SageAI_sarif_');
   });
 
-  test('Landing page displays v11.7.0 Sovereign Architecture, interactive tabs, 2026 CVEs, and reconciled pricing', async ({ page }) => {
+  test('Landing page displays v11.8.0 Sovereign Architecture, interactive tabs, 2026 CVEs, and reconciled pricing', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('text=Initializing Core...')).not.toBeVisible({ timeout: 8000 });
 
-    // Hero v11.7.0 metadata & live stats
-    await expect(page.locator('text=SageAI v11.7.0').first()).toBeVisible();
+    // Hero v11.8.0 metadata & live stats
+    await expect(page.locator('text=SageAI v11.8.0').first()).toBeVisible();
     await expect(page.locator('text=253 Sovereign Capabilities').first()).toBeVisible();
 
     // Sovereign Architecture showcase default tab (10-Pillar Sovereign Defense Grid)
@@ -549,7 +549,7 @@ test.describe('SageAI Web E2E Test Suite', () => {
 
     // Switch to Waves 1-77 Milestone tab
     await page.locator('button:has-text("Waves 1–77")').click();
-    await expect(page.locator('#architecture').getByRole('heading', { name: 'Kac-Moody Affine Shield, Frenkel-Ben-Zvi VOA Barrier, Borcherds Moonshine Firewall & Planetary Plasmapause Supergrid (v11.7.0)' })).toBeVisible();
+    await expect(page.locator('#architecture').getByRole('heading', { name: 'Kac-Moody Affine Shield, Frenkel-Ben-Zvi VOA Barrier, Borcherds Moonshine Firewall & Planetary Plasmapause Supergrid (v11.8.0)' })).toBeVisible();
     await expect(page.locator('#architecture').getByRole('heading', { name: 'Centesimal Quantum Gravity & Magneto-Inertial Fusion' })).toBeVisible();
 
     // 2026 CISA KEV vulnerability feed
@@ -561,31 +561,31 @@ test.describe('SageAI Web E2E Test Suite', () => {
     await expect(page.locator('#pricing')).toContainText('$2,000');
 
     // Footer version badge updated
-    await expect(page.locator('footer')).toContainText('VERSION: 11.7.0-STABLE');
+    await expect(page.locator('footer')).toContainText('VERSION: 11.8.0-STABLE');
   });
 
-  test('Pricing, Features, and How It Works pages showcase SageAI v11.7.0 metrics and tiers', async ({ page }) => {
+  test('Pricing, Features, and How It Works pages showcase SageAI v11.8.0 metrics and tiers', async ({ page }) => {
     await page.goto('/pricing');
-    await expect(page.locator('text=SageAI v11.7.0').first()).toBeVisible();
+    await expect(page.locator('text=SageAI v11.8.0').first()).toBeVisible();
     await expect(page.locator('text=$199').first()).toBeVisible();
     await expect(page.locator('text=$499').first()).toBeVisible();
     await expect(page.locator('text=$2,000').first()).toBeVisible();
-    await expect(page.locator('text=All 330 Studios (Waves 1–77)').first()).toBeVisible();
+    await expect(page.locator('text=All 334 Studios (Waves 1–77)').first()).toBeVisible();
 
     await page.goto('/features');
-    await expect(page.locator('text=v11.7.0').first()).toBeVisible();
+    await expect(page.locator('text=v11.8.0').first()).toBeVisible();
     await expect(page.locator('text=10-Pillar Sovereign Defense Grid').first()).toBeVisible();
     await expect(page.locator('text=5-LLM Consensus Arena').first()).toBeVisible();
     await expect(page.locator('text=Trans-Century Frontier (Caps 100–253)').first()).toBeVisible();
 
     await page.goto('/how-it-works');
-    await expect(page.locator('text=v11.7.0').first()).toBeVisible();
+    await expect(page.locator('text=v11.8.0').first()).toBeVisible();
     await expect(page.locator('text=THE ABYSS OSINT').first()).toBeVisible();
     await expect(page.locator('text=Zero-Egress PQC FIPS 203/204').first()).toBeVisible();
     await expect(page.locator('text=SagePatch AST & Merkle Ledger').first()).toBeVisible();
   });
 
-  test('Authenticated Command Center displays v11.7.0 badge, 330 active studios, and Wave 77 modules', async ({ context, page }) => {
+  test('Authenticated Command Center displays v11.8.0 badge, 334 active studios, and Wave 78 modules', async ({ context, page }) => {
     await mockAuthenticatedSession(context, page);
 
     await page.route('/api/notifications*', async (route) => {

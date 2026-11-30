@@ -395,6 +395,9 @@ import { KacMoodyAffineStudio } from "@/components/KacMoodyAffineStudio";
 import { FrenkelVoaStudio } from "@/components/FrenkelVoaStudio";
 import { BorcherdsMoonshineStudio as Wave77BorcherdsMoonshineStudio } from "@/components/BorcherdsMoonshineStudio";
 import { PlasmapauseWhistlerStudio } from "@/components/PlasmapauseWhistlerStudio";
+import { ChiralDeRhamStudio } from "@/components/ChiralDeRhamStudio";
+import { BdChiralOperadStudio } from "@/components/BdChiralOperadStudio";
+import { PolarWindOutflowStudio } from "@/components/PolarWindOutflowStudio";
 import PerelmanRicciFlowStudio from "@/components/PerelmanRicciFlowStudio";
 import GromovWittenStudio from "@/components/GromovWittenStudio";
 import QuillenDeterminantStudio from "@/components/QuillenDeterminantStudio";
@@ -521,6 +524,10 @@ const tabs = [
   { id: "frenkel-voa-chiral", label: "Frenkel-Ben-Zvi VOA (Cap 252)", icon: Compass },
   { id: "borcherds-moonshine", label: "Borcherds Moonshine (Cap 253)", icon: Flame },
   { id: "planetary-plasmapause", label: "Plasmapause Whistler (Option B W77)", icon: Atom },
+  { id: "chiral-de-rham", label: "Chiral de Rham Sheaf (Cap 254)", icon: ShieldCheck },
+  { id: "bd-chiral-operad", label: "BD Chiral Operad (Cap 255)", icon: Cpu },
+  { id: "costello-bv-renorm", label: "Costello BV Renorm (Cap 256)", icon: Flame },
+  { id: "planetary-polar-wind", label: "Polar Wind Outflow (Option B W78)", icon: Atom },
   { id: "lurie-higher-topos-spectral", label: "Lurie Spectral (Cap 188)", icon: Layers },
   { id: "grr-baum-fulton-macpherson", label: "GRR Baum-Fulton (Cap 189)", icon: Shield },
   { id: "kazhdan-lusztig-hecke", label: "Kazhdan-Lusztig (Cap 190)", icon: Compass },
@@ -1084,6 +1091,9 @@ export default function DashboardPage() {
           {activeTab === "frenkel-voa-chiral" && <FrenkelVoaStudio />}
           {activeTab === "borcherds-moonshine" && <Wave77BorcherdsMoonshineStudio />}
           {activeTab === "planetary-plasmapause" && <PlasmapauseWhistlerStudio />}
+          {activeTab === "chiral-de-rham" && <ChiralDeRhamStudio />}
+          {activeTab === "bd-chiral-operad" && <BdChiralOperadStudio />}
+          {activeTab === "planetary-polar-wind" && <PolarWindOutflowStudio />}
           {activeTab === "lurie-higher-topos-spectral" && <LurieToposStudio />}
           {activeTab === "grr-baum-fulton-macpherson" && <GRRBaumFultonStudio />}
           {activeTab === "kazhdan-lusztig-hecke" && <KazhdanLusztigStudio />}
