@@ -454,6 +454,10 @@ import ShokurovRcStudio from "@/components/ShokurovRcStudio";
 import SiuPlurigeneraStudio from "@/components/SiuPlurigeneraStudio";
 import KawamataBpfStudio from "@/components/KawamataBpfStudio";
 import BowShockFermiStudio from "@/components/BowShockFermiStudio";
+import MoriBendStudio from "@/components/MoriBendStudio";
+import ReidPagodaStudio from "@/components/ReidPagodaStudio";
+import CortiRigidityStudio from "@/components/CortiRigidityStudio";
+import ForeshockWhistlerStudio from "@/components/ForeshockWhistlerStudio";
 import PerelmanRicciFlowStudio from "@/components/PerelmanRicciFlowStudio";
 import GromovWittenStudio from "@/components/GromovWittenStudio";
 import QuillenDeterminantStudio from "@/components/QuillenDeterminantStudio";
@@ -640,6 +644,10 @@ const tabs = [
   { id: "siu-plurigenera", label: "Siu Plurigenera (Cap 297)", icon: Cpu },
   { id: "kawamata-bpf", label: "Kawamata BPF (Cap 298)", icon: Flame },
   { id: "planetary-bowshock", label: "Bow Shock Fermi (Option B W92)", icon: Atom },
+  { id: "mori-bend", label: "Mori Bend-Break (Cap 299)", icon: ShieldCheck },
+  { id: "reid-pagoda", label: "Reid Pagoda (Cap 300)", icon: Cpu },
+  { id: "corti-rigidity", label: "Corti Rigidity (Cap 301)", icon: Flame },
+  { id: "planetary-foreshock", label: "Foreshock Whistler (Option B W93)", icon: Atom },
   { id: "lurie-higher-topos-spectral", label: "Lurie Spectral (Cap 188)", icon: Layers },
   { id: "grr-baum-fulton-macpherson", label: "GRR Baum-Fulton (Cap 189)", icon: Shield },
   { id: "kazhdan-lusztig-hecke", label: "Kazhdan-Lusztig (Cap 190)", icon: Compass },
@@ -1262,6 +1270,10 @@ export default function DashboardPage() {
           {activeTab === "siu-plurigenera" && <SiuPlurigeneraStudio />}
           {activeTab === "kawamata-bpf" && <KawamataBpfStudio />}
           {activeTab === "planetary-bowshock" && <BowShockFermiStudio />}
+          {activeTab === "mori-bend" && <MoriBendStudio />}
+          {activeTab === "reid-pagoda" && <ReidPagodaStudio />}
+          {activeTab === "corti-rigidity" && <CortiRigidityStudio />}
+          {activeTab === "planetary-foreshock" && <ForeshockWhistlerStudio />}
           {activeTab === "lurie-higher-topos-spectral" && <LurieToposStudio />}
           {activeTab === "grr-baum-fulton-macpherson" && <GRRBaumFultonStudio />}
           {activeTab === "kazhdan-lusztig-hecke" && <KazhdanLusztigStudio />}
