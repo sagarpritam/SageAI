@@ -117,17 +117,33 @@ async def get_db():
 # Init helper
 # ---------------------
 async def init_db():
-    """Create all tables safely. Uses PostgreSQL advisory lock when initializing Postgres."""
+    """Create all tables safely. Uses PostgreSQL advisory lock when initializing Postgres,
+    and falls back to local SQLite if an external Postgres instance is unreachable at startup.
+    """
+    global engine, AsyncSessionLocal
     import app.models  # noqa: F401
 
     if engine.dialect.name == "postgresql":
-        async with engine.begin() as conn:
-            res = await conn.execute(text("SELECT to_regclass('public.users')"))
-            if res.scalar() is not None:
-                return
-            await conn.execute(text("SELECT pg_advisory_xact_lock(7423901)"))
-            await conn.run_sync(Base.metadata.create_all)
-        return
+        try:
+            async with engine.begin() as conn:
+                res = await conn.execute(text("SELECT to_regclass('public.users')"))
+                if res.scalar() is not None:
+                    return
+                await conn.execute(text("SELECT pg_advisory_xact_lock(7423901)"))
+                await conn.run_sync(Base.metadata.create_all)
+            return
+        except Exception as exc:
+            logger.warning(
+                "PostgreSQL startup connection failed (%s); falling back to local SQLite.",
+                exc,
+            )
+            await engine.dispose()
+            engine = create_async_engine("sqlite+aiosqlite:///./sageai_fallback.db", echo=False)
+            AsyncSessionLocal = async_sessionmaker(
+                bind=engine,
+                class_=AsyncSession,
+                expire_on_commit=False,
+            )
 
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
