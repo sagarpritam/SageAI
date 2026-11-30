@@ -410,6 +410,10 @@ import { KontsevichManinGwStudio } from "@/components/KontsevichManinGwStudio";
 import { BehrendFantechiStudio } from "@/components/BehrendFantechiStudio";
 import { GraberPandharipandeStudio } from "@/components/GraberPandharipandeStudio";
 import { CmbCouplingSupergridStudio } from "@/components/CmbCouplingSupergridStudio";
+import { FultonPandharipandeStudio } from "@/components/FultonPandharipandeStudio";
+import { HarrisMorrisonStudio } from "@/components/HarrisMorrisonStudio";
+import { VakilMurphyStudio } from "@/components/VakilMurphyStudio";
+import { InnerCoreSuperrotationStudio } from "@/components/InnerCoreSuperrotationStudio";
 import PerelmanRicciFlowStudio from "@/components/PerelmanRicciFlowStudio";
 import GromovWittenStudio from "@/components/GromovWittenStudio";
 import QuillenDeterminantStudio from "@/components/QuillenDeterminantStudio";
@@ -552,6 +556,10 @@ const tabs = [
   { id: "behrend-fantechi", label: "Behrend-Fantechi Cycle (Cap 264)", icon: Cpu },
   { id: "graber-pandharipande", label: "Graber-Pandharipande (Cap 265)", icon: Flame },
   { id: "planetary-cmb-coupling", label: "CMB Coupling (Option B W81)", icon: Atom },
+  { id: "fulton-pandharipande", label: "Fulton-Pandharipande (Cap 266)", icon: ShieldCheck },
+  { id: "harris-morrison", label: "Harris-Morrison Moduli (Cap 267)", icon: Cpu },
+  { id: "vakil-murphy", label: "Vakil Murphy's Law (Cap 268)", icon: Flame },
+  { id: "planetary-inner-core-rot", label: "Inner Core Rot (Option B W82)", icon: Atom },
   { id: "lurie-higher-topos-spectral", label: "Lurie Spectral (Cap 188)", icon: Layers },
   { id: "grr-baum-fulton-macpherson", label: "GRR Baum-Fulton (Cap 189)", icon: Shield },
   { id: "kazhdan-lusztig-hecke", label: "Kazhdan-Lusztig (Cap 190)", icon: Compass },
@@ -1130,6 +1138,10 @@ export default function DashboardPage() {
           {activeTab === "behrend-fantechi" && <BehrendFantechiStudio />}
           {activeTab === "graber-pandharipande" && <GraberPandharipandeStudio />}
           {activeTab === "planetary-cmb-coupling" && <CmbCouplingSupergridStudio />}
+          {activeTab === "fulton-pandharipande" && <FultonPandharipandeStudio />}
+          {activeTab === "harris-morrison" && <HarrisMorrisonStudio />}
+          {activeTab === "vakil-murphy" && <VakilMurphyStudio />}
+          {activeTab === "planetary-inner-core-rot" && <InnerCoreSuperrotationStudio />}
           {activeTab === "lurie-higher-topos-spectral" && <LurieToposStudio />}
           {activeTab === "grr-baum-fulton-macpherson" && <GRRBaumFultonStudio />}
           {activeTab === "kazhdan-lusztig-hecke" && <KazhdanLusztigStudio />}
