@@ -422,6 +422,10 @@ import { MoriBendBreakStudio } from "@/components/MoriBendBreakStudio";
 import { CampanaRcStudio } from "@/components/CampanaRcStudio";
 import { DebarreFanoStudio } from "@/components/DebarreFanoStudio";
 import { AbyssalSalinitySupergridStudio } from "@/components/AbyssalSalinitySupergridStudio";
+import { IskovskikhManinStudio } from "@/components/IskovskikhManinStudio";
+import { PukhlikovRigidityStudio } from "@/components/PukhlikovRigidityStudio";
+import { CheltsovAlphaStudio } from "@/components/CheltsovAlphaStudio";
+import { SupercriticalBrineStudio } from "@/components/SupercriticalBrineStudio";
 import PerelmanRicciFlowStudio from "@/components/PerelmanRicciFlowStudio";
 import GromovWittenStudio from "@/components/GromovWittenStudio";
 import QuillenDeterminantStudio from "@/components/QuillenDeterminantStudio";
@@ -576,6 +580,10 @@ const tabs = [
   { id: "campana-rc", label: "Campana RC (Cap 273)", icon: Cpu },
   { id: "debarre-fano", label: "Debarre Fano (Cap 274)", icon: Flame },
   { id: "planetary-abyssal-salinity", label: "Abyssal Salinity (Option B W84)", icon: Atom },
+  { id: "iskovskikh-manin", label: "Iskovskikh-Manin (Cap 275)", icon: ShieldCheck },
+  { id: "pukhlikov-rigidity", label: "Pukhlikov Rigidity (Cap 276)", icon: Cpu },
+  { id: "cheltsov-alpha", label: "Cheltsov Alpha (Cap 277)", icon: Flame },
+  { id: "planetary-supercritical-brine", label: "Supercritical Brine (Option B W85)", icon: Atom },
   { id: "lurie-higher-topos-spectral", label: "Lurie Spectral (Cap 188)", icon: Layers },
   { id: "grr-baum-fulton-macpherson", label: "GRR Baum-Fulton (Cap 189)", icon: Shield },
   { id: "kazhdan-lusztig-hecke", label: "Kazhdan-Lusztig (Cap 190)", icon: Compass },
@@ -1166,6 +1174,10 @@ export default function DashboardPage() {
           {activeTab === "campana-rc" && <CampanaRcStudio />}
           {activeTab === "debarre-fano" && <DebarreFanoStudio />}
           {activeTab === "planetary-abyssal-salinity" && <AbyssalSalinitySupergridStudio />}
+          {activeTab === "iskovskikh-manin" && <IskovskikhManinStudio />}
+          {activeTab === "pukhlikov-rigidity" && <PukhlikovRigidityStudio />}
+          {activeTab === "cheltsov-alpha" && <CheltsovAlphaStudio />}
+          {activeTab === "planetary-supercritical-brine" && <SupercriticalBrineStudio />}
           {activeTab === "lurie-higher-topos-spectral" && <LurieToposStudio />}
           {activeTab === "grr-baum-fulton-macpherson" && <GRRBaumFultonStudio />}
           {activeTab === "kazhdan-lusztig-hecke" && <KazhdanLusztigStudio />}

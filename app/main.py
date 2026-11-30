@@ -225,6 +225,10 @@ from app.routers import (
     campana_rc_routes,
     debarre_fano_routes,
     planetary_abyssal_salinity_routes,
+    iskovskikh_manin_routes,
+    pukhlikov_rigidity_routes,
+    cheltsov_alpha_routes,
+    planetary_supercritical_brine_routes,
     false_vacuum_routes,
     fibonacci_anyon_braiding_routes,
     fibonacci_anyon_routes,
@@ -886,6 +890,10 @@ app.include_router(mori_bend_break_routes.router)
 app.include_router(campana_rc_routes.router)
 app.include_router(debarre_fano_routes.router)
 app.include_router(planetary_abyssal_salinity_routes.router)
+app.include_router(iskovskikh_manin_routes.router)
+app.include_router(pukhlikov_rigidity_routes.router)
+app.include_router(cheltsov_alpha_routes.router)
+app.include_router(planetary_supercritical_brine_routes.router)
 
 
 # ---------------------
@@ -903,7 +911,7 @@ async def health_check():
     return {
         "status": "healthy" if db_ok else "degraded",
         "app": settings.APP_NAME,
-        "version": "12.4.0",
+        "version": "12.5.0",
         "environment": settings.ENV,
         "database": db_health["database"],
         "database_latency_ms": db_health["latency_ms"],
