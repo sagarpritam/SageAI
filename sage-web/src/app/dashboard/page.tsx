@@ -418,6 +418,10 @@ import { KollarMoriBirationalStudio } from "@/components/KollarMoriBirationalStu
 import { BchmFiniteGenStudio } from "@/components/BchmFiniteGenStudio";
 import { KawamataKltStudio } from "@/components/KawamataKltStudio";
 import { LithoPiezoSupergridStudio } from "@/components/LithoPiezoSupergridStudio";
+import { MoriBendBreakStudio } from "@/components/MoriBendBreakStudio";
+import { CampanaRcStudio } from "@/components/CampanaRcStudio";
+import { DebarreFanoStudio } from "@/components/DebarreFanoStudio";
+import { AbyssalSalinitySupergridStudio } from "@/components/AbyssalSalinitySupergridStudio";
 import PerelmanRicciFlowStudio from "@/components/PerelmanRicciFlowStudio";
 import GromovWittenStudio from "@/components/GromovWittenStudio";
 import QuillenDeterminantStudio from "@/components/QuillenDeterminantStudio";
@@ -568,6 +572,10 @@ const tabs = [
   { id: "bchm-mmp", label: "BCHM Finite Gen (Cap 270)", icon: Cpu },
   { id: "kawamata-klt", label: "Kawamata KLT (Cap 271)", icon: Flame },
   { id: "planetary-litho-piezo", label: "Litho Piezo (Option B W83)", icon: Atom },
+  { id: "mori-bend-break", label: "Mori Bend-and-Break (Cap 272)", icon: ShieldCheck },
+  { id: "campana-rc", label: "Campana RC (Cap 273)", icon: Cpu },
+  { id: "debarre-fano", label: "Debarre Fano (Cap 274)", icon: Flame },
+  { id: "planetary-abyssal-salinity", label: "Abyssal Salinity (Option B W84)", icon: Atom },
   { id: "lurie-higher-topos-spectral", label: "Lurie Spectral (Cap 188)", icon: Layers },
   { id: "grr-baum-fulton-macpherson", label: "GRR Baum-Fulton (Cap 189)", icon: Shield },
   { id: "kazhdan-lusztig-hecke", label: "Kazhdan-Lusztig (Cap 190)", icon: Compass },
@@ -1154,6 +1162,10 @@ export default function DashboardPage() {
           {activeTab === "bchm-mmp" && <BchmFiniteGenStudio />}
           {activeTab === "kawamata-klt" && <KawamataKltStudio />}
           {activeTab === "planetary-litho-piezo" && <LithoPiezoSupergridStudio />}
+          {activeTab === "mori-bend-break" && <MoriBendBreakStudio />}
+          {activeTab === "campana-rc" && <CampanaRcStudio />}
+          {activeTab === "debarre-fano" && <DebarreFanoStudio />}
+          {activeTab === "planetary-abyssal-salinity" && <AbyssalSalinitySupergridStudio />}
           {activeTab === "lurie-higher-topos-spectral" && <LurieToposStudio />}
           {activeTab === "grr-baum-fulton-macpherson" && <GRRBaumFultonStudio />}
           {activeTab === "kazhdan-lusztig-hecke" && <KazhdanLusztigStudio />}
