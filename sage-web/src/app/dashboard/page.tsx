@@ -426,6 +426,10 @@ import { IskovskikhManinStudio } from "@/components/IskovskikhManinStudio";
 import { PukhlikovRigidityStudio } from "@/components/PukhlikovRigidityStudio";
 import { CheltsovAlphaStudio } from "@/components/CheltsovAlphaStudio";
 import { SupercriticalBrineStudio } from "@/components/SupercriticalBrineStudio";
+import { FujitaOdakaDeltaStudio } from "@/components/FujitaOdakaDeltaStudio";
+import { BlumLiuXuStudio } from "@/components/BlumLiuXuStudio";
+import { DonaldsonFutakiStudio } from "@/components/DonaldsonFutakiStudio";
+import { JetstreamKiteSupergridStudio } from "@/components/JetstreamKiteSupergridStudio";
 import PerelmanRicciFlowStudio from "@/components/PerelmanRicciFlowStudio";
 import GromovWittenStudio from "@/components/GromovWittenStudio";
 import QuillenDeterminantStudio from "@/components/QuillenDeterminantStudio";
@@ -584,6 +588,10 @@ const tabs = [
   { id: "pukhlikov-rigidity", label: "Pukhlikov Rigidity (Cap 276)", icon: Cpu },
   { id: "cheltsov-alpha", label: "Cheltsov Alpha (Cap 277)", icon: Flame },
   { id: "planetary-supercritical-brine", label: "Supercritical Brine (Option B W85)", icon: Atom },
+  { id: "fujita-odaka", label: "Fujita-Odaka Delta (Cap 278)", icon: ShieldCheck },
+  { id: "blum-liu-xu", label: "Blum-Liu-Xu K-Moduli (Cap 279)", icon: Cpu },
+  { id: "donaldson-futaki", label: "Donaldson-Futaki DF (Cap 280)", icon: Flame },
+  { id: "planetary-jetstream-kite", label: "Jetstream Kite (Option B W86)", icon: Atom },
   { id: "lurie-higher-topos-spectral", label: "Lurie Spectral (Cap 188)", icon: Layers },
   { id: "grr-baum-fulton-macpherson", label: "GRR Baum-Fulton (Cap 189)", icon: Shield },
   { id: "kazhdan-lusztig-hecke", label: "Kazhdan-Lusztig (Cap 190)", icon: Compass },
@@ -1178,6 +1186,10 @@ export default function DashboardPage() {
           {activeTab === "pukhlikov-rigidity" && <PukhlikovRigidityStudio />}
           {activeTab === "cheltsov-alpha" && <CheltsovAlphaStudio />}
           {activeTab === "planetary-supercritical-brine" && <SupercriticalBrineStudio />}
+          {activeTab === "fujita-odaka" && <FujitaOdakaDeltaStudio />}
+          {activeTab === "blum-liu-xu" && <BlumLiuXuStudio />}
+          {activeTab === "donaldson-futaki" && <DonaldsonFutakiStudio />}
+          {activeTab === "planetary-jetstream-kite" && <JetstreamKiteSupergridStudio />}
           {activeTab === "lurie-higher-topos-spectral" && <LurieToposStudio />}
           {activeTab === "grr-baum-fulton-macpherson" && <GRRBaumFultonStudio />}
           {activeTab === "kazhdan-lusztig-hecke" && <KazhdanLusztigStudio />}
