@@ -446,6 +446,10 @@ import { ZhuangDestabilizationStudio } from "@/components/ZhuangDestabilizationS
 import { XuZhuangFgStudio } from "@/components/XuZhuangFgStudio";
 import { HalpernLeistnerStudio } from "@/components/HalpernLeistnerStudio";
 import { PlasmasheetReconnectionStudio } from "@/components/PlasmasheetReconnectionStudio";
+import BirkarBabStudio from "@/components/BirkarBabStudio";
+import HmxAccStudio from "@/components/HmxAccStudio";
+import BchmMmpStudio from "@/components/BchmMmpStudio";
+import MagnetosheathCascadeStudio from "@/components/MagnetosheathCascadeStudio";
 import PerelmanRicciFlowStudio from "@/components/PerelmanRicciFlowStudio";
 import GromovWittenStudio from "@/components/GromovWittenStudio";
 import QuillenDeterminantStudio from "@/components/QuillenDeterminantStudio";
@@ -624,6 +628,10 @@ const tabs = [
   { id: "xu-zhuang-fg", label: "Xu-Zhuang FG (Cap 291)", icon: Cpu },
   { id: "halpern-leistner", label: "Halpern-Leistner Theta (Cap 292)", icon: Flame },
   { id: "planetary-plasmasheet", label: "Plasmasheet (Option B W90)", icon: Atom },
+  { id: "birkar-bab", label: "Birkar BAB (Cap 293)", icon: ShieldCheck },
+  { id: "hmx-acc", label: "HMX ACC LCT (Cap 294)", icon: Cpu },
+  { id: "bchm-mmp", label: "BCHM MMP (Cap 295)", icon: Flame },
+  { id: "planetary-magnetosheath", label: "Magnetosheath (Option B W91)", icon: Atom },
   { id: "lurie-higher-topos-spectral", label: "Lurie Spectral (Cap 188)", icon: Layers },
   { id: "grr-baum-fulton-macpherson", label: "GRR Baum-Fulton (Cap 189)", icon: Shield },
   { id: "kazhdan-lusztig-hecke", label: "Kazhdan-Lusztig (Cap 190)", icon: Compass },
@@ -1238,6 +1246,10 @@ export default function DashboardPage() {
           {activeTab === "xu-zhuang-fg" && <XuZhuangFgStudio />}
           {activeTab === "halpern-leistner" && <HalpernLeistnerStudio />}
           {activeTab === "planetary-plasmasheet" && <PlasmasheetReconnectionStudio />}
+          {activeTab === "birkar-bab" && <BirkarBabStudio />}
+          {activeTab === "hmx-acc" && <HmxAccStudio />}
+          {activeTab === "bchm-mmp" && <BchmMmpStudio />}
+          {activeTab === "planetary-magnetosheath" && <MagnetosheathCascadeStudio />}
           {activeTab === "lurie-higher-topos-spectral" && <LurieToposStudio />}
           {activeTab === "grr-baum-fulton-macpherson" && <GRRBaumFultonStudio />}
           {activeTab === "kazhdan-lusztig-hecke" && <KazhdanLusztigStudio />}
