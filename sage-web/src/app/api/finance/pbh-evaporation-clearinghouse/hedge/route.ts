@@ -15,7 +15,7 @@ export async function POST(req: Request) {
 
     const data = await res.json();
     return NextResponse.json(data);
-  } catch (_error) {
+  } catch (_error: unknown) {
     return NextResponse.json({
       hedge_id: `PBHE-HEDGE-${Math.floor(700 + Math.random() * 200)}`,
       tranche_id: 'PBHE-TRANCHE-ULTRAFAST-BURST',

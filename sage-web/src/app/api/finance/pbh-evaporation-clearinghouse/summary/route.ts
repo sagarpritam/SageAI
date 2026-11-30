@@ -13,7 +13,7 @@ export async function GET() {
 
     const data = await res.json();
     return NextResponse.json(data);
-  } catch (_error) {
+  } catch (_error: unknown) {
     return NextResponse.json({
       exchange_id: 'PBHE-HAWKING-DECAY-01',
       hawking_temperature_kelvin: 9.82e11,

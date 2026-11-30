@@ -398,6 +398,10 @@ import { PlasmapauseWhistlerStudio } from "@/components/PlasmapauseWhistlerStudi
 import { ChiralDeRhamStudio } from "@/components/ChiralDeRhamStudio";
 import { BdChiralOperadStudio } from "@/components/BdChiralOperadStudio";
 import { PolarWindOutflowStudio } from "@/components/PolarWindOutflowStudio";
+import { KapustinOrlovBModelStudio } from "@/components/KapustinOrlovBModelStudio";
+import { TelemanCohftStudio } from "@/components/TelemanCohftStudio";
+import { GiventalRMatrixStudio } from "@/components/GiventalRMatrixStudio";
+import { IonosphericAlfvenResonatorStudio } from "@/components/IonosphericAlfvenResonatorStudio";
 import PerelmanRicciFlowStudio from "@/components/PerelmanRicciFlowStudio";
 import GromovWittenStudio from "@/components/GromovWittenStudio";
 import QuillenDeterminantStudio from "@/components/QuillenDeterminantStudio";
@@ -528,6 +532,10 @@ const tabs = [
   { id: "bd-chiral-operad", label: "BD Chiral Operad (Cap 255)", icon: Cpu },
   { id: "costello-bv-renorm", label: "Costello BV Renorm (Cap 256)", icon: Flame },
   { id: "planetary-polar-wind", label: "Polar Wind Outflow (Option B W78)", icon: Atom },
+  { id: "kapustin-orlov", label: "Kapustin-Orlov B-Model (Cap 257)", icon: ShieldCheck },
+  { id: "teleman-cohft", label: "Teleman CohFT (Cap 258)", icon: Cpu },
+  { id: "givental-r-matrix", label: "Givental R-Matrix (Cap 259)", icon: Flame },
+  { id: "planetary-iar", label: "Ionospheric Alfven (Option B W79)", icon: Atom },
   { id: "lurie-higher-topos-spectral", label: "Lurie Spectral (Cap 188)", icon: Layers },
   { id: "grr-baum-fulton-macpherson", label: "GRR Baum-Fulton (Cap 189)", icon: Shield },
   { id: "kazhdan-lusztig-hecke", label: "Kazhdan-Lusztig (Cap 190)", icon: Compass },
@@ -1094,6 +1102,10 @@ export default function DashboardPage() {
           {activeTab === "chiral-de-rham" && <ChiralDeRhamStudio />}
           {activeTab === "bd-chiral-operad" && <BdChiralOperadStudio />}
           {activeTab === "planetary-polar-wind" && <PolarWindOutflowStudio />}
+          {activeTab === "kapustin-orlov" && <KapustinOrlovBModelStudio />}
+          {activeTab === "teleman-cohft" && <TelemanCohftStudio />}
+          {activeTab === "givental-r-matrix" && <GiventalRMatrixStudio />}
+          {activeTab === "planetary-iar" && <IonosphericAlfvenResonatorStudio />}
           {activeTab === "lurie-higher-topos-spectral" && <LurieToposStudio />}
           {activeTab === "grr-baum-fulton-macpherson" && <GRRBaumFultonStudio />}
           {activeTab === "kazhdan-lusztig-hecke" && <KazhdanLusztigStudio />}
