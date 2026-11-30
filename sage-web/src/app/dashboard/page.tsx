@@ -414,6 +414,10 @@ import { FultonPandharipandeStudio } from "@/components/FultonPandharipandeStudi
 import { HarrisMorrisonStudio } from "@/components/HarrisMorrisonStudio";
 import { VakilMurphyStudio } from "@/components/VakilMurphyStudio";
 import { InnerCoreSuperrotationStudio } from "@/components/InnerCoreSuperrotationStudio";
+import { KollarMoriBirationalStudio } from "@/components/KollarMoriBirationalStudio";
+import { BchmFiniteGenStudio } from "@/components/BchmFiniteGenStudio";
+import { KawamataKltStudio } from "@/components/KawamataKltStudio";
+import { LithoPiezoSupergridStudio } from "@/components/LithoPiezoSupergridStudio";
 import PerelmanRicciFlowStudio from "@/components/PerelmanRicciFlowStudio";
 import GromovWittenStudio from "@/components/GromovWittenStudio";
 import QuillenDeterminantStudio from "@/components/QuillenDeterminantStudio";
@@ -560,6 +564,10 @@ const tabs = [
   { id: "harris-morrison", label: "Harris-Morrison Moduli (Cap 267)", icon: Cpu },
   { id: "vakil-murphy", label: "Vakil Murphy's Law (Cap 268)", icon: Flame },
   { id: "planetary-inner-core-rot", label: "Inner Core Rot (Option B W82)", icon: Atom },
+  { id: "kollar-mori", label: "Kollar-Mori MMP (Cap 269)", icon: ShieldCheck },
+  { id: "bchm-mmp", label: "BCHM Finite Gen (Cap 270)", icon: Cpu },
+  { id: "kawamata-klt", label: "Kawamata KLT (Cap 271)", icon: Flame },
+  { id: "planetary-litho-piezo", label: "Litho Piezo (Option B W83)", icon: Atom },
   { id: "lurie-higher-topos-spectral", label: "Lurie Spectral (Cap 188)", icon: Layers },
   { id: "grr-baum-fulton-macpherson", label: "GRR Baum-Fulton (Cap 189)", icon: Shield },
   { id: "kazhdan-lusztig-hecke", label: "Kazhdan-Lusztig (Cap 190)", icon: Compass },
@@ -1142,6 +1150,10 @@ export default function DashboardPage() {
           {activeTab === "harris-morrison" && <HarrisMorrisonStudio />}
           {activeTab === "vakil-murphy" && <VakilMurphyStudio />}
           {activeTab === "planetary-inner-core-rot" && <InnerCoreSuperrotationStudio />}
+          {activeTab === "kollar-mori" && <KollarMoriBirationalStudio />}
+          {activeTab === "bchm-mmp" && <BchmFiniteGenStudio />}
+          {activeTab === "kawamata-klt" && <KawamataKltStudio />}
+          {activeTab === "planetary-litho-piezo" && <LithoPiezoSupergridStudio />}
           {activeTab === "lurie-higher-topos-spectral" && <LurieToposStudio />}
           {activeTab === "grr-baum-fulton-macpherson" && <GRRBaumFultonStudio />}
           {activeTab === "kazhdan-lusztig-hecke" && <KazhdanLusztigStudio />}
