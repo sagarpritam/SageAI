@@ -8,6 +8,7 @@ import { APIKeyManager } from "@/components/APIKeyManager";
 import { SecuritySettings } from "@/components/SecuritySettings";
 import { IntegrationManager } from "@/components/IntegrationManager";
 import { WebhookManager } from "@/components/WebhookManager";
+import { ScimDirectoryPanel } from "@/components/ScimDirectoryPanel";
 import { AuditLog } from "@/components/AuditLog";
 import { DataExport } from "@/components/DataExport";
 import { Briefcase, ScrollText, HardDriveDownload } from "lucide-react";
@@ -69,6 +70,7 @@ export default function SettingsPage() {
             <div className="space-y-6">
               <IntegrationManager />
               <WebhookManager />
+              <ScimDirectoryPanel />
             </div>
           )}
           {activeTab === "audit" && <AuditLog />}

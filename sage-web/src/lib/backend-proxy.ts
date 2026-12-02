@@ -24,7 +24,7 @@ export function resolveBackendUrl(): string {
  */
 export async function proxyToBackend(
   backendPath: string,
-  options: { method?: "GET" | "POST" | "PUT" | "DELETE"; body?: unknown; timeoutMs?: number } = {}
+  options: { method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE"; body?: unknown; timeoutMs?: number } = {}
 ): Promise<NextResponse> {
   const { method = "GET", body, timeoutMs = 10000 } = options;
   const headers: Record<string, string> = {};

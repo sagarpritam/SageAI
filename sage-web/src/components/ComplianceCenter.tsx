@@ -16,6 +16,7 @@ import {
   Bot,
 } from "lucide-react";
 import axios from "axios";
+import { Soc2Type1EvidencePanel } from "@/components/Soc2Type1EvidencePanel";
 
 const frameworks = [
   { id: "soc2", label: "SOC 2 Type II", desc: "Trust services criteria audit", icon: "🔒" },
@@ -74,7 +75,7 @@ interface MultilingualDebrief {
 }
 
 export function ComplianceCenter() {
-  const [activeTab, setActiveTab] = useState<"frameworks" | "multilingual">("frameworks");
+  const [activeTab, setActiveTab] = useState<"frameworks" | "soc2-evidence" | "multilingual">("frameworks");
 
   // Framework state
   const [selectedFw, setSelectedFw] = useState<string | null>(null);
@@ -223,6 +224,18 @@ export function ComplianceCenter() {
           </button>
           <button
             type="button"
+            onClick={() => setActiveTab("soc2-evidence")}
+            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition ${
+              activeTab === "soc2-evidence"
+                ? "bg-emerald-900/30 text-emerald-400 border border-emerald-500/30"
+                : "text-zinc-400 hover:text-white"
+            }`}
+          >
+            <Shield className="w-4 h-4 text-emerald-400" />
+            SOC 2 Type I Evidence
+          </button>
+          <button
+            type="button"
             onClick={() => setActiveTab("multilingual")}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition ${
               activeTab === "multilingual"
@@ -345,7 +358,10 @@ export function ComplianceCenter() {
         </div>
       )}
 
-      {/* Tab 2: Multilingual Executive Debrief */}
+      {/* Tab 2: Live SOC 2 Type I Hash-Chain Evidence */}
+      {activeTab === "soc2-evidence" && <Soc2Type1EvidencePanel />}
+
+      {/* Tab 3: Multilingual Executive Debrief */}
       {activeTab === "multilingual" && (
         <div className="space-y-6">
           <div className="rounded-xl border border-zinc-800 bg-zinc-950/80 p-5 space-y-4">

@@ -16,6 +16,7 @@ import {
   Zap,
 } from "lucide-react";
 import axios from "axios";
+import { Phase35OpsPanels } from "@/components/Phase35OpsPanels";
 
 interface OperationalMetrics {
   timestamp: string;
@@ -372,6 +373,9 @@ export function ObservabilityDashboard() {
           </div>
         </div>
       </div>
+
+      {/* FinOps Quotas, Telemetry Flywheel, OTLP Export & DLQ Replay */}
+      <Phase35OpsPanels />
 
       {/* Two-Tier Staged DAST Verification */}
       <div className="bg-zinc-900/60 border border-zinc-800 rounded-xl p-5 space-y-4">

@@ -44,6 +44,16 @@ interface PatchItem {
     safe?: boolean;
     syntax_valid?: boolean;
     security_valid?: boolean;
+    tested_and_green?: boolean;
+    sandbox_execution?: {
+      sandbox_mode?: string;
+      network_isolated?: boolean;
+      compile_passed?: boolean;
+      tests_executed?: boolean;
+      tests_passed?: boolean;
+      exit_code?: number;
+      duration_ms?: number;
+    };
     reasons?: string[];
   };
   requested_by: string;
@@ -129,6 +139,8 @@ export function AutoFixPanel() {
   const [customSeverity, setCustomSeverity] = useState("HIGH");
   const [customOrigCode, setCustomOrigCode] = useState("def authenticate(user_token):\n    # Insecure token check\n    return user_token == 'master_admin'");
   const [customPatchedCode, setCustomPatchedCode] = useState("import hmac\n\ndef authenticate(user_token: str, expected_hash: str) -> bool:\n    # Constant-time comparison preventing timing attacks\n    return hmac.compare_digest(str(user_token), str(expected_hash))");
+  const [customTestCode, setCustomTestCode] = useState("");
+  const [recordingOutcomeId, setRecordingOutcomeId] = useState<string | null>(null);
 
   // Scan state
   const [repo, setRepo] = useState("");
@@ -204,7 +216,7 @@ export function AutoFixPanel() {
     }
 
     try {
-      const res = await axios.post("/api/autofix/propose", {
+      const payload: Record<string, unknown> = {
         repository: proposeRepo,
         file_path: filePath,
         vulnerability_type: vulnType,
@@ -212,12 +224,19 @@ export function AutoFixPanel() {
         original_code: origCode,
         patched_code: patchedCode,
         base_branch: proposeBranch,
-      });
+      };
+      if (selectedTemplateId === "custom" && customTestCode.trim()) {
+        payload.test_code = customTestCode.trim();
+      }
+      const res = await axios.post("/api/autofix/propose", payload);
 
       if (res.data?.status === "proposed" || res.data?.patch_id) {
         setProposeMsg({
           type: "success",
-          text: "Patch passed AST validation and has been submitted to the review queue!",
+          text:
+            res.data?.sandbox_details?.tested_and_green
+              ? "Patch passed AST + ephemeral sandbox tests (Tested & Green) and entered the review queue!"
+              : "Patch passed AST validation and has been submitted to the review queue!",
         });
         await fetchPatches();
         setActiveTab("queue");
@@ -290,6 +309,31 @@ export function AutoFixPanel() {
       }
     } finally {
       setActionLoadingId(null);
+    }
+  };
+
+  const handleRecordPatchOutcome = async (patchId: string, cleanMerge: boolean) => {
+    setRecordingOutcomeId(patchId);
+    setQueueError(null);
+    try {
+      await axios.post("/api/growth/flywheel/patch-outcome", {
+        patch_id: patchId,
+        ci_passed: true,
+        merged_without_edits: cleanMerge,
+        edited_before_merge: !cleanMerge,
+        rejected: false,
+      });
+      await fetchPatches();
+    } catch (err: unknown) {
+      if (axios.isAxiosError(err)) {
+        setQueueError(
+          `Telemetry outcome error: ${err.response?.data?.detail || err.response?.data?.error || err.message}`
+        );
+      } else {
+        setQueueError("Failed to record patch merge outcome.");
+      }
+    } finally {
+      setRecordingOutcomeId(null);
     }
   };
 
@@ -456,7 +500,10 @@ export function AutoFixPanel() {
                 const isActionLoading = actionLoadingId === patch.id;
                 const isProposed = patch.status === "proposed";
                 const isApproved = patch.status === "approved";
+                const isApplied = patch.status === "applied";
                 const isRejected = patch.status === "rejected";
+                const isTestedAndGreen = Boolean(patch.sandbox_details?.tested_and_green);
+                const sandboxExec = patch.sandbox_details?.sandbox_execution;
 
                 return (
                   <div
@@ -505,6 +552,11 @@ export function AutoFixPanel() {
                             <Check className="w-3.5 h-3.5" /> Approved & PR Dispatched
                           </span>
                         )}
+                        {isApplied && (
+                          <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-900/50 border border-emerald-500/50 text-emerald-200 flex items-center gap-1.5">
+                            <CheckCircle className="w-3.5 h-3.5 text-emerald-400" /> Merged Cleanly
+                          </span>
+                        )}
                         {isRejected && (
                           <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-zinc-800 border border-zinc-700 text-zinc-400 flex items-center gap-1.5">
                             <X className="w-3.5 h-3.5" /> Rejected
@@ -519,8 +571,20 @@ export function AutoFixPanel() {
                         <CheckCircle className="w-3 h-3 text-emerald-400" /> AST Syntax Validated
                       </span>
                       <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-black/40 border border-zinc-800 text-zinc-300 font-mono">
-                        <CheckCircle className="w-3 h-3 text-emerald-400" /> Sandboxed Isolation
+                        <CheckCircle className="w-3 h-3 text-emerald-400" />{" "}
+                        {sandboxExec?.network_isolated
+                          ? `Ephemeral Sandbox (${sandboxExec.sandbox_mode || "isolated"})`
+                          : "Sandboxed Isolation"}
                       </span>
+                      {isTestedAndGreen && (
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-950/60 border border-emerald-700/60 text-emerald-300 font-mono font-semibold">
+                          <CheckCircle className="w-3 h-3 text-emerald-400" /> Tested &amp; Green
+                          {sandboxExec?.tests_executed ? " (Tests Passed)" : " (Compiled)"}
+                          {typeof sandboxExec?.duration_ms === "number"
+                            ? ` · ${sandboxExec.duration_ms}ms`
+                            : ""}
+                        </span>
+                      )}
                       <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-black/40 border border-zinc-800 text-zinc-300 font-mono">
                         <Shield className="w-3 h-3 text-emerald-400" /> Human Review Enforced
                       </span>
@@ -665,6 +729,38 @@ export function AutoFixPanel() {
                                 <Check className="w-3.5 h-3.5" /> Approve & Open PR
                               </>
                             )}
+                          </button>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Telemetry Flywheel Outcome Recording (For approved PRs) */}
+                    {isApproved && (
+                      <div className="pt-2 border-t border-zinc-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <span className="text-[11px] font-mono text-zinc-400">
+                          Close the SagePatch telemetry loop once CI completes on the PR branch:
+                        </span>
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => handleRecordPatchOutcome(patch.id, false)}
+                            disabled={recordingOutcomeId === patch.id}
+                            className="px-3 py-1 rounded-lg border border-zinc-700 hover:bg-zinc-800 text-zinc-300 text-xs font-medium transition-colors disabled:opacity-50"
+                          >
+                            Merged With Edits
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleRecordPatchOutcome(patch.id, true)}
+                            disabled={recordingOutcomeId === patch.id}
+                            className="px-3 py-1 rounded-lg bg-emerald-950/70 border border-emerald-700/60 hover:bg-emerald-900/60 text-emerald-300 text-xs font-semibold transition-colors flex items-center gap-1.5 disabled:opacity-50"
+                          >
+                            {recordingOutcomeId === patch.id ? (
+                              <Loader2 className="w-3 h-3 animate-spin" />
+                            ) : (
+                              <CheckCircle className="w-3 h-3 text-emerald-400" />
+                            )}
+                            Mark Merged Cleanly
                           </button>
                         </div>
                       </div>
@@ -842,6 +938,19 @@ export function AutoFixPanel() {
                       className="w-full p-3 bg-zinc-950 rounded-lg border border-emerald-900/40 text-[11px] text-emerald-300 font-mono focus:outline-none focus:border-emerald-500 leading-relaxed"
                     />
                   </div>
+                </div>
+
+                <div>
+                  <span className="text-[11px] font-mono text-cyan-400 block mb-1">
+                    Ephemeral Sandbox Verification Test (Optional pytest snippet for Tested &amp; Green):
+                  </span>
+                  <textarea
+                    value={customTestCode}
+                    onChange={(e) => setCustomTestCode(e.target.value)}
+                    rows={3}
+                    placeholder="def test_patch_behavior():&#10;    assert True"
+                    className="w-full p-3 bg-zinc-950 rounded-lg border border-cyan-900/40 text-[11px] text-cyan-200 font-mono focus:outline-none focus:border-cyan-500 leading-relaxed"
+                  />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
