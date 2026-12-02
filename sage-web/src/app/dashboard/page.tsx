@@ -470,6 +470,10 @@ import SchreiederTorsionStudio from "@/components/SchreiederTorsionStudio";
 import KtSpecializationStudio from "@/components/KtSpecializationStudio";
 import NicaiseShinderStudio from "@/components/NicaiseShinderStudio";
 import InterstellarBowWaveStudio from "@/components/InterstellarBowWaveStudio";
+import KuznetsovHpdStudio from "@/components/KuznetsovHpdStudio";
+import AddingtonThomasStudio from "@/components/AddingtonThomasStudio";
+import HassettNlStudio from "@/components/HassettNlStudio";
+import HeliotailLymanStudio from "@/components/HeliotailLymanStudio";
 import PerelmanRicciFlowStudio from "@/components/PerelmanRicciFlowStudio";
 import GromovWittenStudio from "@/components/GromovWittenStudio";
 import QuillenDeterminantStudio from "@/components/QuillenDeterminantStudio";
@@ -672,6 +676,10 @@ const tabs = [
   { id: "kt-specialization", label: "KT Specialization (Cap 309)", icon: Cpu },
   { id: "nicaise-shinder", label: "Nicaise-Shinder (Cap 310)", icon: Flame },
   { id: "planetary-bowwave", label: "Bow Wave Plasma (Option B W96)", icon: Atom },
+  { id: "kuznetsov-hpd", label: "Kuznetsov HPD (Cap 311)", icon: ShieldCheck },
+  { id: "addington-thomas", label: "Addington-Thomas (Cap 312)", icon: Cpu },
+  { id: "hassett-nl", label: "Hassett NL (Cap 313)", icon: Flame },
+  { id: "planetary-heliotail", label: "Heliotail Lyman (Option B W97)", icon: Atom },
   { id: "lurie-higher-topos-spectral", label: "Lurie Spectral (Cap 188)", icon: Layers },
   { id: "grr-baum-fulton-macpherson", label: "GRR Baum-Fulton (Cap 189)", icon: Shield },
   { id: "kazhdan-lusztig-hecke", label: "Kazhdan-Lusztig (Cap 190)", icon: Compass },
@@ -1310,6 +1318,10 @@ export default function DashboardPage() {
           {activeTab === "kt-specialization" && <KtSpecializationStudio />}
           {activeTab === "nicaise-shinder" && <NicaiseShinderStudio />}
           {activeTab === "planetary-bowwave" && <InterstellarBowWaveStudio />}
+          {activeTab === "kuznetsov-hpd" && <KuznetsovHpdStudio />}
+          {activeTab === "addington-thomas" && <AddingtonThomasStudio />}
+          {activeTab === "hassett-nl" && <HassettNlStudio />}
+          {activeTab === "planetary-heliotail" && <HeliotailLymanStudio />}
           {activeTab === "lurie-higher-topos-spectral" && <LurieToposStudio />}
           {activeTab === "grr-baum-fulton-macpherson" && <GRRBaumFultonStudio />}
           {activeTab === "kazhdan-lusztig-hecke" && <KazhdanLusztigStudio />}
