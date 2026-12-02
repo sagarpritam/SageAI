@@ -32,10 +32,13 @@ async def test_warroom_manager_emit_event():
 
 
 @pytest.mark.asyncio
-async def test_warroom_rest_endpoints(client):
-    """Verify GET and POST /warroom/events."""
+async def test_warroom_rest_endpoints(client, auth_headers):
+    """Verify GET and POST /warroom/events enforce auth and broadcast telemetry."""
+    unauth = await client.get("/warroom/events")
+    assert unauth.status_code in (401, 403)
+
     # 1. GET events
-    res_get = await client.get("/warroom/events")
+    res_get = await client.get("/warroom/events", headers=auth_headers)
     assert res_get.status_code == 200
     data = res_get.json()
     assert data["status"] == "success"
@@ -44,6 +47,7 @@ async def test_warroom_rest_endpoints(client):
     # 2. POST event
     res_post = await client.post(
         "/warroom/events",
+        headers=auth_headers,
         json={
             "type": "finding.discovered",
             "source": "NIDSSweeper",

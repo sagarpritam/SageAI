@@ -10,7 +10,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
-from app.core.security import get_current_user
+from app.core.security import get_current_user, resolve_org_id
 from app.models.organization import Organization
 from app.services.audit_chain import audit_chain
 from app.services.incident_response.soar_engine import soar_engine
@@ -47,12 +47,15 @@ class ReverseEngineerRequest(BaseModel):
 async def list_incidents(
     limit: int = 50,
     current_user: dict = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
 ):
     """List active security incidents prioritized by severity."""
-    org_id = current_user.get("org") or current_user.get("org_id") or "system"
+    org_id = resolve_org_id(current_user)
     return {
         "status": "success",
-        "incidents": soar_engine.list_incidents(limit=limit, org_id=org_id),
+        "incidents": await soar_engine.async_list_incidents(
+            db, org_id=org_id, limit=limit
+        ),
     }
 
 
@@ -60,9 +63,11 @@ async def list_incidents(
 async def get_incident(
     incident_id: str,
     current_user: dict = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
 ):
-    """Retrieve details and audit timeline of a specific incident."""
-    incident = soar_engine.get_incident(incident_id)
+    """Retrieve details and audit timeline of a specific tenant-owned incident."""
+    org_id = resolve_org_id(current_user)
+    incident = await soar_engine.async_get_incident(db, incident_id, org_id=org_id)
     if not incident:
         raise HTTPException(status_code=404, detail=f"Incident {incident_id} not found")
     return {
@@ -75,14 +80,16 @@ async def get_incident(
 async def ingest_alert(
     payload: IngestAlertRequest,
     current_user: dict = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
 ):
     """
     Ingest a security event or detector alert into the SOAR engine.
     Automatically correlates events, executes zero-risk safety containment actions,
     queues guarded high-impact playbooks, and records to the cryptographic audit chain.
     """
-    org_id = current_user.get("org") or current_user.get("org_id") or "system"
-    incident = soar_engine.create_incident(
+    org_id = resolve_org_id(current_user)
+    incident = await soar_engine.async_create_incident(
+        db=db,
         title=payload.title,
         severity=payload.severity,
         source=payload.source,
@@ -117,25 +124,30 @@ async def execute_containment_action(
     incident_id: str,
     request: ActionExecutionRequest,
     current_user: dict = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
 ):
     """
     Execute a defensive containment action with human-in-the-loop authorization.
     High-impact actions require 'admin', 'ciso', or 'owner' role.
     """
-    user_email = current_user.get("email", "anonymous")
+    org_id = resolve_org_id(current_user)
+    user_email = current_user.get("email") or current_user.get("sub") or "anonymous"
     user_role = current_user.get("role", "viewer")
 
-    res = soar_engine.execute_high_impact_action(
+    res = await soar_engine.async_execute_high_impact_action(
+        db=db,
         incident_id=incident_id,
         action_name=request.action,
         approved_by=user_email,
         role=user_role,
+        org_id=org_id,
     )
 
     if res.get("status") == "BLOCKED_BY_SAFETY_POLICY":
         raise HTTPException(status_code=403, detail=res["message"])
     elif res.get("status") == "error":
-        raise HTTPException(status_code=400, detail=res["message"])
+        code = 404 if "not found" in res.get("message", "").lower() else 400
+        raise HTTPException(status_code=code, detail=res["message"])
 
     return res
 
@@ -156,13 +168,12 @@ async def remediate_incident_via_sagepatch(
     Generates an automated AST-validated SagePatch code fix for an active incident
     and queues it for human review in the AutoFix Review Queue.
     """
-    incident = soar_engine.get_incident(incident_id)
+    org_id = resolve_org_id(current_user)
+    incident = await soar_engine.async_get_incident(db, incident_id, org_id=org_id)
     if not incident:
         raise HTTPException(status_code=404, detail=f"Incident {incident_id} not found")
 
     title_lower = incident.get("title", "").lower()
-    incident.get("details", {})
-    org_id = str(current_user.get("org") or current_user.get("org_id") or "system")
 
     # Ensure Organization exists in DB to satisfy foreign key constraint
     org = await db.get(Organization, org_id)
@@ -269,7 +280,7 @@ async def remediate_incident_via_sagepatch(
         "executed_by": "SagePatch Closed-Loop Engine",
         "details": f"Proposed patch {patch.id} for {vuln_type} in {file_path}. Awaiting human review in AutoFix Queue.",
     }
-    incident.get("executed_actions", []).append(action_record)
+    await soar_engine.async_record_action(db, incident_id, org_id, action_record)
 
     audit_chain.record_action(
         actor="SagePatch Auto-Fix Engine",

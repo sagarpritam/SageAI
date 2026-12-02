@@ -8,6 +8,7 @@ Usage:
 import asyncio
 import logging
 import os
+import time
 
 from celery import Celery
 from celery.schedules import crontab
@@ -90,6 +91,7 @@ def run_scan_task(self, scan_id: str, target: str, org_id: str, **kwargs):
         from app.models.scan import Scan
 
         async with AsyncSessionLocal() as db:
+            scan_t0 = time.perf_counter()
             try:
                 self.update_state(
                     state="SCANNING", meta={"target": target, "progress": 25}
@@ -135,6 +137,11 @@ def run_scan_task(self, scan_id: str, target: str, org_id: str, **kwargs):
                         db.add(finding)
 
                     await db.commit()
+                    from app.core.observability import record_scan_observation
+
+                    record_scan_observation(
+                        "completed", "celery", time.perf_counter() - scan_t0
+                    )
                     logger.info(
                         "Task %s: completed with %d findings", scan_id, len(findings)
                     )
@@ -172,16 +179,34 @@ def run_scan_task(self, scan_id: str, target: str, org_id: str, **kwargs):
                 }
             except Exception as exc:
                 logger.error("Task %s failed: %s", scan_id, exc, exc_info=True)
+                from app.core.observability import record_scan_observation
+                from app.services.worker.dlq import enqueue_dead_letter
+
+                record_scan_observation(
+                    "failed", "celery", time.perf_counter() - scan_t0
+                )
 
                 # Mark scan as failed in DB
                 try:
                     result = await db.execute(select(Scan).where(Scan.id == scan_id))
                     scan = result.scalar_one_or_none()
+                    attempts = 1
                     if scan:
                         scan.status = "failed"
                         scan.stage = "error"
                         scan.retry_count += 1
+                        attempts = scan.retry_count
                         await db.commit()
+
+                    await enqueue_dead_letter(
+                        db=db,
+                        queue_name="scan_worker",
+                        job_type="celery_scan",
+                        organization_id=org_id,
+                        payload={"scan_id": scan_id, "target": target},
+                        error_message=str(exc),
+                        attempts=attempts,
+                    )
 
                     await log_audit_event(
                         db=db,

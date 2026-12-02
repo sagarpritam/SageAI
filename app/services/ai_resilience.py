@@ -12,7 +12,19 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from typing import Any, Dict, Optional
 
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.core.observability import record_llm_cost_metric
+from app.models.operations import OrgLLMUsage
+from app.models.organization import Organization
+from app.services.subscription import get_llm_budget_usd
+from app.utils.helpers import utc_now
+
 logger = logging.getLogger("SageAI.ai_resilience")
+
+
+class LLMQuotaExceededError(Exception):
+    """Raised when an organization exceeds its monthly LLM USD spend quota."""
 
 
 # ── Circuit Breaker ──────────────────────────────────
@@ -383,15 +395,32 @@ class TokenTracker:
     INPUT_PRICE_PER_1M: float = 0.15
     OUTPUT_PRICE_PER_1M: float = 0.60
 
-    def record_usage(self, org_id: str, prompt_tokens: int, completion_tokens: int):
-        """Record token usage for an organization."""
+    def compute_cost(self, prompt_tokens: int, completion_tokens: int) -> float:
+        return (prompt_tokens / 1_000_000) * self.INPUT_PRICE_PER_1M + (
+            completion_tokens / 1_000_000
+        ) * self.OUTPUT_PRICE_PER_1M
+
+    def record_usage(
+        self,
+        org_id: str,
+        prompt_tokens: int,
+        completion_tokens: int,
+        provider: str = "openai",
+        model: str = "default",
+    ):
+        """Record token usage for an organization in cache and Prometheus counters."""
+        cost = self.compute_cost(prompt_tokens, completion_tokens)
         entry = self.usage[org_id]
         entry["prompt_tokens"] += prompt_tokens
         entry["completion_tokens"] += completion_tokens
         entry["request_count"] += 1
-        entry["total_cost"] += (prompt_tokens / 1_000_000) * self.INPUT_PRICE_PER_1M + (
-            completion_tokens / 1_000_000
-        ) * self.OUTPUT_PRICE_PER_1M
+        entry["total_cost"] += cost
+        record_llm_cost_metric(
+            provider=provider,
+            model=model,
+            total_tokens=prompt_tokens + completion_tokens,
+            cost_usd=cost,
+        )
         logger.info(
             f"Token usage for org {org_id}: +{prompt_tokens}in/{completion_tokens}out, total=${entry['total_cost']:.4f}"
         )
@@ -402,6 +431,86 @@ class TokenTracker:
     def check_budget(self, org_id: str, max_cost: float = 10.0) -> bool:
         """Check if org is within budget. Returns True if OK."""
         return self.usage[org_id]["total_cost"] < max_cost
+
+    async def _resolve_org_budget_usd(
+        self, db: AsyncSession, org_id: str, usage_row: Optional[OrgLLMUsage] = None
+    ) -> float:
+        if usage_row and usage_row.monthly_budget_usd is not None:
+            return float(usage_row.monthly_budget_usd)
+        org = await db.get(Organization, org_id)
+        plan = org.plan if org else "starter"
+        return get_llm_budget_usd(plan)
+
+    async def async_get_usage(self, db: AsyncSession, org_id: str) -> Dict[str, Any]:
+        row = await db.get(OrgLLMUsage, org_id)
+        budget_usd = await self._resolve_org_budget_usd(db, org_id, row)
+        if row is None:
+            cached = self.get_usage(org_id)
+            spent = float(cached.get("total_cost", 0.0))
+            return {
+                "organization_id": org_id,
+                "prompt_tokens": int(cached.get("prompt_tokens", 0)),
+                "completion_tokens": int(cached.get("completion_tokens", 0)),
+                "request_count": int(cached.get("request_count", 0)),
+                "total_cost_usd": round(spent, 6),
+                "monthly_budget_usd": budget_usd,
+                "remaining_budget_usd": round(max(budget_usd - spent, 0.0), 6),
+                "quota_exceeded": spent >= budget_usd,
+            }
+        spent = float(row.total_cost_usd or 0.0)
+        return {
+            "organization_id": org_id,
+            "prompt_tokens": int(row.prompt_tokens),
+            "completion_tokens": int(row.completion_tokens),
+            "request_count": int(row.request_count),
+            "total_cost_usd": round(spent, 6),
+            "monthly_budget_usd": budget_usd,
+            "remaining_budget_usd": round(max(budget_usd - spent, 0.0), 6),
+            "quota_exceeded": spent >= budget_usd,
+        }
+
+    async def async_check_budget(self, db: AsyncSession, org_id: str) -> bool:
+        usage_summary = await self.async_get_usage(db, org_id)
+        return not usage_summary["quota_exceeded"]
+
+    async def async_record_usage(
+        self,
+        db: AsyncSession,
+        org_id: str,
+        prompt_tokens: int,
+        completion_tokens: int,
+        provider: str = "openai",
+        model: str = "default",
+    ) -> Dict[str, Any]:
+        cost = self.compute_cost(prompt_tokens, completion_tokens)
+        self.record_usage(
+            org_id=org_id,
+            prompt_tokens=prompt_tokens,
+            completion_tokens=completion_tokens,
+            provider=provider,
+            model=model,
+        )
+        now = utc_now()
+        row = await db.get(OrgLLMUsage, org_id)
+        if row is None:
+            row = OrgLLMUsage(
+                organization_id=org_id,
+                prompt_tokens=prompt_tokens,
+                completion_tokens=completion_tokens,
+                request_count=1,
+                total_cost_usd=cost,
+                period_start=now,
+                updated_at=now,
+            )
+            db.add(row)
+        else:
+            row.prompt_tokens += prompt_tokens
+            row.completion_tokens += completion_tokens
+            row.request_count += 1
+            row.total_cost_usd += cost
+            row.updated_at = now
+        await db.commit()
+        return await self.async_get_usage(db, org_id)
 
 
 # Global token tracker

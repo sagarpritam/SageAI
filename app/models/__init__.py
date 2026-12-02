@@ -7,6 +7,13 @@ from app.models.audit_log import AuditLog
 from app.models.finding import Finding, FindingSeverity, FindingStatus
 from app.models.knowledge_graph import GraphEdge, GraphNode
 from app.models.notification import Notification, NotificationChannel
+from app.models.operations import (
+    CanaryTokenRecord,
+    DeadLetterJob,
+    DeceptionEventRecord,
+    OrgLLMUsage,
+    SecurityIncident,
+)
 from app.models.organization import Organization
 from app.models.remediation_patch import PatchStatus, RemediationPatch
 from app.models.role import RoleEnum
@@ -41,4 +48,9 @@ __all__ = [
     "GraphEdge",
     "RemediationPatch",
     "PatchStatus",
+    "SecurityIncident",
+    "CanaryTokenRecord",
+    "DeceptionEventRecord",
+    "OrgLLMUsage",
+    "DeadLetterJob",
 ]

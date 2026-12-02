@@ -1,3 +1,4 @@
+import asyncio
 import hashlib
 import hmac
 import ipaddress
@@ -218,8 +219,50 @@ async def delete_webhook(
     return {"message": "Webhook deleted"}
 
 
+async def deliver_single_webhook(
+    url: str,
+    secret: str,
+    event: str,
+    payload: dict,
+    max_attempts: int = 2,
+) -> tuple[bool, str]:
+    """Deliver one webhook payload with SSRF guard and short retry backoff."""
+    is_safe, error_msg = is_safe_webhook_url(url)
+    if not is_safe:
+        return False, f"Blocked unsafe URL: {error_msg}"
+
+    body = json.dumps(payload, default=str)
+    signature = hmac.new(
+        secret.encode(), body.encode(), hashlib.sha256
+    ).hexdigest()
+    headers = {
+        "Content-Type": "application/json",
+        "X-SageAI-Signature": f"sha256={signature}",
+        "X-SageAI-Event": event,
+    }
+
+    last_error = ""
+    async with httpx.AsyncClient(timeout=10) as client:
+        for attempt in range(max_attempts):
+            try:
+                response = await client.post(url, content=body, headers=headers)
+                if 200 <= response.status_code < 400:
+                    logger.info(f"Webhook delivered: {event} → {url}")
+                    return True, ""
+                last_error = f"HTTP {response.status_code}"
+            except Exception as exc:
+                last_error = str(exc)
+
+            if attempt < max_attempts - 1:
+                await asyncio.sleep(0.25 * (2**attempt))
+
+    return False, last_error or "Webhook delivery failed"
+
+
 async def fire_webhook(event: str, org_id: str, payload: dict, db: AsyncSession):
-    """Fire all active webhooks for an event in an organization."""
+    """Fire all active webhooks for an event in an organization, enqueueing failures to DLQ."""
+    from app.services.worker.dlq import enqueue_dead_letter
+
     result = await db.execute(
         select(Webhook).where(
             Webhook.organization_id == org_id,
@@ -229,34 +272,28 @@ async def fire_webhook(event: str, org_id: str, payload: dict, db: AsyncSession)
     )
     webhooks = result.scalars().all()
 
-    body = json.dumps(payload)
-
-    async with httpx.AsyncClient(timeout=10) as client:
-        for hook in webhooks:
-            is_safe, error_msg = is_safe_webhook_url(hook.url)
-            if not is_safe:
-                logger.warning(
-                    "Skipping webhook delivery to unsafe URL %s: %s",
-                    hook.url,
-                    error_msg,
-                )
-                continue
-
-            # HMAC signature for verification
-            signature = hmac.new(
-                hook.secret.encode(), body.encode(), hashlib.sha256
-            ).hexdigest()
-
-            try:
-                await client.post(
-                    hook.url,
-                    content=body,
-                    headers={
-                        "Content-Type": "application/json",
-                        "X-SageAI-Signature": f"sha256={signature}",
-                        "X-SageAI-Event": event,
-                    },
-                )
-                logger.info(f"Webhook delivered: {event} → {hook.url}")
-            except Exception as e:
-                logger.error(f"Webhook failed: {event} → {hook.url}: {e}")
+    for hook in webhooks:
+        ok, err = await deliver_single_webhook(
+            url=hook.url,
+            secret=hook.secret,
+            event=event,
+            payload=payload,
+            max_attempts=2,
+        )
+        if not ok:
+            logger.error(f"Webhook failed after retries: {event} → {hook.url}: {err}")
+            await enqueue_dead_letter(
+                db=db,
+                queue_name="webhook_delivery",
+                job_type=event,
+                organization_id=org_id,
+                payload={
+                    "webhook_id": hook.id,
+                    "url": hook.url,
+                    "secret": hook.secret,
+                    "event": event,
+                    "payload": payload,
+                },
+                error_message=err,
+                attempts=2,
+            )

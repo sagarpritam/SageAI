@@ -4,7 +4,7 @@ import logging
 import time
 from typing import Any, Dict, Optional
 
-from app.services.ai_resilience import token_tracker
+from app.services.ai_resilience import LLMQuotaExceededError, token_tracker
 
 from .anthropic_client import AnthropicClient
 from .base import BaseLLM
@@ -75,6 +75,45 @@ class LLMGateway:
         """Determines the optimal LLM provider based on task requirements."""
         return TASK_SPECIALIZATION_ROUTING.get(task_type.lower(), self.default_provider)
 
+    async def _check_durable_budget(self, org_id: str) -> bool:
+        try:
+            from app.core.database import AsyncSessionLocal
+
+            async with AsyncSessionLocal() as db:
+                return await token_tracker.async_check_budget(db, org_id)
+        except Exception:
+            # Fallback to in-memory tracker in isolated unit tests without DB schema
+            return token_tracker.check_budget(org_id)
+
+    async def _persist_durable_usage(
+        self,
+        org_id: str,
+        prompt_tokens: int,
+        completion_tokens: int,
+        provider: str,
+        model: str,
+    ) -> None:
+        try:
+            from app.core.database import AsyncSessionLocal
+
+            async with AsyncSessionLocal() as db:
+                await token_tracker.async_record_usage(
+                    db=db,
+                    org_id=org_id,
+                    prompt_tokens=prompt_tokens,
+                    completion_tokens=completion_tokens,
+                    provider=provider,
+                    model=model,
+                )
+        except Exception:
+            token_tracker.record_usage(
+                org_id=org_id,
+                prompt_tokens=prompt_tokens,
+                completion_tokens=completion_tokens,
+                provider=provider,
+                model=model,
+            )
+
     async def generate(
         self,
         prompt: str,
@@ -87,8 +126,13 @@ class LLMGateway:
         **kwargs,
     ) -> str:
         """
-        Generate completion across unified interface with circuit breaking and fallback.
+        Generate completion across unified interface with circuit breaking, FinOps quota guard, and fallback.
         """
+        if track_tokens and org_id and not await self._check_durable_budget(org_id):
+            raise LLMQuotaExceededError(
+                f"Organization '{org_id}' exceeded monthly LLM token cost quota."
+            )
+
         if task_type and not provider:
             initial_provider = self.route_task(task_type)
         else:
@@ -130,12 +174,14 @@ class LLMGateway:
                         tokens_used=tokens_used,
                     )
 
-                    # Global token tracking
+                    # Global token & FinOps tracking (Postgres + Prometheus)
                     if track_tokens and org_id:
-                        token_tracker.record_usage(
+                        await self._persist_durable_usage(
                             org_id=org_id,
                             prompt_tokens=usage.get("prompt_tokens", 0),
                             completion_tokens=usage.get("completion_tokens", 0),
+                            provider=current_provider,
+                            model=model or client.default_model,
                         )
 
                     # Reset circuit breaker on success

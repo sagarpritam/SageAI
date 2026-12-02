@@ -5,8 +5,10 @@ and an in-memory ring buffer for inspecting trace waterfalls across API, DB,
 worker fleet, LLM, and alerting operations.
 """
 
+import asyncio
 import contextvars
 import dataclasses
+import os
 import re
 import threading
 import time
@@ -202,6 +204,7 @@ class TracingMiddleware(BaseHTTPMiddleware):
                 },
             )
             trace_storage.record_span(span)
+            _schedule_otlp_export(span)
 
             # Reset contextvars
             current_trace_id_var.reset(t_token)
@@ -235,4 +238,94 @@ def record_child_span(
         attributes=attributes or {},
     )
     trace_storage.record_span(span)
+    _schedule_otlp_export(span)
     return span
+
+
+def _span_to_otlp(span_dict: Dict[str, Any]) -> Dict[str, Any]:
+    start_ns = int(float(span_dict["start_time"]) * 1_000_000_000)
+    end_ns = int(float(span_dict["end_time"]) * 1_000_000_000)
+    attrs = [
+        {"key": str(k), "value": {"stringValue": str(v)}}
+        for k, v in (span_dict.get("attributes") or {}).items()
+    ]
+    return {
+        "traceId": span_dict["trace_id"],
+        "spanId": span_dict["span_id"],
+        "parentSpanId": span_dict.get("parent_span_id") or "",
+        "name": span_dict["name"],
+        "kind": 2,
+        "startTimeUnixNano": str(start_ns),
+        "endTimeUnixNano": str(end_ns),
+        "attributes": attrs,
+        "status": {"code": 2 if span_dict.get("status") == "error" else 1},
+    }
+
+
+def build_otlp_traces_payload(limit: int = 50) -> Dict[str, Any]:
+    """Build OTLP/HTTP JSON resourceSpans payload from recent recorded spans."""
+    otlp_spans: List[Dict[str, Any]] = []
+    for trace_meta in trace_storage.get_recent_traces(limit=limit):
+        spans = trace_storage.get_trace(trace_meta["trace_id"]) or []
+        for s in spans:
+            otlp_spans.append(_span_to_otlp(s))
+
+    return {
+        "resourceSpans": [
+            {
+                "resource": {
+                    "attributes": [
+                        {"key": "service.name", "value": {"stringValue": "sageai-api"}},
+                        {
+                            "key": "deployment.environment",
+                            "value": {"stringValue": os.getenv("ENV", "development")},
+                        },
+                    ]
+                },
+                "scopeSpans": [
+                    {
+                        "scope": {"name": "sageai.telemetry", "version": "1.0.0"},
+                        "spans": otlp_spans,
+                    }
+                ],
+            }
+        ]
+    }
+
+
+async def _post_otlp_span(endpoint: str, span_dict: Dict[str, Any]) -> None:
+    try:
+        import httpx
+
+        payload = {
+            "resourceSpans": [
+                {
+                    "resource": {
+                        "attributes": [
+                            {"key": "service.name", "value": {"stringValue": "sageai-api"}}
+                        ]
+                    },
+                    "scopeSpans": [
+                        {
+                            "scope": {"name": "sageai.telemetry"},
+                            "spans": [_span_to_otlp(span_dict)],
+                        }
+                    ],
+                }
+            ]
+        }
+        async with httpx.AsyncClient(timeout=2.0) as client:
+            await client.post(endpoint, json=payload)
+    except Exception:
+        pass
+
+
+def _schedule_otlp_export(span: TraceSpan) -> None:
+    endpoint = os.getenv("OTEL_EXPORTER_OTLP_ENDPOINT", "").strip()
+    if not endpoint:
+        return
+    try:
+        loop = asyncio.get_running_loop()
+        loop.create_task(_post_otlp_span(endpoint, span.to_dict()))
+    except RuntimeError:
+        pass

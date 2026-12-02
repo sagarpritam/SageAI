@@ -7,15 +7,24 @@ Exposes:
 - POST /dast/scan: Two-tier DAST scanner (passive baseline + authorized staging active)
 """
 
+from datetime import datetime, timezone
+from typing import Optional
+
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from pydantic import BaseModel, Field
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
-from app.core.security import get_current_user
-from app.core.telemetry import trace_storage
+from app.core.security import get_current_user, require_role, resolve_org_id
+from app.core.telemetry import build_otlp_traces_payload, trace_storage
+from app.models.organization import Organization
+from app.models.scan import Scan
+from app.services.ai_resilience import token_tracker
 from app.services.dast.zap_scanner import DASTAuthorizationError, StagedDASTScanner
 from app.services.monitoring.metrics_service import get_operational_metrics
+from app.services.subscription import get_plan
+from app.services.worker.dlq import list_dead_letters, replay_dead_letter
 
 router = APIRouter(tags=["Observability & Release Hardening"])
 
@@ -85,6 +94,83 @@ async def operational_scorecard(
 ):
     """Real-time operational reliability metrics (Queue backlog, Alert SLA, Threat feed freshness)."""
     return await get_operational_metrics(db)
+
+
+@router.get("/telemetry/otel")
+async def export_otlp_traces(
+    limit: int = Query(default=30, ge=1, le=100),
+    current_user: dict = Depends(get_current_user),
+):
+    """Export recent spans in OpenTelemetry OTLP/HTTP JSON format."""
+    return build_otlp_traces_payload(limit=limit)
+
+
+@router.get("/metrics/finops")
+async def get_finops_quota_metrics(
+    current_user: dict = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    """Return tenant-scoped LLM token/USD spend and monthly scan quota utilization."""
+    org_id = resolve_org_id(current_user)
+    llm_usage = await token_tracker.async_get_usage(db, org_id)
+
+    org = await db.get(Organization, org_id)
+    plan_name = org.plan if org else "starter"
+    plan_limits = get_plan(plan_name)
+    month_start = datetime.now(timezone.utc).replace(
+        day=1, hour=0, minute=0, second=0, microsecond=0
+    )
+    scan_res = await db.execute(
+        select(func.count(Scan.id)).where(
+            Scan.organization_id == org_id,
+            Scan.created_at >= month_start,
+        )
+    )
+    monthly_scans = int(scan_res.scalar() or 0)
+    max_scans = int(plan_limits.get("max_scans_per_month", 20))
+
+    return {
+        "organization_id": org_id,
+        "plan": plan_name,
+        "llm_quota": llm_usage,
+        "scan_quota": {
+            "scans_this_month": monthly_scans,
+            "max_scans_per_month": max_scans,
+            "remaining_scans": -1 if max_scans == -1 else max(max_scans - monthly_scans, 0),
+        },
+    }
+
+
+@router.get("/ops/dlq")
+async def get_org_dlq_jobs(
+    status_filter: Optional[str] = Query(default=None, alias="status"),
+    limit: int = Query(default=50, ge=1, le=200),
+    current_user: dict = Depends(require_role("admin")),
+    db: AsyncSession = Depends(get_db),
+):
+    """List Dead-Letter Queue jobs scoped strictly to the caller's organization (admin only)."""
+    org_id = resolve_org_id(current_user)
+    jobs = await list_dead_letters(
+        db=db, organization_id=org_id, status=status_filter, limit=limit
+    )
+    return {"count": len(jobs), "jobs": jobs}
+
+
+@router.post("/ops/dlq/{job_id}/replay")
+async def replay_org_dlq_job(
+    job_id: str,
+    current_user: dict = Depends(require_role("admin")),
+    db: AsyncSession = Depends(get_db),
+):
+    """Replay a failed scan or webhook job from the Dead-Letter Queue (admin only)."""
+    org_id = resolve_org_id(current_user)
+    replayed = await replay_dead_letter(db=db, dlq_id=job_id, organization_id=org_id)
+    if replayed is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="DLQ job not found or unauthorized.",
+        )
+    return {"status": "success", "job": replayed}
 
 
 # ─────────────────────────────────────────────────────────────

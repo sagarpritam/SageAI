@@ -1070,3 +1070,27 @@ async def database_readiness_probe():
     from app.core.database import check_db_connectivity
 
     return await check_db_connectivity()
+
+
+@app.get("/health/worker", tags=["Health"])
+async def worker_fleet_readiness_probe():
+    """Celery worker fleet, Redis broker, and Dead-Letter Queue readiness probe."""
+    from sqlalchemy import func, select
+
+    from app.core.database import AsyncSessionLocal
+    from app.models.operations import DeadLetterJob
+    from app.services.worker.fleet_manager import fleet_manager
+
+    async with AsyncSessionLocal() as db:
+        fleet_stat = await fleet_manager.get_fleet_status(db)
+        dlq_res = await db.execute(
+            select(func.count(DeadLetterJob.id)).where(
+                DeadLetterJob.status == "pending"
+            )
+        )
+        pending_dlq = int(dlq_res.scalar() or 0)
+
+    return {
+        **fleet_stat,
+        "dlq_pending_count": pending_dlq,
+    }

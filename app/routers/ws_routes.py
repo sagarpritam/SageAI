@@ -13,9 +13,10 @@ from collections import defaultdict
 from typing import Any, Dict
 from uuid import UUID
 
-from fastapi import APIRouter, WebSocket, WebSocketDisconnect
+from fastapi import APIRouter, Depends, WebSocket, WebSocketDisconnect
 from pydantic import BaseModel
 
+from app.core.security import get_current_user
 from app.services.warroom_service import warroom_manager
 
 logger = logging.getLogger("SageAI.ws")
@@ -95,13 +96,19 @@ async def warroom_ws(websocket: WebSocket):
 
 
 @router.get("/warroom/events")
-async def get_warroom_events(limit: int = 50):
+async def get_warroom_events(
+    limit: int = 50,
+    current_user: dict = Depends(get_current_user),
+):
     """HTTP REST endpoint returning current War Room attack and telemetry events."""
     return {"status": "success", "events": warroom_manager.get_history(limit=limit)}
 
 
 @router.post("/warroom/events")
-async def post_warroom_event(event_in: WarRoomEventIn):
+async def post_warroom_event(
+    event_in: WarRoomEventIn,
+    current_user: dict = Depends(get_current_user),
+):
     """Dispatch a telemetry event to the War Room."""
     evt = await warroom_manager.emit_event(
         event_type=event_in.type,

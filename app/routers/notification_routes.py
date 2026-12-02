@@ -334,7 +334,7 @@ async def _sync_org_notifications(org_id: str, db: AsyncSession) -> None:
         )
         added = True
 
-    for incident in soar_engine.list_incidents(limit=10, org_id=org_id):
+    for incident in await soar_engine.async_list_incidents(db, org_id=org_id, limit=10):
         if incident.get("org_id") != org_id:
             continue
         incident_id = incident.get("incident_id", "")

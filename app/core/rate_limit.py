@@ -1,10 +1,33 @@
 import hashlib
+import os
+import socket
+import urllib.parse
 import uuid
 
 from fastapi import Request
 from slowapi import Limiter
 
 from app.core.config import settings
+
+
+def resolve_rate_limit_storage_uri() -> str:
+    """Resolve distributed Redis storage for SlowAPI rate limits with safe memory fallback."""
+    explicit_uri = os.getenv("RATE_LIMIT_STORAGE_URI", "").strip()
+    if explicit_uri:
+        return explicit_uri
+
+    redis_url = (settings.REDIS_URL or "").strip()
+    if not redis_url.startswith(("redis://", "rediss://")):
+        return "memory://"
+
+    try:
+        parsed = urllib.parse.urlparse(redis_url)
+        host = parsed.hostname or "localhost"
+        port = parsed.port or 6379
+        with socket.create_connection((host, port), timeout=0.15):
+            return redis_url
+    except OSError:
+        return "memory://"
 
 
 def get_client_identifier(request: Request) -> str:
@@ -67,7 +90,10 @@ def get_client_identifier(request: Request) -> str:
     return "ip:127.0.0.1"
 
 
+RATE_LIMIT_STORAGE_URI = resolve_rate_limit_storage_uri()
+
 limiter = Limiter(
     key_func=get_client_identifier,
     default_limits=[lambda: settings.RATE_LIMIT],
+    storage_uri=RATE_LIMIT_STORAGE_URI,
 )

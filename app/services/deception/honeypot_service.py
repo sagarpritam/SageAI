@@ -7,10 +7,17 @@ Fulfills Pillar V of the Master Plan.
 """
 
 import hashlib
+import json
 import logging
 import secrets
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
+
+from sqlalchemy import desc, select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.models.operations import CanaryTokenRecord, DeceptionEventRecord
+from app.utils.helpers import utc_now
 
 logger = logging.getLogger("SageAI.deception")
 
@@ -302,9 +309,278 @@ class DeceptionHoneypotService:
             "incident": incident,
         }
 
-    def get_recent_alerts(self, limit: int = 20) -> List[Dict[str, Any]]:
-        """Returns the most recent deception alerts."""
-        return self._interaction_log[-limit:]
+    def get_recent_alerts(
+        self, limit: int = 20, org_id: Optional[str] = None
+    ) -> List[Dict[str, Any]]:
+        """Returns the most recent deception alerts, optionally scoped to an organization."""
+        events = self._interaction_log
+        if org_id is not None:
+            events = [e for e in events if e.get("org_id") == org_id]
+        return events[-limit:]
+
+    @staticmethod
+    def _token_row_to_dict(row: CanaryTokenRecord) -> Dict[str, Any]:
+        return {
+            "token_id": row.id,
+            "canary_value": row.canary_value,
+            "secret_component": row.secret_component,
+            "token_type": row.token_type,
+            "label": row.label,
+            "org_id": row.organization_id,
+            "created_at": row.created_at.isoformat() if row.created_at else "",
+            "triggered": row.triggered,
+            "trigger_count": row.trigger_count,
+            "last_triggered_by": row.last_triggered_by,
+            "last_triggered_at": row.last_triggered_at.isoformat()
+            if row.last_triggered_at
+            else None,
+        }
+
+    @staticmethod
+    def _event_row_to_dict(row: DeceptionEventRecord) -> Dict[str, Any]:
+        payload = json.loads(row.payload_json or "{}")
+        return {
+            "event_id": row.id,
+            "type": row.event_type,
+            "severity": row.severity,
+            "path": row.path,
+            "source_ip": row.source_ip,
+            "user_agent": row.user_agent,
+            "fingerprint": row.fingerprint,
+            "label": row.label,
+            "token_id": row.token_id,
+            "timestamp": row.created_at.isoformat() if row.created_at else "",
+            "org_id": row.organization_id,
+            "threat_verdict": row.threat_verdict,
+            "confidence": "100% (Zero False Positive)",
+            **payload,
+        }
+
+    async def async_generate_canary_token(
+        self,
+        db: AsyncSession,
+        token_type: str = "api_key",
+        label: str = "Production Cloud DB Key",
+        org_id: str = "system",
+    ) -> Dict[str, Any]:
+        record = self.generate_canary_token(
+            token_type=token_type, label=label, org_id=org_id
+        )
+        row = CanaryTokenRecord(
+            id=record["token_id"],
+            organization_id=org_id,
+            token_type=record["token_type"],
+            label=record["label"],
+            canary_value=record["canary_value"],
+            secret_component=record["secret_component"],
+            triggered=False,
+            trigger_count=0,
+            created_at=utc_now(),
+        )
+        db.add(row)
+        await db.commit()
+        return record
+
+    async def async_list_canary_tokens(
+        self, db: AsyncSession, org_id: str
+    ) -> List[Dict[str, Any]]:
+        res = await db.execute(
+            select(CanaryTokenRecord)
+            .where(CanaryTokenRecord.organization_id == org_id)
+            .order_by(desc(CanaryTokenRecord.created_at))
+        )
+        rows = [self._token_row_to_dict(r) for r in res.scalars().all()]
+        seen_ids = {r["token_id"] for r in rows}
+        for cached in self.list_canary_tokens(org_id=org_id):
+            if cached["token_id"] not in seen_ids:
+                rows.append(cached)
+        return rows
+
+    async def async_record_decoy_hit(
+        self,
+        db: AsyncSession,
+        path: str,
+        source_ip: str,
+        user_agent: str = "unknown",
+        headers: Optional[Dict[str, str]] = None,
+        payload: Optional[str] = None,
+        org_id: str = "system",
+    ) -> Dict[str, Any]:
+        event = self.record_decoy_hit(
+            path=path,
+            source_ip=source_ip,
+            user_agent=user_agent,
+            headers=headers,
+            payload=payload,
+            org_id=org_id,
+        )
+        row = DeceptionEventRecord(
+            id=event["event_id"],
+            organization_id=org_id,
+            event_type=event["type"],
+            severity=event["severity"],
+            path=event["path"],
+            source_ip=event["source_ip"],
+            user_agent=event["user_agent"],
+            fingerprint=event["fingerprint"],
+            payload_json=json.dumps(
+                {
+                    "headers": event.get("headers", {}),
+                    "payload_snippet": event.get("payload_snippet", ""),
+                }
+            ),
+            threat_verdict=event["threat_verdict"],
+            created_at=utc_now(),
+        )
+        db.add(row)
+        await db.commit()
+        return event
+
+    async def async_verify_canary_access(
+        self,
+        db: AsyncSession,
+        token_value: str,
+        source_ip: str,
+        user_agent: str = "unknown",
+        org_id: Optional[str] = None,
+    ) -> Optional[Dict[str, Any]]:
+        query = select(CanaryTokenRecord).where(
+            CanaryTokenRecord.canary_value == token_value
+        )
+        if org_id is not None:
+            query = query.where(CanaryTokenRecord.organization_id == org_id)
+        res = await db.execute(query)
+        token_row = res.scalar_one_or_none()
+        if token_row is None:
+            return None
+
+        now = utc_now()
+        token_row.triggered = True
+        token_row.trigger_count += 1
+        token_row.last_triggered_by = source_ip
+        token_row.last_triggered_at = now
+
+        event_id = f"canary_{secrets.token_hex(6)}"
+        verdict = (
+            f"Canary token '{token_row.label}' was exercised by external IP {source_ip}. "
+            "Internal breach or credential leak confirmed."
+        )
+        alert = {
+            "event_id": event_id,
+            "type": "CANARY_TOKEN_COMPROMISED",
+            "severity": "CRITICAL",
+            "label": token_row.label,
+            "token_type": token_row.token_type,
+            "source_ip": source_ip,
+            "user_agent": user_agent,
+            "token_id": token_row.id,
+            "org_id": token_row.organization_id,
+            "timestamp": now.isoformat(),
+            "confidence": "100% (Zero False Positive)",
+            "threat_verdict": verdict,
+            "alert": verdict,
+        }
+        db.add(
+            DeceptionEventRecord(
+                id=event_id,
+                organization_id=token_row.organization_id,
+                event_type="CANARY_TOKEN_COMPROMISED",
+                severity="CRITICAL",
+                source_ip=source_ip,
+                user_agent=user_agent,
+                label=token_row.label,
+                token_id=token_row.id,
+                payload_json=json.dumps({"token_type": token_row.token_type, "alert": verdict}),
+                threat_verdict=verdict,
+                created_at=now,
+            )
+        )
+        await db.commit()
+        self._interaction_log.append(alert)
+        if token_value in self._canary_tokens:
+            self._canary_tokens[token_value]["triggered"] = True
+            self._canary_tokens[token_value]["trigger_count"] = token_row.trigger_count
+            self._canary_tokens[token_value]["last_triggered_by"] = source_ip
+            self._canary_tokens[token_value]["last_triggered_at"] = now.isoformat()
+        return alert
+
+    async def async_get_recent_alerts(
+        self, db: AsyncSession, org_id: str, limit: int = 20
+    ) -> List[Dict[str, Any]]:
+        res = await db.execute(
+            select(DeceptionEventRecord)
+            .where(DeceptionEventRecord.organization_id == org_id)
+            .order_by(desc(DeceptionEventRecord.created_at))
+            .limit(limit)
+        )
+        return [self._event_row_to_dict(r) for r in reversed(res.scalars().all())]
+
+    async def async_simulate_attacker_journey(
+        self,
+        db: AsyncSession,
+        decoy_path: str = "/.env",
+        attacker_ip: str = "198.51.100.42",
+        org_id: str = "system",
+    ) -> Dict[str, Any]:
+        from app.services.incident_response.soar_engine import soar_engine
+
+        decoy_hit = await self.async_record_decoy_hit(
+            db=db,
+            path=decoy_path,
+            source_ip=attacker_ip,
+            user_agent="Mozilla/5.0 (Hydra/v9.5; Attacker Recon)",
+            payload="GET /.env HTTP/1.1",
+            org_id=org_id,
+        )
+        canary = await self.async_generate_canary_token(
+            db=db,
+            token_type="aws_key",
+            label=f"Planted Decoy Key in {decoy_path}",
+            org_id=org_id,
+        )
+        canary_alert = await self.async_verify_canary_access(
+            db=db,
+            token_value=canary["canary_value"],
+            source_ip=attacker_ip,
+            user_agent="aws-cli/2.15.0 Python/3.11",
+            org_id=org_id,
+        )
+        incident = await soar_engine.async_create_incident(
+            db=db,
+            title=f"Deception Alert: Attacker exercised canary key from {decoy_path}",
+            severity="CRITICAL",
+            source="Deception Honeypot Mesh",
+            details={
+                "decoy_hit": decoy_hit,
+                "canary_token": canary["token_id"],
+                "attacker_ip": attacker_ip,
+                "alert": canary_alert,
+            },
+            org_id=org_id,
+        )
+        return {
+            "status": "SIMULATION_COMPLETE",
+            "journey": [
+                {
+                    "step": 1,
+                    "action": f"Attacker accessed decoy {decoy_path}",
+                    "event_id": decoy_hit["event_id"],
+                },
+                {
+                    "step": 2,
+                    "action": f"Canary token generated & planted ({canary['canary_value'][:12]}...)",
+                },
+                {
+                    "step": 3,
+                    "action": f"Attacker invoked API using canary token from {attacker_ip}",
+                },
+                {
+                    "step": 4,
+                    "action": f"SOAR Incident created ({incident['incident_id']}) with automated containment playbooks",
+                },
+            ],
+            "incident": incident,
+        }
 
 
 # Global deception service singleton

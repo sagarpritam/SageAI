@@ -16,6 +16,7 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.notification import NotificationChannel
+from app.models.operations import DeadLetterJob
 from app.models.remediation_patch import RemediationPatch
 from app.models.scan import Scan
 from app.services.worker.fleet_manager import fleet_manager
@@ -74,6 +75,10 @@ async def get_operational_metrics(db: AsyncSession) -> Dict[str, Any]:
             queue_counts[st] = count
 
     fleet_stat = await fleet_manager.get_fleet_status(db)
+    dlq_res = await db.execute(
+        select(func.count(DeadLetterJob.id)).where(DeadLetterJob.status == "pending")
+    )
+    pending_dlq = int(dlq_res.scalar() or 0)
 
     # 2. Alert SLA & Latency Distribution
     alert_percentiles = compute_percentiles(_ALERT_LATENCY_SAMPLES)
@@ -112,6 +117,7 @@ async def get_operational_metrics(db: AsyncSession) -> Dict[str, Any]:
             "broker_connected": fleet_stat.get("broker_connected", False),
             "worker_concurrency_capacity": fleet_stat.get("active_workers", 0) or 4,
             "fleet_status": fleet_stat.get("status", "healthy"),
+            "dlq_pending_count": pending_dlq,
         },
         "alert_operations": {
             "p50_latency_ms": alert_percentiles["p50"],

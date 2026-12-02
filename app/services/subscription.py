@@ -13,6 +13,8 @@ PLAN_LIMITS: Dict[str, Dict[str, Any]] = {
         "features": ["basic_scanning", "json_reports"],
         "price_monthly": 0,
         "scan_credits_per_month": 3,
+        "max_llm_cost_usd_per_month": 2.0,
+        "max_llm_tokens_per_month": 200_000,
     },
     "starter": {
         "display_name": "Starter",
@@ -26,6 +28,8 @@ PLAN_LIMITS: Dict[str, Dict[str, Any]] = {
         ],
         "price_monthly": 199,
         "scan_credits_per_month": 20,
+        "max_llm_cost_usd_per_month": 25.0,
+        "max_llm_tokens_per_month": 2_500_000,
     },
     "pro": {
         "display_name": "Pro",
@@ -41,6 +45,8 @@ PLAN_LIMITS: Dict[str, Dict[str, Any]] = {
         ],
         "price_monthly": 499,
         "scan_credits_per_month": 100,
+        "max_llm_cost_usd_per_month": 100.0,
+        "max_llm_tokens_per_month": 10_000_000,
     },
     "enterprise": {
         "display_name": "Enterprise",
@@ -61,6 +67,8 @@ PLAN_LIMITS: Dict[str, Dict[str, Any]] = {
         ],
         "price_monthly": 2000,
         "scan_credits_per_month": 10000,  # effectively unlimited for normal use
+        "max_llm_cost_usd_per_month": 2500.0,
+        "max_llm_tokens_per_month": 250_000_000,
     },
 }
 
@@ -92,3 +100,9 @@ def has_feature(plan_name: str, feature: str) -> bool:
     """Check if a plan includes a specific feature."""
     plan = get_plan(plan_name)
     return feature in plan["features"]
+
+
+def get_llm_budget_usd(plan_name: str) -> float:
+    """Return monthly LLM spend cap in USD for the plan tier."""
+    plan = get_plan(plan_name)
+    return float(plan.get("max_llm_cost_usd_per_month", 25.0))

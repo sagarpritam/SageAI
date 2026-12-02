@@ -400,3 +400,18 @@ def require_role(required_role: str):
         return current_user
 
     return role_checker
+
+
+def resolve_org_id(current_user: dict) -> str:
+    """Resolve canonical tenant organization_id from an authenticated user/token payload."""
+    org_id = (
+        current_user.get("org")
+        or current_user.get("org_id")
+        or current_user.get("organization_id")
+    )
+    if not org_id:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Missing tenant organization context.",
+        )
+    return str(org_id)

@@ -10,6 +10,7 @@ import hashlib
 import logging
 import os
 import socket
+import time
 import urllib.parse
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, Optional, cast
@@ -17,12 +18,14 @@ from typing import Any, Dict, Optional, cast
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.database import AsyncSessionLocal
+import app.core.database as database_module
+from app.core.observability import record_scan_observation
 from app.models.finding import Finding
 from app.models.scan import Scan
 from app.services.alerting.dispatcher import dispatch_security_alert
 from app.services.audit_service import log_audit_event
 from app.services.risk_engine import calculate_risk
+from app.services.worker.dlq import enqueue_dead_letter
 
 logger = logging.getLogger("SageAI.fleet")
 
@@ -171,7 +174,7 @@ class FleetManager:
                 session, scan_id, target, org_id, deep_scan
             )
         else:
-            async with AsyncSessionLocal() as db:
+            async with database_module.AsyncSessionLocal() as db:
                 await self._run_worker_with_session(
                     db, scan_id, target, org_id, deep_scan
                 )
@@ -192,6 +195,7 @@ class FleetManager:
         if not scan:
             return
 
+        worker_t0 = time.perf_counter()
         try:
             # Stage 1: Transition to running
             scan.status = "running"
@@ -238,6 +242,9 @@ class FleetManager:
                 db.add(finding_entry)
 
             await db.commit()
+            record_scan_observation(
+                "completed", "worker", time.perf_counter() - worker_t0
+            )
             logger.info(
                 f"Worker fleet completed scan {scan_id} with {len(findings_data)} findings."
             )
@@ -273,10 +280,30 @@ class FleetManager:
             logger.error(
                 f"Worker scan {scan_id} encountered fatal error: {e}", exc_info=True
             )
+            record_scan_observation(
+                "failed", "worker", time.perf_counter() - worker_t0
+            )
             scan.status = "failed"
             scan.stage = "error"
             scan.retry_count += 1
             await db.commit()
+
+            try:
+                await enqueue_dead_letter(
+                    db=db,
+                    queue_name="scan_worker",
+                    job_type="run_scan",
+                    organization_id=org_id,
+                    payload={
+                        "scan_id": scan.id,
+                        "target": target,
+                        "scan_type": scan.scan_type,
+                    },
+                    error_message=str(e),
+                    attempts=scan.retry_count,
+                )
+            except Exception as dlq_err:
+                logger.warning("Failed to write scan %s to DLQ: %s", scan.id, dlq_err)
 
             await log_audit_event(
                 db=db,
@@ -351,17 +378,18 @@ class FleetManager:
         active_workers = 0
 
         try:
-            from app.tasks import celery_app
+            if is_broker_online():
+                from app.tasks import celery_app
 
-            conn = celery_app.connection()
-            conn.ensure_connection(max_retries=1)
-            broker_connected = True
+                conn = celery_app.connection()
+                conn.ensure_connection(max_retries=1)
+                broker_connected = True
 
-            inspect = celery_app.control.inspect(timeout=1.0)
-            if inspect:
-                active = inspect.active()
-                if active:
-                    active_workers = len(active)
+                inspect = celery_app.control.inspect(timeout=0.5)
+                if inspect:
+                    active = inspect.active()
+                    if active:
+                        active_workers = len(active)
         except Exception:
             broker_connected = False
 

@@ -1,4 +1,5 @@
 import logging
+import time
 from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
@@ -9,6 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.agents.analyzer import analyze_findings
 from app.core.config import settings
 from app.core.database import get_db
+from app.core.observability import record_scan_observation
 from app.core.rate_limit import limiter
 from app.core.security import get_current_user
 from app.models.finding import Finding, FindingStatus
@@ -180,6 +182,7 @@ async def create_scan(
 
     # Run synchronous scans
     formatted_findings = []
+    scan_t0 = time.perf_counter()
     try:
         raw_findings = await run_all_scans(target_url, scan_id=scan.id)
 
@@ -209,9 +212,11 @@ async def create_scan(
             db.add(finding)
             formatted_findings.append(f)
 
+        record_scan_observation("completed", "sync", time.perf_counter() - scan_t0)
     except Exception:
         scan.status = "failed"
         risk = {"risk_score": 0, "risk_level": "Low", "total_findings": 0}
+        record_scan_observation("failed", "sync", time.perf_counter() - scan_t0)
 
     await db.commit()
     await db.refresh(scan)

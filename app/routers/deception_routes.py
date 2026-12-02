@@ -8,8 +8,10 @@ from typing import Optional
 
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
+from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.security import get_current_user
+from app.core.database import get_db
+from app.core.security import get_current_user, resolve_org_id
 from app.services.deception.honeypot_service import honeypot_service
 from app.services.incident_response.soar_engine import soar_engine
 
@@ -56,10 +58,12 @@ async def list_decoys(current_user: dict = Depends(get_current_user)):
 async def create_canary_token(
     request: CanaryTokenCreateRequest,
     current_user: dict = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
 ):
     """Generate a high-fidelity canary credential (honey-token)."""
-    org_id = current_user.get("org_id", "system")
-    token = honeypot_service.generate_canary_token(
+    org_id = resolve_org_id(current_user)
+    token = await honeypot_service.async_generate_canary_token(
+        db=db,
         token_type=request.token_type,
         label=request.label,
         org_id=org_id,
@@ -71,11 +75,15 @@ async def create_canary_token(
 
 
 @router.get("/tokens")
-async def list_canary_tokens(current_user: dict = Depends(get_current_user)):
-    """List all deployed canary tokens and their trigger status."""
+async def list_canary_tokens(
+    current_user: dict = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    """List deployed canary tokens scoped to the tenant organization."""
+    org_id = resolve_org_id(current_user)
     return {
         "status": "success",
-        "tokens": honeypot_service.list_canary_tokens(),
+        "tokens": await honeypot_service.async_list_canary_tokens(db=db, org_id=org_id),
     }
 
 
@@ -83,23 +91,27 @@ async def list_canary_tokens(current_user: dict = Depends(get_current_user)):
 async def record_decoy_hit(
     request: DecoyHitRequest,
     current_user: dict = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
 ):
     """Record a detected probe on a decoy honeypot endpoint and escalate to SOAR."""
-    event = honeypot_service.record_decoy_hit(
+    org_id = resolve_org_id(current_user)
+    event = await honeypot_service.async_record_decoy_hit(
+        db=db,
         path=request.path,
         source_ip=request.source_ip,
         user_agent=request.user_agent or "unknown",
         payload=request.payload,
-        org_id=current_user.get("org_id", "system"),
+        org_id=org_id,
     )
 
     # Automatically create a Critical Incident in SOAR
-    incident = soar_engine.create_incident(
+    incident = await soar_engine.async_create_incident(
+        db=db,
         title=f"Honeypot Decoy Hit on {request.path}",
         severity="CRITICAL",
         source="Honeypot Decoy Service",
         details=event,
-        org_id=current_user.get("org_id", "system"),
+        org_id=org_id,
     )
 
     return {
@@ -113,12 +125,16 @@ async def record_decoy_hit(
 async def exercise_canary_token(
     request: ExerciseTokenRequest,
     current_user: dict = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
 ):
     """Exercise an observed token to detect credential leakage."""
-    alert = honeypot_service.verify_canary_access(
+    org_id = resolve_org_id(current_user)
+    alert = await honeypot_service.async_verify_canary_access(
+        db=db,
         token_value=request.token_value,
         source_ip=request.source_ip or "203.0.113.19",
         user_agent=request.user_agent or "curl/7.88.1",
+        org_id=org_id,
     )
 
     if not alert:
@@ -127,12 +143,13 @@ async def exercise_canary_token(
             "message": "Token does not match any registered canary honeytokens.",
         }
 
-    incident = soar_engine.create_incident(
+    incident = await soar_engine.async_create_incident(
+        db=db,
         title=f"Canary Token Compromised: {alert['label']}",
         severity="CRITICAL",
         source="Canary Honey-Token Verification",
         details=alert,
-        org_id=current_user.get("org_id", "system"),
+        org_id=org_id,
     )
 
     return {
@@ -146,13 +163,15 @@ async def exercise_canary_token(
 async def simulate_deception_journey(
     request: SimulateAttackRequest,
     current_user: dict = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
 ):
     """
     Executes a simulated attacker journey against the deception mesh to test
     automated detection, canary triggering, and SOAR containment.
     """
-    org_id = current_user.get("org_id", "system")
-    result = honeypot_service.simulate_attacker_journey(
+    org_id = resolve_org_id(current_user)
+    result = await honeypot_service.async_simulate_attacker_journey(
+        db=db,
         decoy_path=request.decoy_path or "/.env",
         attacker_ip=request.attacker_ip or "198.51.100.42",
         org_id=org_id,
@@ -167,9 +186,13 @@ async def simulate_deception_journey(
 async def get_deception_alerts(
     limit: int = 20,
     current_user: dict = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
 ):
-    """Retrieve recent deception alerts."""
+    """Retrieve recent tenant-scoped deception alerts."""
+    org_id = resolve_org_id(current_user)
     return {
         "status": "success",
-        "alerts": honeypot_service.get_recent_alerts(limit=limit),
+        "alerts": await honeypot_service.async_get_recent_alerts(
+            db=db, org_id=org_id, limit=limit
+        ),
     }

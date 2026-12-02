@@ -16,6 +16,7 @@ from typing import Any, Dict, List, Optional
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.observability import record_patch_validation_outcome
 from app.models.finding import Finding, FindingStatus
 from app.models.remediation_patch import PatchStatus, RemediationPatch
 from app.services.agent.guardrails import (
@@ -207,6 +208,7 @@ class SagePatchEngine:
         """Create a new proposed patch with deterministic diff and sandboxed validation."""
         # 1. Run Sandboxed Security Validation
         validation = validate_sandbox(file_path, original_code, patched_code)
+        record_patch_validation_outcome(bool(validation["safe"]))
         if not validation["safe"]:
             logger.warning(
                 f"SagePatch sandbox validation rejected patch for {file_path}: {validation['reasons']}"
