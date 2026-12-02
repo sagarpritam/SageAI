@@ -51,6 +51,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy application source
 COPY app/ ./app/
 COPY sagestrike/ ./sagestrike/
+COPY sageai_cli/ ./sageai_cli/
 COPY scripts/ ./scripts/
 COPY alembic/ ./alembic/
 COPY alembic.ini .

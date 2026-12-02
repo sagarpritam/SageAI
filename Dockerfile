@@ -19,6 +19,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy application code
 COPY app/ ./app/
 COPY sagestrike/ ./sagestrike/
+COPY sageai_cli/ ./sageai_cli/
 COPY scripts/ ./scripts/
 COPY gunicorn.conf.py .
 COPY alembic.ini .

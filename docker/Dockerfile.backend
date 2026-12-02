@@ -25,6 +25,7 @@ COPY --from=builder /install /usr/local
 # Copy application code
 COPY app/ ./app/
 COPY sagestrike/ ./sagestrike/
+COPY sageai_cli/ ./sageai_cli/
 COPY scripts/ ./scripts/
 COPY gunicorn.conf.py .
 COPY alembic.ini .
