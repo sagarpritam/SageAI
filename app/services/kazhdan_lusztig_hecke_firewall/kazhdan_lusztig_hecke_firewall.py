@@ -4,9 +4,9 @@ Evaluates Kazhdan-Lusztig polynomials P_{y,w}(q), canonical basis elements C'_w,
 and intersection cohomology stalks on Schubert varieties.
 """
 
-from typing import Any, Dict, List
 import math
 import time
+from typing import Any, Dict, List
 
 INITIAL_PAIRS: List[Dict[str, Any]] = [
     {

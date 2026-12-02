@@ -1,7 +1,10 @@
-from fastapi import APIRouter
 from typing import Any, Dict, Optional
 
-from app.services.givental_quantization_r_matrix_firewall import givental_quantization_r_matrix_firewall
+from fastapi import APIRouter
+
+from app.services.givental_quantization_r_matrix_firewall import (
+    givental_quantization_r_matrix_firewall,
+)
 
 router = APIRouter(prefix="/api/givental-r-matrix", tags=["Wave 79 - Givental R-Matrix"])
 

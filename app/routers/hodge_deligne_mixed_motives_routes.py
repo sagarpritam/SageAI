@@ -2,9 +2,10 @@
 FastAPI Router for Hodge-Deligne Mixed Hodge Structures Barrier (Capability 210).
 """
 
+from typing import Optional
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from typing import Optional
 
 from app.services.hodge_deligne_mixed_motives_barrier import (
     get_hodge_deligne_mixed_motives_barrier_service,

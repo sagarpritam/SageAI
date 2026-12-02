@@ -1,5 +1,6 @@
-from fastapi import APIRouter
 from typing import Any, Dict, Optional
+
+from fastapi import APIRouter
 
 from app.services.planetary_ionospheric_alfven_resonator_supergrid import (
     planetary_ionospheric_alfven_resonator_supergrid,

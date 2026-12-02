@@ -1,5 +1,6 @@
-from fastapi import APIRouter
 from typing import Any, Dict, Optional
+
+from fastapi import APIRouter
 
 from app.services.liu_xu_cubic_fourfold_barrier import liu_xu_cubic_fourfold_barrier
 

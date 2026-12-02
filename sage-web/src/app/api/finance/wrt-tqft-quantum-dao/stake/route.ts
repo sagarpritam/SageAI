@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { resolveBackendUrl } from "@/lib/backend-proxy";
 
 export async function POST(req: NextRequest) {
   let body: { vault_id?: string; stake_amount_quadrillion_usd?: number } = {};
@@ -12,7 +13,7 @@ export async function POST(req: NextRequest) {
   const stake_amount_quadrillion_usd = body.stake_amount_quadrillion_usd ?? 50.0;
 
   try {
-    const res = await fetch("http://127.0.0.1:8000/api/finance/wrt-tqft-quantum-dao/stake", {
+    const res = await fetch(`${resolveBackendUrl()}/api/finance/wrt-tqft-quantum-dao/stake`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ vault_id, stake_amount_quadrillion_usd }),

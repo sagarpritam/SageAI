@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { resolveBackendUrl } from "@/lib/backend-proxy";
 
 export async function POST(req: NextRequest) {
   let body: { sector_id?: string; spectral_bias_rad?: number } = {};
@@ -12,7 +13,7 @@ export async function POST(req: NextRequest) {
   const spectral_bias_rad = body.spectral_bias_rad ?? 0.7071;
 
   try {
-    const res = await fetch("http://127.0.0.1:8000/api/security/aps-eta-sentinel/clamp-aps", {
+    const res = await fetch(`${resolveBackendUrl()}/api/security/aps-eta-sentinel/clamp-aps`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ sector_id, spectral_bias_rad }),

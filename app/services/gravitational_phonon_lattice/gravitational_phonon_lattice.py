@@ -76,7 +76,7 @@ class GravitationalPhononLatticeService:
         q_factor = lat["mechanical_q_factor"]
         volume = lat["lattice_volume_m3"]
 
-        omega = 2.0 * math.pi * freq
+        _omega = 2.0 * math.pi * freq
         # Energy density of GW background: u = (c^2 / (32 * pi * G)) * omega^2 * h^2
         # Parametric resonance amplification factor ~ Q * acoustic_coupling
         # Yields continuous power in gigawatts (GW):

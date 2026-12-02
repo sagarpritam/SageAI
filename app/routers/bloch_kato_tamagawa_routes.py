@@ -2,9 +2,10 @@
 FastAPI Router for Bloch-Kato Tamagawa Number & Euler System Barrier (Capability 213).
 """
 
+from typing import Optional
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from typing import Optional
 
 from app.services.bloch_kato_tamagawa_number_barrier import (
     get_bloch_kato_tamagawa_number_barrier_service,

@@ -1,5 +1,6 @@
-from fastapi import APIRouter
 from typing import Any, Dict, Optional
+
+from fastapi import APIRouter
 
 from app.services.vakil_murphy_law_firewall import vakil_murphy_law_firewall
 

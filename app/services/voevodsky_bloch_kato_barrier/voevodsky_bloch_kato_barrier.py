@@ -4,9 +4,10 @@ Formulates Vladimir Voevodsky, Markus Rost, Charles Weibel, Spencer Bloch, and K
 Norm Residue Isomorphism Theorem (Bloch-Kato conjecture): K_n^M(F)/l -> H_et^n(F, mu_l^{tensor n}).
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
+
 
 class VoevodskyBlochKatoBarrierService:
     def __init__(self):

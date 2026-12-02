@@ -4,9 +4,9 @@ Formulates Rahul Pandharipande & Richard Thomas's stable pair invariants on Cala
 threefolds, Gopakumar-Vafa BPS state integrality, and MNOP GW/PT correspondence.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class PandharipandeThomasGvBpsBarrierService:

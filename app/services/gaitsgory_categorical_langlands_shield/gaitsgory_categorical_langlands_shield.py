@@ -5,9 +5,9 @@ Geometric Langlands Correspondence: IndCoh_N(LocSys_G_check(X)) ~= D-Mod(Bun_G(X
 normalization, nilpotent singular support N, and spectral Eisenstein functors.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class GaitsgoryCategoricalLanglandsShieldService:

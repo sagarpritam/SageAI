@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.frenkel_ben_zvi_vertex_algebra_barrier import (
     get_frenkel_ben_zvi_vertex_algebra_barrier_service,
 )

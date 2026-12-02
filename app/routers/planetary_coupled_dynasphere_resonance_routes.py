@@ -2,9 +2,10 @@
 FastAPI Router for Planetary Core-Mantle-Inner-Core Coupled Resonant Dynasphere Supergrid (Option B Wave 60).
 """
 
+from typing import Optional
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from typing import Optional, Dict, Any
 
 from app.services.planetary_coupled_dynasphere_resonance_supergrid import (
     get_planetary_coupled_dynasphere_resonance_supergrid_service,

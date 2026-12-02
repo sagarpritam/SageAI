@@ -3,6 +3,7 @@ FastAPI Routes for Macdonald Symmetric Polynomials & Double Affine Hecke Algebra
 """
 
 from typing import Any, Dict
+
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
 

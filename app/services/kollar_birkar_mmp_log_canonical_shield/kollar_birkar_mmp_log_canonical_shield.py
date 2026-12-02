@@ -4,9 +4,9 @@ Formulates Janos Kollar's log canonical threshold bounds, Caucher Birkar's BAB b
 of Fano varieties, and Shigefumi Mori's extremal ray contraction locking.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class KollarBirkarMmpLogCanonicalShieldService:

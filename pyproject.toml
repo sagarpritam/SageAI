@@ -1,6 +1,6 @@
 [project]
 name = "sageai"
-version = "2.0.0"
+version = "14.0.0"
 description = "SageAI Security Scanner"
 readme = "README.md"
 requires-python = ">=3.11"

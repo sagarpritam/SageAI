@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { resolveBackendUrl } from "@/lib/backend-proxy";
 
 export async function POST(req: NextRequest) {
   let body: { sector_id?: string; soliton_displacement_nm?: number } = {};
@@ -12,7 +13,7 @@ export async function POST(req: NextRequest) {
   const soliton_displacement_nm = body.soliton_displacement_nm ?? 0.05;
 
   try {
-    const res = await fetch("http://127.0.0.1:8000/api/security/jackiw-rebbi-sentinel/clamp-soliton", {
+    const res = await fetch(`${resolveBackendUrl()}/api/security/jackiw-rebbi-sentinel/clamp-soliton`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ sector_id, soliton_displacement_nm }),

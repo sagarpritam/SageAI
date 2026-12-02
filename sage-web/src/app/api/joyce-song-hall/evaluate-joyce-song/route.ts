@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const FASTAPI_BASE = process.env.FASTAPI_URL || "http://127.0.0.1:8000";
+const FASTAPI_BASE = process.env.BACKEND_URL || process.env.FASTAPI_URL || "http://127.0.0.1:8000";
 
 export async function POST(req: NextRequest) {
   let body: {

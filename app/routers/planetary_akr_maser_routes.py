@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.planetary_aurora_kilometric_radiation_maser_supergrid import (
     get_planetary_aurora_kilometric_radiation_maser_supergrid_service,
 )

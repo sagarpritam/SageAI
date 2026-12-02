@@ -4,9 +4,9 @@ Formulates Grigori Perelman's W-entropy monotonicity formula, reduced volume,
 Hamilton's Ricci flow neckpinch surgery, and Thurston geometrization locking.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class PerelmanHamiltonRicciEntropyBarrierService:

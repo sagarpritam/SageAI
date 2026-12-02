@@ -1,7 +1,10 @@
-from fastapi import APIRouter
 from typing import Any, Dict, Optional
 
-from app.services.kawamata_log_discrepancy_firewall import kawamata_log_discrepancy_firewall
+from fastapi import APIRouter
+
+from app.services.kawamata_log_discrepancy_firewall import (
+    kawamata_log_discrepancy_firewall,
+)
 
 router = APIRouter(prefix="/api/kawamata-klt", tags=["Wave 83 - Kawamata KLT"])
 

@@ -4,8 +4,8 @@ Harnesses thermospheric Joule heating, F-region equatorial fountain dynamo curre
 and polar cusp ion-outflow acceleration for 9.960 GW continuous thermospheric baseload.
 """
 
-from typing import Dict, List, Any
 import time
+from typing import Any, Dict, List
 
 
 class PlanetaryThermosphericAuroralBirkelandIonSupergridService:

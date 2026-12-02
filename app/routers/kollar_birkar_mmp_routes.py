@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.kollar_birkar_mmp_log_canonical_shield import (
     get_kollar_birkar_mmp_log_canonical_shield_service,
 )

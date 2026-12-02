@@ -2,9 +2,10 @@
 FastAPI Router for Planetary Oceanic Thermohaline & Coriolis Induction Supergrid (Option B Wave 65).
 """
 
+from typing import Optional
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from typing import Optional
 
 from app.services.planetary_oceanic_thermohaline_coriolis_induction_supergrid import (
     get_planetary_oceanic_thermohaline_coriolis_induction_supergrid_service,

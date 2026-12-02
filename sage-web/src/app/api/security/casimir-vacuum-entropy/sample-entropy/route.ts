@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { resolveBackendUrl } from "@/lib/backend-proxy";
 
 export async function POST(request: Request) {
   try {
@@ -6,7 +7,7 @@ export async function POST(request: Request) {
     const cavityId = body.cavity_id || 'casimir-die-zurich-01';
     const bits = typeof body.bits === 'number' ? body.bits : 8192;
 
-    const res = await fetch('http://127.0.0.1:8000/api/security/casimir-vacuum-entropy/sample-entropy', {
+    const res = await fetch(`${resolveBackendUrl()}/api/security/casimir-vacuum-entropy/sample-entropy`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ cavity_id: cavityId, bits: bits }),

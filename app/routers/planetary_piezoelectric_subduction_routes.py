@@ -2,9 +2,10 @@
 FastAPI Router for Planetary Piezoelectric Tectonic Subduction Supergrid (Option B Wave 64).
 """
 
+from typing import Optional
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from typing import Optional
 
 from app.services.planetary_piezoelectric_tectonic_subduction_supergrid import (
     get_planetary_piezoelectric_tectonic_subduction_supergrid_service,

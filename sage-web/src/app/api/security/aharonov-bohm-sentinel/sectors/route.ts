@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
+import { resolveBackendUrl } from "@/lib/backend-proxy";
 
 export async function GET() {
   try {
-    const res = await fetch("http://127.0.0.1:8000/api/security/aharonov-bohm-sentinel/sectors", {
+    const res = await fetch(`${resolveBackendUrl()}/api/security/aharonov-bohm-sentinel/sectors`, {
       next: { revalidate: 0 },
     });
     if (!res.ok) throw new Error("Backend response error");

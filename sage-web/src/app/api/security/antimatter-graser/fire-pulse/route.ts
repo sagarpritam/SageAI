@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { resolveBackendUrl } from "@/lib/backend-proxy";
 
 export async function POST(request: Request) {
   try {
@@ -7,7 +8,7 @@ export async function POST(request: Request) {
     const targetAzimuth = typeof body.target_azimuth === 'number' ? body.target_azimuth : 142.5;
     const targetElevation = typeof body.target_elevation === 'number' ? body.target_elevation : 68.2;
 
-    const res = await fetch('http://127.0.0.1:8000/api/security/antimatter-graser/fire-pulse', {
+    const res = await fetch(`${resolveBackendUrl()}/api/security/antimatter-graser/fire-pulse`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

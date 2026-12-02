@@ -4,9 +4,9 @@ Extends GRR ch(f_*(F)) * td(Y) = f_*(ch(F) * td(X)) to singular schemes,
 Chow homology A_*(X) x Q, and intersection homology strata.
 """
 
-from typing import Any, Dict, List
 import math
 import time
+from typing import Any, Dict, List
 
 INITIAL_VARIETIES: List[Dict[str, Any]] = [
     {

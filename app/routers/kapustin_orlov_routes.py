@@ -1,5 +1,6 @@
-from fastapi import APIRouter
 from typing import Any, Dict, Optional
+
+from fastapi import APIRouter
 
 from app.services.kapustin_orlov_b_model_shield import kapustin_orlov_b_model_shield
 

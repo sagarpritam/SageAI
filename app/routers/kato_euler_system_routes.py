@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.kato_euler_system_p_adic_shield import (
     get_kato_euler_system_p_adic_shield_service,
 )

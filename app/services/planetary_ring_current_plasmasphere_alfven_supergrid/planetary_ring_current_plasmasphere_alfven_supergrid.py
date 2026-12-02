@@ -4,8 +4,8 @@ Harnesses equatorial ring-current ion-drift torus induction, plasmapause Alfven 
 waveguides, and substorm dipolarization currents for 10.320 GW continuous magnetospheric baseload.
 """
 
-from typing import Dict, List, Any
 import time
+from typing import Any, Dict, List
 
 
 class PlanetaryRingCurrentPlasmasphereAlfvenSupergridService:

@@ -1,5 +1,6 @@
-from fastapi import APIRouter
 from typing import Any, Dict, Optional
+
+from fastapi import APIRouter
 
 from app.services.paul_tian_cm_stability_barrier import paul_tian_cm_stability_barrier
 

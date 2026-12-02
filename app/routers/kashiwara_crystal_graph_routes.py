@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.kashiwara_crystal_graph_barrier import (
     get_kashiwara_crystal_graph_barrier_service,
 )

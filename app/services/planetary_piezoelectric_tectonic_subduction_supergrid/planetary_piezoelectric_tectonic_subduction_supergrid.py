@@ -5,9 +5,9 @@ tremor strain energy (0.01-1.0 Hz) across Circum-Pacific Wadati-Benioff slabs fo
 9.200 GW baseload clean dispatch and active seismic stress relief.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class PlanetaryPiezoelectricTectonicSubductionSupergridService:

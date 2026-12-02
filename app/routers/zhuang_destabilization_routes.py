@@ -1,7 +1,10 @@
-from fastapi import APIRouter
 from typing import Any, Dict, Optional
 
-from app.services.zhuang_optimal_destabilization_shield import zhuang_optimal_destabilization_shield
+from fastapi import APIRouter
+
+from app.services.zhuang_optimal_destabilization_shield import (
+    zhuang_optimal_destabilization_shield,
+)
 
 router = APIRouter(prefix="/api/zhuang-destabilization", tags=["Wave 90 - Zhuang Destabilization"])
 

@@ -1,7 +1,9 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
 
-from app.services.colliot_thelene_pirutka_unramified_firewall import get_ct_pirutka_firewall
+from app.services.colliot_thelene_pirutka_unramified_firewall import (
+    get_ct_pirutka_firewall,
+)
 
 router = APIRouter(prefix="/api/ct-pirutka", tags=["ct-pirutka"])
 

@@ -1,7 +1,9 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
 
-from app.services.corti_pukhlikov_birational_rigidity_firewall import get_corti_rigidity_firewall
+from app.services.corti_pukhlikov_birational_rigidity_firewall import (
+    get_corti_rigidity_firewall,
+)
 
 router = APIRouter(prefix="/api/corti-rigidity", tags=["corti-rigidity"])
 

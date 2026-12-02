@@ -2,9 +2,10 @@
 FastAPI Router for Hirzebruch-Riemann-Roch & Todd Genus Shield (Capability 206).
 """
 
+from typing import Optional
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from typing import Optional
 
 from app.services.hirzebruch_riemann_roch_todd_shield import (
     get_hirzebruch_riemann_roch_todd_shield_service,

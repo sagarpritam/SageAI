@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.lusztig_canonical_basis_shield import (
     get_lusztig_canonical_basis_shield_service,
 )

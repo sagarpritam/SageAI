@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.szpiro_abc_height_discriminant_shield import (
     get_szpiro_abc_height_discriminant_shield_service,
 )

@@ -4,9 +4,9 @@ Formulates Benedict Gross & Don Zagier's formula relating L'(E, 1) to the Neron-
 canonical height of Heegner points, and Kolyvagin's Euler system rank-1 bounding.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class GrossZagierHeegnerHeightBarrierService:

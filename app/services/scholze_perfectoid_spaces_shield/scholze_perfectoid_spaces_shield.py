@@ -4,9 +4,10 @@ Formulates Peter Scholze, Ofer Gabber, and Lorenzo Ramero's theory of perfectoid
 tilting equivalence K -> K_flat, perfectoid algebras, and the Almost Purity Theorem.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
+
 
 class ScholzePerfectoidSpacesShieldService:
     def __init__(self):

@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.beilinson_deligne_regulator_motive_barrier import (
     get_beilinson_deligne_regulator_motive_barrier_service,
 )

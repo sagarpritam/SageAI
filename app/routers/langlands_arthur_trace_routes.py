@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.langlands_arthur_endoscopy_trace_firewall import (
     get_langlands_arthur_endoscopy_trace_firewall_service,
 )

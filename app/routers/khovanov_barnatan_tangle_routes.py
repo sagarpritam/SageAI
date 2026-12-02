@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.bar_natan_khovanov_tangle_firewall import (
     get_bar_natan_khovanov_tangle_firewall_service,
 )

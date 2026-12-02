@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.fomin_zelevinsky_cluster_algebra_firewall import (
     get_fomin_zelevinsky_cluster_algebra_firewall_service,
 )

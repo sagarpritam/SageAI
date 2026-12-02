@@ -2,9 +2,10 @@
 FastAPI Router for Beilinson-Bernstein Localization & Flag Variety D-Modules Barrier (Capability 195).
 """
 
+from typing import Optional
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from typing import Optional, Dict, Any
 
 from app.services.beilinson_bernstein_localization_barrier import (
     get_beilinson_bernstein_localization_barrier_service,

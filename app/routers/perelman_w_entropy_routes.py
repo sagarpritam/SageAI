@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.perelman_hamilton_ricci_entropy_barrier import (
     get_perelman_hamilton_ricci_entropy_barrier_service,
 )

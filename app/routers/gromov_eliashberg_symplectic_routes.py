@@ -3,6 +3,7 @@ FastAPI Routes for Gromov-Eliashberg Symplectic Topology & Contact Non-Squeezing
 """
 
 from typing import Any, Dict
+
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
 

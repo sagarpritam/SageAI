@@ -1,7 +1,10 @@
-from fastapi import APIRouter
 from typing import Any, Dict, Optional
 
-from app.services.li_xu_normalized_volume_firewall import li_xu_normalized_volume_firewall
+from fastapi import APIRouter
+
+from app.services.li_xu_normalized_volume_firewall import (
+    li_xu_normalized_volume_firewall,
+)
 
 router = APIRouter(prefix="/api/li-xu-volume", tags=["Wave 88 - Li-Xu Normalized Volume"])
 

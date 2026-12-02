@@ -4,9 +4,9 @@ Formulates Hiraku Nakajima's quiver varieties M(v, w), Maulik-Okounkov stable
 envelopes and geometric R-matrices, and Varagnolo's Yangian representation locking.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class NakajimaQuiverVarietyYangianShieldService:

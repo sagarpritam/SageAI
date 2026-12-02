@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.planetary_exospheric_geocorona_solar_wind_supergrid import (
     get_planetary_exospheric_geocorona_solar_wind_supergrid_service,
 )

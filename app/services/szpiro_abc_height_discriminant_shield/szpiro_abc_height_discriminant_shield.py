@@ -4,9 +4,9 @@ Formulates Lucien Szpiro's discriminant conjecture, the Masser-Oesterle ABC radi
 inequality, and Paul Vojta's Diophantine height bounding for arithmetic stability.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class SzpiroAbcHeightDiscriminantShieldService:

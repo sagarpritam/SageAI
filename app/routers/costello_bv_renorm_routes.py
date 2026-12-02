@@ -1,7 +1,10 @@
-from fastapi import APIRouter
 from typing import Any, Dict, Optional
 
-from app.services.costello_renormalization_bv_firewall import costello_renormalization_bv_firewall
+from fastapi import APIRouter
+
+from app.services.costello_renormalization_bv_firewall import (
+    costello_renormalization_bv_firewall,
+)
 
 router = APIRouter(prefix="/api/costello-bv-renorm", tags=["Wave 78 - Costello BV Renormalization"])
 

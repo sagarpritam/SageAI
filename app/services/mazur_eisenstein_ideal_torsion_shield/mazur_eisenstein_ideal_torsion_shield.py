@@ -4,9 +4,9 @@ Formulates Barry Mazur's Eisenstein ideal I in the Hecke algebra T, torsion theo
 for elliptic curves over Q, and modular curve X_0(N) Jacobian winding quotient locking.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class MazurEisensteinIdealTorsionShieldService:

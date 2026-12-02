@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.getzler_kapranov_operad_homotopy_firewall import (
     get_getzler_kapranov_operad_homotopy_firewall_service,
 )

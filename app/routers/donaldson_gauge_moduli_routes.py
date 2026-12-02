@@ -2,9 +2,10 @@
 FastAPI Router for Donaldson 4-Manifold Invariants, Gauge Theory & Instantons Moduli Firewall (Capability 202).
 """
 
+from typing import Optional
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from typing import Optional, Dict, Any
 
 from app.services.donaldson_gauge_moduli_firewall import (
     get_donaldson_gauge_moduli_firewall_service,

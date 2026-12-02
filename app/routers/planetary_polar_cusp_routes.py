@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.planetary_polar_cusp_solar_wind_funnel_supergrid import (
     get_planetary_polar_cusp_solar_wind_funnel_supergrid_service,
 )

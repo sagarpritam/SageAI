@@ -2,9 +2,10 @@
 FastAPI Router for Planetary Outer-Core Tangent Cylinder Jet Supergrid (Option B Wave 58).
 """
 
+from typing import Optional
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from typing import Optional, Dict, Any
 
 from app.services.planetary_outer_core_tangent_cylinder_jet_supergrid import (
     get_planetary_outer_core_tangent_cylinder_jet_supergrid_service,

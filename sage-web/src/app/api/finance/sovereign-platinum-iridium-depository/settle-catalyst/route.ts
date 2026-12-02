@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { resolveBackendUrl } from "@/lib/backend-proxy";
 
 export async function POST(request: Request) {
   try {
@@ -8,7 +9,7 @@ export async function POST(request: Request) {
     const iridiumOz = typeof body.iridium_oz === 'number' ? body.iridium_oz : 250.0;
     const platinumOz = typeof body.platinum_oz === 'number' ? body.platinum_oz : 1000.0;
 
-    const res = await fetch('http://127.0.0.1:8000/api/finance/sovereign-platinum-iridium-depository/settle-catalyst', {
+    const res = await fetch(`${resolveBackendUrl()}/api/finance/sovereign-platinum-iridium-depository/settle-catalyst`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

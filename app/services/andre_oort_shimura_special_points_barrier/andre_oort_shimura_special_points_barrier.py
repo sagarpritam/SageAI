@@ -4,9 +4,9 @@ Formulates Yves Andre & Frans Oort's special subvariety conjecture, the Zilber-P
 unlikely intersections bound, and Jonathan Pila's o-minimal point-counting theorem.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class AndreOortShimuraSpecialPointsBarrierService:

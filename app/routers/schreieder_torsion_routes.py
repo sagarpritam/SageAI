@@ -1,7 +1,9 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
 
-from app.services.schreieder_torsion_rationality_shield import get_schreieder_torsion_shield
+from app.services.schreieder_torsion_rationality_shield import (
+    get_schreieder_torsion_shield,
+)
 
 router = APIRouter(prefix="/api/schreieder-torsion", tags=["schreieder-torsion"])
 

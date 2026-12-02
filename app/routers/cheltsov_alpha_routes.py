@@ -1,7 +1,10 @@
-from fastapi import APIRouter
 from typing import Any, Dict, Optional
 
-from app.services.cheltsov_alpha_invariant_firewall import cheltsov_alpha_invariant_firewall
+from fastapi import APIRouter
+
+from app.services.cheltsov_alpha_invariant_firewall import (
+    cheltsov_alpha_invariant_firewall,
+)
 
 router = APIRouter(prefix="/api/cheltsov-alpha", tags=["Wave 85 - Cheltsov Alpha-Invariant"])
 

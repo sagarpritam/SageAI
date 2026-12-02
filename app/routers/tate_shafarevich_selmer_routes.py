@@ -2,9 +2,10 @@
 FastAPI Router for Tate-Shafarevich Group & Selmer Descent Shield (Capability 212).
 """
 
+from typing import Optional
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from typing import Optional
 
 from app.services.tate_shafarevich_selmer_descent_shield import (
     get_tate_shafarevich_selmer_descent_shield_service,

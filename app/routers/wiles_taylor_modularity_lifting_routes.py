@@ -2,9 +2,10 @@
 FastAPI Router for Wiles-Taylor Modularity Lifting Barrier (Capability 204).
 """
 
+from typing import Optional
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from typing import Optional
 
 from app.services.wiles_taylor_modularity_lifting_barrier import (
     get_wiles_taylor_modularity_lifting_barrier_service,

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { resolveBackendUrl } from "@/lib/backend-proxy";
 
 export async function POST(req: NextRequest) {
   let body: { sector_id?: string; crossing_mutation_rad?: number } = {};
@@ -12,7 +13,7 @@ export async function POST(req: NextRequest) {
   const crossing_mutation_rad = body.crossing_mutation_rad ?? 0.7854;
 
   try {
-    const res = await fetch("http://127.0.0.1:8000/api/security/khovanov-homology-sentinel/clamp-khovanov", {
+    const res = await fetch(`${resolveBackendUrl()}/api/security/khovanov-homology-sentinel/clamp-khovanov`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ sector_id, crossing_mutation_rad }),

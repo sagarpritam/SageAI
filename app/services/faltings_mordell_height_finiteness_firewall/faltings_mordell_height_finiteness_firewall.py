@@ -4,9 +4,9 @@ Formulates Gerd Faltings' proof of the Mordell, Shafarevich, and Tate isogeny co
 Arakelov modular height bounding, and genus >= 2 rational point finiteness.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class FaltingsMordellHeightFinitenessFirewallService:

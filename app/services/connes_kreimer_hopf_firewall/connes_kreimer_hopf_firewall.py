@@ -4,9 +4,10 @@ Formulates Alain Connes and Dirk Kreimer's Hopf algebra of 1PI Feynman graphs an
 Birkhoff decomposition of regularized characters, antipode S, and Zimmermann forest formulas.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
+
 
 class ConnesKreimerHopfRenormalizationFirewallService:
     def __init__(self):

@@ -2,9 +2,10 @@
 FastAPI Router for Connes-Kreimer Hopf Renormalization & Rooted Trees Firewall (Capability 196).
 """
 
+from typing import Optional
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from typing import Optional, Dict, Any
 
 from app.services.connes_kreimer_hopf_firewall import (
     get_connes_kreimer_hopf_firewall_service,

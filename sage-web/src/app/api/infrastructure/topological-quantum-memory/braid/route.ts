@@ -1,9 +1,10 @@
 import { NextResponse } from 'next/server';
+import { resolveBackendUrl } from "@/lib/backend-proxy";
 
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const res = await fetch('http://127.0.0.1:8000/api/infrastructure/topological-quantum-memory/braid', {
+    const res = await fetch(`${resolveBackendUrl()}/api/infrastructure/topological-quantum-memory/braid`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body)

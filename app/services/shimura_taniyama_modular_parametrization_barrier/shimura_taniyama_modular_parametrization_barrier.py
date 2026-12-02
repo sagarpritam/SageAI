@@ -4,9 +4,9 @@ Formulates Goro Shimura, Yutaka Taniyama, and Christophe Breuil's modular parame
 phi: X_0(N) -> E, Manin constant c = 1, Hecke eigenform q-expansion conservation, and modular symbols.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class ShimuraTaniyamaModularParametrizationBarrierService:

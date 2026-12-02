@@ -5,9 +5,9 @@ varieties over finite fields F_q: rationality of Z(X/F_q, T), functional equatio
 eigenvalue purity |alpha_i| = q^(w/2).
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class WeilConjecturesFrobeniusPurityBarrierService:

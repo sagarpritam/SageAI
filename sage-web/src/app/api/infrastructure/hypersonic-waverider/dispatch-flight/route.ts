@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { resolveBackendUrl } from "@/lib/backend-proxy";
 
 export async function POST(request: Request) {
   try {
@@ -6,7 +7,7 @@ export async function POST(request: Request) {
     const corridorId = body.corridor_id || 'waverider-corridor-tokyo-frankfurt-01';
     const payloadTons = typeof body.payload_tons === 'number' ? body.payload_tons : 15.0;
 
-    const res = await fetch('http://127.0.0.1:8000/api/infrastructure/hypersonic-waverider/dispatch-flight', {
+    const res = await fetch(`${resolveBackendUrl()}/api/infrastructure/hypersonic-waverider/dispatch-flight`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ corridor_id: corridorId, payload_tons: payloadTons }),

@@ -1,7 +1,10 @@
-from fastapi import APIRouter
 from typing import Any, Dict, Optional
 
-from app.services.behrend_fantechi_virtual_cycle_barrier import behrend_fantechi_virtual_cycle_barrier
+from fastapi import APIRouter
+
+from app.services.behrend_fantechi_virtual_cycle_barrier import (
+    behrend_fantechi_virtual_cycle_barrier,
+)
 
 router = APIRouter(prefix="/api/behrend-fantechi", tags=["Wave 81 - Behrend-Fantechi Virtual Cycle"])
 

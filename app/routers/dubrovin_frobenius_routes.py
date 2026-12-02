@@ -1,7 +1,10 @@
-from fastapi import APIRouter
 from typing import Any, Dict, Optional
 
-from app.services.dubrovin_frobenius_manifold_shield import dubrovin_frobenius_manifold_shield
+from fastapi import APIRouter
+
+from app.services.dubrovin_frobenius_manifold_shield import (
+    dubrovin_frobenius_manifold_shield,
+)
 
 router = APIRouter(prefix="/api/dubrovin-frobenius", tags=["Wave 80 - Dubrovin Frobenius"])
 

@@ -7,7 +7,6 @@ Utilizes proton hopping superionic conductivity (D_{H^+} ~ 10^{-7} m^2/s) couple
 magneto-telluric inductive pickup loop arrays for ultra-stable electrical grid baseload dispatch.
 """
 
-import math
 import time
 from typing import Any, Dict, List, Optional
 

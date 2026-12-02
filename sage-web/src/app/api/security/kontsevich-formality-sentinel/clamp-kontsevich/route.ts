@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { resolveBackendUrl } from "@/lib/backend-proxy";
 
 export async function POST(req: NextRequest) {
   let body: { sector_id?: string; formality_cutoff_rad?: number } = {};
@@ -12,7 +13,7 @@ export async function POST(req: NextRequest) {
   const formality_cutoff_rad = body.formality_cutoff_rad ?? 0.31415;
 
   try {
-    const res = await fetch("http://127.0.0.1:8000/api/security/kontsevich-formality-sentinel/clamp-kontsevich", {
+    const res = await fetch(`${resolveBackendUrl()}/api/security/kontsevich-formality-sentinel/clamp-kontsevich`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ sector_id, formality_cutoff_rad }),

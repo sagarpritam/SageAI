@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { resolveBackendUrl } from "@/lib/backend-proxy";
 
 export async function POST(request: Request) {
   try {
@@ -8,7 +9,7 @@ export async function POST(request: Request) {
     const deuteriumKg = typeof body.deuterium_kg === 'number' ? body.deuterium_kg : 120.0;
     const helium3Kg = typeof body.helium3_kg === 'number' ? body.helium3_kg : 45.0;
 
-    const res = await fetch('http://127.0.0.1:8000/api/finance/sovereign-fusion-fuel/settle-forward', {
+    const res = await fetch(`${resolveBackendUrl()}/api/finance/sovereign-fusion-fuel/settle-forward`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

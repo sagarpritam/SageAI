@@ -4,9 +4,10 @@ Formulates Gerd Faltings and Jean-Marc Fontaine's p-adic Hodge theory, almost é
 Fontaine period rings (B_dR, B_crys, A_inf), and almost mathematics.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
+
 
 class FaltingsAlmostEtaleShieldService:
     def __init__(self):

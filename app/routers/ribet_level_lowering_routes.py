@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.ribet_level_lowering_serre_barrier import (
     get_ribet_level_lowering_serre_barrier_service,
 )

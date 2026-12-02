@@ -2,9 +2,10 @@
 FastAPI Router for Faltings Almost Étale Extensions & Fontaine Period Ring Shield (Capability 194).
 """
 
+from typing import Optional
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from typing import Optional, Dict, Any
 
 from app.services.faltings_almost_etale_shield import (
     get_faltings_almost_etale_shield_service,

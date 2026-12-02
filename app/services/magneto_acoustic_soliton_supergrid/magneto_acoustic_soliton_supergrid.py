@@ -6,7 +6,6 @@ Alfven oscillations to ultra-deep surface borehole piezoelectric transducer arra
 continuous multi-gigawatt zero-emission baseload power with >99.4% grid synchronization stability.
 """
 
-import math
 import time
 from typing import Any, Dict, List
 

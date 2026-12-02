@@ -1,8 +1,9 @@
 import { NextResponse } from 'next/server';
+import { resolveBackendUrl } from "@/lib/backend-proxy";
 
 export async function GET() {
   try {
-    const res = await fetch('http://127.0.0.1:8000/api/security/continuous-compliance/posture', {
+    const res = await fetch(`${resolveBackendUrl()}/api/security/continuous-compliance/posture`, {
       cache: 'no-store',
     });
     if (res.ok) {

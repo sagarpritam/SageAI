@@ -1,7 +1,9 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
 
-from app.services.addington_thomas_cubic_fourfold_barrier import get_addington_thomas_barrier
+from app.services.addington_thomas_cubic_fourfold_barrier import (
+    get_addington_thomas_barrier,
+)
 
 router = APIRouter(prefix="/api/addington-thomas", tags=["addington-thomas"])
 

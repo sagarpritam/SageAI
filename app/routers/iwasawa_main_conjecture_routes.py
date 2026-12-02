@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.iwasawa_main_conjecture_cyclotomic_firewall import (
     get_iwasawa_main_conjecture_cyclotomic_firewall_service,
 )

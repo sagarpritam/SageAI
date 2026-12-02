@@ -2,9 +2,10 @@
 FastAPI Router for Planetary Innermost Inner Core (IMIC) Anisotropic Lattice Supergrid (Option B Wave 59).
 """
 
+from typing import Optional
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from typing import Optional, Dict, Any
 
 from app.services.planetary_innermost_inner_core_anisotropy_supergrid import (
     get_planetary_innermost_inner_core_anisotropy_supergrid_service,

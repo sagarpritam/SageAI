@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { resolveBackendUrl } from "@/lib/backend-proxy";
 
 export async function POST(req: NextRequest) {
   let body: { channel_id?: string; symplectic_flux_rad?: number } = {};
@@ -12,7 +13,7 @@ export async function POST(req: NextRequest) {
   const symplectic_flux_rad = body.symplectic_flux_rad ?? 1.6180;
 
   try {
-    const res = await fetch("http://127.0.0.1:8000/api/infrastructure/fukaya-category-bus/modulate-fukaya", {
+    const res = await fetch(`${resolveBackendUrl()}/api/infrastructure/fukaya-category-bus/modulate-fukaya`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ channel_id, symplectic_flux_rad }),

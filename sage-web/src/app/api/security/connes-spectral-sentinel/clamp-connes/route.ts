@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { resolveBackendUrl } from "@/lib/backend-proxy";
 
 export async function POST(req: NextRequest) {
   let body: { sector_id?: string; dirac_cutoff_rad?: number } = {};
@@ -12,7 +13,7 @@ export async function POST(req: NextRequest) {
   const dirac_cutoff_rad = body.dirac_cutoff_rad ?? 0.618;
 
   try {
-    const res = await fetch("http://127.0.0.1:8000/api/security/connes-spectral-sentinel/clamp-connes", {
+    const res = await fetch(`${resolveBackendUrl()}/api/security/connes-spectral-sentinel/clamp-connes`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ sector_id, dirac_cutoff_rad }),

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { resolveBackendUrl } from "@/lib/backend-proxy";
 
 export async function POST(request: Request) {
   try {
@@ -6,7 +7,7 @@ export async function POST(request: Request) {
     const coilId = body.coil_id || 'mag-coil-equatorial-alpha-01';
     const currentDelta = typeof body.current_delta === 'number' ? body.current_delta : 2.5;
 
-    const res = await fetch('http://127.0.0.1:8000/api/infrastructure/planetary-magnetosphere/modulate-field', {
+    const res = await fetch(`${resolveBackendUrl()}/api/infrastructure/planetary-magnetosphere/modulate-field`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ coil_id: coilId, current_delta: currentDelta }),

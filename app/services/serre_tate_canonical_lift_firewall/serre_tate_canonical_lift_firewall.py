@@ -4,9 +4,9 @@ Formulates Jean-Pierre Serre, John Tate, and Nicholas Katz's Serre-Tate deformat
 ordinary abelian varieties over F_p, canonical Witt-vector lifts W(k), and Barsotti-Tate rigidity.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class SerreTateCanonicalLiftFirewallService:

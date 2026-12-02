@@ -1,7 +1,10 @@
-from fastapi import APIRouter
 from typing import Any, Dict, Optional
 
-from app.services.fulton_pandharipande_maps_shield import fulton_pandharipande_maps_shield
+from fastapi import APIRouter
+
+from app.services.fulton_pandharipande_maps_shield import (
+    fulton_pandharipande_maps_shield,
+)
 
 router = APIRouter(prefix="/api/fulton-pandharipande", tags=["Wave 82 - Fulton-Pandharipande Maps"])
 

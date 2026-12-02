@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.webster_klr_categorification_shield import (
     get_webster_klr_categorification_shield_service,
 )

@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.gross_zagier_heegner_height_barrier import (
     get_gross_zagier_heegner_height_barrier_service,
 )

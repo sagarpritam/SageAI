@@ -2,9 +2,10 @@
 FastAPI Router for Planetary Geomagnetic Reversal & Multipole Flux Capacitor Supergrid (Option B Wave 61).
 """
 
+from typing import Optional
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from typing import Optional
 
 from app.services.planetary_geomagnetic_reversal_flux_capacitor_supergrid import (
     get_planetary_geomagnetic_reversal_flux_capacitor_supergrid_service,

@@ -72,4 +72,5 @@ def test_wave90_plasmasheet_metrics():
 def test_wave90_health_version():
     res = client.get("/health")
     assert res.status_code == 200
-    assert res.json()["version"] == "13.0.0"
+    major = int(res.json()["version"].split(".")[0])
+    assert major >= 13

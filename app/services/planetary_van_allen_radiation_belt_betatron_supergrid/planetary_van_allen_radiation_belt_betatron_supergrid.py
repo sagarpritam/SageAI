@@ -4,8 +4,8 @@ Harnesses inner proton belt betatron resonance, outer relativistic electron whis
 wave-particle energy transfer, and South Atlantic Anomaly flux concentration for 10.200 GW baseload.
 """
 
-from typing import Dict, List, Any
 import time
+from typing import Any, Dict, List
 
 
 class PlanetaryVanAllenRadiationBeltBetatronSupergridService:

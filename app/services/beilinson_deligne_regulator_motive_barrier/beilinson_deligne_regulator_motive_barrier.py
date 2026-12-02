@@ -4,9 +4,9 @@ Formulates Alexander Beilinson's conjectures on special L-values via motivic coh
 regulators, Deligne-Beilinson cohomology, and Bloch's higher Chow groups.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class BeilinsonDeligneRegulatorMotiveBarrierService:

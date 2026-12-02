@@ -4,9 +4,9 @@ Formulates Kenkichi Iwasawa's Main Conjecture equating characteristic ideals of
 cyclotomic Z_p-extension class groups with Kubota-Leopoldt p-adic L-functions.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class IwasawaMainConjectureCyclotomicFirewallService:

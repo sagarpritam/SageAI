@@ -2,9 +2,10 @@
 FastAPI Router for Serre-Tate Canonical Lift & p-Divisible Group Firewall (Capability 211).
 """
 
+from typing import Optional
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from typing import Optional
 
 from app.services.serre_tate_canonical_lift_firewall import (
     get_serre_tate_canonical_lift_firewall_service,

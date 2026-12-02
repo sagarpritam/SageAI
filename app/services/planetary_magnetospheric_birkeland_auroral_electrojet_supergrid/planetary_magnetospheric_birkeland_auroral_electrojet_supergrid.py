@@ -5,9 +5,9 @@ electrojet Hall/Pedersen ionospheric closure at 100-130 km altitude via supercon
 orbital-ground magnetotelluric tethers for continuous 8.400 GW baseload clean dispatch.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class PlanetaryMagnetosphericBirkelandAuroralElectrojetSupergridService:

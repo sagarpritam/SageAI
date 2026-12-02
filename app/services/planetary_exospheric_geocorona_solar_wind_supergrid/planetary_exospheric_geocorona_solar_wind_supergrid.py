@@ -4,8 +4,8 @@ Harnesses Lyman-alpha hydrogen geocorona charge-exchange, dayside magnetopause r
 and magnetotail plasmasheet return currents for 10.080 GW continuous exospheric baseload.
 """
 
-from typing import Dict, List, Any
 import time
+from typing import Any, Dict, List
 
 
 class PlanetaryExosphericGeocoronaSolarWindSupergridService:

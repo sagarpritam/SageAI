@@ -1,7 +1,10 @@
-from fastapi import APIRouter
 from typing import Any, Dict, Optional
 
-from app.services.donaldson_futaki_invariant_firewall import donaldson_futaki_invariant_firewall
+from fastapi import APIRouter
+
+from app.services.donaldson_futaki_invariant_firewall import (
+    donaldson_futaki_invariant_firewall,
+)
 
 router = APIRouter(prefix="/api/donaldson-futaki", tags=["Wave 86 - Donaldson-Futaki Invariant"])
 

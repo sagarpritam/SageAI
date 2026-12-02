@@ -5,9 +5,9 @@ chi(X, E) = integral_X ch(E) ^ Td(T_X), Todd genus polynomials, Euler-Poincare s
 conservation, and holomorphic anomaly confinement.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class HirzebruchRiemannRochToddShieldService:

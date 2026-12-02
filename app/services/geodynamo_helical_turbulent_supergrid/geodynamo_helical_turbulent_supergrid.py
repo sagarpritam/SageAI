@@ -4,7 +4,6 @@ Harvests multi-gigawatt continuous electrical power from low-Rossby-number turbu
 and Coriolis-aligned Taylor columns in Earth's liquid-iron outer core (r ~ 1,220 - 3,480 km).
 """
 
-import math
 import time
 from typing import Any, Dict, List
 

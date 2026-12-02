@@ -2,9 +2,10 @@
 FastAPI Router for Gaitsgory Categorical Geometric Langlands Shield (Capability 203).
 """
 
+from typing import Optional
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from typing import Optional
 
 from app.services.gaitsgory_categorical_langlands_shield import (
     get_gaitsgory_categorical_langlands_shield_service,

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { resolveBackendUrl } from "@/lib/backend-proxy";
 
 export async function POST(req: NextRequest) {
   let body: { channel_id?: string; slice_weight_bias_rad?: number } = {};
@@ -12,7 +13,7 @@ export async function POST(req: NextRequest) {
   const slice_weight_bias_rad = body.slice_weight_bias_rad ?? 1.4142;
 
   try {
-    const res = await fetch("http://127.0.0.1:8000/api/infrastructure/voevodsky-slice-bus/modulate-slice", {
+    const res = await fetch(`${resolveBackendUrl()}/api/infrastructure/voevodsky-slice-bus/modulate-slice`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ channel_id, slice_weight_bias_rad }),

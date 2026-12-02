@@ -1,5 +1,6 @@
-from fastapi import APIRouter
 from typing import Any, Dict, Optional
+
+from fastapi import APIRouter
 
 from app.services.tian_mabuchi_k_energy_barrier import tian_mabuchi_k_energy_barrier
 

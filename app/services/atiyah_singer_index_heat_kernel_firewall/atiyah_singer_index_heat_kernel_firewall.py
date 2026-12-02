@@ -5,9 +5,9 @@ ind(D) = integral_M A_hat(M) ^ ch(E), Dirac operator heat kernel supertrace Str(
 and topological chiral anomaly cancellation across even-dimensional spin manifolds.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class AtiyahSingerIndexHeatKernelFirewallService:

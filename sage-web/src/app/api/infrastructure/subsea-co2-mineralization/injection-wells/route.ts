@@ -1,8 +1,9 @@
 import { NextResponse } from 'next/server';
+import { resolveBackendUrl } from "@/lib/backend-proxy";
 
 export async function GET() {
   try {
-    const res = await fetch('http://127.0.0.1:8000/api/infrastructure/subsea-co2-mineralization/injection-wells', {
+    const res = await fetch(`${resolveBackendUrl()}/api/infrastructure/subsea-co2-mineralization/injection-wells`, {
       cache: 'no-store',
     });
     if (res.ok) {

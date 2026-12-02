@@ -1,5 +1,6 @@
-from fastapi import APIRouter
 from typing import Any, Dict, Optional
+
+from fastapi import APIRouter
 
 from app.services.szekelyhidi_calabi_flow_shield import szekelyhidi_calabi_flow_shield
 

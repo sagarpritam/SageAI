@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { resolveBackendUrl } from "@/lib/backend-proxy";
 
 export async function POST(request: Request) {
   try {
@@ -6,7 +7,7 @@ export async function POST(request: Request) {
     const fleetId = body.fleet_id || 'aerosol-fleet-equatorial-01';
     const tons = typeof body.tons === 'number' ? body.tons : 120.0;
 
-    const res = await fetch('http://127.0.0.1:8000/api/infrastructure/stratospheric-aerosol-albedo/disperse-aerosol', {
+    const res = await fetch(`${resolveBackendUrl()}/api/infrastructure/stratospheric-aerosol-albedo/disperse-aerosol`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ fleet_id: fleetId, tons: tons }),

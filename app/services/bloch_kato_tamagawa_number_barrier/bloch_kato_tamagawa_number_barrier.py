@@ -4,9 +4,9 @@ Formulates Spencer Bloch and Kazuya Kato's Tamagawa Number Conjecture relating s
 L*(M, 0) to Tamagawa factors c_p, regulators, and Euler systems.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class BlochKatoTamagawaNumberBarrierService:

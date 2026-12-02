@@ -1,5 +1,6 @@
-from fastapi import APIRouter
 from typing import Any, Dict, Optional
+
+from fastapi import APIRouter
 
 from app.services.planetary_inner_core_differential_superrotation_supergrid import (
     planetary_inner_core_differential_superrotation_supergrid,

@@ -5,9 +5,9 @@ Harvests baseload electrical power from the Earth's Inner-Core Boundary at 5,150
 and compositional light-element buoyancy of solidifying hcp epsilon-Fe dendrites.
 """
 
-from typing import Any, Dict, List
 import math
 import time
+from typing import Any, Dict, List
 
 INITIAL_ARRAYS: List[Dict[str, Any]] = [
     {

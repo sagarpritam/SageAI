@@ -88,7 +88,7 @@ class CalabiYauMirrorWallService:
         # Frobenius series solution varpi_0(z) = sum_{n=0}^N (5n)! / (n!)^5 * z^n
         varpi_0 = 1.0 + 120.0 * z + 113400.0 * (z ** 2)
         # Logarithmic solution varpi_1(z) ~ (1 / 2*pi*i) * [ varpi_0 * log(z) + 770*z + ... ]
-        mirror_q = math.exp(-2.0 * math.pi * (1.0 + 770.0 * z) / max(0.1, varpi_0))
+        _ = math.exp(-2.0 * math.pi * (1.0 + 770.0 * z) / max(0.1, varpi_0))
 
         instanton_invariants: Dict[int, int] = {}
         for d in range(1, instanton_degree + 1):

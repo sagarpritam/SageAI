@@ -1,5 +1,6 @@
-from fastapi import APIRouter
 from typing import Any, Dict, Optional
+
+from fastapi import APIRouter
 
 from app.services.hein_sun_tangent_cone_shield import hein_sun_tangent_cone_shield
 

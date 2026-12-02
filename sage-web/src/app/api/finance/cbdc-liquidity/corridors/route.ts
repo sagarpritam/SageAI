@@ -1,8 +1,9 @@
 import { NextResponse } from 'next/server';
+import { resolveBackendUrl } from "@/lib/backend-proxy";
 
 export async function GET() {
   try {
-    const res = await fetch('http://127.0.0.1:8000/api/finance/cbdc-liquidity/corridors', {
+    const res = await fetch(`${resolveBackendUrl()}/api/finance/cbdc-liquidity/corridors`, {
       cache: 'no-store',
     });
     if (res.ok) {

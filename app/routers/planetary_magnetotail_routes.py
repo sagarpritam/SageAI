@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.planetary_magnetotail_reconnection_plasmoid_supergrid import (
     get_planetary_magnetotail_reconnection_plasmoid_supergrid_service,
 )

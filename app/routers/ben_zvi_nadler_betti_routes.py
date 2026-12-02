@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.ben_zvi_nadler_spectral_langlands_barrier import (
     get_ben_zvi_nadler_spectral_langlands_barrier_service,
 )

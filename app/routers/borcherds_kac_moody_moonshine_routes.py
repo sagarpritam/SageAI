@@ -2,9 +2,10 @@
 FastAPI Router for Borcherds Automorphic Products, Kac-Moody Vertex Algebras & Monstrous Moonshine Barrier (Capability 198).
 """
 
+from typing import Optional
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from typing import Optional, Dict, Any
 
 from app.services.borcherds_kac_moody_moonshine_barrier import (
     get_borcherds_kac_moody_moonshine_barrier_service,

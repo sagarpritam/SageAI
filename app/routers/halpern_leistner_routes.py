@@ -1,5 +1,6 @@
-from fastapi import APIRouter
 from typing import Any, Dict, Optional
+
+from fastapi import APIRouter
 
 from app.services.halpern_leistner_theta_stratification_firewall import (
     halpern_leistner_theta_stratification_firewall,

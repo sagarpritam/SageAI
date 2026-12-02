@@ -4,9 +4,9 @@ Formulates Harold Stark and John Tate's Stark Conjectures for Artin L-functions 
 Stark units in ray class fields, and regulator determinant R(chi) conservation.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class StarkRegulatorSpecialValuesFirewallService:

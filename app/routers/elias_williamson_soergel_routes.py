@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.elias_williamson_soergel_bimodule_barrier import (
     get_elias_williamson_soergel_bimodule_barrier_service,
 )

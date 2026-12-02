@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { resolveBackendUrl } from "@/lib/backend-proxy";
 
 export async function POST(req: NextRequest) {
   let body: { channel_id?: string; coherence_bias_rad?: number } = {};
@@ -12,7 +13,7 @@ export async function POST(req: NextRequest) {
   const coherence_bias_rad = body.coherence_bias_rad ?? 1.618;
 
   try {
-    const res = await fetch("http://127.0.0.1:8000/api/infrastructure/lurie-topos-spectral-bus/modulate-lurie", {
+    const res = await fetch(`${resolveBackendUrl()}/api/infrastructure/lurie-topos-spectral-bus/modulate-lurie`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ channel_id, coherence_bias_rad }),

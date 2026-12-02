@@ -1,7 +1,10 @@
-from fastapi import APIRouter
 from typing import Any, Dict, Optional
 
-from app.services.planetary_polar_wind_outflow_supergrid import planetary_polar_wind_outflow_supergrid
+from fastapi import APIRouter
+
+from app.services.planetary_polar_wind_outflow_supergrid import (
+    planetary_polar_wind_outflow_supergrid,
+)
 
 router = APIRouter(prefix="/api/planetary-polar-wind", tags=["Wave 78 - Planetary Polar Wind Supergrid"])
 

@@ -1,5 +1,6 @@
-from fastapi import APIRouter
 from typing import Any, Dict, Optional
+
+from fastapi import APIRouter
 
 from app.services.planetary_magnetospheric_plasmasheet_reconnection_supergrid import (
     planetary_magnetospheric_plasmasheet_reconnection_supergrid,

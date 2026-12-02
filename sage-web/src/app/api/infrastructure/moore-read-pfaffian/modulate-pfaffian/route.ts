@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { resolveBackendUrl } from "@/lib/backend-proxy";
 
 export async function POST(req: NextRequest) {
   let body: { channel_id?: string; majorana_phase_rad?: number } = {};
@@ -12,7 +13,7 @@ export async function POST(req: NextRequest) {
   const majorana_phase_rad = body.majorana_phase_rad ?? 0.7854;
 
   try {
-    const res = await fetch("http://127.0.0.1:8000/api/infrastructure/moore-read-pfaffian/modulate-pfaffian", {
+    const res = await fetch(`${resolveBackendUrl()}/api/infrastructure/moore-read-pfaffian/modulate-pfaffian`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ channel_id, majorana_phase_rad }),

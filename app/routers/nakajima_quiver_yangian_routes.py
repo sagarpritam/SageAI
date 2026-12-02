@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.nakajima_quiver_variety_yangian_shield import (
     get_nakajima_quiver_variety_yangian_shield_service,
 )

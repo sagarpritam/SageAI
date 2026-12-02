@@ -1,8 +1,9 @@
 import { NextResponse } from 'next/server';
+import { resolveBackendUrl } from "@/lib/backend-proxy";
 
 export async function GET() {
   try {
-    const res = await fetch('http://127.0.0.1:8000/api/finance/synthetic-ipo/bids', {
+    const res = await fetch(`${resolveBackendUrl()}/api/finance/synthetic-ipo/bids`, {
       cache: 'no-store',
     });
     if (res.ok) {

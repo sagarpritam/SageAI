@@ -4,9 +4,9 @@ Formulates Kenneth Ribet's epsilon conjecture (level-lowering theorem),
 Jean-Pierre Serre's modularity conjecture, and Carayol conductor congruence locking.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class RibetLevelLoweringSerreBarrierService:

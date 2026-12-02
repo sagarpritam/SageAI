@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.bridgeland_stability_wall_crossing_barrier import (
     get_bridgeland_stability_wall_crossing_barrier_service,
 )

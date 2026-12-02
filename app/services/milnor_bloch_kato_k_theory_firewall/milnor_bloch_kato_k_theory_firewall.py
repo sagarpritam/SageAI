@@ -4,9 +4,9 @@ Formulates John Milnor's K_n^M(F) Steinberg symbol ring, Matsumoto's theorem,
 and the Merkurjev-Suslin / Bloch-Kato norm residue isomorphism locking.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class MilnorBlochKatoKTheoryFirewallService:

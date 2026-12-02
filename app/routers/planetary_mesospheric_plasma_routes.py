@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.planetary_mesospheric_noctilucent_plasma_induction_supergrid import (
     get_planetary_mesospheric_noctilucent_plasma_induction_supergrid_service,
 )

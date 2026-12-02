@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { resolveBackendUrl } from "@/lib/backend-proxy";
 
 export async function POST(req: NextRequest) {
   let body = {};
@@ -9,7 +10,7 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const res = await fetch('http://127.0.0.1:8000/api/infrastructure/subsea-co2-mineralization/inject-co2', {
+    const res = await fetch(`${resolveBackendUrl()}/api/infrastructure/subsea-co2-mineralization/inject-co2`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),

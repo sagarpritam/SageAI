@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.planetary_magnetospheric_plasmapause_whistler_supergrid import (
     get_planetary_magnetospheric_plasmapause_whistler_supergrid_service,
 )

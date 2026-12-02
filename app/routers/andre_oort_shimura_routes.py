@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.andre_oort_shimura_special_points_barrier import (
     get_andre_oort_shimura_special_points_barrier_service,
 )

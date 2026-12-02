@@ -4,9 +4,10 @@ Taps into the Earth's outer-core Tangent Cylinder retrograde plasma jet (2,891-5
 streaming at 40-45 km/year along the cylinder tangent to the inner core) to harvest multi-GW clean baseload electrical power.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
+
 
 class PlanetaryOuterCoreTangentCylinderJetSupergridService:
     def __init__(self):

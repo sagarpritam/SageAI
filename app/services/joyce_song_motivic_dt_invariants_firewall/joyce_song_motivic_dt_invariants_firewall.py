@@ -4,9 +4,9 @@ Formulates Dominic Joyce & Yinan Song's generalized Donaldson-Thomas invariants,
 motivic Hall algebra identities, and Kai Behrend's constructible virtual class.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class JoyceSongMotivicDtInvariantsFirewallService:

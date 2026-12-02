@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.rouquier_chuang_derived_equivalence_firewall import (
     get_rouquier_chuang_derived_equivalence_firewall_service,
 )

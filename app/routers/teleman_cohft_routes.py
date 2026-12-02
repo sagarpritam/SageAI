@@ -1,7 +1,10 @@
-from fastapi import APIRouter
 from typing import Any, Dict, Optional
 
-from app.services.teleman_cohft_reconstruction_barrier import teleman_cohft_reconstruction_barrier
+from fastapi import APIRouter
+
+from app.services.teleman_cohft_reconstruction_barrier import (
+    teleman_cohft_reconstruction_barrier,
+)
 
 router = APIRouter(prefix="/api/teleman-cohft", tags=["Wave 79 - Teleman CohFT"])
 

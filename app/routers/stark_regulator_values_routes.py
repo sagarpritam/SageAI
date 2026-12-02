@@ -2,9 +2,10 @@
 FastAPI Router for Stark Regulator & Artin L-Function Special Values Firewall (Capability 217).
 """
 
+from typing import Optional
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from typing import Optional
 
 from app.services.stark_regulator_special_values_firewall import (
     get_stark_regulator_special_values_firewall_service,

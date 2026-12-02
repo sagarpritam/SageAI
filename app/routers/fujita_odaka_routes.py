@@ -1,7 +1,10 @@
-from fastapi import APIRouter
 from typing import Any, Dict, Optional
 
-from app.services.fujita_odaka_delta_invariant_shield import fujita_odaka_delta_invariant_shield
+from fastapi import APIRouter
+
+from app.services.fujita_odaka_delta_invariant_shield import (
+    fujita_odaka_delta_invariant_shield,
+)
 
 router = APIRouter(prefix="/api/fujita-odaka", tags=["Wave 86 - Fujita-Odaka Delta"])
 

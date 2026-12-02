@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { resolveBackendUrl } from "@/lib/backend-proxy";
 
 export async function POST(req: NextRequest) {
   let body: { channel_id?: string; diamond_volume_m3?: number } = {};
@@ -12,7 +13,7 @@ export async function POST(req: NextRequest) {
   const diamond_volume_m3 = body.diamond_volume_m3 ?? 0.0125;
 
   try {
-    const res = await fetch("http://127.0.0.1:8000/api/infrastructure/haag-kastler-bus/modulate-haag", {
+    const res = await fetch(`${resolveBackendUrl()}/api/infrastructure/haag-kastler-bus/modulate-haag`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ channel_id, diamond_volume_m3 }),

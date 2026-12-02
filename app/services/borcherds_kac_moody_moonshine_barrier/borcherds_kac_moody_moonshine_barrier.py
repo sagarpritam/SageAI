@@ -4,9 +4,10 @@ Formulates Richard Borcherds, Igor Frenkel, James Lepowsky, and Arne Meurman's M
 infinite-product singular theta lifts, Monster vertex operator algebra V_natural (c=24), and modular j-function.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
+
 
 class BorcherdsKacMoodyMoonshineBarrierService:
     def __init__(self):

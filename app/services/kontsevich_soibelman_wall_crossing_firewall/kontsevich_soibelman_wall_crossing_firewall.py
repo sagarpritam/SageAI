@@ -4,9 +4,9 @@ Formulates Maxim Kontsevich & Yan Soibelman's motivic wall-crossing formula,
 Tom Bridgeland's stability manifolds, and Gaiotto-Moore-Neitzke BPS spectrum locking.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class KontsevichSoibelmanWallCrossingFirewallService:

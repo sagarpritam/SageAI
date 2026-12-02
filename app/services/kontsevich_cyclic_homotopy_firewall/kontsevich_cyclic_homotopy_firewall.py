@@ -4,9 +4,9 @@ Formulates Maxim Kontsevich, Yan Soibelman, and Boris Tsygan's A-infinity algebr
 conjecture, cyclic homology HC_*(A), and Hochschild-Kostant-Rosenberg (HKR) formality isomorphism.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class KontsevichCyclicHomotopyFirewallService:

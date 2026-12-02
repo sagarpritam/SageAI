@@ -7,7 +7,6 @@ thermopile arrays to geodynamo geomagnetic Lorentz channels, harvesting continuo
 zero-emission baseload power with >99.5% thermodynamic conversion stability.
 """
 
-import math
 import time
 from typing import Any, Dict, List
 

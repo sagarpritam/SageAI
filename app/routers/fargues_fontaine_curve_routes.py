@@ -2,9 +2,10 @@
 FastAPI Router for Fargues-Fontaine Curve & Vector Bundles Classification Shield (Capability 200 - Bicentennial Milestone).
 """
 
+from typing import Optional
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from typing import Optional, Dict, Any
 
 from app.services.fargues_fontaine_curve_shield import (
     get_fargues_fontaine_curve_shield_service,

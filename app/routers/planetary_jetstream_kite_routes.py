@@ -1,5 +1,6 @@
-from fastapi import APIRouter
 from typing import Any, Dict, Optional
+
+from fastapi import APIRouter
 
 from app.services.planetary_tropospheric_jetstream_kite_supergrid import (
     planetary_tropospheric_jetstream_kite_supergrid,

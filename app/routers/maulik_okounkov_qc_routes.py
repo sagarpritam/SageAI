@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.maulik_okounkov_quantum_cohomology_shield import (
     get_maulik_okounkov_quantum_cohomology_shield_service,
 )

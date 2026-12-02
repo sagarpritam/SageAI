@@ -2,9 +2,10 @@
 FastAPI Router for Planetary Telluric Schumann Cavity Waveguide Supergrid (Option B Wave 63).
 """
 
+from typing import Optional
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from typing import Optional
 
 from app.services.planetary_telluric_schumann_cavity_waveguide_supergrid import (
     get_planetary_telluric_schumann_cavity_waveguide_supergrid_service,

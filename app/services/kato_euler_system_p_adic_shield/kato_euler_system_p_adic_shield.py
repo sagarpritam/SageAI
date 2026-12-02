@@ -4,9 +4,9 @@ Formulates Kazuya Kato's Beilinson-Kato zeta elements, explicit reciprocity law,
 and p-adic BSD Selmer group annihilation locking.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class KatoEulerSystemPAdicShieldService:

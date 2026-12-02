@@ -4,8 +4,8 @@ Harnesses high-altitude Rossby waveguide shear and tropopause triboelectric char
 separation across planetary jet streams for 9.720 GW continuous atmospheric baseload.
 """
 
-from typing import Dict, List, Any
 import time
+from typing import Any, Dict, List
 
 
 class PlanetaryStratosphericJetstreamTriboelectricSupergridService:

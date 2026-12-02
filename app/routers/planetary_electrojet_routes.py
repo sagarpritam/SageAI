@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.planetary_geomagnetic_substorm_electrojet_supergrid import (
     get_planetary_geomagnetic_substorm_electrojet_supergrid_service,
 )

@@ -4,9 +4,9 @@ Formulates Herve Jacquet & Robert Langlands' automorphic transfer between GL(2)
 and quaternion algebras D^x, Shimura curve Jacobians, and Eichler-Shimura congruences.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class JacquetLanglandsQuaternionShimuraShieldService:

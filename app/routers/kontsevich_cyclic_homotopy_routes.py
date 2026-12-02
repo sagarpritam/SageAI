@@ -2,9 +2,10 @@
 FastAPI Router for Kontsevich Cyclic Homotopy & A-Infinity Formality Firewall (Capability 208).
 """
 
+from typing import Optional
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from typing import Optional
 
 from app.services.kontsevich_cyclic_homotopy_firewall import (
     get_kontsevich_cyclic_homotopy_firewall_service,

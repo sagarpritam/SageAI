@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { resolveBackendUrl } from "@/lib/backend-proxy";
 
 export async function POST(req: NextRequest) {
   let body: { sector_id?: string; chiral_angle_rad?: number } = {};
@@ -12,7 +13,7 @@ export async function POST(req: NextRequest) {
   const chiral_angle_rad = body.chiral_angle_rad ?? 1.5708;
 
   try {
-    const res = await fetch("http://127.0.0.1:8000/api/security/goldstone-wilczek-sentinel/clamp-baryon", {
+    const res = await fetch(`${resolveBackendUrl()}/api/security/goldstone-wilczek-sentinel/clamp-baryon`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ sector_id, chiral_angle_rad }),

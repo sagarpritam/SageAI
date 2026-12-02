@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.planetary_magnetopause_kelvin_helmholtz_vortex_supergrid import (
     get_planetary_magnetopause_kelvin_helmholtz_vortex_supergrid_service,
 )

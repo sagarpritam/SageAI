@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.jacquet_langlands_quaternion_shimura_shield import (
     get_jacquet_langlands_quaternion_shimura_shield_service,
 )

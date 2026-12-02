@@ -2,9 +2,10 @@
 FastAPI Router for Planetary Magnetospheric Birkeland Current & Auroral Electrojet Supergrid (Option B Wave 62).
 """
 
+from typing import Optional
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from typing import Optional
 
 from app.services.planetary_magnetospheric_birkeland_auroral_electrojet_supergrid import (
     get_planetary_magnetospheric_birkeland_auroral_electrojet_supergrid_service,

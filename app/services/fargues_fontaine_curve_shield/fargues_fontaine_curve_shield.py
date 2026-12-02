@@ -4,9 +4,10 @@ Formulates Laurent Fargues, Jean-Marc Fontaine, and Peter Scholze's fundamental 
 Harder-Narasimhan filtration of vector bundles, classification E = direct_sum O(d_i), and Bun_G geometrization.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
+
 
 class FarguesFontaineCurveShieldService:
     def __init__(self):

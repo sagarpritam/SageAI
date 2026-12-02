@@ -1,5 +1,6 @@
-from fastapi import APIRouter
 from typing import Any, Dict, Optional
+
+from fastapi import APIRouter
 
 from app.services.planetary_geothermal_supercritical_brine_supergrid import (
     planetary_geothermal_supercritical_brine_supergrid,

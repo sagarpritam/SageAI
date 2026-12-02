@@ -1,7 +1,10 @@
-from fastapi import APIRouter
 from typing import Any, Dict, Optional
 
-from app.services.campana_rational_connected_barrier import campana_rational_connected_barrier
+from fastapi import APIRouter
+
+from app.services.campana_rational_connected_barrier import (
+    campana_rational_connected_barrier,
+)
 
 router = APIRouter(prefix="/api/campana-rc", tags=["Wave 84 - Campana RC"])
 

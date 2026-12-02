@@ -4,9 +4,9 @@ Formulates W. V. D. Hodge and Pierre Deligne's Mixed Hodge Structures (W_., F^.)
 weight-filtration splitting, polarized variations of Hodge structures, and Griffiths transversality.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class HodgeDeligneMixedMotivesBarrierService:

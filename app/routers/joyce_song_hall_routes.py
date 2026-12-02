@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.joyce_song_motivic_dt_invariants_firewall import (
     get_joyce_song_motivic_dt_invariants_firewall_service,
 )

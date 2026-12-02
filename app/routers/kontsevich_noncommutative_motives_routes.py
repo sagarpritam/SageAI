@@ -2,9 +2,10 @@
 FastAPI Router for Kontsevich-Sagalovich Noncommutative Motives & Chern Character Firewall (Capability 199).
 """
 
+from typing import Optional
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from typing import Optional, Dict, Any
 
 from app.services.kontsevich_noncommutative_motives_firewall import (
     get_kontsevich_noncommutative_motives_firewall_service,

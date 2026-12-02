@@ -4,9 +4,10 @@ Formulates Simon Donaldson, Karen Uhlenbeck, and Clifford Taubes' anti-self-dual
 moduli spaces M_ASD(X), Donaldson polynomial invariants q_d, and intersection form diagonalizability.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
+
 
 class DonaldsonGaugeModuliFirewallService:
     def __init__(self):

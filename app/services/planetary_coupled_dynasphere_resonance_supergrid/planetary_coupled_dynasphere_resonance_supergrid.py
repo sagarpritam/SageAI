@@ -5,9 +5,10 @@ eigenmode standing wave resonance (0.1-10 mHz, Bullen modes 0S2, 0T2, 350-364 GP
 synthesizing the entire planetary interior from the center singularity to the surface.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
+
 
 class PlanetaryCoupledDynasphereResonanceSupergridService:
     def __init__(self):

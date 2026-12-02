@@ -5,9 +5,9 @@ Gal(Q_bar/Q) -> Out(pi_1_hat(P^1 \ {0,1,infinity})), Grothendieck-Teichmuller gr
 and profinite braid monodromy locking.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class IharaGaloisBraidProfiniteShieldService:

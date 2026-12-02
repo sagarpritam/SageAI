@@ -1,5 +1,6 @@
-from fastapi import APIRouter
 from typing import Any, Dict, Optional
+
+from fastapi import APIRouter
 
 from app.services.abbasi_fano_birational_firewall import abbasi_fano_birational_firewall
 

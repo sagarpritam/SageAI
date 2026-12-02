@@ -1,7 +1,10 @@
-from fastapi import APIRouter
 from typing import Any, Dict, Optional
 
-from app.services.graber_pandharipande_localization_firewall import graber_pandharipande_localization_firewall
+from fastapi import APIRouter
+
+from app.services.graber_pandharipande_localization_firewall import (
+    graber_pandharipande_localization_firewall,
+)
 
 router = APIRouter(prefix="/api/graber-pandharipande", tags=["Wave 81 - Graber-Pandharipande Localization"])
 

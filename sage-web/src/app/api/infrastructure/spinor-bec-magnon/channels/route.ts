@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
+import { resolveBackendUrl } from "@/lib/backend-proxy";
 
 export async function GET() {
   try {
-    const res = await fetch("http://127.0.0.1:8000/api/infrastructure/spinor-bec-magnon/channels");
+    const res = await fetch(`${resolveBackendUrl()}/api/infrastructure/spinor-bec-magnon/channels`);
     if (!res.ok) throw new Error("Backend response error");
     const data = await res.json();
     return NextResponse.json(data);

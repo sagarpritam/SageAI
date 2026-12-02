@@ -1,7 +1,10 @@
-from fastapi import APIRouter
 from typing import Any, Dict, Optional
 
-from app.services.beilinson_drinfeld_chiral_operad_barrier import beilinson_drinfeld_chiral_operad_barrier
+from fastapi import APIRouter
+
+from app.services.beilinson_drinfeld_chiral_operad_barrier import (
+    beilinson_drinfeld_chiral_operad_barrier,
+)
 
 router = APIRouter(prefix="/api/bd-chiral-operad", tags=["Wave 78 - Beilinson-Drinfeld Chiral Operad"])
 

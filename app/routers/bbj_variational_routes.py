@@ -1,7 +1,10 @@
-from fastapi import APIRouter
 from typing import Any, Dict, Optional
 
-from app.services.berman_boucksom_jonsson_firewall import berman_boucksom_jonsson_firewall
+from fastapi import APIRouter
+
+from app.services.berman_boucksom_jonsson_firewall import (
+    berman_boucksom_jonsson_firewall,
+)
 
 router = APIRouter(prefix="/api/bbj-variational", tags=["Wave 87 - BBJ Variational K-Stability"])
 

@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
+import { resolveBackendUrl } from "@/lib/backend-proxy";
 
 export async function GET() {
   try {
-    const res = await fetch("http://127.0.0.1:8000/api/security/chiral-abj-sentinel/posture");
+    const res = await fetch(`${resolveBackendUrl()}/api/security/chiral-abj-sentinel/posture`);
     if (!res.ok) throw new Error("Backend response error");
     const data = await res.json();
     return NextResponse.json(data);

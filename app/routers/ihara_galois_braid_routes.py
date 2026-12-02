@@ -2,9 +2,10 @@
 FastAPI Router for Ihara Galois Braid & Profinite Fundamental Group Shield (Capability 215).
 """
 
+from typing import Optional
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from typing import Optional
 
 from app.services.ihara_galois_braid_profinite_shield import (
     get_ihara_galois_braid_profinite_shield_service,

@@ -1,7 +1,10 @@
-from fastapi import APIRouter
 from typing import Any, Dict, Optional
 
-from app.services.okounkov_pandharipande_gw_barrier import okounkov_pandharipande_gw_barrier
+from fastapi import APIRouter
+
+from app.services.okounkov_pandharipande_gw_barrier import (
+    okounkov_pandharipande_gw_barrier,
+)
 
 router = APIRouter(prefix="/api/okounkov-pandharipande", tags=["Wave 80 - Okounkov-Pandharipande GW"])
 

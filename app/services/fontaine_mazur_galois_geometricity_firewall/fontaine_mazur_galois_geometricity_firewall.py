@@ -4,9 +4,9 @@ Formulates Jean-Marc Fontaine, Barry Mazur, and Mark Kisin's Fontaine-Mazur Conj
 characterizing geometric p-adic Galois representations (unramified outside S, de Rham at p).
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class FontaineMazurGaloisGeometricityFirewallService:

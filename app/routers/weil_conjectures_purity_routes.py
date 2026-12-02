@@ -2,9 +2,10 @@
 FastAPI Router for Weil Conjectures & Deligne Frobenius Purity Barrier (Capability 207).
 """
 
+from typing import Optional
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from typing import Optional
 
 from app.services.weil_conjectures_frobenius_purity_barrier import (
     get_weil_conjectures_frobenius_purity_barrier_service,

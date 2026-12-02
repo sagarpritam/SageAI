@@ -2,9 +2,10 @@
 FastAPI Router for Fontaine-Mazur Galois Geometricity Firewall (Capability 214).
 """
 
+from typing import Optional
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from typing import Optional
 
 from app.services.fontaine_mazur_galois_geometricity_firewall import (
     get_fontaine_mazur_galois_geometricity_firewall_service,

@@ -4,9 +4,9 @@ Formulates John Tate and Igor Shafarevich's Tate-Shafarevich group Sha(E/K) fini
 p-Selmer group Sel^(p)(E/K) descent sequence, and Birch-Swinnerton-Dyer rank-nullity locking.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class TateShafarevichSelmerDescentShieldService:

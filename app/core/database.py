@@ -1,3 +1,4 @@
+import logging
 from typing import Any
 from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
 
@@ -7,6 +8,8 @@ from sqlalchemy.orm import DeclarativeBase
 from sqlalchemy.pool import NullPool
 
 from app.core.config import settings
+
+logger = logging.getLogger("SageAI.database")
 
 
 def normalize_async_db_url(raw_url: str) -> str:

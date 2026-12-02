@@ -5,9 +5,10 @@ smooth and proper differential graded (dg) categories, universal localizing inva
 and the noncommutative Chern character Ch_nc: K_*(A) -> HP_*(A).
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
+
 
 class KontsevichNoncommutativeMotivesFirewallService:
     def __init__(self):

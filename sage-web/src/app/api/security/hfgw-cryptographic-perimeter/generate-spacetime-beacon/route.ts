@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { resolveBackendUrl } from "@/lib/backend-proxy";
 
 export async function POST(request: Request) {
   try {
@@ -6,7 +7,7 @@ export async function POST(request: Request) {
     const nodeId = body.node_id || 'hfgw-node-geneva-cern-01';
     const entropyBits = typeof body.entropy_bits === 'number' ? body.entropy_bits : 4096;
 
-    const res = await fetch('http://127.0.0.1:8000/api/security/hfgw-cryptographic-perimeter/generate-spacetime-beacon', {
+    const res = await fetch(`${resolveBackendUrl()}/api/security/hfgw-cryptographic-perimeter/generate-spacetime-beacon`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ node_id: nodeId, entropy_bits: entropyBits }),

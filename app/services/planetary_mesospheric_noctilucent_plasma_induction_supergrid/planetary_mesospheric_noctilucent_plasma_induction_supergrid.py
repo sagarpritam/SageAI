@@ -4,8 +4,8 @@ Harnesses polar mesopause noctilucent ice-crystal dusty plasma currents and equa
 E-region electrojet Hall-Pedersen induction for 9.840 GW continuous upper-atmospheric baseload.
 """
 
-from typing import Dict, List, Any
 import time
+from typing import Any, Dict, List
 
 
 class PlanetaryMesosphericNoctilucentPlasmaInductionSupergridService:

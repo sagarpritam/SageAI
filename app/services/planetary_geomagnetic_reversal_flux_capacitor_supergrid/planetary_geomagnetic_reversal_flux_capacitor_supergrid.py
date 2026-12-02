@@ -5,9 +5,9 @@ variation and geomagnetic excursion flux reversals across the South Atlantic Ano
 via superconducting Lorentz-inductive arrays for continuous 8.200 GW baseload clean dispatch.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class PlanetaryGeomagneticReversalFluxCapacitorSupergridService:

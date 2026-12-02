@@ -1,5 +1,6 @@
-from fastapi import APIRouter
 from typing import Any, Dict, Optional
+
+from fastapi import APIRouter
 
 from app.services.pukhlikov_superrigidity_barrier import pukhlikov_superrigidity_barrier
 

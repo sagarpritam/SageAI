@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.planetary_ring_current_plasmasphere_alfven_supergrid import (
     get_planetary_ring_current_plasmasphere_alfven_supergrid_service,
 )

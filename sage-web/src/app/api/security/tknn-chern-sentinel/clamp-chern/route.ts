@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { resolveBackendUrl } from "@/lib/backend-proxy";
 
 export async function POST(req: NextRequest) {
   let body: { sector_id?: string; chern_flux_rad?: number } = {};
@@ -12,7 +13,7 @@ export async function POST(req: NextRequest) {
   const chern_flux_rad = body.chern_flux_rad ?? 1.5708;
 
   try {
-    const res = await fetch("http://127.0.0.1:8000/api/security/tknn-chern-sentinel/clamp-chern", {
+    const res = await fetch(`${resolveBackendUrl()}/api/security/tknn-chern-sentinel/clamp-chern`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ sector_id, chern_flux_rad }),

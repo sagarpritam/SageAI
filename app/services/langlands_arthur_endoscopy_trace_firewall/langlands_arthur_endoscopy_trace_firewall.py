@@ -4,9 +4,9 @@ Formulates James Arthur's invariant trace formula and endoscopic classification,
 Bao Chau Ngo's Fundamental Lemma, and Langlands functoriality transfer locking.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class LanglandsArthurEndoscopyTraceFirewallService:

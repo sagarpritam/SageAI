@@ -5,9 +5,9 @@ salinity-thermal boundary currents via seafloor superconducting Lorentz-inductio
 continuous 9.600 GW baseload clean dispatch.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class PlanetaryOceanicThermohalineCoriolisInductionSupergridService:

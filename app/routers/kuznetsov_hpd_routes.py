@@ -1,7 +1,9 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
 
-from app.services.kuznetsov_homological_projective_duality_shield import get_kuznetsov_hpd_shield
+from app.services.kuznetsov_homological_projective_duality_shield import (
+    get_kuznetsov_hpd_shield,
+)
 
 router = APIRouter(prefix="/api/kuznetsov-hpd", tags=["kuznetsov-hpd"])
 

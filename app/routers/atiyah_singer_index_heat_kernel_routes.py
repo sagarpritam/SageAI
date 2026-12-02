@@ -2,9 +2,10 @@
 FastAPI Router for Atiyah-Singer Index & Heat Kernel Anomaly Firewall (Capability 205).
 """
 
+from typing import Optional
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from typing import Optional
 
 from app.services.atiyah_singer_index_heat_kernel_firewall import (
     get_atiyah_singer_index_heat_kernel_firewall_service,

@@ -1,5 +1,6 @@
-from fastapi import APIRouter
 from typing import Any, Dict, Optional
+
+from fastapi import APIRouter
 
 from app.services.blum_liu_xu_moduli_barrier import blum_liu_xu_moduli_barrier
 

@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
+import { resolveBackendUrl } from "@/lib/backend-proxy";
 
 export async function GET() {
   try {
-    const res = await fetch("http://127.0.0.1:8000/api/finance/grothendieck-serre-dao/vaults", {
+    const res = await fetch(`${resolveBackendUrl()}/api/finance/grothendieck-serre-dao/vaults`, {
       headers: { "Content-Type": "application/json" },
       cache: "no-store",
     });

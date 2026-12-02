@@ -1,7 +1,10 @@
-from fastapi import APIRouter
 from typing import Any, Dict, Optional
 
-from app.services.chen_donaldson_sun_kahler_shield import chen_donaldson_sun_kahler_shield
+from fastapi import APIRouter
+
+from app.services.chen_donaldson_sun_kahler_shield import (
+    chen_donaldson_sun_kahler_shield,
+)
 
 router = APIRouter(prefix="/api/chen-donaldson-sun", tags=["Wave 87 - Chen-Donaldson-Sun KE"])
 

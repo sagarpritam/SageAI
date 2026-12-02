@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { resolveBackendUrl } from "@/lib/backend-proxy";
 
 export async function POST(req: NextRequest) {
   let body: { sector_id?: string; theta_angle_rad?: number } = {};
@@ -12,7 +13,7 @@ export async function POST(req: NextRequest) {
   const theta_angle_rad = body.theta_angle_rad ?? 3.1416;
 
   try {
-    const res = await fetch("http://127.0.0.1:8000/api/security/axion-wilczek-sentinel/clamp-axion", {
+    const res = await fetch(`${resolveBackendUrl()}/api/security/axion-wilczek-sentinel/clamp-axion`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ sector_id, theta_angle_rad }),

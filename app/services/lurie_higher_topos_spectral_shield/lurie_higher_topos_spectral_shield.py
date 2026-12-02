@@ -4,9 +4,9 @@ Formalizes quasi-categories, structured sheaves of E_infinity-ring spectra,
 and hypercomplete descent on infinity-topoi.
 """
 
-from typing import Any, Dict, List
 import math
 import time
+from typing import Any, Dict, List
 
 INITIAL_TOPOI: List[Dict[str, Any]] = [
     {

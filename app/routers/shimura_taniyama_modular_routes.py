@@ -2,9 +2,10 @@
 FastAPI Router for Shimura-Taniyama Modular Parametrization Barrier (Capability 216).
 """
 
+from typing import Optional
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from typing import Optional
 
 from app.services.shimura_taniyama_modular_parametrization_barrier import (
     get_shimura_taniyama_modular_parametrization_barrier_service,

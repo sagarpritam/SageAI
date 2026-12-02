@@ -2,9 +2,10 @@
 FastAPI Router for Grothendieck Standard Conjectures & Lefschetz Motive Shield (Capability 209).
 """
 
+from typing import Optional
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from typing import Optional
 
 from app.services.grothendieck_standard_conjectures_lefschetz_shield import (
     get_grothendieck_standard_conjectures_lefschetz_shield_service,

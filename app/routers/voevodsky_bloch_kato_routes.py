@@ -2,9 +2,10 @@
 FastAPI Router for Voevodsky Motivic Spectral Sequence & Bloch-Kato Norm Residue Barrier (Capability 201).
 """
 
+from typing import Optional
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from typing import Optional, Dict, Any
 
 from app.services.voevodsky_bloch_kato_barrier import (
     get_voevodsky_bloch_kato_barrier_service,

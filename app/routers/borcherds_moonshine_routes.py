@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.borcherds_monster_moonshine_firewall import (
     get_borcherds_monster_moonshine_firewall_service,
 )

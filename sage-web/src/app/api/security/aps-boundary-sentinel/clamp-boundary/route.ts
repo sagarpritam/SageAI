@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { resolveBackendUrl } from "@/lib/backend-proxy";
 
 export async function POST(req: NextRequest) {
   let body: { sector_id?: string; spectral_cutoff_rad?: number } = {};
@@ -12,7 +13,7 @@ export async function POST(req: NextRequest) {
   const spectral_cutoff_rad = body.spectral_cutoff_rad ?? 0.31415;
 
   try {
-    const res = await fetch("http://127.0.0.1:8000/api/security/aps-boundary-sentinel/clamp-boundary", {
+    const res = await fetch(`${resolveBackendUrl()}/api/security/aps-boundary-sentinel/clamp-boundary`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ sector_id, spectral_cutoff_rad }),

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { fetchBackend } from "@/lib/proxy-utils";
+import { resolveBackendUrl } from "@/lib/backend-proxy";
 
 const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
 
@@ -36,7 +37,7 @@ function getFallbackTechniques() {
         technique_name: "PowerShell Script Execution",
         tactic: "Execution",
         elevation_required: false,
-        atomic_command: "powershell.exe -NoP -NonI -W Hidden -Exec Bypass -Command \"Invoke-WebRequest -Uri 'http://127.0.0.1:8000/telemetry/canary'\"",
+        atomic_command: "powershell.exe -NoP -NonI -W Hidden -Exec Bypass -Command \"Invoke-WebRequest -Uri `${resolveBackendUrl()}/telemetry/canary`\"",
         expected_telemetry: ["Sysmon Event ID 1", "PowerShell ScriptBlock 4104"],
         detection_sigma: "proc_creation_win_powershell_obfuscated_cmd.yml",
       },

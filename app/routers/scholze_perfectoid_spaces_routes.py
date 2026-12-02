@@ -2,9 +2,10 @@
 FastAPI Router for Scholze Perfectoid Spaces, Tilting Equivalence & Almost Purity Shield (Capability 197).
 """
 
+from typing import Optional
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from typing import Optional, Dict, Any
 
 from app.services.scholze_perfectoid_spaces_shield import (
     get_scholze_perfectoid_spaces_shield_service,

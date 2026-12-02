@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.mazur_eisenstein_ideal_torsion_shield import (
     get_mazur_eisenstein_ideal_torsion_shield_service,
 )

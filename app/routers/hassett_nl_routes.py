@@ -1,7 +1,9 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
 
-from app.services.hassett_noether_lefschetz_divisor_firewall import get_hassett_nl_firewall
+from app.services.hassett_noether_lefschetz_divisor_firewall import (
+    get_hassett_nl_firewall,
+)
 
 router = APIRouter(prefix="/api/hassett-nl", tags=["hassett-nl"])
 

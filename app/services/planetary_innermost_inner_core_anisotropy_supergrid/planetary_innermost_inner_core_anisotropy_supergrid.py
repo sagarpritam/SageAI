@@ -5,9 +5,10 @@ at 5,700-6,371 km depth (350-364 GPa, 6,000-6,200 K, radius r < 650 km), tapping
 tilted fast-axis P-wave seismic anisotropy, central gravitational compression, and bcc-iron spin-phonon resonance.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
+
 
 class PlanetaryInnermostInnerCoreAnisotropySupergridService:
     def __init__(self):

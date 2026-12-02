@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.kontsevich_soibelman_wall_crossing_firewall import (
     get_kontsevich_soibelman_wall_crossing_firewall_service,
 )

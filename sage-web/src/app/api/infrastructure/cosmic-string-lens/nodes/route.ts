@@ -1,8 +1,9 @@
 import { NextResponse } from 'next/server';
+import { resolveBackendUrl } from "@/lib/backend-proxy";
 
 export async function GET() {
   try {
-    const res = await fetch('http://127.0.0.1:8000/api/infrastructure/cosmic-string-lens/nodes', {
+    const res = await fetch(`${resolveBackendUrl()}/api/infrastructure/cosmic-string-lens/nodes`, {
       headers: { 'Content-Type': 'application/json' },
       cache: 'no-store'
     });

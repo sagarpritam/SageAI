@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import {
   PLATFORM_CAPABILITIES_COUNT,
@@ -8,16 +7,6 @@ import {
   PLATFORM_WAVES_RANGE,
   SITE_URL,
 } from "@/lib/platform";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -104,7 +93,7 @@ export default async function RootLayout({
 
   return (
     <html lang="en" className="dark">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-black text-emerald-50 min-h-screen flex flex-col`}>
+      <body className="font-sans antialiased bg-black text-emerald-50 min-h-screen flex flex-col">
         <header className="px-6 py-3 flex items-center justify-between border-b border-emerald-900/30 z-40 relative backdrop-blur-sm bg-black/80 sticky top-0">
           <div className="flex items-center gap-6">
             <Link href="/" className="font-black text-xl tracking-tighter text-emerald-400 hover:text-emerald-300 transition-colors">SageAI</Link>

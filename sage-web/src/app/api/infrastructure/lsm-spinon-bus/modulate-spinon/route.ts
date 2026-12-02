@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { resolveBackendUrl } from "@/lib/backend-proxy";
 
 export async function POST(req: NextRequest) {
   let body: { channel_id?: string; spinon_momentum_k_rad?: number } = {};
@@ -12,7 +13,7 @@ export async function POST(req: NextRequest) {
   const spinon_momentum_k_rad = body.spinon_momentum_k_rad ?? 1.5708;
 
   try {
-    const res = await fetch("http://127.0.0.1:8000/api/infrastructure/lsm-spinon-bus/modulate-spinon", {
+    const res = await fetch(`${resolveBackendUrl()}/api/infrastructure/lsm-spinon-bus/modulate-spinon`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ channel_id, spinon_momentum_k_rad }),

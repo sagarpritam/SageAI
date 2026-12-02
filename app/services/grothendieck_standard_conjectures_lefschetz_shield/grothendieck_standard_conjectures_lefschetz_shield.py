@@ -4,9 +4,9 @@ Formulates Alexander Grothendieck's Standard Conjectures on Algebraic Cycles: Le
 Hodge-type positivity, numerical vs. homological equivalence, and pure Chow motive semisimplicity.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class GrothendieckStandardConjecturesLefschetzShieldService:

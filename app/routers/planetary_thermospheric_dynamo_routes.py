@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.planetary_thermospheric_auroral_birkeland_ion_supergrid import (
     get_planetary_thermospheric_auroral_birkeland_ion_supergrid_service,
 )

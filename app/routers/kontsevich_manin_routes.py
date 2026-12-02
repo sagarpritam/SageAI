@@ -1,5 +1,6 @@
-from fastapi import APIRouter
 from typing import Any, Dict, Optional
+
+from fastapi import APIRouter
 
 from app.services.kontsevich_manin_gw_shield import kontsevich_manin_gw_shield
 

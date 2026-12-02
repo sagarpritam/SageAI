@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { resolveBackendUrl } from "@/lib/backend-proxy";
 
 export async function POST(request: Request) {
   try {
@@ -6,7 +7,7 @@ export async function POST(request: Request) {
     const arrayId = body.array_id || 'laser-array-atacama-01';
     const payloadTons = typeof body.payload_tons === 'number' ? body.payload_tons : 22.5;
 
-    const res = await fetch('http://127.0.0.1:8000/api/infrastructure/laser-thermal-propulsion/beam-propulsion', {
+    const res = await fetch(`${resolveBackendUrl()}/api/infrastructure/laser-thermal-propulsion/beam-propulsion`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ array_id: arrayId, payload_tons: payloadTons }),

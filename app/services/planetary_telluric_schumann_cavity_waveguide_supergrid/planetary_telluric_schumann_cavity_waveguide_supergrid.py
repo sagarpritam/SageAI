@@ -5,9 +5,9 @@ harmonics (14.3, 20.8, 27.3 Hz) coupled with subsurface telluric current inducti
 continuous 8.800 GW baseload clean dispatch.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class PlanetaryTelluricSchumannCavityWaveguideSupergridService:

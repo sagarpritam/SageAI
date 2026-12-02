@@ -1,7 +1,9 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
 
-from app.services.verbitzky_global_torelli_hyperkahler_shield import get_verbitsky_torelli_shield
+from app.services.verbitzky_global_torelli_hyperkahler_shield import (
+    get_verbitsky_torelli_shield,
+)
 
 router = APIRouter(prefix="/api/verbitsky-torelli", tags=["verbitsky-torelli"])
 

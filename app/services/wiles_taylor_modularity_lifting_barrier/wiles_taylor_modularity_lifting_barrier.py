@@ -5,9 +5,9 @@ R = T Modularity Lifting Theorem, Galois deformation rings R_rho, Hecke algebras
 patching method, and Frey-Hellegouarch semistable elliptic curve obstruction elimination.
 """
 
-from typing import Dict, List, Any
 import math
 import time
+from typing import Any, Dict, List
 
 
 class WilesTaylorModularityLiftingBarrierService:

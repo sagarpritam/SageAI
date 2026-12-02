@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from app.services.kac_moody_affine_lie_shield import (
     get_kac_moody_affine_lie_shield_service,
 )
