@@ -466,6 +466,10 @@ import ArtinMumfordStudio from "@/components/ArtinMumfordStudio";
 import VoisinCh0Studio from "@/components/VoisinCh0Studio";
 import CtPirutkaStudio from "@/components/CtPirutkaStudio";
 import HeliopausePickupStudio from "@/components/HeliopausePickupStudio";
+import SchreiederTorsionStudio from "@/components/SchreiederTorsionStudio";
+import KtSpecializationStudio from "@/components/KtSpecializationStudio";
+import NicaiseShinderStudio from "@/components/NicaiseShinderStudio";
+import InterstellarBowWaveStudio from "@/components/InterstellarBowWaveStudio";
 import PerelmanRicciFlowStudio from "@/components/PerelmanRicciFlowStudio";
 import GromovWittenStudio from "@/components/GromovWittenStudio";
 import QuillenDeterminantStudio from "@/components/QuillenDeterminantStudio";
@@ -664,6 +668,10 @@ const tabs = [
   { id: "voisin-ch0", label: "Voisin CH0 (Cap 306)", icon: Cpu },
   { id: "ct-pirutka", label: "CT-Pirutka (Cap 307)", icon: Flame },
   { id: "planetary-heliopause", label: "Heliopause Pickup (Option B W95)", icon: Atom },
+  { id: "schreieder-torsion", label: "Schreieder Torsion (Cap 308)", icon: ShieldCheck },
+  { id: "kt-specialization", label: "KT Specialization (Cap 309)", icon: Cpu },
+  { id: "nicaise-shinder", label: "Nicaise-Shinder (Cap 310)", icon: Flame },
+  { id: "planetary-bowwave", label: "Bow Wave Plasma (Option B W96)", icon: Atom },
   { id: "lurie-higher-topos-spectral", label: "Lurie Spectral (Cap 188)", icon: Layers },
   { id: "grr-baum-fulton-macpherson", label: "GRR Baum-Fulton (Cap 189)", icon: Shield },
   { id: "kazhdan-lusztig-hecke", label: "Kazhdan-Lusztig (Cap 190)", icon: Compass },
@@ -1298,6 +1306,10 @@ export default function DashboardPage() {
           {activeTab === "voisin-ch0" && <VoisinCh0Studio />}
           {activeTab === "ct-pirutka" && <CtPirutkaStudio />}
           {activeTab === "planetary-heliopause" && <HeliopausePickupStudio />}
+          {activeTab === "schreieder-torsion" && <SchreiederTorsionStudio />}
+          {activeTab === "kt-specialization" && <KtSpecializationStudio />}
+          {activeTab === "nicaise-shinder" && <NicaiseShinderStudio />}
+          {activeTab === "planetary-bowwave" && <InterstellarBowWaveStudio />}
           {activeTab === "lurie-higher-topos-spectral" && <LurieToposStudio />}
           {activeTab === "grr-baum-fulton-macpherson" && <GRRBaumFultonStudio />}
           {activeTab === "kazhdan-lusztig-hecke" && <KazhdanLusztigStudio />}

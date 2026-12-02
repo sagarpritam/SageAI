@@ -269,6 +269,10 @@ from app.routers import (
     voisin_ch0_routes,
     ct_pirutka_routes,
     planetary_heliopause_routes,
+    schreieder_torsion_routes,
+    kt_specialization_routes,
+    nicaise_shinder_routes,
+    planetary_bowwave_routes,
     false_vacuum_routes,
     fibonacci_anyon_braiding_routes,
     fibonacci_anyon_routes,
@@ -974,6 +978,10 @@ app.include_router(artin_mumford_routes.router)
 app.include_router(voisin_ch0_routes.router)
 app.include_router(ct_pirutka_routes.router)
 app.include_router(planetary_heliopause_routes.router)
+app.include_router(schreieder_torsion_routes.router)
+app.include_router(kt_specialization_routes.router)
+app.include_router(nicaise_shinder_routes.router)
+app.include_router(planetary_bowwave_routes.router)
 
 
 # ---------------------
@@ -991,7 +999,7 @@ async def health_check():
     return {
         "status": "healthy" if db_ok else "degraded",
         "app": settings.APP_NAME,
-        "version": "13.5.0",
+        "version": "13.6.0",
         "environment": settings.ENV,
         "database": db_health["database"],
         "database_latency_ms": db_health["latency_ms"],
