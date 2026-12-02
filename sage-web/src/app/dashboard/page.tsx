@@ -474,6 +474,10 @@ import KuznetsovHpdStudio from "@/components/KuznetsovHpdStudio";
 import AddingtonThomasStudio from "@/components/AddingtonThomasStudio";
 import HassettNlStudio from "@/components/HassettNlStudio";
 import HeliotailLymanStudio from "@/components/HeliotailLymanStudio";
+import BayerMacriStudio from "@/components/BayerMacriStudio";
+import PpzK3Studio from "@/components/PpzK3Studio";
+import DebarreGmStudio from "@/components/DebarreGmStudio";
+import InterstellarDustLorentzStudio from "@/components/InterstellarDustLorentzStudio";
 import PerelmanRicciFlowStudio from "@/components/PerelmanRicciFlowStudio";
 import GromovWittenStudio from "@/components/GromovWittenStudio";
 import QuillenDeterminantStudio from "@/components/QuillenDeterminantStudio";
@@ -680,6 +684,10 @@ const tabs = [
   { id: "addington-thomas", label: "Addington-Thomas (Cap 312)", icon: Cpu },
   { id: "hassett-nl", label: "Hassett NL (Cap 313)", icon: Flame },
   { id: "planetary-heliotail", label: "Heliotail Lyman (Option B W97)", icon: Atom },
+  { id: "bayer-macri", label: "Bayer-Macri (Cap 314)", icon: ShieldCheck },
+  { id: "ppz-k3", label: "PPZ K3 Cat (Cap 315)", icon: Cpu },
+  { id: "debarre-gm", label: "Debarre GM (Cap 316)", icon: Flame },
+  { id: "planetary-dust-lorentz", label: "Dust Lorentz (Option B W98)", icon: Atom },
   { id: "lurie-higher-topos-spectral", label: "Lurie Spectral (Cap 188)", icon: Layers },
   { id: "grr-baum-fulton-macpherson", label: "GRR Baum-Fulton (Cap 189)", icon: Shield },
   { id: "kazhdan-lusztig-hecke", label: "Kazhdan-Lusztig (Cap 190)", icon: Compass },
@@ -1322,6 +1330,10 @@ export default function DashboardPage() {
           {activeTab === "addington-thomas" && <AddingtonThomasStudio />}
           {activeTab === "hassett-nl" && <HassettNlStudio />}
           {activeTab === "planetary-heliotail" && <HeliotailLymanStudio />}
+          {activeTab === "bayer-macri" && <BayerMacriStudio />}
+          {activeTab === "ppz-k3" && <PpzK3Studio />}
+          {activeTab === "debarre-gm" && <DebarreGmStudio />}
+          {activeTab === "planetary-dust-lorentz" && <InterstellarDustLorentzStudio />}
           {activeTab === "lurie-higher-topos-spectral" && <LurieToposStudio />}
           {activeTab === "grr-baum-fulton-macpherson" && <GRRBaumFultonStudio />}
           {activeTab === "kazhdan-lusztig-hecke" && <KazhdanLusztigStudio />}
