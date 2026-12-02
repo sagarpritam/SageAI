@@ -14,8 +14,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
 from app.core.rate_limit import limiter
-from app.core.security import get_current_user
+from app.core.security import get_current_user, resolve_org_id
 from app.models.scan import Scan
+from app.services.compliance.soc2_mapper import generate_soc2_type1_evidence
 from app.services.compliance_mapper import (
     calculate_all_compliance,
     calculate_framework_compliance,
@@ -281,3 +282,15 @@ async def get_quick_wins_endpoint(
         "target": scan.target,
         "quick_wins": wins,
     }
+
+
+@compliance_router.get("/soc2/evidence")
+@limiter.limit("60/minute")
+async def get_soc2_type1_evidence(
+    request: Request,
+    current_user: dict = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    """Download real-time SOC 2 Type I control evidence backed by AuditLog hash chains."""
+    org_id = resolve_org_id(current_user)
+    return await generate_soc2_type1_evidence(db=db, org_id=org_id)

@@ -4,6 +4,7 @@ from app.models.asm_event import ASMEvent, ASMEventSeverity, ASMEventType
 from app.models.asset import Asset, AssetStatus, AssetType
 from app.models.asset_diff import AttackSurfaceDiff
 from app.models.audit_log import AuditLog
+from app.models.benchmarks import BenchmarkRunRecord, SCIMIdentity
 from app.models.finding import Finding, FindingSeverity, FindingStatus
 from app.models.growth import (
     ExploitVerificationOutcome,
@@ -61,4 +62,6 @@ __all__ = [
     "ExploitVerificationOutcome",
     "PatchOutcomeFeedback",
     "RepoSecurityGrade",
+    "BenchmarkRunRecord",
+    "SCIMIdentity",
 ]

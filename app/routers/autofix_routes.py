@@ -59,6 +59,10 @@ class ProposePatchRequest(BaseModel):
     patched_code: str = Field(..., description="AI proposed patched code")
     base_branch: str = Field(default="main", description="Target base branch")
     finding_id: Optional[str] = Field(default=None, description="Linked Finding ID")
+    test_code: Optional[str] = Field(
+        default=None,
+        description="Optional pytest snippet executed in ephemeral sandbox before PR proposal",
+    )
 
 
 class RejectPatchRequest(BaseModel):
@@ -207,6 +211,7 @@ async def propose_patch(
             requested_by=current_user.get("sub", "user"),
             base_branch=payload.base_branch,
             finding_id=payload.finding_id,
+            test_code=payload.test_code,
         )
         return {
             "status": "proposed",

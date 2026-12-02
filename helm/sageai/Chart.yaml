@@ -1,0 +1,6 @@
+apiVersion: v2
+name: sageai
+description: SageAI Enterprise AppSec SaaS & Zero-Egress Verification Enclave Helm Chart
+type: application
+version: 14.0.0
+appVersion: "14.0.0"

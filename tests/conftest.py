@@ -18,7 +18,11 @@ TEST_DB_URL = "sqlite+aiosqlite:///./test_sageai.db"
 
 @pytest_asyncio.fixture(scope="session")
 async def engine():
-    engine = create_async_engine(TEST_DB_URL, echo=False)
+    engine = create_async_engine(
+        TEST_DB_URL,
+        echo=False,
+        connect_args={"timeout": 30},
+    )
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
 

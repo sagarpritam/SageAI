@@ -26,6 +26,7 @@ from app.services.agent.guardrails import (
 )
 from app.services.audit_service import log_audit_event
 from app.services.integrations.github_service import GitHubService
+from app.services.sagepatch.sandbox_runner import run_ephemeral_test_sandbox
 from app.utils.helpers import utc_now
 
 logger = logging.getLogger("SageAI.sagepatch")
@@ -204,18 +205,40 @@ class SagePatchEngine:
         requested_by: str,
         base_branch: str = "main",
         finding_id: Optional[str] = None,
+        test_code: Optional[str] = None,
+        test_command: Optional[List[str]] = None,
     ) -> RemediationPatch:
-        """Create a new proposed patch with deterministic diff and sandboxed validation."""
-        # 1. Run Sandboxed Security Validation
+        """Create a new proposed patch with deterministic diff and ephemeral sandbox execution."""
+        # 1. Run Static AST + Guardrail Validation
         validation = validate_sandbox(file_path, original_code, patched_code)
-        record_patch_validation_outcome(bool(validation["safe"]))
         if not validation["safe"]:
+            record_patch_validation_outcome(False)
             logger.warning(
                 f"SagePatch sandbox validation rejected patch for {file_path}: {validation['reasons']}"
             )
             raise SandboxedValidationError(
                 f"Patch rejected by sandbox guardrails: {'; '.join(validation['reasons'])}"
             )
+
+        # 1b. Run Ephemeral Compile & Test Suite Sandbox ("Tested & Green")
+        sandbox_exec = run_ephemeral_test_sandbox(
+            file_path=file_path,
+            patched_code=patched_code,
+            test_code=test_code,
+            test_command=test_command,
+        )
+        validation["sandbox_execution"] = sandbox_exec
+        validation["tested_and_green"] = bool(
+            sandbox_exec["compile_passed"] and sandbox_exec["tests_passed"]
+        )
+        if not validation["tested_and_green"]:
+            record_patch_validation_outcome(False)
+            err_detail = sandbox_exec.get("stderr") or sandbox_exec.get("stdout") or "Sandbox test execution failed"
+            raise SandboxedValidationError(
+                f"Ephemeral sandbox test run failed (exit={sandbox_exec['exit_code']}): {err_detail}"
+            )
+
+        record_patch_validation_outcome(True)
 
         # 2. Compute canonical deterministic diff
         diff = generate_deterministic_diff(file_path, original_code, patched_code)

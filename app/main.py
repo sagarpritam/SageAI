@@ -34,6 +34,7 @@ from app.routers import (
     atomic_redteam_routes,
     auth_routes,
     autofix_routes,
+    benchmarks_routes,
     billing_routes,
     binary_deobfuscator_routes,
     bloodhound_routes,
@@ -90,6 +91,7 @@ from app.routers import (
     sbom_vex_routes,
     scan_routes,
     schedule_routes,
+    scim_routes,
     sdn_shield_routes,
     simulation_routes,
     sso_routes,
@@ -304,6 +306,8 @@ app.include_router(firmware_attestation_routes.router)
 app.include_router(industrial_scada_routes.router)
 app.include_router(regulatory_commander_routes.router)
 app.include_router(growth_routes.router)
+app.include_router(benchmarks_routes.router)
+app.include_router(scim_routes.router)
 
 if settings.labs_enabled:
     from app.routers import (

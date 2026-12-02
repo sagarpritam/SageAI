@@ -1,0 +1,43 @@
+replicaCount: 2
+
+image:
+  backend:
+    repository: sageai/backend
+    tag: "14.0.0"
+    pullPolicy: IfNotPresent
+  worker:
+    repository: sageai/backend
+    tag: "14.0.0"
+    pullPolicy: IfNotPresent
+
+env:
+  ENV: production
+  SAGEAI_ENABLE_LABS: "false"
+  SAGEAI_SANDBOX_RUNTIME: docker
+  OTEL_EXPORTER_OTLP_ENDPOINT: ""
+
+secrets:
+  existingSecretName: sageai-secrets
+
+service:
+  type: ClusterIP
+  port: 8000
+
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 10001
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL
+
+networkPolicy:
+  enabled: true
+  zeroEgressSandbox: true
+  postgresPort: 5432
+  redisPort: 6379
+
+worker:
+  replicaCount: 2
+  concurrency: 4

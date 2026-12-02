@@ -27,7 +27,7 @@ def build_async_engine_config(raw_url: str) -> tuple[str, dict[str, Any]]:
     """Strip unsupported asyncpg query args and map TLS/PgBouncer flags into connect_args."""
     url = normalize_async_db_url(raw_url)
     if "sqlite" in url:
-        return url, {}
+        return url, {"timeout": 30}
 
     parsed = urlparse(url)
     query = parse_qs(parsed.query, keep_blank_values=True)
@@ -79,6 +79,8 @@ engine_kwargs: dict[str, Any] = {"echo": settings.DEBUG}
 
 if "sqlite" in clean_db_url:
     engine_kwargs["poolclass"] = NullPool
+    if _db_connect_args:
+        engine_kwargs["connect_args"] = _db_connect_args
 else:
     engine_kwargs["pool_size"] = settings.DB_POOL_SIZE
     engine_kwargs["max_overflow"] = settings.DB_MAX_OVERFLOW

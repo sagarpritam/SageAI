@@ -53,6 +53,12 @@ const TOTAL_SLIDES = 6;
 export default function PitchDeckPage() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [metrics, setMetrics] = useState<DeckMetrics>(DEFAULT_METRICS);
+  const [benchmarkStats, setBenchmarkStats] = useState<{
+    precision: number;
+    f1_score: number;
+    mean_mttr_seconds: number;
+    patch_compile_pass_rate: number;
+  } | null>(null);
 
   useEffect(() => {
     fetch("/api/deck/metrics")
@@ -64,6 +70,16 @@ export default function PitchDeckPage() {
       })
       .catch(() => {
         // Fallback already set
+      });
+    fetch("/api/benchmarks/public")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.summary?.f1_score !== undefined) {
+          setBenchmarkStats(data.summary);
+        }
+      })
+      .catch(() => {
+        // Optional live benchmark telemetry
       });
   }, []);
 
@@ -450,6 +466,36 @@ export default function PitchDeckPage() {
                 >
                   Restart Presentation
                 </button>
+              </div>
+            </div>
+          )}
+
+          {/* Live Ground-Truth Security Benchmark Telemetry */}
+          {benchmarkStats && (
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-4 border-t border-zinc-900">
+              <div className="rounded-xl bg-zinc-900/70 border border-emerald-500/20 px-4 py-3">
+                <div className="text-[11px] font-mono text-zinc-400">OWASP / JUICE F1</div>
+                <div className="text-lg font-black text-emerald-400 font-mono">
+                  {Math.round(benchmarkStats.f1_score * 100)}%
+                </div>
+              </div>
+              <div className="rounded-xl bg-zinc-900/70 border border-emerald-500/20 px-4 py-3">
+                <div className="text-[11px] font-mono text-zinc-400">PRECISION</div>
+                <div className="text-lg font-black text-emerald-400 font-mono">
+                  {Math.round(benchmarkStats.precision * 100)}%
+                </div>
+              </div>
+              <div className="rounded-xl bg-zinc-900/70 border border-emerald-500/20 px-4 py-3">
+                <div className="text-[11px] font-mono text-zinc-400">SANDBOX MTTR</div>
+                <div className="text-lg font-black text-emerald-400 font-mono">
+                  {benchmarkStats.mean_mttr_seconds.toFixed(2)}s
+                </div>
+              </div>
+              <div className="rounded-xl bg-zinc-900/70 border border-emerald-500/20 px-4 py-3">
+                <div className="text-[11px] font-mono text-zinc-400">SWE-BENCH PATCH PASS</div>
+                <div className="text-lg font-black text-emerald-400 font-mono">
+                  {Math.round(benchmarkStats.patch_compile_pass_rate * 100)}%
+                </div>
               </div>
             </div>
           )}
