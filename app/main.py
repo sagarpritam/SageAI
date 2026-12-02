@@ -285,6 +285,10 @@ from app.routers import (
     bbf_form_routes,
     markman_torelli_routes,
     planetary_cosmic_ray_routes,
+    verbitsky_torelli_routes,
+    huybrechts_mukai_routes,
+    yau_calabi_routes,
+    planetary_oort_lens_routes,
     false_vacuum_routes,
     fibonacci_anyon_braiding_routes,
     fibonacci_anyon_routes,
@@ -1006,6 +1010,10 @@ app.include_router(ogrady_hk_routes.router)
 app.include_router(bbf_form_routes.router)
 app.include_router(markman_torelli_routes.router)
 app.include_router(planetary_cosmic_ray_routes.router)
+app.include_router(verbitsky_torelli_routes.router)
+app.include_router(huybrechts_mukai_routes.router)
+app.include_router(yau_calabi_routes.router)
+app.include_router(planetary_oort_lens_routes.router)
 
 
 # ---------------------
@@ -1023,7 +1031,7 @@ async def health_check():
     return {
         "status": "healthy" if db_ok else "degraded",
         "app": settings.APP_NAME,
-        "version": "13.9.0",
+        "version": "14.0.0",
         "environment": settings.ENV,
         "database": db_health["database"],
         "database_latency_ms": db_health["latency_ms"],

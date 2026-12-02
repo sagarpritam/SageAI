@@ -482,6 +482,10 @@ import OgradyHkStudio from "@/components/OgradyHkStudio";
 import BbfFormStudio from "@/components/BbfFormStudio";
 import MarkmanTorelliStudio from "@/components/MarkmanTorelliStudio";
 import CosmicRayModulationStudio from "@/components/CosmicRayModulationStudio";
+import VerbitskyTorelliStudio from "@/components/VerbitskyTorelliStudio";
+import HuybrechtsMukaiStudio from "@/components/HuybrechtsMukaiStudio";
+import YauCalabiStudio from "@/components/YauCalabiStudio";
+import OortCloudLensingStudio from "@/components/OortCloudLensingStudio";
 import PerelmanRicciFlowStudio from "@/components/PerelmanRicciFlowStudio";
 import GromovWittenStudio from "@/components/GromovWittenStudio";
 import QuillenDeterminantStudio from "@/components/QuillenDeterminantStudio";
@@ -696,6 +700,10 @@ const tabs = [
   { id: "bbf-form", label: "BBF Form (Cap 318)", icon: Cpu },
   { id: "markman-torelli", label: "Markman Torelli (Cap 319)", icon: Flame },
   { id: "planetary-cosmic-ray", label: "Cosmic Ray GCR (Option B W99)", icon: Atom },
+  { id: "verbitsky-torelli", label: "Verbitsky Torelli (Cap 320)", icon: ShieldCheck },
+  { id: "huybrechts-mukai", label: "Huybrechts Mukai (Cap 321)", icon: Cpu },
+  { id: "yau-calabi", label: "Yau Calabi-Yau (Cap 322)", icon: Flame },
+  { id: "planetary-oort-lens", label: "Oort Cloud SGL (Option B W100)", icon: Atom },
   { id: "lurie-higher-topos-spectral", label: "Lurie Spectral (Cap 188)", icon: Layers },
   { id: "grr-baum-fulton-macpherson", label: "GRR Baum-Fulton (Cap 189)", icon: Shield },
   { id: "kazhdan-lusztig-hecke", label: "Kazhdan-Lusztig (Cap 190)", icon: Compass },
@@ -1346,6 +1354,10 @@ export default function DashboardPage() {
           {activeTab === "bbf-form" && <BbfFormStudio />}
           {activeTab === "markman-torelli" && <MarkmanTorelliStudio />}
           {activeTab === "planetary-cosmic-ray" && <CosmicRayModulationStudio />}
+          {activeTab === "verbitsky-torelli" && <VerbitskyTorelliStudio />}
+          {activeTab === "huybrechts-mukai" && <HuybrechtsMukaiStudio />}
+          {activeTab === "yau-calabi" && <YauCalabiStudio />}
+          {activeTab === "planetary-oort-lens" && <OortCloudLensingStudio />}
           {activeTab === "lurie-higher-topos-spectral" && <LurieToposStudio />}
           {activeTab === "grr-baum-fulton-macpherson" && <GRRBaumFultonStudio />}
           {activeTab === "kazhdan-lusztig-hecke" && <KazhdanLusztigStudio />}
