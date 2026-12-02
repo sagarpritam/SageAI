@@ -345,14 +345,20 @@ class SagePatchEngine:
         if not patch:
             raise SagePatchError(f"Patch '{patch_id}' not found for this organization.")
 
-        if patch.status != PatchStatus.proposed:
+        if patch.status not in (PatchStatus.proposed, PatchStatus.failed):
             raise SagePatchError(
-                f"Cannot approve patch in status '{patch.status}'. Must be in '{PatchStatus.proposed}'."
+                f"Cannot approve patch in status '{patch.status}'. Must be in '{PatchStatus.proposed}' or '{PatchStatus.failed}'."
             )
 
         # 3. Parse repository coordinates
-        parts = patch.repository.strip("/").split("/")
-        if len(parts) != 2:
+        clean_repo = (
+            patch.repository.strip()
+            .removeprefix("https://github.com/")
+            .removeprefix("http://github.com/")
+            .strip("/")
+        )
+        parts = clean_repo.split("/")
+        if len(parts) != 2 or not all(parts):
             raise SagePatchError(
                 f"Invalid repository format: '{patch.repository}'. Expected 'owner/repo'."
             )
@@ -418,9 +424,15 @@ class SagePatchEngine:
 
         except Exception as e:
             logger.error(f"GitHub dispatch failed for patch {patch.id}: {e}")
-            patch.status = PatchStatus.failed
-            patch.rejection_reason = f"GitHub dispatch error: {str(e)}"
-            await self.db.commit()
+            await self.db.rollback()
+            failed_res = await self.db.execute(
+                select(RemediationPatch).where(RemediationPatch.id == patch_id)
+            )
+            failed_patch = failed_res.scalars().first()
+            if failed_patch is not None:
+                failed_patch.status = PatchStatus.failed
+                failed_patch.rejection_reason = f"GitHub dispatch error: {str(e)}"
+                await self.db.commit()
             raise SagePatchError(f"GitHub dispatch failed: {str(e)}")
 
         # 5. Update patch state
@@ -497,6 +509,10 @@ class SagePatchEngine:
         patch = res.scalars().first()
         if not patch:
             raise SagePatchError(f"Patch '{patch_id}' not found for this organization.")
+        if patch.status in (PatchStatus.approved, PatchStatus.applied):
+            raise SagePatchError(
+                f"Cannot reject patch in status '{patch.status}' after PR approval or merge."
+            )
 
         patch.status = PatchStatus.rejected
         patch.rejection_reason = reason.strip()
@@ -508,6 +524,8 @@ class SagePatchEngine:
             )
             finding = finding_res.scalars().first()
             if finding:
+                if finding.status == FindingStatus.in_progress:
+                    finding.status = FindingStatus.reopened
                 finding.notes = f"Patch rejected by {rejected_by}. Reason: {reason}"
 
         await self.db.commit()

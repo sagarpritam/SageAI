@@ -220,6 +220,7 @@ async def propose_patch(
             "patch_branch": patch.patch_branch,
             "diff": patch.diff,
             "lines_changed": patch.lines_changed,
+            "sandbox_details": json.loads(patch.sandbox_details or "{}"),
         }
     except SandboxedValidationError as sve:
         raise HTTPException(
@@ -331,8 +332,13 @@ async def reject_patch(
             "rejection_reason": patch.rejection_reason,
         }
     except SagePatchError as spe:
+        err_status = (
+            status.HTTP_404_NOT_FOUND
+            if "not found" in str(spe).lower()
+            else status.HTTP_400_BAD_REQUEST
+        )
         raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
+            status_code=err_status,
             detail=str(spe),
         )
 

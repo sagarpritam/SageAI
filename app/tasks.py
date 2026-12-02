@@ -188,6 +188,7 @@ def run_scan_task(self, scan_id: str, target: str, org_id: str, **kwargs):
 
                 # Mark scan as failed in DB
                 try:
+                    await db.rollback()
                     result = await db.execute(select(Scan).where(Scan.id == scan_id))
                     scan = result.scalar_one_or_none()
                     attempts = 1
@@ -203,7 +204,11 @@ def run_scan_task(self, scan_id: str, target: str, org_id: str, **kwargs):
                         queue_name="scan_worker",
                         job_type="celery_scan",
                         organization_id=org_id,
-                        payload={"scan_id": scan_id, "target": target},
+                        payload={
+                            "scan_id": scan_id,
+                            "target": target,
+                            "scan_type": kwargs.get("scan_type", "full"),
+                        },
                         error_message=str(exc),
                         attempts=attempts,
                     )

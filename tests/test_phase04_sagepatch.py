@@ -403,3 +403,153 @@ async def test_sagepatch_cross_tenant_isolation(client, db_session):
         json={"reason": "Malicious rejection attempt"},
     )
     assert reject_b.status_code == 404
+
+
+@pytest.mark.asyncio
+async def test_propose_returns_sandbox_details_and_rejection_reopens_finding(
+    client, db_session
+):
+    """Rejecting a proposed patch moves linked findings from in_progress back to reopened."""
+    headers, org_name, _ = await get_test_tenant(client, "reopen_finding")
+    org = (
+        await db_session.execute(
+            select(Organization).where(Organization.name == org_name)
+        )
+    ).scalar_one()
+    user = (
+        (await db_session.execute(select(User).where(User.organization_id == org.id)))
+        .scalars()
+        .first()
+    )
+
+    scan = Scan(
+        id=str(uuid.uuid4()),
+        organization_id=org.id,
+        user_id=user.id,
+        target="https://reopen.example.com",
+        status="completed",
+    )
+    db_session.add(scan)
+    await db_session.flush()
+
+    finding = Finding(
+        id=str(uuid.uuid4()),
+        scan_id=scan.id,
+        title="Command injection",
+        description="Unsanitized command",
+        severity="High",
+        status=FindingStatus.new,
+    )
+    db_session.add(finding)
+    await db_session.commit()
+
+    prop_res = await client.post(
+        "/autofix/propose",
+        headers=headers,
+        json={
+            "repository": "sec-org/reopen-app",
+            "file_path": "app/runner.py",
+            "vulnerability_type": "cmd_injection",
+            "severity": "HIGH",
+            "original_code": "def run_cmd(x):\n    return str(x)\n",
+            "patched_code": "def run_cmd(x: str) -> str:\n    return str(x).strip()\n",
+            "finding_id": finding.id,
+        },
+    )
+    assert prop_res.status_code == 201
+    prop_data = prop_res.json()
+    assert prop_data["sandbox_details"]["tested_and_green"] is True
+    patch_id = prop_data["patch_id"]
+
+    await db_session.refresh(finding)
+    assert finding.status == FindingStatus.in_progress
+
+    rej_res = await client.post(
+        f"/autofix/patches/{patch_id}/reject",
+        headers=headers,
+        json={"reason": "Needs strict allowlist validation"},
+    )
+    assert rej_res.status_code == 200
+    await db_session.refresh(finding)
+    assert finding.status == FindingStatus.reopened
+
+
+@pytest.mark.asyncio
+async def test_approve_dispatch_failure_recovery_and_post_approval_reject_guard(
+    client, db_session
+):
+    """Failed GitHub dispatch marks patch failed cleanly, allows retry, and prevents post-approval rejection."""
+    headers, org_name, _ = await get_test_tenant(client, "retry_patch")
+    org = (
+        await db_session.execute(
+            select(Organization).where(Organization.name == org_name)
+        )
+    ).scalar_one()
+
+    from app.core.encryption import encrypt
+
+    org.github_token_encrypted = encrypt("ghp_retrytesttoken123456")
+    await db_session.commit()
+
+    prop_res = await client.post(
+        "/autofix/propose",
+        headers=headers,
+        json={
+            "repository": "https://github.com/sec-org/retry-app",
+            "file_path": "app/check.py",
+            "vulnerability_type": "timing_attack",
+            "severity": "HIGH",
+            "original_code": "def eq(a, b):\n    return a == b\n",
+            "patched_code": "import hmac\ndef eq(a: str, b: str) -> bool:\n    return hmac.compare_digest(a, b)\n",
+        },
+    )
+    assert prop_res.status_code == 201
+    patch_id = prop_res.json()["patch_id"]
+
+    # 1. Transient GitHub failure leaves patch in recoverable 'failed' state
+    with patch(
+        "app.services.integrations.github_service.GitHubService.create_branch",
+        new=AsyncMock(side_effect=RuntimeError("GitHub 502 Bad Gateway")),
+    ):
+        fail_res = await client.post(
+            f"/autofix/patches/{patch_id}/approve", headers=headers
+        )
+        assert fail_res.status_code == 400
+        assert "GitHub dispatch failed" in fail_res.json()["detail"]
+
+    patch_obj = (
+        await db_session.execute(
+            select(RemediationPatch).where(RemediationPatch.id == patch_id)
+        )
+    ).scalar_one()
+    assert patch_obj.status == PatchStatus.failed
+
+    # 2. Retry succeeds cleanly and normalizes full GitHub URL to owner/repo
+    with (
+        patch(
+            "app.services.integrations.github_service.GitHubService.create_branch",
+            new_callable=AsyncMock,
+        ),
+        patch(
+            "app.services.integrations.github_service.GitHubService.commit_file",
+            new_callable=AsyncMock,
+        ),
+        patch(
+            "app.services.integrations.github_service.GitHubService.create_pull_request",
+            new=AsyncMock(return_value="https://github.com/sec-org/retry-app/pull/88"),
+        ),
+    ):
+        retry_res = await client.post(
+            f"/autofix/patches/{patch_id}/approve", headers=headers
+        )
+        assert retry_res.status_code == 200
+        assert retry_res.json()["status"] == "approved"
+        assert retry_res.json()["pr_number"] == 88
+
+    # 3. Post-approval rejection is strictly blocked
+    rej_after = await client.post(
+        f"/autofix/patches/{patch_id}/reject",
+        headers=headers,
+        json={"reason": "Too late"},
+    )
+    assert rej_after.status_code == 400

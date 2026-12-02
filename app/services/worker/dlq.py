@@ -98,6 +98,8 @@ async def replay_dead_letter(
     job = res.scalar_one_or_none()
     if not job:
         return None
+    if job.status == "replayed":
+        return _row_to_dict(job)
 
     payload = json.loads(job.payload_json or "{}")
     job.attempts += 1

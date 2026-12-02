@@ -289,19 +289,34 @@ class FleetManager:
 
         except asyncio.CancelledError:
             logger.info("Worker scan %s cancelled cleanly.", scan_id)
-            if scan.status not in ("completed", "failed"):
-                scan.status = "cancelled"
-                scan.stage = "cancelled"
-                await db.commit()
+            try:
+                await db.rollback()
+                refreshed = (
+                    await db.execute(select(Scan).where(Scan.id == scan_id))
+                ).scalar_one_or_none()
+                if refreshed and refreshed.status not in ("completed", "failed"):
+                    refreshed.status = "cancelled"
+                    refreshed.stage = "cancelled"
+                    await db.commit()
+            except Exception as cancel_err:
+                logger.warning(
+                    "Failed persisting cancellation for %s: %s", scan_id, cancel_err
+                )
             return
         except Exception as e:
             logger.error(
                 f"Worker scan {scan_id} encountered fatal error: {e}", exc_info=True
             )
             record_scan_observation("failed", "worker", time.perf_counter() - worker_t0)
-            scan.status = "failed"
-            scan.stage = "error"
-            scan.retry_count += 1
+            await db.rollback()
+            failed_scan = (
+                await db.execute(select(Scan).where(Scan.id == scan_id))
+            ).scalar_one_or_none()
+            if failed_scan is None:
+                return
+            failed_scan.status = "failed"
+            failed_scan.stage = "error"
+            failed_scan.retry_count += 1
             await db.commit()
 
             try:
@@ -311,24 +326,36 @@ class FleetManager:
                     job_type="run_scan",
                     organization_id=org_id,
                     payload={
-                        "scan_id": scan.id,
+                        "scan_id": failed_scan.id,
                         "target": target,
-                        "scan_type": scan.scan_type,
+                        "scan_type": failed_scan.scan_type,
                     },
                     error_message=str(e),
-                    attempts=scan.retry_count,
+                    attempts=failed_scan.retry_count,
                 )
             except Exception as dlq_err:
-                logger.warning("Failed to write scan %s to DLQ: %s", scan.id, dlq_err)
+                logger.warning(
+                    "Failed to write scan %s to DLQ: %s", failed_scan.id, dlq_err
+                )
 
             await log_audit_event(
                 db=db,
                 organization_id=org_id,
                 action="SCAN_FAILED",
                 resource_type="scan",
-                resource_id=scan.id,
+                resource_id=failed_scan.id,
                 details={"target": target, "error": str(e)},
             )
+
+    async def drain_local_tasks(self, timeout: float = 2.0) -> int:
+        """Cancel and await active in-process worker tasks on shutdown."""
+        pending = [t for t in list(self._local_tasks.values()) if not t.done()]
+        for task in pending:
+            task.cancel()
+        if pending:
+            await asyncio.wait(pending, timeout=timeout)
+        self._local_tasks.clear()
+        return len(pending)
 
     async def cancel_scan(
         self, db: AsyncSession, scan_id: str, org_id: str

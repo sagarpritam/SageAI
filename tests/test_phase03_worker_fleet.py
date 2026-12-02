@@ -10,12 +10,14 @@ Tests:
 7. Notification alert triggering upon worker completion
 """
 
+import asyncio
 import uuid
 from unittest.mock import AsyncMock, patch
 
 import pytest
 from sqlalchemy import select
 
+from app.models.operations import DeadLetterJob
 from app.models.organization import Organization
 from app.models.scan import Scan
 from app.models.user import User
@@ -146,6 +148,8 @@ async def test_async_worker_fleet_dispatch(client, db_session):
         assert prog_data["scan_id"] == scan_id
         assert "stage" in prog_data
         assert "progress" in prog_data
+
+        await fleet_manager.drain_local_tasks(timeout=2.0)
 
 
 # ─────────────────────────────────────────────────────────────
@@ -283,3 +287,141 @@ async def test_worker_completion_triggers_notifications(client, db_session):
     assert scan.status == "completed"
     assert scan.progress == 100
     assert scan.stage == "completed"
+
+
+@pytest.mark.asyncio
+async def test_worker_failure_dlq_enqueue_and_idempotent_replay(client, db_session):
+    """Failed scans persist to DLQ with scan_type and replay idempotently without double dispatch."""
+    headers, org_name = await get_test_tenant(client, "dlq_worker")
+    org = (
+        await db_session.execute(
+            select(Organization).where(Organization.name == org_name)
+        )
+    ).scalar_one()
+    user = (
+        (await db_session.execute(select(User).where(User.organization_id == org.id)))
+        .scalars()
+        .first()
+    )
+
+    scan = Scan(
+        id=str(uuid.uuid4()),
+        organization_id=org.id,
+        user_id=user.id,
+        target="https://dlq-fail-target.example.com",
+        status="queued",
+        scan_type="deep",
+    )
+    db_session.add(scan)
+    await db_session.commit()
+
+    with patch(
+        "app.services.scanner_service.run_all_scans",
+        new=AsyncMock(side_effect=RuntimeError("Simulated scanner failure")),
+    ):
+        await fleet_manager._execute_scan_worker(
+            scan_id=scan.id,
+            target=scan.target,
+            org_id=org.id,
+            deep_scan=True,
+            session=db_session,
+        )
+
+    await db_session.refresh(scan)
+    assert scan.status == "failed"
+    assert scan.retry_count == 1
+
+    dlq_job = (
+        (
+            await db_session.execute(
+                select(DeadLetterJob).where(DeadLetterJob.organization_id == org.id)
+            )
+        )
+        .scalars()
+        .first()
+    )
+    assert dlq_job is not None
+    assert dlq_job.queue_name == "scan_worker"
+    assert '"scan_type": "deep"' in dlq_job.payload_json
+
+    with patch.object(
+        fleet_manager, "dispatch_scan", new_callable=AsyncMock
+    ) as mock_disp:
+        mock_disp.return_value = {"scan_id": scan.id, "status": "queued"}
+
+        first_replay = await client.post(
+            f"/ops/dlq/{dlq_job.id}/replay", headers=headers
+        )
+        assert first_replay.status_code == 200
+        assert first_replay.json()["job"]["status"] == "replayed"
+        assert mock_disp.call_count == 1
+
+        # Second replay must be idempotent without re-dispatching the scan
+        second_replay = await client.post(
+            f"/ops/dlq/{dlq_job.id}/replay", headers=headers
+        )
+        assert second_replay.status_code == 200
+        assert second_replay.json()["job"]["status"] == "replayed"
+        assert mock_disp.call_count == 1
+
+
+@pytest.mark.asyncio
+async def test_local_worker_cancellation_aborts_task_without_dlq(client, db_session):
+    """Cancelling an in-process worker scan aborts its asyncio task cleanly without DLQ pollution."""
+    _, org_name = await get_test_tenant(client, "cancel_local")
+    org = (
+        await db_session.execute(
+            select(Organization).where(Organization.name == org_name)
+        )
+    ).scalar_one()
+    user = (
+        (await db_session.execute(select(User).where(User.organization_id == org.id)))
+        .scalars()
+        .first()
+    )
+
+    scan = Scan(
+        id=str(uuid.uuid4()),
+        organization_id=org.id,
+        user_id=user.id,
+        target="https://slow-target.example.com",
+        status="pending",
+    )
+    db_session.add(scan)
+    await db_session.commit()
+
+    async def slow_scan(*_args, **_kwargs):
+        await asyncio.sleep(5.0)
+        return []
+
+    with (
+        patch("app.services.worker.fleet_manager.is_broker_online", return_value=False),
+        patch("app.services.scanner_service.run_all_scans", side_effect=slow_scan),
+    ):
+        dispatched = await fleet_manager.dispatch_scan(
+            db=db_session,
+            scan_id=scan.id,
+            target=scan.target,
+            org_id=org.id,
+            scan_type="full",
+        )
+        assert dispatched["execution_mode"] == "local_fleet_async"
+        assert scan.id in fleet_manager._local_tasks
+
+        res = await fleet_manager.cancel_scan(
+            db=db_session, scan_id=scan.id, org_id=org.id
+        )
+        assert res["status"] == "cancelled"
+        assert scan.id not in fleet_manager._local_tasks
+        await asyncio.sleep(0.05)
+
+    dlq_rows = (
+        (
+            await db_session.execute(
+                select(DeadLetterJob).where(DeadLetterJob.organization_id == org.id)
+            )
+        )
+        .scalars()
+        .all()
+    )
+    assert len(dlq_rows) == 0
