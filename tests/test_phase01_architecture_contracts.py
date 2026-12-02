@@ -1,4 +1,8 @@
+import json
+import os
 import re
+import subprocess
+import sys
 import tomllib
 from pathlib import Path
 
@@ -53,3 +57,39 @@ def test_core_routes_enforce_authentication():
     for method, path in protected_probes:
         res = client.request(method, path)
         assert res.status_code in (401, 403), f"{method} {path} returned {res.status_code}"
+
+
+def test_labs_gating_core_and_full_modes():
+    from app.core.config import settings
+
+    client = TestClient(app)
+    assert client.get("/health").json().get("labs_enabled") is settings.labs_enabled
+
+    probe = (
+        "import json; "
+        "from fastapi.testclient import TestClient; "
+        "from app.main import app; "
+        "c = TestClient(app); "
+        "print(json.dumps({"
+        "'health': c.get('/health').json(), "
+        "'scans_status': c.get('/scans').status_code, "
+        "'labs_status': c.get('/telecom-5g/slices').status_code"
+        "}))"
+    )
+    for flag, expected_labs, expected_labs_statuses in (
+        ("true", True, (401, 403)),
+        ("false", False, (404,)),
+    ):
+        env = os.environ.copy()
+        env["SAGEAI_ENABLE_LABS"] = flag
+        proc = subprocess.run(
+            [sys.executable, "-c", probe],
+            capture_output=True,
+            text=True,
+            env=env,
+            check=True,
+        )
+        data = json.loads(proc.stdout.strip().splitlines()[-1])
+        assert data["health"].get("labs_enabled") is expected_labs
+        assert data["scans_status"] in (401, 403)
+        assert data["labs_status"] in expected_labs_statuses

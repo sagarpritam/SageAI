@@ -1028,12 +1028,25 @@ const OFFENSIVE_TAB_IDS = new Set([
   "airgap-exploit-swarm",
 ]);
 
+const ENABLE_LABS = process.env.NEXT_PUBLIC_ENABLE_LABS !== "false";
+
 export default function DashboardPage() {
   const [activeTab, setActiveTab] = useState<TabId>("overview");
-  const [selectedCategory, setSelectedCategory] = useState<"all" | "core" | "cloud" | "offensive" | "frontier">("all");
+  const [selectedCategory, setSelectedCategory] = useState<"all" | "core" | "cloud" | "offensive" | "frontier">("core");
   const [searchQuery, setSearchQuery] = useState("");
 
-  const filteredTabs = tabs.filter((tab) => {
+  const visibleTabs = ENABLE_LABS
+    ? tabs
+    : tabs.filter(
+        (t) => CORE_TAB_IDS.has(t.id) || CLOUD_TAB_IDS.has(t.id) || OFFENSIVE_TAB_IDS.has(t.id)
+      );
+
+  const filteredTabs = visibleTabs.filter((tab) => {
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase();
+      return tab.label.toLowerCase().includes(q) || tab.id.toLowerCase().includes(q);
+    }
+
     if (selectedCategory === "core" && !CORE_TAB_IDS.has(tab.id)) return false;
     if (selectedCategory === "cloud" && !CLOUD_TAB_IDS.has(tab.id)) return false;
     if (selectedCategory === "offensive" && !OFFENSIVE_TAB_IDS.has(tab.id)) return false;
@@ -1042,11 +1055,6 @@ export default function DashboardPage() {
       (CORE_TAB_IDS.has(tab.id) || CLOUD_TAB_IDS.has(tab.id) || OFFENSIVE_TAB_IDS.has(tab.id))
     )
       return false;
-
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase();
-      return tab.label.toLowerCase().includes(q) || tab.id.toLowerCase().includes(q);
-    }
 
     return true;
   });
@@ -1070,7 +1078,7 @@ export default function DashboardPage() {
                 </span>
               </div>
               <p className="text-xs text-zinc-500 font-mono">
-                SageAI Sovereign Defense Grid &bull; {tabs.length} Active Modules &bull; 10-Pillar Orchestration
+                SageAI {ENABLE_LABS ? "Sovereign Defense Grid" : "Enterprise AppSec"} &bull; {visibleTabs.length} Active Modules &bull; 10-Pillar Orchestration
               </p>
             </div>
           </div>
@@ -1080,7 +1088,7 @@ export default function DashboardPage() {
             <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
-              placeholder={`Search ${tabs.length} modules...`}
+              placeholder={`Search ${visibleTabs.length} modules...`}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full bg-zinc-900/80 border border-zinc-800 rounded-lg pl-9 pr-8 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500 transition-colors font-mono"
@@ -1102,17 +1110,21 @@ export default function DashboardPage() {
         <div className="flex items-center gap-2 overflow-x-auto pb-2 mb-4 text-xs scrollbar-none">
           {(
             [
-              { id: "all", label: "All Modules", count: tabs.length },
-              { id: "core", label: "Core SOC & Ops", count: tabs.filter((t) => CORE_TAB_IDS.has(t.id)).length },
-              { id: "cloud", label: "Cloud & Identity", count: tabs.filter((t) => CLOUD_TAB_IDS.has(t.id)).length },
-              { id: "offensive", label: "Offensive & Deception", count: tabs.filter((t) => OFFENSIVE_TAB_IDS.has(t.id)).length },
-              {
-                id: "frontier",
-                label: "Frontier Systems",
-                count: tabs.filter(
-                  (t) => !CORE_TAB_IDS.has(t.id) && !CLOUD_TAB_IDS.has(t.id) && !OFFENSIVE_TAB_IDS.has(t.id)
-                ).length,
-              },
+              { id: "core", label: "Core SOC & Ops", count: visibleTabs.filter((t) => CORE_TAB_IDS.has(t.id)).length },
+              { id: "cloud", label: "Cloud & Identity", count: visibleTabs.filter((t) => CLOUD_TAB_IDS.has(t.id)).length },
+              { id: "offensive", label: "Offensive & Deception", count: visibleTabs.filter((t) => OFFENSIVE_TAB_IDS.has(t.id)).length },
+              ...(ENABLE_LABS
+                ? [
+                    {
+                      id: "frontier" as const,
+                      label: "Frontier Systems",
+                      count: visibleTabs.filter(
+                        (t) => !CORE_TAB_IDS.has(t.id) && !CLOUD_TAB_IDS.has(t.id) && !OFFENSIVE_TAB_IDS.has(t.id)
+                      ).length,
+                    },
+                    { id: "all" as const, label: "All Modules", count: visibleTabs.length },
+                  ]
+                : [{ id: "all" as const, label: "All Modules", count: visibleTabs.length }]),
             ] as const
           ).map((cat) => {
             const isSelected = selectedCategory === cat.id;

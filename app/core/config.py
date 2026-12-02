@@ -83,6 +83,15 @@ class Settings(BaseSettings):
     APP_NAME: str = "SageAI Security Scanner"
     ENV: str = "development"
     DEBUG: bool = False
+    SAGEAI_ENABLE_LABS: bool = True
+
+    @property
+    def labs_enabled(self) -> bool:
+        """Enable experimental Frontier Labs routers (override via SAGEAI_ENABLE_LABS)."""
+        raw = os.getenv("SAGEAI_ENABLE_LABS")
+        if raw is not None:
+            return raw.strip().lower() in ("true", "1", "yes", "on")
+        return bool(self.SAGEAI_ENABLE_LABS)
 
     @field_validator("DEBUG", mode="before")
     @classmethod
