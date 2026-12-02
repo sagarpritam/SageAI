@@ -5,6 +5,9 @@ description = "SageAI Security Scanner"
 readme = "README.md"
 requires-python = ">=3.11"
 
+[project.scripts]
+sageai = "sageai_cli.main:main"
+
 [tool.ruff]
 line-length = 88
 target-version = "py311"

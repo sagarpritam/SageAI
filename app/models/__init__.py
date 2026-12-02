@@ -5,6 +5,11 @@ from app.models.asset import Asset, AssetStatus, AssetType
 from app.models.asset_diff import AttackSurfaceDiff
 from app.models.audit_log import AuditLog
 from app.models.finding import Finding, FindingSeverity, FindingStatus
+from app.models.growth import (
+    ExploitVerificationOutcome,
+    PatchOutcomeFeedback,
+    RepoSecurityGrade,
+)
 from app.models.knowledge_graph import GraphEdge, GraphNode
 from app.models.notification import Notification, NotificationChannel
 from app.models.operations import (
@@ -53,4 +58,7 @@ __all__ = [
     "DeceptionEventRecord",
     "OrgLLMUsage",
     "DeadLetterJob",
+    "ExploitVerificationOutcome",
+    "PatchOutcomeFeedback",
+    "RepoSecurityGrade",
 ]

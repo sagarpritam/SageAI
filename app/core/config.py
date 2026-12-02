@@ -167,6 +167,7 @@ class Settings(BaseSettings):
     STRIPE_SECRET_KEY: str = ""
     STRIPE_WEBHOOK_SECRET: str = ""
     STRIPE_STARTER_PRICE_ID: str = ""
+    STRIPE_TEAM_PRICE_ID: str = ""
     STRIPE_PRO_PRICE_ID: str = ""
     STRIPE_ENTERPRISE_PRICE_ID: str = ""
 

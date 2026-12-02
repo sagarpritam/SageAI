@@ -17,12 +17,16 @@ from typing import Any, Dict, List, Optional
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.config import settings
+from app.models.growth import RepoSecurityGrade
 from app.models.organization import Organization
 from app.services.alerting.dispatcher import dispatch_security_alert
 from app.services.audit_service import log_audit_event
+from app.services.growth.badge_service import compute_security_grade
 from app.services.tools.github_pr_tool import GitHubPRTool
 from app.services.tools.sast_scanner import SASTScanner
 from app.services.tools.secret_scanner import SecretScanner
+from app.utils.helpers import utc_now
 
 logger = logging.getLogger("SageAI.ci_gate")
 
@@ -66,6 +70,58 @@ def evaluate_gate_policy(
         "total_violations": len(violations),
         "violations": violations,
     }
+
+
+def build_pr_annotations(findings: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Build GitHub Check Run / PR diff annotations from CI findings."""
+    annotations: List[Dict[str, Any]] = []
+    for f in findings[:50]:
+        sev = str(f.get("severity", "LOW")).upper()
+        level = "failure" if sev in ("CRITICAL", "HIGH") else ("warning" if sev == "MEDIUM" else "notice")
+        line_no = max(int(f.get("line") or 1), 1)
+        annotations.append(
+            {
+                "path": str(f.get("file") or "repository"),
+                "start_line": line_no,
+                "end_line": line_no,
+                "annotation_level": level,
+                "title": f"[{sev}] {f.get('type', 'Security Finding')}",
+                "message": str(f.get("issue_text") or f.get("description") or f.get("type", "Vulnerability detected")),
+            }
+        )
+    return annotations
+
+
+def build_pr_comment_markdown(
+    repository: str,
+    commit_sha: str,
+    grade: str,
+    score: int,
+    evaluation: Dict[str, Any],
+    remediation_result: Optional[Dict[str, Any]] = None,
+) -> str:
+    """Format crisp Pull Request annotation comment with 1-click SagePatch trigger link."""
+    counts = evaluation["counts"]
+    status_label = "PASSED" if evaluation["passed"] else "ACTION REQUIRED"
+    frontend = settings.FRONTEND_URL.rstrip("/")
+    badge_url = f"{frontend}/api/badge/repo/{repository}"
+    patch_cta = f"{frontend}/dashboard?tab=autofix&repo={repository}&sha={commit_sha[:12]}"
+
+    lines = [
+        f"## SageAI Security Gate — Grade **{grade}** ({score}/100) · `{status_label}`",
+        "",
+        f"[![SageAI Verified Grade {grade}]({badge_url})]({patch_cta})",
+        "",
+        f"| Critical | High | Medium | Low | Total Violations |",
+        f"| :---: | :---: | :---: | :---: | :---: |",
+        f"| {counts['critical']} | {counts['high']} | {counts['medium']} | {counts['low']} | {evaluation['total_violations']} |",
+        "",
+    ]
+    if remediation_result and remediation_result.get("pull_requests"):
+        pr_links = ", ".join(pr.get("url", "") for pr in remediation_result["pull_requests"] if pr.get("url"))
+        lines.append(f"- **SagePatch Auto-PRs:** {pr_links}")
+    lines.append(f"- **1-Click Action:** [Generate Verified SagePatch Fixes]({patch_cta})")
+    return "\n".join(lines)
 
 
 async def run_parallel_security_matrix(
@@ -161,9 +217,39 @@ async def execute_ci_gate_loop(
             branch=branch,
         )
 
-    # 2. Gate evaluation
+    # 2. Gate evaluation & deterministic security grade
     evaluation = evaluate_gate_policy(findings, org)
     passed = evaluation["passed"]
+    counts = evaluation["counts"]
+    grade, safety_score, _ = compute_security_grade(
+        critical_count=counts["critical"],
+        high_count=counts["high"],
+        medium_count=counts["medium"],
+    )
+    annotations = build_pr_annotations(findings)
+
+    # Persist cached repo grade for embeddable SVG badges
+    existing_grade = await db.get(RepoSecurityGrade, repository)
+    if existing_grade is None:
+        db.add(
+            RepoSecurityGrade(
+                repository=repository,
+                organization_id=org.id,
+                grade=grade,
+                score=safety_score,
+                findings_count=len(findings),
+                commit_sha=commit_sha,
+                updated_at=utc_now(),
+            )
+        )
+    else:
+        existing_grade.organization_id = org.id
+        existing_grade.grade = grade
+        existing_grade.score = safety_score
+        existing_grade.findings_count = len(findings)
+        existing_grade.commit_sha = commit_sha
+        existing_grade.updated_at = utc_now()
+    await db.flush()
 
     remediation_result: Optional[Dict[str, Any]] = None
 
@@ -248,6 +334,15 @@ async def execute_ci_gate_loop(
         ip_address=client_ip,
     )
 
+    pr_comment_markdown = build_pr_comment_markdown(
+        repository=repository,
+        commit_sha=commit_sha,
+        grade=grade,
+        score=safety_score,
+        evaluation=evaluation,
+        remediation_result=remediation_result,
+    )
+
     return {
         "status": "passed" if passed else "failed",
         "passed": passed,
@@ -255,6 +350,9 @@ async def execute_ci_gate_loop(
         "branch": branch,
         "commit_sha": commit_sha,
         "pr_number": pr_number,
+        "security_grade": {"grade": grade, "score": safety_score},
+        "annotations": annotations,
+        "pr_comment_markdown": pr_comment_markdown,
         "evaluation": evaluation,
         "remediation": remediation_result,
         "recommendation": (

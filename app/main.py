@@ -62,6 +62,7 @@ from app.routers import (
     firmware_attestation_routes,
     forensics_routes,
     gdpr_routes,
+    growth_routes,
     iac_drift_routes,
     incident_routes,
     industrial_scada_routes,
@@ -302,6 +303,7 @@ app.include_router(airgap_llm_guard_routes.router)
 app.include_router(firmware_attestation_routes.router)
 app.include_router(industrial_scada_routes.router)
 app.include_router(regulatory_commander_routes.router)
+app.include_router(growth_routes.router)
 
 if settings.labs_enabled:
     from app.routers import (

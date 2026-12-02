@@ -12,12 +12,14 @@ export function ShareButton({ scanId }: ShareButtonProps) {
   const [loading, setLoading] = useState(false);
   const [copied, setCopied] = useState(false);
   const [statusUrl, setStatusUrl] = useState<string | null>(null);
+  const [badgeMarkdown, setBadgeMarkdown] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const handleShare = async () => {
     setLoading(true);
     setErrorMsg(null);
     setStatusUrl(null);
+    setBadgeMarkdown(null);
     posthog.capture("viral_share_clicked", { scanId });
     try {
       const res = await fetch(`/api/scan/${scanId}/share`, { method: "POST" });
@@ -28,6 +30,8 @@ export function ShareButton({ scanId }: ShareButtonProps) {
 
       const { share_token } = (await res.json()) as { share_token: string };
       const shareUrl = `${window.location.origin}/report/${share_token}`;
+      const badgeMd = `[![SageAI Security Badge](${window.location.origin}/api/badge/scan/${share_token})](${shareUrl})`;
+      setBadgeMarkdown(badgeMd);
 
       if (navigator?.clipboard?.writeText) {
         try {
@@ -85,6 +89,12 @@ export function ShareButton({ scanId }: ShareButtonProps) {
           className="text-xs font-mono text-emerald-300 bg-emerald-950/40 border border-emerald-700/50 rounded-lg px-3 py-1.5 break-all"
         >
           Share URL: {statusUrl}
+        </div>
+      )}
+      {badgeMarkdown && (
+        <div className="text-[11px] font-mono text-zinc-300 bg-zinc-950 border border-emerald-500/30 rounded-lg px-3 py-2 break-all text-left max-w-md">
+          <div className="text-emerald-400 font-bold mb-1">README Shield Badge Markdown:</div>
+          <code>{badgeMarkdown}</code>
         </div>
       )}
       {errorMsg && (

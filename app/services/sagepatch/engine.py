@@ -419,6 +419,19 @@ class SagePatchEngine:
         await self.db.commit()
         await self.db.refresh(patch)
 
+        from app.services.growth.telemetry_flywheel import record_patch_outcome
+
+        await record_patch_outcome(
+            db=self.db,
+            org_id=organization_id,
+            patch_id=patch.id,
+            vulnerability_type=patch.vulnerability_type,
+            sandbox_passed=bool(patch.sandbox_passed),
+            ci_passed=True,
+            merged_without_edits=False,
+            diff_lines=int(patch.lines_changed or 0),
+        )
+
         # 7. Tamper-evident Audit Event
         await log_audit_event(
             db=self.db,
@@ -472,6 +485,19 @@ class SagePatchEngine:
 
         await self.db.commit()
         await self.db.refresh(patch)
+
+        from app.services.growth.telemetry_flywheel import record_patch_outcome
+
+        await record_patch_outcome(
+            db=self.db,
+            org_id=organization_id,
+            patch_id=patch.id,
+            vulnerability_type=patch.vulnerability_type,
+            sandbox_passed=bool(patch.sandbox_passed),
+            ci_passed=False,
+            rejected=True,
+            diff_lines=int(patch.lines_changed or 0),
+        )
 
         # Audit event
         await log_audit_event(

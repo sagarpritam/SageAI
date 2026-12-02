@@ -603,6 +603,24 @@ async def update_finding_status(
     await db.commit()
     await db.refresh(finding)
 
+    # Record verified exploit vs false-positive telemetry when triaged
+    if new_status in (FindingStatus.confirmed, FindingStatus.accepted_risk, FindingStatus.fixed):
+        from app.services.growth.telemetry_flywheel import record_exploit_outcome
+
+        await record_exploit_outcome(
+            db=db,
+            org_id=current_user["org"],
+            vulnerability_type=finding.title,
+            severity=finding.severity.value
+            if hasattr(finding.severity, "value")
+            else str(finding.severity),
+            poc_verified=new_status in (FindingStatus.confirmed, FindingStatus.fixed),
+            is_false_positive=(new_status == FindingStatus.accepted_risk),
+            verification_method="human_triage",
+            scan_id=scan_id,
+            finding_id=finding.id,
+        )
+
     # 4. Record audit event
     await log_audit_event(
         db=db,

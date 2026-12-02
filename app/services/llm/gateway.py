@@ -75,6 +75,29 @@ class LLMGateway:
         """Determines the optimal LLM provider based on task requirements."""
         return TASK_SPECIALIZATION_ROUTING.get(task_type.lower(), self.default_provider)
 
+    async def async_route_task(
+        self, task_type: str, db: Optional[Any] = None
+    ) -> str:
+        """Select optimal LLM provider using closed-loop telemetry ranking with fallback."""
+        base_provider = self.route_task(task_type)
+        try:
+            from app.services.growth.telemetry_flywheel import (
+                recommend_provider_for_task,
+            )
+
+            if db is not None:
+                return await recommend_provider_for_task(
+                    db, default_provider=base_provider
+                )
+            from app.core.database import AsyncSessionLocal
+
+            async with AsyncSessionLocal() as session:
+                return await recommend_provider_for_task(
+                    session, default_provider=base_provider
+                )
+        except Exception:
+            return base_provider
+
     async def _check_durable_budget(self, org_id: str) -> bool:
         try:
             from app.core.database import AsyncSessionLocal

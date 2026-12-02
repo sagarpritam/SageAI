@@ -84,6 +84,19 @@ export async function generateMetadata(
   };
 }
 
+function computeGrade(score: number, findings: PublicScanData["findings"]) {
+  const crit = findings.filter((f) => String(f.severity || "").toLowerCase() === "critical").length;
+  const high = findings.filter((f) => String(f.severity || "").toLowerCase() === "high").length;
+  const med = findings.filter((f) => String(f.severity || "").toLowerCase() === "medium").length;
+  const penalty = Math.max(score || 0, crit * 35 + high * 15 + med * 5);
+  const safety = Math.max(0, Math.min(100, Math.round(100 - penalty)));
+  if (crit > 0 || safety < 40) return { grade: safety < 25 ? "F" : "D", safety };
+  if (high >= 2 || safety < 65) return { grade: "C", safety };
+  if (high === 1 || safety < 82) return { grade: "B", safety };
+  if (safety >= 96 && med === 0) return { grade: "A+", safety };
+  return { grade: "A", safety };
+}
+
 // Server Component
 export default async function PublicReportPage({
   params,
@@ -104,6 +117,11 @@ export default async function PublicReportPage({
       </div>
     );
   }
+
+  const { grade, safety } = computeGrade(scanData.risk_summary.risk_score, scanData.findings);
+  const badgeUrl = `${SITE_URL}/api/badge/scan/${token}`;
+  const reportUrl = `${SITE_URL}/report/${token}`;
+  const badgeSnippet = `[![SageAI Grade ${grade}](${badgeUrl})](${reportUrl})`;
 
   return (
     <main className="min-h-screen bg-black text-emerald-50 font-sans selection:bg-emerald-500/30">
@@ -136,13 +154,24 @@ export default async function PublicReportPage({
         </div>
 
         {/* Risk Overview */}
-        <section className="flex flex-col items-center bg-zinc-950/50 border border-emerald-900/30 rounded-2xl p-8">
-          <h2 className="text-2xl font-bold mb-8 text-emerald-400">Risk Assessment</h2>
+        <section className="flex flex-col items-center bg-zinc-950/50 border border-emerald-900/30 rounded-2xl p-8 space-y-6">
+          <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 font-mono text-sm">
+            <span className="text-zinc-300">Security Grade</span>
+            <span className="font-black text-emerald-400 text-base">{grade}</span>
+            <span className="text-zinc-500">({safety}/100)</span>
+          </div>
+          <h2 className="text-2xl font-bold mb-4 text-emerald-400">Risk Assessment</h2>
           <RiskGauge 
             score={scanData.risk_summary.risk_score} 
             level={scanData.risk_summary.risk_level} 
             totalFindings={scanData.findings.length} 
           />
+          <div className="w-full max-w-xl bg-black/70 border border-zinc-800 rounded-xl p-4 text-left space-y-2">
+            <div className="text-xs font-mono uppercase tracking-wider text-emerald-400">
+              Embeddable README Security Badge
+            </div>
+            <pre className="text-xs font-mono text-zinc-300 overflow-x-auto select-all">{badgeSnippet}</pre>
+          </div>
         </section>
 
         {/* Findings List */}

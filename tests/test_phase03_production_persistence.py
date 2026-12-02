@@ -135,6 +135,10 @@ print(json.dumps({
         "/reports/languages",
         "/explain/{finding_type}",
         "/gdpr/retention",
+        "/badge/scan/{share_token}",
+        "/badge/scan/{share_token}.svg",
+        "/badge/repo/{owner}/{repo}",
+        "/badge/repo/{owner}/{repo}.svg",
     }
     unexpected = set(data["no_auth_paths"]) - allowed_public
     assert unexpected == set(), f"Unexpected unauthenticated core routes: {unexpected}"

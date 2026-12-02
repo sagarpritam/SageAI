@@ -6,20 +6,52 @@ Defines plan tiers and their limits. Will be extended with Stripe integration.
 from typing import Any, Dict
 
 PLAN_LIMITS: Dict[str, Dict[str, Any]] = {
-    "free": {
-        "display_name": "Free",
+    "community": {
+        "display_name": "Community / Open Source",
         "max_scans_per_month": 3,
         "max_users": 2,
-        "features": ["basic_scanning", "json_reports"],
+        "max_autofix_prs_per_month": 5,
+        "features": ["basic_scanning", "json_reports", "security_badge", "public_repos"],
         "price_monthly": 0,
         "scan_credits_per_month": 3,
         "max_llm_cost_usd_per_month": 2.0,
         "max_llm_tokens_per_month": 200_000,
     },
+    "free": {
+        "display_name": "Community / Free",
+        "max_scans_per_month": 3,
+        "max_users": 2,
+        "max_autofix_prs_per_month": 5,
+        "features": ["basic_scanning", "json_reports", "security_badge"],
+        "price_monthly": 0,
+        "scan_credits_per_month": 3,
+        "max_llm_cost_usd_per_month": 2.0,
+        "max_llm_tokens_per_month": 200_000,
+    },
+    "team": {
+        "display_name": "Team / Growth",
+        "max_scans_per_month": 50,
+        "max_users": 10,
+        "max_autofix_prs_per_month": 50,
+        "features": [
+            "basic_scanning",
+            "json_reports",
+            "pdf_reports",
+            "ai_explanations",
+            "unlimited_pr_gating",
+            "slack_jira_alerts",
+            "security_badge",
+        ],
+        "price_monthly": 149,
+        "scan_credits_per_month": 50,
+        "max_llm_cost_usd_per_month": 40.0,
+        "max_llm_tokens_per_month": 4_000_000,
+    },
     "starter": {
         "display_name": "Starter",
         "max_scans_per_month": 20,
         "max_users": 5,
+        "max_autofix_prs_per_month": 25,
         "features": [
             "basic_scanning",
             "json_reports",
@@ -35,12 +67,15 @@ PLAN_LIMITS: Dict[str, Dict[str, Any]] = {
         "display_name": "Pro",
         "max_scans_per_month": 100,
         "max_users": 15,
+        "max_autofix_prs_per_month": 250,
         "features": [
             "basic_scanning",
             "json_reports",
             "pdf_reports",
             "ai_explanations",
             "deep_search",
+            "continuous_asm",
+            "soc2_iso_reports",
             "priority_support",
         ],
         "price_monthly": 499,
@@ -52,6 +87,7 @@ PLAN_LIMITS: Dict[str, Dict[str, Any]] = {
         "display_name": "Enterprise",
         "max_scans_per_month": -1,  # unlimited
         "max_users": -1,  # unlimited
+        "max_autofix_prs_per_month": -1,
         "features": [
             "basic_scanning",
             "json_reports",
@@ -62,6 +98,8 @@ PLAN_LIMITS: Dict[str, Dict[str, Any]] = {
             "priority_support",
             "api_access",
             "sso",
+            "scim",
+            "zero_egress_vpc",
             "custom_integrations",
             "sla",
         ],

@@ -18,6 +18,7 @@ from app.core.rate_limit import limiter
 
 # Hardcoded for now, or from env vars
 PLAN_PRICES = {
+    "team": settings.STRIPE_TEAM_PRICE_ID or settings.STRIPE_STARTER_PRICE_ID,
     "starter": settings.STRIPE_STARTER_PRICE_ID,
     "pro": settings.STRIPE_PRO_PRICE_ID,
     "enterprise": settings.STRIPE_ENTERPRISE_PRICE_ID,

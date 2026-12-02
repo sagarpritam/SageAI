@@ -51,36 +51,59 @@ export default function PricingPage() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {/* Starter Tier */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
+          {/* Community / Open Source Tier */}
           <Card className="bg-zinc-950 border-emerald-900/30">
-            <CardContent className="p-8 flex flex-col h-full justify-between">
+            <CardContent className="p-7 flex flex-col h-full justify-between">
               <div>
-                <h3 className="text-xl font-bold font-mono text-zinc-300 mb-2">Starter</h3>
+                <h3 className="text-xl font-bold font-mono text-zinc-300 mb-2">Community</h3>
                 <p className="text-3xl font-black mb-6">
-                  $199<span className="text-sm font-normal text-zinc-500">/ month</span>
+                  $0<span className="text-sm font-normal text-zinc-500">/ month</span>
                 </p>
 
-                <ul className="space-y-4 mb-8 text-sm text-zinc-400">
-                  <li className="flex items-center"><Check className="h-4 w-4 mr-2 shrink-0 text-emerald-500" /> 20 Autonomous Scans / month</li>
-                  <li className="flex items-center"><Check className="h-4 w-4 mr-2 shrink-0 text-emerald-500" /> Up to 5 Team Members</li>
-                  <li className="flex items-center"><Check className="h-4 w-4 mr-2 shrink-0 text-emerald-500" /> CISA KEV &amp; NVD Vulnerability Feed</li>
+                <ul className="space-y-3.5 mb-8 text-sm text-zinc-400">
+                  <li className="flex items-center"><Check className="h-4 w-4 mr-2 shrink-0 text-emerald-500" /> Unlimited Public Repos</li>
+                  <li className="flex items-center"><Check className="h-4 w-4 mr-2 shrink-0 text-emerald-500" /> 3 Perimeter Scans / month</li>
+                  <li className="flex items-center"><Check className="h-4 w-4 mr-2 shrink-0 text-emerald-500" /> Embeddable Security Badge</li>
+                  <li className="flex items-center"><Check className="h-4 w-4 mr-2 shrink-0 text-emerald-500" /> Public Share Reports &amp; JSON</li>
+                </ul>
+              </div>
+
+              <Button onClick={() => router.push("/scan")} variant="outline" className="w-full border-zinc-700 text-zinc-300">
+                Start Free Scan
+              </Button>
+            </CardContent>
+          </Card>
+
+          {/* Team / Growth Tier */}
+          <Card className="bg-zinc-950 border-emerald-700/40">
+            <CardContent className="p-7 flex flex-col h-full justify-between">
+              <div>
+                <h3 className="text-xl font-bold font-mono text-zinc-200 mb-2">Team</h3>
+                <p className="text-3xl font-black mb-6">
+                  $149<span className="text-sm font-normal text-zinc-500">/ month</span>
+                </p>
+
+                <ul className="space-y-3.5 mb-8 text-sm text-zinc-400">
+                  <li className="flex items-center"><Check className="h-4 w-4 mr-2 shrink-0 text-emerald-500" /> Unlimited PR Security Gating</li>
+                  <li className="flex items-center"><Check className="h-4 w-4 mr-2 shrink-0 text-emerald-500" /> 50 SagePatch Auto-PRs / month</li>
+                  <li className="flex items-center"><Check className="h-4 w-4 mr-2 shrink-0 text-emerald-500" /> Slack, Jira &amp; Webhook Alerts</li>
                   <li className="flex items-center"><Check className="h-4 w-4 mr-2 shrink-0 text-emerald-500" /> PDF &amp; SARIF Report Exports</li>
                 </ul>
               </div>
 
-              <Button onClick={() => handleCheckout("starter")} variant="outline" className="w-full border-zinc-700 text-zinc-300">
-                Get Started
+              <Button onClick={() => handleCheckout("team")} variant="outline" className="w-full border-emerald-600/60 text-emerald-300">
+                Start Team Trial
               </Button>
             </CardContent>
           </Card>
 
           {/* Pro Tier */}
-          <Card className="bg-emerald-900/10 border-emerald-500 shadow-[0_0_30px_rgba(16,185,129,0.1)] relative overflow-hidden transform md:-translate-y-4">
+          <Card className="bg-emerald-900/10 border-emerald-500 shadow-[0_0_30px_rgba(16,185,129,0.1)] relative overflow-hidden">
             <div className="absolute top-0 right-0 bg-emerald-500 text-black text-xs font-bold px-3 py-1 font-mono">
               RECOMMENDED
             </div>
-            <CardContent className="p-8 flex flex-col h-full justify-between">
+            <CardContent className="p-7 flex flex-col h-full justify-between">
               <div>
                 <h3 className="text-xl font-bold font-mono text-emerald-400 mb-2 flex items-center">
                   <Sparkles className="h-4 w-4 mr-2" />
@@ -90,18 +113,17 @@ export default function PricingPage() {
                   $499<span className="text-sm font-normal text-emerald-500/80">/ month</span>
                 </p>
 
-                <ul className="space-y-4 mb-8 text-sm text-emerald-100">
-                  <li className="flex items-center"><Check className="h-4 w-4 mr-2 shrink-0 text-emerald-400" /> 100 Scans / month</li>
-                  <li className="flex items-center"><Check className="h-4 w-4 mr-2 shrink-0 text-emerald-400" /> Up to 15 Users &amp; RBAC</li>
-                  <li className="flex items-center"><Check className="h-4 w-4 mr-2 shrink-0 text-emerald-400" /> THE ABYSS 9-Module Deep Search</li>
-                  <li className="flex items-center"><Check className="h-4 w-4 mr-2 shrink-0 text-emerald-400" /> 5-LLM Consensus &amp; SagePatch PRs</li>
-                  <li className="flex items-center"><Check className="h-4 w-4 mr-2 shrink-0 text-emerald-400" /> Continuous ASM &amp; Slack/Jira Alerts</li>
+                <ul className="space-y-3.5 mb-8 text-sm text-emerald-100">
+                  <li className="flex items-center"><Check className="h-4 w-4 mr-2 shrink-0 text-emerald-400" /> 100 Scans &amp; 250 SagePatches / mo</li>
+                  <li className="flex items-center"><Check className="h-4 w-4 mr-2 shrink-0 text-emerald-400" /> Continuous 12h ASM Asset Diffing</li>
+                  <li className="flex items-center"><Check className="h-4 w-4 mr-2 shrink-0 text-emerald-400" /> SAST/DAST + Multi-AI Consensus</li>
+                  <li className="flex items-center"><Check className="h-4 w-4 mr-2 shrink-0 text-emerald-400" /> SOC2 &amp; ISO27001 Exports</li>
                 </ul>
               </div>
 
               <Button
                 onClick={() => handleCheckout("pro")}
-                className="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-bold h-12"
+                className="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-bold h-11"
               >
                 Upgrade to Pro
               </Button>
@@ -110,19 +132,18 @@ export default function PricingPage() {
 
           {/* Enterprise Tier */}
           <Card className="bg-zinc-950 border-emerald-900/30">
-            <CardContent className="p-8 flex flex-col h-full justify-between">
+            <CardContent className="p-7 flex flex-col h-full justify-between">
               <div>
                 <h3 className="text-xl font-bold font-mono text-zinc-300 mb-2">Enterprise</h3>
                 <p className="text-3xl font-black mb-6">
                   $2,000<span className="text-sm font-normal text-zinc-500">/ month</span>
                 </p>
 
-                <ul className="space-y-4 mb-8 text-sm text-zinc-400">
-                  <li className="flex items-center"><Check className="h-4 w-4 mr-2 shrink-0 text-emerald-500" /> Unlimited Scans &amp; Unlimited Users</li>
-                  <li className="flex items-center"><Check className="h-4 w-4 mr-2 shrink-0 text-emerald-500" /> All {PLATFORM_DASHBOARD_MODULES_COUNT} Studios ({PLATFORM_WAVES_RANGE})</li>
-                  <li className="flex items-center"><Check className="h-4 w-4 mr-2 shrink-0 text-emerald-500" /> 10-Pillar Sovereign Defense Grid &amp; SOAR</li>
-                  <li className="flex items-center"><Check className="h-4 w-4 mr-2 shrink-0 text-emerald-500" /> Zero-Egress Enclaves &amp; PQC FIPS 203/204</li>
-                  <li className="flex items-center"><Check className="h-4 w-4 mr-2 shrink-0 text-emerald-500" /> SAML 2.0 SSO, Merkle Ledger &amp; SLA</li>
+                <ul className="space-y-3.5 mb-8 text-sm text-zinc-400">
+                  <li className="flex items-center"><Check className="h-4 w-4 mr-2 shrink-0 text-emerald-500" /> Unlimited Scans, Users &amp; Auto-PRs</li>
+                  <li className="flex items-center"><Check className="h-4 w-4 mr-2 shrink-0 text-emerald-500" /> SAML 2.0 SSO &amp; SCIM Provisioning</li>
+                  <li className="flex items-center"><Check className="h-4 w-4 mr-2 shrink-0 text-emerald-500" /> BYOK Zero-Egress VPC Runner</li>
+                  <li className="flex items-center"><Check className="h-4 w-4 mr-2 shrink-0 text-emerald-500" /> {PLATFORM_DASHBOARD_MODULES_COUNT} Studios ({PLATFORM_WAVES_RANGE}) &amp; SLA</li>
                 </ul>
               </div>
 
