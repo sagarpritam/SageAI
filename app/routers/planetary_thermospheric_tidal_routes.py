@@ -18,8 +18,12 @@ def list_dynamos() -> Dict[str, Any]:
 
 
 @router.post("/harvest-thermospheric-tidal-power")
-def harvest_thermospheric_tidal_power(payload: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
-    return planetary_thermospheric_tidal_dynamo_supergrid.harvest_thermospheric_tidal_power(payload)
+def harvest_thermospheric_tidal_power(
+    payload: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    return planetary_thermospheric_tidal_dynamo_supergrid.harvest_thermospheric_tidal_power(
+        payload
+    )
 
 
 @router.get("/metrics")

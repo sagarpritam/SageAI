@@ -20,7 +20,9 @@ router = APIRouter(
 class EvaluateModularParametrizationRequest(BaseModel):
     curve_id: str = Field(..., description="ID of modular curve parametrization")
     level_n: Optional[int] = Field(11, description="Modular level N")
-    q_truncation_order: Optional[int] = Field(8, description="q-expansion truncation order")
+    q_truncation_order: Optional[int] = Field(
+        8, description="q-expansion truncation order"
+    )
     barrier_gain: Optional[float] = Field(1.25, description="Barrier gain multiplier")
 
 
@@ -31,7 +33,9 @@ async def list_curves():
 
 
 @router.post("/evaluate-modular-parametrization")
-async def evaluate_modular_parametrization(request: EvaluateModularParametrizationRequest):
+async def evaluate_modular_parametrization(
+    request: EvaluateModularParametrizationRequest,
+):
     service = get_shimura_taniyama_modular_parametrization_barrier_service()
     try:
         return service.evaluate_modular_parametrization(

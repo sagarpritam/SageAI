@@ -48,8 +48,12 @@ class PlanetaryPolarCuspSolarWindFunnelSupergridService:
         dispatch_duration_s: float = 60.0,
     ) -> Dict[str, Any]:
         self._harvest_events_total += 1
-        base = next((f for f in self._funnels if f["funnel_id"] == funnel_id), self._funnels[0])
-        harvested_gw = round(base["nominal_baseload_gw"] * cusp_multiplier * funnel_efficiency * 2.8, 3)
+        base = next(
+            (f for f in self._funnels if f["funnel_id"] == funnel_id), self._funnels[0]
+        )
+        harvested_gw = round(
+            base["nominal_baseload_gw"] * cusp_multiplier * funnel_efficiency * 2.8, 3
+        )
         return {
             "funnel_id": base["funnel_id"],
             "status": "POLAR_CUSP_POWER_DISPATCHED",
@@ -66,7 +70,10 @@ class PlanetaryPolarCuspSolarWindFunnelSupergridService:
 
     def get_metrics(self) -> Dict[str, Any]:
         total_gw = round(sum(f["nominal_baseload_gw"] for f in self._funnels), 3)
-        mean_eff = round(sum(f["funnel_efficiency_pct"] for f in self._funnels) / len(self._funnels), 2)
+        mean_eff = round(
+            sum(f["funnel_efficiency_pct"] for f in self._funnels) / len(self._funnels),
+            2,
+        )
         return {
             "active_funnels_count": len(self._funnels),
             "harvest_events_total": self._harvest_events_total,
@@ -79,5 +86,7 @@ class PlanetaryPolarCuspSolarWindFunnelSupergridService:
 _service = PlanetaryPolarCuspSolarWindFunnelSupergridService()
 
 
-def get_planetary_polar_cusp_solar_wind_funnel_supergrid_service() -> PlanetaryPolarCuspSolarWindFunnelSupergridService:
+def get_planetary_polar_cusp_solar_wind_funnel_supergrid_service() -> (
+    PlanetaryPolarCuspSolarWindFunnelSupergridService
+):
     return _service

@@ -4,7 +4,9 @@ from fastapi import APIRouter
 
 from app.services.mori_bend_and_break_shield import mori_bend_and_break_shield
 
-router = APIRouter(prefix="/api/mori-bend-break", tags=["Wave 84 - Mori Bend-and-Break"])
+router = APIRouter(
+    prefix="/api/mori-bend-break", tags=["Wave 84 - Mori Bend-and-Break"]
+)
 
 
 @router.get("/curves")

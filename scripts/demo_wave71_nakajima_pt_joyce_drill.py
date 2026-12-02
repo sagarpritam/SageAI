@@ -26,7 +26,9 @@ def main() -> None:
     assert r1.status_code == 200, r1.text
     d1 = r1.json()
     assert d1["status"] == "NAKAJIMA_QUIVER_LOCKED"
-    print(f"[1/4] Cap 233 Nakajima Quiver Yangian Shield: {d1['status']} | Shield={d1['nakajima_shield_strength_pev']:.1f} PeV")
+    print(
+        f"[1/4] Cap 233 Nakajima Quiver Yangian Shield: {d1['status']} | Shield={d1['nakajima_shield_strength_pev']:.1f} PeV"
+    )
 
     # 2. Capability 234: Pandharipande-Thomas & Gopakumar-Vafa BPS Barrier
     r2 = client.post(
@@ -41,7 +43,9 @@ def main() -> None:
     assert r2.status_code == 200, r2.text
     d2 = r2.json()
     assert d2["status"] == "PT_BPS_LOCKED"
-    print(f"[2/4] Cap 234 Pandharipande-Thomas BPS Barrier: {d2['status']} | Barrier={d2['pt_barrier_strength_pev']:.1f} PeV")
+    print(
+        f"[2/4] Cap 234 Pandharipande-Thomas BPS Barrier: {d2['status']} | Barrier={d2['pt_barrier_strength_pev']:.1f} PeV"
+    )
 
     # 3. Capability 235: Joyce-Song Generalized DT & Hall Algebra Firewall
     r3 = client.post(
@@ -56,7 +60,9 @@ def main() -> None:
     assert r3.status_code == 200, r3.text
     d3 = r3.json()
     assert d3["status"] == "JOYCE_SONG_HALL_LOCKED"
-    print(f"[3/4] Cap 235 Joyce-Song Motivic DT Firewall: {d3['status']} | Firewall={d3['joyce_firewall_strength_pev']:.1f} PeV")
+    print(
+        f"[3/4] Cap 235 Joyce-Song Motivic DT Firewall: {d3['status']} | Firewall={d3['joyce_firewall_strength_pev']:.1f} PeV"
+    )
 
     # 4. Option B Wave 71: Planetary Ring-Current & Plasmasphere Alfvén Maser Supergrid
     r4 = client.post(

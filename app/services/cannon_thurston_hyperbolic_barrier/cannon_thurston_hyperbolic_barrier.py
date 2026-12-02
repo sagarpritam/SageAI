@@ -59,7 +59,9 @@ class CannonThurstonHyperbolicBarrierService:
     ) -> Dict[str, Any]:
         """Verify Cannon-Thurston continuous surjection and boundary fractal rigidity."""
         if group_id not in self._groups:
-            raise ValueError(f"Hyperbolic group configuration '{group_id}' not recognized.")
+            raise ValueError(
+                f"Hyperbolic group configuration '{group_id}' not recognized."
+            )
 
         g = self._groups[group_id]
         delta = g["gromov_delta"]
@@ -71,10 +73,17 @@ class CannonThurstonHyperbolicBarrierService:
         )
 
         cannon_thurston_barrier_strength_pev = round(
-            (dim_d * 65.4 + (1.0 / max(0.01, delta)) * 4.8 + geodesic_ray_steps * 0.85) * barrier_gain + 175.0, 3
+            (dim_d * 65.4 + (1.0 / max(0.01, delta)) * 4.8 + geodesic_ray_steps * 0.85)
+            * barrier_gain
+            + 175.0,
+            3,
         )
         distortion_suppression_db = round(
-            199.2 + 3.8 * math.log10(max(1.0, float(geodesic_ray_steps) / max(0.01, delta))) * barrier_gain, 2
+            199.2
+            + 3.8
+            * math.log10(max(1.0, float(geodesic_ray_steps) / max(0.01, delta)))
+            * barrier_gain,
+            2,
         )
         effective_fidelity_pct = round(
             min(99.9999, g["base_boundary_fidelity_pct"] + 0.0001), 4
@@ -109,7 +118,9 @@ class CannonThurstonHyperbolicBarrierService:
 _INSTANCE: Optional[CannonThurstonHyperbolicBarrierService] = None
 
 
-def get_cannon_thurston_hyperbolic_barrier_service() -> CannonThurstonHyperbolicBarrierService:
+def get_cannon_thurston_hyperbolic_barrier_service() -> (
+    CannonThurstonHyperbolicBarrierService
+):
     """Return singleton instance of Cannon-Thurston hyperbolic barrier service."""
     global _INSTANCE
     if _INSTANCE is None:

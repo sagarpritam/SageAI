@@ -14,9 +14,15 @@ class HeliotailNode:
 class PlanetaryInterstellarLymanAlphaHeliotailSupergrid:
     def __init__(self) -> None:
         self._nodes: Dict[str, HeliotailNode] = {
-            "heliotail-port-01": HeliotailNode("heliotail-port-01", "port_lobe", 850.0, 4.75, True),
-            "heliotail-starboard-02": HeliotailNode("heliotail-starboard-02", "starboard_lobe", 820.0, 4.55, True),
-            "heliotail-core-03": HeliotailNode("heliotail-core-03", "central_axis", 790.0, 4.40, True),
+            "heliotail-port-01": HeliotailNode(
+                "heliotail-port-01", "port_lobe", 850.0, 4.75, True
+            ),
+            "heliotail-starboard-02": HeliotailNode(
+                "heliotail-starboard-02", "starboard_lobe", 820.0, 4.55, True
+            ),
+            "heliotail-core-03": HeliotailNode(
+                "heliotail-core-03", "central_axis", 790.0, 4.40, True
+            ),
         }
         self._harvest_events = 0
         self._nominal_baseload_gw = 13.700
@@ -46,7 +52,9 @@ class PlanetaryInterstellarLymanAlphaHeliotailSupergrid:
         }
 
     def get_metrics(self) -> Dict:
-        total_gw = round(sum(n.heliotail_gw for n in self._nodes.values() if n.active), 3)
+        total_gw = round(
+            sum(n.heliotail_gw for n in self._nodes.values() if n.active), 3
+        )
         return {
             "active_nodes": sum(1 for n in self._nodes.values() if n.active),
             "total_heliotail_gw": total_gw,
@@ -58,5 +66,7 @@ class PlanetaryInterstellarLymanAlphaHeliotailSupergrid:
 _instance = PlanetaryInterstellarLymanAlphaHeliotailSupergrid()
 
 
-def get_planetary_heliotail_supergrid() -> PlanetaryInterstellarLymanAlphaHeliotailSupergrid:
+def get_planetary_heliotail_supergrid() -> (
+    PlanetaryInterstellarLymanAlphaHeliotailSupergrid
+):
     return _instance

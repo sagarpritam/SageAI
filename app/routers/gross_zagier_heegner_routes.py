@@ -5,7 +5,9 @@ from app.services.gross_zagier_heegner_height_barrier import (
     get_gross_zagier_heegner_height_barrier_service,
 )
 
-router = APIRouter(prefix="/api/gross-zagier-heegner", tags=["Wave 67 Gross-Zagier Heegner"])
+router = APIRouter(
+    prefix="/api/gross-zagier-heegner", tags=["Wave 67 Gross-Zagier Heegner"]
+)
 
 
 class HeightPairingRequest(BaseModel):

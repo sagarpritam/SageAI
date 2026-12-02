@@ -27,7 +27,10 @@ class EvaluateHomotopyRequest(BaseModel):
         default=4, ge=1, le=16, description="Motivic Adams-Novikov weight parameter"
     )
     homotopy_gain: float = Field(
-        default=1.2, ge=0.5, le=3.0, description="Cobordism MGL barrier amplification gain"
+        default=1.2,
+        ge=0.5,
+        le=3.0,
+        description="Cobordism MGL barrier amplification gain",
     )
 
 

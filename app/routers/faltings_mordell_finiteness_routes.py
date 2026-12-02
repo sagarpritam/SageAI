@@ -5,7 +5,9 @@ from app.services.faltings_mordell_height_finiteness_firewall import (
     get_faltings_mordell_height_finiteness_firewall_service,
 )
 
-router = APIRouter(prefix="/api/faltings-mordell-finiteness", tags=["Wave 67 Faltings Mordell"])
+router = APIRouter(
+    prefix="/api/faltings-mordell-finiteness", tags=["Wave 67 Faltings Mordell"]
+)
 
 
 class MordellFinitenessRequest(BaseModel):

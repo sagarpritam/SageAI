@@ -63,8 +63,15 @@ class GaitsgoryCategoricalLanglandsShieldService:
         self._evaluations_count += 1
 
         defect = round(0.000005 / (dual_rank + nilpotent_orbit_dim + 1), 8)
-        shield_strength = round(592.0 * shield_gain + (dual_rank * 4.0) + (nilpotent_orbit_dim * 0.4), 2)
-        suppression_db = round(201.5 + 4.2 * math.log(dual_rank + 1) + 0.15 * math.log(nilpotent_orbit_dim + 1), 2)
+        shield_strength = round(
+            592.0 * shield_gain + (dual_rank * 4.0) + (nilpotent_orbit_dim * 0.4), 2
+        )
+        suppression_db = round(
+            201.5
+            + 4.2 * math.log(dual_rank + 1)
+            + 0.15 * math.log(nilpotent_orbit_dim + 1),
+            2,
+        )
 
         return {
             "functor_id": functor["functor_id"],
@@ -92,7 +99,9 @@ class GaitsgoryCategoricalLanglandsShieldService:
 _instance = None
 
 
-def get_gaitsgory_categorical_langlands_shield_service() -> GaitsgoryCategoricalLanglandsShieldService:
+def get_gaitsgory_categorical_langlands_shield_service() -> (
+    GaitsgoryCategoricalLanglandsShieldService
+):
     global _instance
     if _instance is None:
         _instance = GaitsgoryCategoricalLanglandsShieldService()

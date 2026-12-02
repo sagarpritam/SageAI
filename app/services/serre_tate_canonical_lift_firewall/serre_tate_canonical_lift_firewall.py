@@ -59,8 +59,12 @@ class SerreTateCanonicalLiftFirewallService:
         self._evaluations_count += 1
 
         defect = round(0.0000014 / (prime_p + abelian_dimension_g + 1), 8)
-        firewall_strength = round(626.0 * firewall_gain + (prime_p * 1.5) + (abelian_dimension_g * 3.5), 2)
-        suppression_db = round(205.5 + 3.4 * math.log(prime_p + 1) + 0.5 * abelian_dimension_g, 2)
+        firewall_strength = round(
+            626.0 * firewall_gain + (prime_p * 1.5) + (abelian_dimension_g * 3.5), 2
+        )
+        suppression_db = round(
+            205.5 + 3.4 * math.log(prime_p + 1) + 0.5 * abelian_dimension_g, 2
+        )
 
         return {
             "lift_id": lift["lift_id"],
@@ -88,7 +92,9 @@ class SerreTateCanonicalLiftFirewallService:
 _instance = None
 
 
-def get_serre_tate_canonical_lift_firewall_service() -> SerreTateCanonicalLiftFirewallService:
+def get_serre_tate_canonical_lift_firewall_service() -> (
+    SerreTateCanonicalLiftFirewallService
+):
     global _instance
     if _instance is None:
         _instance = SerreTateCanonicalLiftFirewallService()

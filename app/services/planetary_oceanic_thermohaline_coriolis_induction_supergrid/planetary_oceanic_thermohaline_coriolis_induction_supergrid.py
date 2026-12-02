@@ -57,7 +57,9 @@ class PlanetaryOceanicThermohalineCoriolisInductionSupergridService:
         return self.list_currents()
 
     def get_current(self, current_id: str) -> Dict[str, Any]:
-        return self._currents.get(current_id, self._currents["AMOC-NORTH-ATLANTIC-DEEPWATER-01"])
+        return self._currents.get(
+            current_id, self._currents["AMOC-NORTH-ATLANTIC-DEEPWATER-01"]
+        )
 
     def harvest_thermohaline_power(
         self,
@@ -74,7 +76,9 @@ class PlanetaryOceanicThermohalineCoriolisInductionSupergridService:
         self._total_baseload_gw += harvested_gw
 
         induction_flux_mw = round(harvested_gw * 87.8, 2)
-        grid_stability = round(99.97 + 0.02 * math.sin(curr["sverdrup_transport_sv"]), 2)
+        grid_stability = round(
+            99.97 + 0.02 * math.sin(curr["sverdrup_transport_sv"]), 2
+        )
 
         return {
             "current_id": curr["current_id"],
@@ -104,7 +108,9 @@ class PlanetaryOceanicThermohalineCoriolisInductionSupergridService:
 _instance = None
 
 
-def get_planetary_oceanic_thermohaline_coriolis_induction_supergrid_service() -> PlanetaryOceanicThermohalineCoriolisInductionSupergridService:
+def get_planetary_oceanic_thermohaline_coriolis_induction_supergrid_service() -> (
+    PlanetaryOceanicThermohalineCoriolisInductionSupergridService
+):
     global _instance
     if _instance is None:
         _instance = PlanetaryOceanicThermohalineCoriolisInductionSupergridService()

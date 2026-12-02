@@ -59,8 +59,15 @@ class ShimuraTaniyamaModularParametrizationBarrierService:
         self._evaluations_count += 1
 
         defect = round(0.0000008 / (level_n + q_truncation_order + 1), 8)
-        barrier_strength = round(646.0 * barrier_gain + math.log(level_n + 1) * 4.0 + (q_truncation_order * 1.5), 2)
-        suppression_db = round(208.0 + 3.4 * math.log(level_n + 1) + 0.4 * q_truncation_order, 2)
+        barrier_strength = round(
+            646.0 * barrier_gain
+            + math.log(level_n + 1) * 4.0
+            + (q_truncation_order * 1.5),
+            2,
+        )
+        suppression_db = round(
+            208.0 + 3.4 * math.log(level_n + 1) + 0.4 * q_truncation_order, 2
+        )
 
         return {
             "curve_id": curve["curve_id"],
@@ -88,7 +95,9 @@ class ShimuraTaniyamaModularParametrizationBarrierService:
 _instance = None
 
 
-def get_shimura_taniyama_modular_parametrization_barrier_service() -> ShimuraTaniyamaModularParametrizationBarrierService:
+def get_shimura_taniyama_modular_parametrization_barrier_service() -> (
+    ShimuraTaniyamaModularParametrizationBarrierService
+):
     global _instance
     if _instance is None:
         _instance = ShimuraTaniyamaModularParametrizationBarrierService()

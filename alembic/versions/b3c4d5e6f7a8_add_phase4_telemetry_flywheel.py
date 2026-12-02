@@ -39,8 +39,36 @@ def upgrade() -> None:
             sa.Column("created_at", sa.DateTime(timezone=True), nullable=False),
             sa.PrimaryKeyConstraint("id"),
         )
-        op.create_index("ix_exploit_outcomes_org", "exploit_verification_outcomes", ["organization_id"])
-        op.create_index("ix_exploit_outcomes_provider", "exploit_verification_outcomes", ["provider"])
+        op.create_index(
+            "ix_exploit_verification_outcomes_organization_id",
+            "exploit_verification_outcomes",
+            ["organization_id"],
+        )
+        op.create_index(
+            "ix_exploit_verification_outcomes_scan_id",
+            "exploit_verification_outcomes",
+            ["scan_id"],
+        )
+        op.create_index(
+            "ix_exploit_verification_outcomes_finding_id",
+            "exploit_verification_outcomes",
+            ["finding_id"],
+        )
+        op.create_index(
+            "ix_exploit_verification_outcomes_vulnerability_type",
+            "exploit_verification_outcomes",
+            ["vulnerability_type"],
+        )
+        op.create_index(
+            "ix_exploit_verification_outcomes_provider",
+            "exploit_verification_outcomes",
+            ["provider"],
+        )
+        op.create_index(
+            "ix_exploit_verification_outcomes_created_at",
+            "exploit_verification_outcomes",
+            ["created_at"],
+        )
 
     if not _has_table("patch_outcome_feedback"):
         op.create_table(
@@ -60,9 +88,31 @@ def upgrade() -> None:
             sa.Column("created_at", sa.DateTime(timezone=True), nullable=False),
             sa.PrimaryKeyConstraint("id"),
         )
-        op.create_index("ix_patch_feedback_org", "patch_outcome_feedback", ["organization_id"])
-        op.create_index("ix_patch_feedback_patch", "patch_outcome_feedback", ["patch_id"])
-        op.create_index("ix_patch_feedback_provider", "patch_outcome_feedback", ["provider"])
+        op.create_index(
+            "ix_patch_outcome_feedback_organization_id",
+            "patch_outcome_feedback",
+            ["organization_id"],
+        )
+        op.create_index(
+            "ix_patch_outcome_feedback_patch_id",
+            "patch_outcome_feedback",
+            ["patch_id"],
+        )
+        op.create_index(
+            "ix_patch_outcome_feedback_vulnerability_type",
+            "patch_outcome_feedback",
+            ["vulnerability_type"],
+        )
+        op.create_index(
+            "ix_patch_outcome_feedback_provider",
+            "patch_outcome_feedback",
+            ["provider"],
+        )
+        op.create_index(
+            "ix_patch_outcome_feedback_created_at",
+            "patch_outcome_feedback",
+            ["created_at"],
+        )
 
     if not _has_table("repo_security_grades"):
         op.create_table(
@@ -75,6 +125,11 @@ def upgrade() -> None:
             sa.Column("commit_sha", sa.String(), nullable=False),
             sa.Column("updated_at", sa.DateTime(timezone=True), nullable=False),
             sa.PrimaryKeyConstraint("repository"),
+        )
+        op.create_index(
+            "ix_repo_security_grades_organization_id",
+            "repo_security_grades",
+            ["organization_id"],
         )
 
 

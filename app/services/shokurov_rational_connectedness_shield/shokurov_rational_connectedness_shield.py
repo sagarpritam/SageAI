@@ -22,7 +22,9 @@ class ShokurovRationalConnectednessShield:
     def list_fibrations(self) -> List[Dict]:
         return [asdict(f) for f in self._fibrations.values()]
 
-    def evaluate_rc(self, fibration_id: str, dimension: int, pl_flip_depth: int) -> Dict:
+    def evaluate_rc(
+        self, fibration_id: str, dimension: int, pl_flip_depth: int
+    ) -> Dict:
         self._evaluations += 1
         rc = dimension >= 1 and pl_flip_depth >= 0
         self._fibrations[fibration_id] = RcFibrationRecord(
@@ -42,7 +44,9 @@ class ShokurovRationalConnectednessShield:
     def get_metrics(self) -> Dict:
         return {
             "total_fibrations": len(self._fibrations),
-            "rc_verified": sum(1 for f in self._fibrations.values() if f.rationally_connected),
+            "rc_verified": sum(
+                1 for f in self._fibrations.values() if f.rationally_connected
+            ),
             "evaluations": self._evaluations,
         }
 

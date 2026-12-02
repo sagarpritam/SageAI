@@ -39,7 +39,9 @@ class PerryPertusiZhaoK3CategoryBarrier:
     def get_metrics(self) -> Dict:
         return {
             "total_categories": len(self._categories),
-            "verified_categories": sum(1 for c in self._categories.values() if c.stability_exists),
+            "verified_categories": sum(
+                1 for c in self._categories.values() if c.stability_exists
+            ),
             "evaluations": self._evaluations,
         }
 

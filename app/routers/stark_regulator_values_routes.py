@@ -19,7 +19,9 @@ router = APIRouter(
 
 class EvaluateStarkRegulatorRequest(BaseModel):
     regulator_id: str = Field(..., description="ID of Stark regulator configuration")
-    vanishing_order_r: Optional[int] = Field(1, description="Order of vanishing r at s=0")
+    vanishing_order_r: Optional[int] = Field(
+        1, description="Order of vanishing r at s=0"
+    )
     class_number_h: Optional[int] = Field(1, description="Ray class number h")
     firewall_gain: Optional[float] = Field(1.25, description="Firewall gain multiplier")
 

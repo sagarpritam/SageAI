@@ -57,7 +57,9 @@ class PlanetaryGeomagneticReversalFluxCapacitorSupergridService:
         return self.list_capacitors()
 
     def get_capacitor(self, capacitor_id: str) -> Dict[str, Any]:
-        return self._capacitors.get(capacitor_id, self._capacitors["GEOMAG-SOUTH-ATLANTIC-ANOMALY-01"])
+        return self._capacitors.get(
+            capacitor_id, self._capacitors["GEOMAG-SOUTH-ATLANTIC-ANOMALY-01"]
+        )
 
     def harvest_geomagnetic_reversal_power(
         self,
@@ -69,9 +71,15 @@ class PlanetaryGeomagneticReversalFluxCapacitorSupergridService:
         cap = self.get_capacitor(capacitor_id)
         self._harvest_events_count += 1
 
-        order = multipole_order_override if multipole_order_override > 0 else cap["multipole_order"]
+        order = (
+            multipole_order_override
+            if multipole_order_override > 0
+            else cap["multipole_order"]
+        )
         harvested_gw = round(
-            cap["nominal_capacity_gw"] * (1.0 + 0.015 * (order - 1)) * lorentz_coupling_efficiency,
+            cap["nominal_capacity_gw"]
+            * (1.0 + 0.015 * (order - 1))
+            * lorentz_coupling_efficiency,
             3,
         )
         self._total_baseload_gw += harvested_gw
@@ -87,7 +95,9 @@ class PlanetaryGeomagneticReversalFluxCapacitorSupergridService:
             "multipole_order": order,
             "gauss_harmonic_mode": cap["gauss_harmonic_mode"],
             "magnetic_flux_density_ut": cap["magnetic_flux_density_ut"],
-            "lorentz_coupling_efficiency_pct": round(lorentz_coupling_efficiency * 100.0, 1),
+            "lorentz_coupling_efficiency_pct": round(
+                lorentz_coupling_efficiency * 100.0, 1
+            ),
             "grid_stability_pct": grid_stability,
             "dispatch_duration_s": dispatch_duration_s,
             "geomagnetic_capacitor_state": cap["geomagnetic_capacitor_state"],
@@ -107,7 +117,9 @@ class PlanetaryGeomagneticReversalFluxCapacitorSupergridService:
 _instance = None
 
 
-def get_planetary_geomagnetic_reversal_flux_capacitor_supergrid_service() -> PlanetaryGeomagneticReversalFluxCapacitorSupergridService:
+def get_planetary_geomagnetic_reversal_flux_capacitor_supergrid_service() -> (
+    PlanetaryGeomagneticReversalFluxCapacitorSupergridService
+):
     global _instance
     if _instance is None:
         _instance = PlanetaryGeomagneticReversalFluxCapacitorSupergridService()

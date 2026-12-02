@@ -14,10 +14,18 @@ from pathlib import Path
 # Add project root to path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from app.services.lurie_higher_topos_spectral_shield import get_lurie_higher_topos_spectral_shield_service
-from app.services.grr_baum_fulton_macpherson_barrier import get_grr_baum_fulton_macpherson_barrier_service
-from app.services.kazhdan_lusztig_hecke_firewall import get_kazhdan_lusztig_hecke_firewall_service
-from app.services.icb_dendritic_solidification_supergrid import get_icb_dendritic_solidification_supergrid_service
+from app.services.grr_baum_fulton_macpherson_barrier import (
+    get_grr_baum_fulton_macpherson_barrier_service,
+)
+from app.services.icb_dendritic_solidification_supergrid import (
+    get_icb_dendritic_solidification_supergrid_service,
+)
+from app.services.kazhdan_lusztig_hecke_firewall import (
+    get_kazhdan_lusztig_hecke_firewall_service,
+)
+from app.services.lurie_higher_topos_spectral_shield import (
+    get_lurie_higher_topos_spectral_shield_service,
+)
 
 GREEN = "\033[92m"
 CYAN = "\033[96m"
@@ -26,12 +34,20 @@ RESET = "\033[0m"
 
 
 def run_wave56_drill():
-    print(f"\n{CYAN}{BOLD}======================================================================{RESET}")
-    print(f"{CYAN}{BOLD} SAGEAI WAVE 56 DEDICATED SOVEREIGN VERIFICATION DRILL (v9.6.0){RESET}")
-    print(f"{CYAN}{BOLD}======================================================================{RESET}\n")
+    print(
+        f"\n{CYAN}{BOLD}======================================================================{RESET}"
+    )
+    print(
+        f"{CYAN}{BOLD} SAGEAI WAVE 56 DEDICATED SOVEREIGN VERIFICATION DRILL (v9.6.0){RESET}"
+    )
+    print(
+        f"{CYAN}{BOLD}======================================================================{RESET}\n"
+    )
 
     # 1. Capability 188: Lurie Higher Topos Spectral Shield
-    print(f"{BOLD}[1/4] Enforcing Lurie Higher Topos & Spectral Sheaf Descent (Cap 188)...{RESET}")
+    print(
+        f"{BOLD}[1/4] Enforcing Lurie Higher Topos & Spectral Sheaf Descent (Cap 188)...{RESET}"
+    )
     lurie_svc = get_lurie_higher_topos_spectral_shield_service()
     lurie_res = lurie_svc.evaluate_spectral_descent(
         topos_id="LURIE-SPECTRAL-SCHEME-01",
@@ -51,7 +67,9 @@ def run_wave56_drill():
     )
 
     # 2. Capability 189: GRR Baum-Fulton-MacPherson Barrier
-    print(f"\n{BOLD}[2/4] Computing Singular Chern Character & BFM Commutativity (Cap 189)...{RESET}")
+    print(
+        f"\n{BOLD}[2/4] Computing Singular Chern Character & BFM Commutativity (Cap 189)...{RESET}"
+    )
     bfm_svc = get_grr_baum_fulton_macpherson_barrier_service()
     bfm_res = bfm_svc.compute_singular_chern_character(
         variety_id="BFM-SINGULAR-SCHUBERT-01",
@@ -70,7 +88,9 @@ def run_wave56_drill():
     )
 
     # 3. Capability 190: Kazhdan-Lusztig Hecke Firewall
-    print(f"\n{BOLD}[3/4] Evaluating Kazhdan-Lusztig Polynomial & Canonical Basis (Cap 190)...{RESET}")
+    print(
+        f"\n{BOLD}[3/4] Evaluating Kazhdan-Lusztig Polynomial & Canonical Basis (Cap 190)...{RESET}"
+    )
     kl_svc = get_kazhdan_lusztig_hecke_firewall_service()
     kl_res = kl_svc.evaluate_kl_polynomial(
         pair_id="KL-WEYL-E8-PAIR-01",
@@ -89,7 +109,9 @@ def run_wave56_drill():
     )
 
     # 4. Wave 56 Option B: Planetary ICB Dendritic Solidification Supergrid
-    print(f"\n{BOLD}[4/4] Harvesting Planetary ICB Dendritic Solidification Latent Heat (Wave 56 Option B)...{RESET}")
+    print(
+        f"\n{BOLD}[4/4] Harvesting Planetary ICB Dendritic Solidification Latent Heat (Wave 56 Option B)...{RESET}"
+    )
     icb_svc = get_icb_dendritic_solidification_supergrid_service()
     icb_res = icb_svc.harvest_latent_heat(
         array_id="ICB-EASTERN-HEMISPHERE-01",
@@ -108,7 +130,9 @@ def run_wave56_drill():
         f"Status={icb_res['status']}"
     )
 
-    print(f"\n{GREEN}{BOLD}✓ ALL WAVE 56 CAPABILITIES & SUPERGRID DRILLS VERIFIED SUCCESSFULLY!{RESET}\n")
+    print(
+        f"\n{GREEN}{BOLD}✓ ALL WAVE 56 CAPABILITIES & SUPERGRID DRILLS VERIFIED SUCCESSFULLY!{RESET}\n"
+    )
 
 
 if __name__ == "__main__":

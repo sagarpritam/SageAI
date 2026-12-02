@@ -14,9 +14,15 @@ class ForeshockNode:
 class PlanetaryForeshockWhistlerWaveSupergrid:
     def __init__(self) -> None:
         self._nodes: Dict[str, ForeshockNode] = {
-            "foreshock-ulf-01": ForeshockNode("foreshock-ulf-01", "ulf_30s_wave", 0.033, 4.60, True),
-            "foreshock-whistler-02": ForeshockNode("foreshock-whistler-02", "1hz_whistler", 1.0, 4.45, True),
-            "foreshock-slams-03": ForeshockNode("foreshock-slams-03", "slams_structure", 0.12, 4.25, True),
+            "foreshock-ulf-01": ForeshockNode(
+                "foreshock-ulf-01", "ulf_30s_wave", 0.033, 4.60, True
+            ),
+            "foreshock-whistler-02": ForeshockNode(
+                "foreshock-whistler-02", "1hz_whistler", 1.0, 4.45, True
+            ),
+            "foreshock-slams-03": ForeshockNode(
+                "foreshock-slams-03", "slams_structure", 0.12, 4.25, True
+            ),
         }
         self._harvest_events = 0
         self._nominal_baseload_gw = 13.300
@@ -46,7 +52,9 @@ class PlanetaryForeshockWhistlerWaveSupergrid:
         }
 
     def get_metrics(self) -> Dict:
-        total_gw = round(sum(n.whistler_gw for n in self._nodes.values() if n.active), 3)
+        total_gw = round(
+            sum(n.whistler_gw for n in self._nodes.values() if n.active), 3
+        )
         return {
             "active_nodes": sum(1 for n in self._nodes.values() if n.active),
             "total_whistler_gw": total_gw,

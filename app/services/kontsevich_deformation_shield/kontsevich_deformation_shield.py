@@ -75,7 +75,12 @@ class KontsevichDeformationShieldService:
             graph_weights[n] = weight
 
         associativity_pct = round(
-            min(99.9999, man["base_associativity_fidelity_pct"] + 0.0001 * (1.0 - harmonic_precision)), 4
+            min(
+                99.9999,
+                man["base_associativity_fidelity_pct"]
+                + 0.0001 * (1.0 - harmonic_precision),
+            ),
+            4,
         )
         deformation_shield_strength_pev = round(
             rank * 42.6 * deformation_gain * (1.0 + hbar * 2.5), 3

@@ -33,7 +33,9 @@ class PlanetaryGeodynamoCoreMantleCouplingSupergrid:
             "nominal_baseload_gw": 12.280,
         }
 
-    def harvest_cmb_power(self, payload: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    def harvest_cmb_power(
+        self, payload: Dict[str, Any] | None = None
+    ) -> Dict[str, Any]:
         self._dispatches += 1
         req = payload or {}
         gain = float(req.get("torque_gain", 1.04))
@@ -57,4 +59,6 @@ class PlanetaryGeodynamoCoreMantleCouplingSupergrid:
         }
 
 
-planetary_geodynamo_core_mantle_coupling_supergrid = PlanetaryGeodynamoCoreMantleCouplingSupergrid()
+planetary_geodynamo_core_mantle_coupling_supergrid = (
+    PlanetaryGeodynamoCoreMantleCouplingSupergrid()
+)

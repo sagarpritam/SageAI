@@ -18,7 +18,10 @@ router = APIRouter(
 class EvaluateAssociatorRequest(BaseModel):
     dessin_id: str = Field(..., description="ID of the dessin d'enfant")
     drinfeld_lambda: float = Field(
-        default=1.0, ge=0.1, le=5.0, description="Drinfeld associator scaling parameter lambda"
+        default=1.0,
+        ge=0.1,
+        le=5.0,
+        description="Drinfeld associator scaling parameter lambda",
     )
     associator_order: int = Field(
         default=4, ge=1, le=10, description="Lie bracket filtration order"

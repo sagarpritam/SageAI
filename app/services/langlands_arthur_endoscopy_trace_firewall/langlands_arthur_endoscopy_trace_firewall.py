@@ -53,10 +53,15 @@ class LanglandsArthurEndoscopyTraceFirewallService:
         firewall_gain: float = 1.25,
     ) -> Dict[str, Any]:
         self._evaluations_total += 1
-        base = next((e for e in self._endoscopies if e["endoscopy_id"] == endoscopy_id), self._endoscopies[0])
+        base = next(
+            (e for e in self._endoscopies if e["endoscopy_id"] == endoscopy_id),
+            self._endoscopies[0],
+        )
         strength = round(base["arthur_firewall_strength_pev"] * firewall_gain, 2)
         suppression = round(
-            base["endoscopy_suppression_db"] + 2.5 * math.log10(max(firewall_gain, 0.1) + 1.0) + 0.1 * group_rank,
+            base["endoscopy_suppression_db"]
+            + 2.5 * math.log10(max(firewall_gain, 0.1) + 1.0)
+            + 0.1 * group_rank,
             2,
         )
         return {
@@ -73,8 +78,12 @@ class LanglandsArthurEndoscopyTraceFirewallService:
         }
 
     def get_metrics(self) -> Dict[str, Any]:
-        mean_strength = sum(e["arthur_firewall_strength_pev"] for e in self._endoscopies) / len(self._endoscopies)
-        mean_supp = sum(e["endoscopy_suppression_db"] for e in self._endoscopies) / len(self._endoscopies)
+        mean_strength = sum(
+            e["arthur_firewall_strength_pev"] for e in self._endoscopies
+        ) / len(self._endoscopies)
+        mean_supp = sum(e["endoscopy_suppression_db"] for e in self._endoscopies) / len(
+            self._endoscopies
+        )
         return {
             "active_endoscopies_count": len(self._endoscopies),
             "evaluations_total": self._evaluations_total,
@@ -87,5 +96,7 @@ class LanglandsArthurEndoscopyTraceFirewallService:
 _service = LanglandsArthurEndoscopyTraceFirewallService()
 
 
-def get_langlands_arthur_endoscopy_trace_firewall_service() -> LanglandsArthurEndoscopyTraceFirewallService:
+def get_langlands_arthur_endoscopy_trace_firewall_service() -> (
+    LanglandsArthurEndoscopyTraceFirewallService
+):
     return _service

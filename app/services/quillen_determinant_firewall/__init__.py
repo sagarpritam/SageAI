@@ -3,4 +3,7 @@ from app.services.quillen_determinant_firewall.quillen_determinant_firewall impo
     get_quillen_determinant_firewall_service,
 )
 
-__all__ = ["QuillenDeterminantFirewallService", "get_quillen_determinant_firewall_service"]
+__all__ = [
+    "QuillenDeterminantFirewallService",
+    "get_quillen_determinant_firewall_service",
+]

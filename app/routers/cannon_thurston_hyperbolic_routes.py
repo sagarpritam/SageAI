@@ -21,7 +21,10 @@ class VerifyBoundaryRigidityRequest(BaseModel):
         default=100, ge=10, le=500, description="Boundary geodesic ray tracking steps"
     )
     delta_hyperbolicity_tolerance: float = Field(
-        default=0.05, ge=1e-3, le=0.5, description="Gromov delta-hyperbolicity tolerance"
+        default=0.05,
+        ge=1e-3,
+        le=0.5,
+        description="Gromov delta-hyperbolicity tolerance",
     )
     barrier_gain: float = Field(
         default=1.25, ge=0.5, le=3.0, description="Fractal boundary barrier gain"

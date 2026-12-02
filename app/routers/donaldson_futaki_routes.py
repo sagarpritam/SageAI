@@ -6,7 +6,9 @@ from app.services.donaldson_futaki_invariant_firewall import (
     donaldson_futaki_invariant_firewall,
 )
 
-router = APIRouter(prefix="/api/donaldson-futaki", tags=["Wave 86 - Donaldson-Futaki Invariant"])
+router = APIRouter(
+    prefix="/api/donaldson-futaki", tags=["Wave 86 - Donaldson-Futaki Invariant"]
+)
 
 
 @router.get("/configs")

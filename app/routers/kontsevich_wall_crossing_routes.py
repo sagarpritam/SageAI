@@ -5,7 +5,9 @@ from app.services.kontsevich_soibelman_wall_crossing_firewall import (
     get_kontsevich_soibelman_wall_crossing_firewall_service,
 )
 
-router = APIRouter(prefix="/api/kontsevich-wall-crossing", tags=["Wave 70 Kontsevich Wall-Crossing"])
+router = APIRouter(
+    prefix="/api/kontsevich-wall-crossing", tags=["Wave 70 Kontsevich Wall-Crossing"]
+)
 
 
 class WallCrossingRequest(BaseModel):

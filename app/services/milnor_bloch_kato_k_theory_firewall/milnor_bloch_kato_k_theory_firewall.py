@@ -53,10 +53,14 @@ class MilnorBlochKatoKTheoryFirewallService:
         firewall_gain: float = 1.25,
     ) -> Dict[str, Any]:
         self._evaluations_total += 1
-        base = next((s for s in self._symbols if s["symbol_id"] == symbol_id), self._symbols[0])
+        base = next(
+            (s for s in self._symbols if s["symbol_id"] == symbol_id), self._symbols[0]
+        )
         strength = round(base["milnor_firewall_strength_pev"] * firewall_gain, 2)
         suppression = round(
-            base["steinberg_suppression_db"] + 2.5 * math.log10(max(firewall_gain, 0.1) + 1.0) + 0.1 * k_degree_n,
+            base["steinberg_suppression_db"]
+            + 2.5 * math.log10(max(firewall_gain, 0.1) + 1.0)
+            + 0.1 * k_degree_n,
             2,
         )
         return {
@@ -73,8 +77,12 @@ class MilnorBlochKatoKTheoryFirewallService:
         }
 
     def get_metrics(self) -> Dict[str, Any]:
-        mean_strength = sum(s["milnor_firewall_strength_pev"] for s in self._symbols) / len(self._symbols)
-        mean_supp = sum(s["steinberg_suppression_db"] for s in self._symbols) / len(self._symbols)
+        mean_strength = sum(
+            s["milnor_firewall_strength_pev"] for s in self._symbols
+        ) / len(self._symbols)
+        mean_supp = sum(s["steinberg_suppression_db"] for s in self._symbols) / len(
+            self._symbols
+        )
         return {
             "active_symbols_count": len(self._symbols),
             "evaluations_total": self._evaluations_total,
@@ -87,5 +95,7 @@ class MilnorBlochKatoKTheoryFirewallService:
 _service = MilnorBlochKatoKTheoryFirewallService()
 
 
-def get_milnor_bloch_kato_k_theory_firewall_service() -> MilnorBlochKatoKTheoryFirewallService:
+def get_milnor_bloch_kato_k_theory_firewall_service() -> (
+    MilnorBlochKatoKTheoryFirewallService
+):
     return _service

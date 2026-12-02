@@ -53,7 +53,13 @@ class PlanetaryVanAllenRadiationBeltBetatronSupergridService:
     ) -> Dict[str, Any]:
         self._harvest_events_total += 1
         base = next((b for b in self._belts if b["belt_id"] == belt_id), self._belts[0])
-        harvested_gw = round(base["nominal_baseload_gw"] * cyclotron_multiplier * betatron_efficiency * 2.8, 3)
+        harvested_gw = round(
+            base["nominal_baseload_gw"]
+            * cyclotron_multiplier
+            * betatron_efficiency
+            * 2.8,
+            3,
+        )
         return {
             "belt_id": base["belt_id"],
             "status": "BETATRON_POWER_DISPATCHED",
@@ -70,7 +76,9 @@ class PlanetaryVanAllenRadiationBeltBetatronSupergridService:
 
     def get_metrics(self) -> Dict[str, Any]:
         total_gw = round(sum(b["nominal_baseload_gw"] for b in self._belts), 3)
-        mean_eff = round(sum(b["betatron_efficiency_pct"] for b in self._belts) / len(self._belts), 2)
+        mean_eff = round(
+            sum(b["betatron_efficiency_pct"] for b in self._belts) / len(self._belts), 2
+        )
         return {
             "active_belts_count": len(self._belts),
             "harvest_events_total": self._harvest_events_total,
@@ -83,5 +91,7 @@ class PlanetaryVanAllenRadiationBeltBetatronSupergridService:
 _service = PlanetaryVanAllenRadiationBeltBetatronSupergridService()
 
 
-def get_planetary_van_allen_radiation_belt_betatron_supergrid_service() -> PlanetaryVanAllenRadiationBeltBetatronSupergridService:
+def get_planetary_van_allen_radiation_belt_betatron_supergrid_service() -> (
+    PlanetaryVanAllenRadiationBeltBetatronSupergridService
+):
     return _service

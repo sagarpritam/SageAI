@@ -43,7 +43,9 @@ class OgradyHyperkahlerTenfoldShield:
     def get_metrics(self) -> Dict:
         return {
             "total_manifolds": len(self._manifolds),
-            "exceptional_count": sum(1 for m in self._manifolds.values() if m.exceptional_hk),
+            "exceptional_count": sum(
+                1 for m in self._manifolds.values() if m.exceptional_hk
+            ),
             "evaluations": self._evaluations,
         }
 

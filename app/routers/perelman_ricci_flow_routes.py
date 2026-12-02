@@ -19,10 +19,16 @@ class ExecuteSurgeryRequest(BaseModel):
         default=0.5, ge=0.01, le=5.0, description="Ricci flow evolution time tau"
     )
     surgery_cutoff: float = Field(
-        default=1e-4, ge=1e-8, le=1e-2, description="Singularity neck-pinch surgery threshold"
+        default=1e-4,
+        ge=1e-8,
+        le=1e-2,
+        description="Singularity neck-pinch surgery threshold",
     )
     curvature_gain: float = Field(
-        default=1.25, ge=0.5, le=3.0, description="Geometric scalar curvature pinning gain"
+        default=1.25,
+        ge=0.5,
+        le=3.0,
+        description="Geometric scalar curvature pinning gain",
     )
 
 

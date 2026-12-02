@@ -14,10 +14,16 @@ from pathlib import Path
 # Add project root to path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from app.services.uhlenbeck_gauge_compactness_shield import get_uhlenbeck_gauge_compactness_shield_service
+from app.services.geodynamo_helical_turbulent_supergrid import (
+    get_geodynamo_helical_turbulent_supergrid_service,
+)
+from app.services.grothendieck_teichmuller_galois_firewall import (
+    get_grothendieck_teichmuller_galois_firewall_service,
+)
 from app.services.taubes_vortex_sw_barrier import get_taubes_vortex_sw_barrier_service
-from app.services.grothendieck_teichmuller_galois_firewall import get_grothendieck_teichmuller_galois_firewall_service
-from app.services.geodynamo_helical_turbulent_supergrid import get_geodynamo_helical_turbulent_supergrid_service
+from app.services.uhlenbeck_gauge_compactness_shield import (
+    get_uhlenbeck_gauge_compactness_shield_service,
+)
 
 GREEN = "\033[92m"
 CYAN = "\033[96m"
@@ -26,12 +32,20 @@ RESET = "\033[0m"
 
 
 def run_wave53_drill():
-    print(f"\n{CYAN}{BOLD}======================================================================{RESET}")
-    print(f"{CYAN}{BOLD} SAGEAI WAVE 53 DEDICATED SOVEREIGN VERIFICATION DRILL (v9.3.0){RESET}")
-    print(f"{CYAN}{BOLD}======================================================================{RESET}\n")
+    print(
+        f"\n{CYAN}{BOLD}======================================================================{RESET}"
+    )
+    print(
+        f"{CYAN}{BOLD} SAGEAI WAVE 53 DEDICATED SOVEREIGN VERIFICATION DRILL (v9.3.0){RESET}"
+    )
+    print(
+        f"{CYAN}{BOLD}======================================================================{RESET}\n"
+    )
 
     # 1. Capability 179: Uhlenbeck Gauge Compactness Shield
-    print(f"{BOLD}[1/4] Enforcing Uhlenbeck Weak Compactness & Epsilon-Regularity (Cap 179)...{RESET}")
+    print(
+        f"{BOLD}[1/4] Enforcing Uhlenbeck Weak Compactness & Epsilon-Regularity (Cap 179)...{RESET}"
+    )
     uhlenbeck_svc = get_uhlenbeck_gauge_compactness_shield_service()
     uhlenbeck_res = uhlenbeck_svc.enforce_compactness(
         connection_id="UHLENBECK-SU2-INSTANTON-01",
@@ -50,7 +64,9 @@ def run_wave53_drill():
     )
 
     # 2. Capability 180: Taubes Vortices & SW=Gr Equivalence Barrier
-    print(f"\n{BOLD}[2/4] Equating Seiberg-Witten & Gromov Invariants via Taubes Vortices (Cap 180)...{RESET}")
+    print(
+        f"\n{BOLD}[2/4] Equating Seiberg-Witten & Gromov Invariants via Taubes Vortices (Cap 180)...{RESET}"
+    )
     taubes_svc = get_taubes_vortex_sw_barrier_service()
     taubes_res = taubes_svc.equate_sw_gromov(
         manifold_id="TAUBES-CP2-MONOPOLE-01",
@@ -69,7 +85,9 @@ def run_wave53_drill():
     )
 
     # 3. Capability 181: Grothendieck-Teichmüller & Galois Dessins Firewall
-    print(f"\n{BOLD}[3/4] Evaluating Drinfeld Associator & Locking Galois Action (Cap 181)...{RESET}")
+    print(
+        f"\n{BOLD}[3/4] Evaluating Drinfeld Associator & Locking Galois Action (Cap 181)...{RESET}"
+    )
     gt_svc = get_grothendieck_teichmuller_galois_firewall_service()
     gt_res = gt_svc.evaluate_associator(
         dessin_id="GT-CLEBSCH-CUBIC-01",
@@ -88,7 +106,9 @@ def run_wave53_drill():
     )
 
     # 4. Wave 53 Option B: Planetary Outer-Core Geodynamo Induction Supergrid
-    print(f"\n{BOLD}[4/4] Harvesting Geodynamo Turbulent Induction Baseload (Wave 53 Option B)...{RESET}")
+    print(
+        f"\n{BOLD}[4/4] Harvesting Geodynamo Turbulent Induction Baseload (Wave 53 Option B)...{RESET}"
+    )
     geodynamo_svc = get_geodynamo_helical_turbulent_supergrid_service()
     geodynamo_res = geodynamo_svc.harvest_induction_power(
         array_id="DYNAMO-EQUATORIAL-COLUMN-01",
@@ -106,7 +126,9 @@ def run_wave53_drill():
         f"Status={geodynamo_res['status']}"
     )
 
-    print(f"\n{GREEN}{BOLD}🎯 WAVE 53 SOVEREIGN DRILL COMPLETE: 4/4 CAPABILITIES OPERATIONAL & VERIFIED{RESET}\n")
+    print(
+        f"\n{GREEN}{BOLD}🎯 WAVE 53 SOVEREIGN DRILL COMPLETE: 4/4 CAPABILITIES OPERATIONAL & VERIFIED{RESET}\n"
+    )
 
 
 if __name__ == "__main__":

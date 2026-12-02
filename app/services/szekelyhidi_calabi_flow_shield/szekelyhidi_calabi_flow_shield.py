@@ -33,7 +33,9 @@ class SzekelyhidiCalabiFlowShield:
             "total": len(self._flows),
         }
 
-    def evaluate_calabi_flow(self, payload: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    def evaluate_calabi_flow(
+        self, payload: Dict[str, Any] | None = None
+    ) -> Dict[str, Any]:
         self._evaluations += 1
         req = payload or {}
         fid = str(req.get("flow_id") or "sc-calabi-flow-cscK")

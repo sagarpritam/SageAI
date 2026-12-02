@@ -12,9 +12,15 @@ class TorelliTeichmullerRecord:
 class VerbitskyGlobalTorelliHyperkahlerShield:
     def __init__(self) -> None:
         self._manifolds: Dict[str, TorelliTeichmullerRecord] = {
-            "verbitsky-k3n": TorelliTeichmullerRecord("verbitsky-k3n", "Teich_bir_0", True),
-            "verbitsky-og10": TorelliTeichmullerRecord("verbitsky-og10", "Teich_bir_0", True),
-            "verbitsky-kum2": TorelliTeichmullerRecord("verbitsky-kum2", "Teich_bir_0", True),
+            "verbitsky-k3n": TorelliTeichmullerRecord(
+                "verbitsky-k3n", "Teich_bir_0", True
+            ),
+            "verbitsky-og10": TorelliTeichmullerRecord(
+                "verbitsky-og10", "Teich_bir_0", True
+            ),
+            "verbitsky-kum2": TorelliTeichmullerRecord(
+                "verbitsky-kum2", "Teich_bir_0", True
+            ),
         }
         self._evaluations = 0
 
@@ -39,7 +45,9 @@ class VerbitskyGlobalTorelliHyperkahlerShield:
     def get_metrics(self) -> Dict:
         return {
             "total_manifolds": len(self._manifolds),
-            "sealed_manifolds": sum(1 for m in self._manifolds.values() if m.global_torelli_holds),
+            "sealed_manifolds": sum(
+                1 for m in self._manifolds.values() if m.global_torelli_holds
+            ),
             "evaluations": self._evaluations,
         }
 

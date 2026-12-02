@@ -4,7 +4,9 @@ from fastapi import APIRouter
 
 from app.services.abbasi_fano_birational_firewall import abbasi_fano_birational_firewall
 
-router = APIRouter(prefix="/api/abbasi-fano", tags=["Wave 89 - Abbasi Fano K-Stability"])
+router = APIRouter(
+    prefix="/api/abbasi-fano", tags=["Wave 89 - Abbasi Fano K-Stability"]
+)
 
 
 @router.get("/strata")

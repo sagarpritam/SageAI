@@ -63,8 +63,13 @@ class WilesTaylorModularityLiftingBarrierService:
         self._evaluations_count += 1
 
         defect = round(0.000004 / (conductor_n + residue_prime + 1), 8)
-        barrier_strength = round(596.0 * barrier_gain + (residue_prime * 3.5) + math.log(conductor_n + 1), 2)
-        suppression_db = round(202.0 + 3.8 * math.log(residue_prime + 1) + 0.3 * math.log(conductor_n + 1), 2)
+        barrier_strength = round(
+            596.0 * barrier_gain + (residue_prime * 3.5) + math.log(conductor_n + 1), 2
+        )
+        suppression_db = round(
+            202.0 + 3.8 * math.log(residue_prime + 1) + 0.3 * math.log(conductor_n + 1),
+            2,
+        )
 
         return {
             "ring_id": ring["ring_id"],
@@ -92,7 +97,9 @@ class WilesTaylorModularityLiftingBarrierService:
 _instance = None
 
 
-def get_wiles_taylor_modularity_lifting_barrier_service() -> WilesTaylorModularityLiftingBarrierService:
+def get_wiles_taylor_modularity_lifting_barrier_service() -> (
+    WilesTaylorModularityLiftingBarrierService
+):
     global _instance
     if _instance is None:
         _instance = WilesTaylorModularityLiftingBarrierService()

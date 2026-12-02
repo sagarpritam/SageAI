@@ -4,7 +4,9 @@ from fastapi import APIRouter
 
 from app.services.paul_tian_cm_stability_barrier import paul_tian_cm_stability_barrier
 
-router = APIRouter(prefix="/api/paul-tian-cm", tags=["Wave 88 - Paul-Tian CM Stability"])
+router = APIRouter(
+    prefix="/api/paul-tian-cm", tags=["Wave 88 - Paul-Tian CM Stability"]
+)
 
 
 @router.get("/discriminants")

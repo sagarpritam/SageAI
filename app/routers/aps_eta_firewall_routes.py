@@ -16,13 +16,22 @@ router = APIRouter(
 class EvaluateEtaRequest(BaseModel):
     manifold_id: str = Field(..., description="ID of the APS boundary manifold")
     spectral_s: float = Field(
-        default=0.0, ge=-2.0, le=2.0, description="Complex spectral parameter s for eta(s)"
+        default=0.0,
+        ge=-2.0,
+        le=2.0,
+        description="Complex spectral parameter s for eta(s)",
     )
     eigenvalue_cutoff: int = Field(
-        default=50, ge=10, le=200, description="Boundary Dirac eigenvalue truncation cutoff"
+        default=50,
+        ge=10,
+        le=200,
+        description="Boundary Dirac eigenvalue truncation cutoff",
     )
     boundary_damping: float = Field(
-        default=1.25, ge=0.5, le=3.0, description="Non-local spectral boundary damping gain"
+        default=1.25,
+        ge=0.5,
+        le=3.0,
+        description="Non-local spectral boundary damping gain",
     )
 
 

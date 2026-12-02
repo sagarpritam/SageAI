@@ -20,7 +20,9 @@ def list_divisors():
 
 @router.post("/evaluate-divisor")
 def evaluate_divisor(req: EvaluateDivisorRequest):
-    return get_hassett_nl_firewall().evaluate_divisor(req.divisor_id, req.discriminant_d)
+    return get_hassett_nl_firewall().evaluate_divisor(
+        req.divisor_id, req.discriminant_d
+    )
 
 
 @router.get("/metrics")

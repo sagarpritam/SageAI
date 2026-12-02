@@ -37,7 +37,9 @@ class CampanaRationalConnectedBarrier:
         self._evaluations += 1
         req = payload or {}
         vid = str(req.get("variety_id") or "campana-kmm-rc-fibration")
-        selected = next((v for v in self._varieties if v["id"] == vid), self._varieties[0])
+        selected = next(
+            (v for v in self._varieties if v["id"] == vid), self._varieties[0]
+        )
         return {
             "status": "CAMPANA_RC_LOCKED",
             "capability": "273",

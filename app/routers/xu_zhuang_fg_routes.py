@@ -6,7 +6,9 @@ from app.services.xu_zhuang_finite_generation_barrier import (
     xu_zhuang_finite_generation_barrier,
 )
 
-router = APIRouter(prefix="/api/xu-zhuang-fg", tags=["Wave 90 - Xu-Zhuang Finite Generation"])
+router = APIRouter(
+    prefix="/api/xu-zhuang-fg", tags=["Wave 90 - Xu-Zhuang Finite Generation"]
+)
 
 
 @router.get("/rings")

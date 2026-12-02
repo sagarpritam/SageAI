@@ -23,10 +23,16 @@ class ExploitVerificationOutcome(Base):
     finding_id: Mapped[Optional[str]] = mapped_column(String, nullable=True, index=True)
     vulnerability_type: Mapped[str] = mapped_column(String, nullable=False, index=True)
     severity: Mapped[str] = mapped_column(String, nullable=False, default="MEDIUM")
-    provider: Mapped[str] = mapped_column(String, nullable=False, default="anthropic", index=True)
-    model: Mapped[str] = mapped_column(String, nullable=False, default="claude-3-7-sonnet")
+    provider: Mapped[str] = mapped_column(
+        String, nullable=False, default="anthropic", index=True
+    )
+    model: Mapped[str] = mapped_column(
+        String, nullable=False, default="claude-3-7-sonnet"
+    )
     poc_verified: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
-    is_false_positive: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    is_false_positive: Mapped[bool] = mapped_column(
+        Boolean, default=False, nullable=False
+    )
     verification_method: Mapped[str] = mapped_column(
         String, nullable=False, default="human_triage"
     )
@@ -46,12 +52,20 @@ class PatchOutcomeFeedback(Base):
     )
     patch_id: Mapped[str] = mapped_column(String, nullable=False, index=True)
     vulnerability_type: Mapped[str] = mapped_column(String, nullable=False, index=True)
-    provider: Mapped[str] = mapped_column(String, nullable=False, default="anthropic", index=True)
-    model: Mapped[str] = mapped_column(String, nullable=False, default="claude-3-7-sonnet")
+    provider: Mapped[str] = mapped_column(
+        String, nullable=False, default="anthropic", index=True
+    )
+    model: Mapped[str] = mapped_column(
+        String, nullable=False, default="claude-3-7-sonnet"
+    )
     sandbox_passed: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     ci_passed: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
-    merged_without_edits: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
-    edited_before_merge: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    merged_without_edits: Mapped[bool] = mapped_column(
+        Boolean, default=False, nullable=False
+    )
+    edited_before_merge: Mapped[bool] = mapped_column(
+        Boolean, default=False, nullable=False
+    )
     rejected: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     diff_lines: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     created_at: Mapped[datetime] = mapped_column(

@@ -33,11 +33,15 @@ class PukhlikovSuperrigidityBarrier:
             "total": len(self._hypersurfaces),
         }
 
-    def evaluate_superrigidity(self, payload: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    def evaluate_superrigidity(
+        self, payload: Dict[str, Any] | None = None
+    ) -> Dict[str, Any]:
         self._evaluations += 1
         req = payload or {}
         hid = str(req.get("hypersurface_id") or "pukhlikov-fano-v-n-pn")
-        selected = next((h for h in self._hypersurfaces if h["id"] == hid), self._hypersurfaces[0])
+        selected = next(
+            (h for h in self._hypersurfaces if h["id"] == hid), self._hypersurfaces[0]
+        )
         return {
             "status": "PUKHLIKOV_SUPERRIGID_LOCKED",
             "capability": "276",

@@ -22,10 +22,16 @@ class EvaluateSpectralActionRequest(BaseModel):
         default=4, ge=1, le=8, description="Asymptotic heat kernel Seeley-DeWitt order"
     )
     dixmier_trace_scale: float = Field(
-        default=1.15, ge=0.5, le=3.0, description="Dixmier trace integration metric scale"
+        default=1.15,
+        ge=0.5,
+        le=3.0,
+        description="Dixmier trace integration metric scale",
     )
     gauge_coupling_unification: float = Field(
-        default=0.98, ge=0.5, le=1.0, description="Grand unification gauge coupling fidelity"
+        default=0.98,
+        ge=0.5,
+        le=1.0,
+        description="Grand unification gauge coupling fidelity",
     )
 
 

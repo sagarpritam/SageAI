@@ -5,7 +5,9 @@ from app.services.gaitsgory_rozenblyum_dg_indcoherent_firewall import (
     get_gaitsgory_rozenblyum_dg_indcoherent_firewall_service,
 )
 
-router = APIRouter(prefix="/api/gaitsgory-rozenblyum-dag", tags=["Wave 73 Gaitsgory-Rozenblyum DAG"])
+router = APIRouter(
+    prefix="/api/gaitsgory-rozenblyum-dag", tags=["Wave 73 Gaitsgory-Rozenblyum DAG"]
+)
 
 
 class IndcoherentCrystalRequest(BaseModel):

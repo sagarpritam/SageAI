@@ -19,9 +19,15 @@ router = APIRouter(
 
 class HarvestSchumannCavityPowerRequest(BaseModel):
     cavity_id: str = Field(..., description="ID of Schumann cavity node")
-    q_factor_multiplier: Optional[float] = Field(1.05, description="Resonance Q-factor multiplier")
-    waveguide_efficiency: Optional[float] = Field(0.98, description="Waveguide efficiency")
-    dispatch_duration_s: Optional[float] = Field(60.0, description="Dispatch duration in seconds")
+    q_factor_multiplier: Optional[float] = Field(
+        1.05, description="Resonance Q-factor multiplier"
+    )
+    waveguide_efficiency: Optional[float] = Field(
+        0.98, description="Waveguide efficiency"
+    )
+    dispatch_duration_s: Optional[float] = Field(
+        60.0, description="Dispatch duration in seconds"
+    )
 
 
 @router.get("/cavities")

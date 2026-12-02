@@ -37,7 +37,9 @@ class CheltsovAlphaInvariantFirewall:
         self._evaluations += 1
         req = payload or {}
         iid = str(req.get("invariant_id") or "cheltsov-tian-alpha-3fold")
-        selected = next((i for i in self._invariants if i["id"] == iid), self._invariants[0])
+        selected = next(
+            (i for i in self._invariants if i["id"] == iid), self._invariants[0]
+        )
         return {
             "status": "CHELTSOV_ALPHA_LOCKED",
             "capability": "277",

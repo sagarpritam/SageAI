@@ -19,8 +19,12 @@ router = APIRouter(
 
 class EvaluateCategoricalEquivalenceRequest(BaseModel):
     functor_id: str = Field(..., description="ID of Langlands functor to evaluate")
-    dual_rank: Optional[int] = Field(2, description="Rank of Langlands dual group G_check")
-    nilpotent_orbit_dim: Optional[int] = Field(4, description="Dimension of nilpotent singular support")
+    dual_rank: Optional[int] = Field(
+        2, description="Rank of Langlands dual group G_check"
+    )
+    nilpotent_orbit_dim: Optional[int] = Field(
+        4, description="Dimension of nilpotent singular support"
+    )
     shield_gain: Optional[float] = Field(1.25, description="Shield gain multiplier")
 
 
@@ -31,13 +35,17 @@ async def list_functors():
 
 
 @router.post("/evaluate-categorical-equivalence")
-async def evaluate_categorical_equivalence(request: EvaluateCategoricalEquivalenceRequest):
+async def evaluate_categorical_equivalence(
+    request: EvaluateCategoricalEquivalenceRequest,
+):
     service = get_gaitsgory_categorical_langlands_shield_service()
     try:
         return service.evaluate_categorical_equivalence(
             functor_id=request.functor_id,
             dual_rank=request.dual_rank or 2,
-            nilpotent_orbit_dim=request.nilpotent_orbit_dim if request.nilpotent_orbit_dim is not None else 4,
+            nilpotent_orbit_dim=request.nilpotent_orbit_dim
+            if request.nilpotent_orbit_dim is not None
+            else 4,
             shield_gain=request.shield_gain or 1.25,
         )
     except Exception as e:

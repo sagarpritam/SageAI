@@ -65,8 +65,12 @@ class BeilinsonBernsteinLocalizationBarrierService:
         # Regular dominant parameter ensures exact equivalence (defect vanishes)
         defect = round(0.01 / (1.0 + abs(twisted_lambda) * flag_dimension), 6)
 
-        barrier_strength = round(540.0 * barrier_gain + flag_dimension * 5.8 + twisted_lambda * 4.2, 2)
-        diff_suppression = round(200.0 + 3.0 * math.log(flag_dimension + 1) + 1.2 * twisted_lambda, 2)
+        barrier_strength = round(
+            540.0 * barrier_gain + flag_dimension * 5.8 + twisted_lambda * 4.2, 2
+        )
+        diff_suppression = round(
+            200.0 + 3.0 * math.log(flag_dimension + 1) + 1.2 * twisted_lambda, 2
+        )
 
         return {
             "variety_id": variety["variety_id"],
@@ -91,9 +95,13 @@ class BeilinsonBernsteinLocalizationBarrierService:
             "beilinson_localization_compliance_pct": 100.0,
         }
 
+
 _instance = None
 
-def get_beilinson_bernstein_localization_barrier_service() -> BeilinsonBernsteinLocalizationBarrierService:
+
+def get_beilinson_bernstein_localization_barrier_service() -> (
+    BeilinsonBernsteinLocalizationBarrierService
+):
     global _instance
     if _instance is None:
         _instance = BeilinsonBernsteinLocalizationBarrierService()

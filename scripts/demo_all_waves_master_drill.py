@@ -53,7 +53,16 @@ from app.services.antimatter_catalyzed_fusion import (
 )
 from app.services.antimatter_containment import superconducting_antimatter_containment
 from app.services.anyon_topological_braiding import anyon_topological_braiding
+from app.services.aps_eta_invariant_firewall import (
+    get_aps_eta_invariant_firewall_service,
+)
 from app.services.asymptotic_safety_stabilizer import get_asymptotic_safety_stabilizer
+from app.services.atiyah_segal_tqft_functor_firewall import (
+    get_atiyah_segal_tqft_functor_firewall_service,
+)
+from app.services.atiyah_singer_index_heat_kernel_firewall import (
+    get_atiyah_singer_index_heat_kernel_firewall_service,
+)
 from app.services.atomic_clock_mesh.optical_atomic_clock_mesh import (
     optical_atomic_clock_mesh,
 )
@@ -62,14 +71,27 @@ from app.services.axion_haloscope_power import get_axion_haloscope_power_grid
 from app.services.azumaya_brauer_shield import (
     get_azumaya_brauer_shield_service,
 )
+from app.services.beilinson_bernstein_localization_barrier import (
+    get_beilinson_bernstein_localization_barrier_service,
+)
 from app.services.beilinson_drinfeld_chiral import get_beilinson_drinfeld_chiral_shield
 from app.services.berry_curvature_power import get_berry_curvature_power_grid
 from app.services.bgg_category_o_shield import (
     get_bgg_category_o_shield_service,
 )
+from app.services.bloch_kato_tamagawa_number_barrier import (
+    get_bloch_kato_tamagawa_number_barrier_service,
+)
 from app.services.bloch_schwinger_power import get_bloch_schwinger_power_grid
+from app.services.borcherds_kac_moody_moonshine_barrier import (
+    get_borcherds_kac_moody_moonshine_barrier_service,
+)
 from app.services.bv_brst_cohomology import get_bv_brst_cohomology_shield
+from app.services.calabi_yau_mirror_wall import get_calabi_yau_mirror_wall_service
 from app.services.calabi_yau_stabilizer import calabi_yau_stabilizer
+from app.services.cannon_thurston_hyperbolic_barrier import (
+    get_cannon_thurston_hyperbolic_barrier_service,
+)
 from app.services.cardy_boundary_cft import (
     get_cardy_boundary_cft_service,
 )
@@ -92,6 +114,13 @@ from app.services.cognitive_ew.cognitive_ew_engine import cognitive_ew_engine
 from app.services.complexity_holography import get_complexity_holography_firewall
 from app.services.condensed_liquid_mathematics import get_condensed_liquid_shield
 from app.services.conformal_bootstrap import get_conformal_bootstrap_auditor
+from app.services.connes_kreimer_hopf_firewall import (
+    get_connes_kreimer_hopf_firewall_service,
+)
+from app.services.connes_spectral_geometry import get_connes_spectral_geometry_service
+from app.services.core_mantle_seebeck_supergrid import (
+    get_core_mantle_seebeck_supergrid_service,
+)
 from app.services.cosmic_censorship_enforcer import cosmic_censorship_enforcer
 from app.services.counter_quantum_matrix.counter_quantum_engine import (
     counter_quantum_harvest_matrix,
@@ -103,11 +132,17 @@ from app.services.dark_energy_harvester import dark_energy_harvester
 from app.services.dbrane_tadpole_filter import get_dbrane_tadpole_filter
 from app.services.deep_crustal_mhd_vault import deep_crustal_mhd_vault
 from app.services.deep_space_laser.deep_space_laser_mesh import deep_space_laser_mesh
+from app.services.deligne_lusztig_character_barrier import (
+    get_deligne_lusztig_character_barrier_service,
+)
 from app.services.derived_shifted_symplectic import (
     get_derived_shifted_symplectic_shield,
 )
 from app.services.derived_spectral_scheme import get_derived_spectral_scheme_firewall
 from app.services.desitter_repulsion_grid import desitter_repulsion_grid
+from app.services.donaldson_gauge_moduli_firewall import (
+    get_donaldson_gauge_moduli_firewall_service,
+)
 from app.services.donaldson_thomas_sheaf import get_donaldson_thomas_sheaf_shield
 from app.services.drone_swarm_shield.kinetic_drone_shield import kinetic_drone_shield
 from app.services.ds_static_patch import get_ds_static_patch_shield
@@ -117,6 +152,12 @@ from app.services.ergosphere_spin_power import get_ergosphere_spin_power_grid
 from app.services.everett_branch_resolver import everett_branch_resolver
 from app.services.factorization_homology_tft import get_factorization_homology_firewall
 from app.services.false_vacuum_shield import false_vacuum_decay_shield
+from app.services.faltings_almost_etale_shield import (
+    get_faltings_almost_etale_shield_service,
+)
+from app.services.fargues_fontaine_curve_shield import (
+    get_fargues_fontaine_curve_shield_service,
+)
 from app.services.fibonacci_anyon_braiding import (
     get_fibonacci_anyon_braiding_service,
 )
@@ -125,8 +166,17 @@ from app.services.firmware_attestation.firmware_integrity_guard import (
     firmware_integrity_guard,
 )
 from app.services.floer_novikov_gradient import get_floer_novikov_firewall
+from app.services.fontaine_mazur_galois_geometricity_firewall import (
+    get_fontaine_mazur_galois_geometricity_firewall_service,
+)
 from app.services.g2_octonionic_shield import (
     get_g2_octonionic_shield_service,
+)
+from app.services.gaitsgory_categorical_langlands_shield import (
+    get_gaitsgory_categorical_langlands_shield_service,
+)
+from app.services.geodynamo_helical_turbulent_supergrid import (
+    get_geodynamo_helical_turbulent_supergrid_service,
 )
 from app.services.geomagnetic_shield.geomagnetic_solar_shield import (
     geomagnetic_solar_shield,
@@ -136,8 +186,26 @@ from app.services.geometric_satake_affine import (
     get_geometric_satake_affine_shield,
 )
 from app.services.geometric_satake_kashiwara import get_geometric_satake_shield
+from app.services.gravitational_phonon_lattice import (
+    get_gravitational_phonon_lattice_service,
+)
 from app.services.gravitational_seismic.gravitational_seismic_mesh import (
     gravitational_seismic_mesh,
+)
+from app.services.gromov_eliashberg_symplectic_firewall import (
+    get_gromov_eliashberg_symplectic_firewall_service,
+)
+from app.services.gromov_witten_cohomology_barrier import (
+    get_gromov_witten_cohomology_barrier_service,
+)
+from app.services.grothendieck_standard_conjectures_lefschetz_shield import (
+    get_grothendieck_standard_conjectures_lefschetz_shield_service,
+)
+from app.services.grothendieck_teichmuller_galois_firewall import (
+    get_grothendieck_teichmuller_galois_firewall_service,
+)
+from app.services.grr_baum_fulton_macpherson_barrier import (
+    get_grr_baum_fulton_macpherson_barrier_service,
 )
 from app.services.happy_holographic_qec.happy_holographic_qec import (
     get_happy_holographic_qec,
@@ -147,7 +215,13 @@ from app.services.heegaard_floer_bordered import (
     get_heegaard_floer_bordered_firewall,
 )
 from app.services.higher_form_twogroup import get_higher_form_twogroup_guard
+from app.services.hirzebruch_riemann_roch_todd_shield import (
+    get_hirzebruch_riemann_roch_todd_shield_service,
+)
 from app.services.hitchin_moduli_hyperkahler import get_hitchin_moduli_firewall
+from app.services.hodge_deligne_mixed_motives_barrier import (
+    get_hodge_deligne_mixed_motives_barrier_service,
+)
 from app.services.homotopy_type_univalence import get_homotopy_univalence_firewall
 from app.services.horava_lifshitz_governor import get_horava_lifshitz_governor
 from app.services.hydride_megabar_supergrid import (
@@ -157,6 +231,9 @@ from app.services.hypersonic_defense.hypersonic_interceptor import (
     hypersonic_interceptor,
 )
 from app.services.hyperspectral_interceptor import hyperspectral_interceptor_swarm
+from app.services.icb_dendritic_solidification_supergrid import (
+    get_icb_dendritic_solidification_supergrid_service,
+)
 from app.services.industrial_scada.industrial_kinetic_shield import (
     industrial_kinetic_shield,
 )
@@ -172,14 +249,41 @@ from app.services.kagome_chern_supergrid import get_kagome_chern_supergrid
 from app.services.kashiwara_quantum_affine_yangian import (
     get_quantum_affine_yangian_shield,
 )
+from app.services.kashiwara_schapira_microlocal_shield import (
+    get_kashiwara_schapira_microlocal_shield_service,
+)
+from app.services.kazhdan_lusztig_hecke_firewall import (
+    get_kazhdan_lusztig_hecke_firewall_service,
+)
 from app.services.khovanov_foam_cobordism import get_khovanov_foam_shield
+from app.services.kontsevich_cyclic_homotopy_firewall import (
+    get_kontsevich_cyclic_homotopy_firewall_service,
+)
+from app.services.kontsevich_deformation_shield import (
+    get_kontsevich_deformation_shield_service,
+)
+from app.services.kontsevich_noncommutative_motives_firewall import (
+    get_kontsevich_noncommutative_motives_firewall_service,
+)
 from app.services.ktheory_dbrane.ktheory_dbrane import (
     get_ktheory_dbrane_classifier,
 )
 from app.services.kugelblitz_hawking_generator.kugelblitz_hawking_generator import (
     get_kugelblitz_hawking_generator,
 )
+from app.services.langlands_automorphic_shield import (
+    get_langlands_automorphic_shield_service,
+)
+from app.services.lurie_higher_topos_spectral_shield import (
+    get_lurie_higher_topos_spectral_shield_service,
+)
 from app.services.m_theory_g2.m_theory_g2 import get_m_theory_g2_compactifier
+from app.services.macdonald_daha_polynomial_barrier import (
+    get_macdonald_daha_polynomial_barrier_service,
+)
+from app.services.magneto_acoustic_soliton_supergrid import (
+    get_magneto_acoustic_soliton_supergrid_service,
+)
 from app.services.magneto_inertial_fusion import get_magneto_inertial_fusion
 from app.services.magnetosphere_dynamo import magnetosphere_dynamo_decoupler
 from app.services.majorana_supergrid_power import (
@@ -187,6 +291,9 @@ from app.services.majorana_supergrid_power import (
 )
 from app.services.majorana_zero_supergrid import get_majorana_zero_supergrid
 from app.services.mantle_geoneutrino import deep_mantle_geoneutrino_mesh
+from app.services.mantle_transition_zone_wadsleyite_supergrid import (
+    get_mantle_transition_zone_wadsleyite_supergrid_service,
+)
 from app.services.marine_sonar.marine_acoustic_mesh import marine_acoustic_sonar_mesh
 from app.services.matrix_bfss_fuzzball import get_matrix_bfss_fuzzball_firewall
 from app.services.mera_tensor_renorm import get_mera_tensor_renorm_firewall
@@ -204,6 +311,7 @@ from app.services.neutrino_array.neutrino_flux_detector import neutrino_flux_det
 from app.services.non_invertible_symtft import get_non_invertible_symtft_firewall
 from app.services.noncommutative_spacetime import get_noncommutative_spacetime_protector
 from app.services.novikov_geodesic_normalizer import get_novikov_geodesic_normalizer
+from app.services.novikov_shubin_barrier import get_novikov_shubin_barrier_service
 from app.services.operadic_bv_bar_cobar import get_operadic_bar_cobar_firewall
 from app.services.orbital_debris.orbital_debris_deflector import (
     orbital_asat_debris_deflector,
@@ -212,8 +320,35 @@ from app.services.orbital_hpm_grid import orbital_hpm_grid
 from app.services.orbital_laser_mesh.orbital_laser_mesh_guard import (
     orbital_laser_mesh_guard,
 )
+from app.services.perelman_ricci_flow_shield import (
+    get_perelman_ricci_flow_shield_service,
+)
 from app.services.photonic_quantum.photonic_quantum_firewall import (
     photonic_quantum_firewall,
+)
+from app.services.planetary_coupled_dynasphere_resonance_supergrid import (
+    get_planetary_coupled_dynasphere_resonance_supergrid_service,
+)
+from app.services.planetary_f_layer_slurry_supergrid import (
+    get_planetary_f_layer_slurry_supergrid_service,
+)
+from app.services.planetary_geomagnetic_reversal_flux_capacitor_supergrid import (
+    get_planetary_geomagnetic_reversal_flux_capacitor_supergrid_service,
+)
+from app.services.planetary_innermost_inner_core_anisotropy_supergrid import (
+    get_planetary_innermost_inner_core_anisotropy_supergrid_service,
+)
+from app.services.planetary_magnetospheric_birkeland_auroral_electrojet_supergrid import (
+    get_planetary_magnetospheric_birkeland_auroral_electrojet_supergrid_service,
+)
+from app.services.planetary_outer_core_tangent_cylinder_jet_supergrid import (
+    get_planetary_outer_core_tangent_cylinder_jet_supergrid_service,
+)
+from app.services.planetary_piezoelectric_tectonic_subduction_supergrid import (
+    get_planetary_piezoelectric_tectonic_subduction_supergrid_service,
+)
+from app.services.planetary_telluric_schumann_cavity_waveguide_supergrid import (
+    get_planetary_telluric_schumann_cavity_waveguide_supergrid_service,
 )
 from app.services.plasma_shield_network.spaceborne_plasma_shield import (
     spaceborne_plasma_shield,
@@ -225,6 +360,9 @@ from app.services.quantum_gromov_witten import get_quantum_gromov_witten_shield
 from app.services.quantum_thermoelectric_ratchet import (
     get_quantum_thermoelectric_ratchet_grid,
 )
+from app.services.quillen_determinant_firewall import (
+    get_quillen_determinant_firewall_service,
+)
 from app.services.randall_sundrum_stabilizer import randall_sundrum_stabilizer
 from app.services.resurgence_transseries_shield import (
     get_resurgence_transseries_shield,
@@ -232,15 +370,28 @@ from app.services.resurgence_transseries_shield import (
 from app.services.room_temp_diamagnetic_supergrid import (
     get_room_temp_diamagnetic_supergrid,
 )
+from app.services.rydberg_polariton_supergrid import (
+    get_rydberg_polariton_supergrid_service,
+)
 from app.services.ryu_takayanagi_siphon import get_ryu_takayanagi_siphon
+from app.services.scholze_perfectoid_spaces_shield import (
+    get_scholze_perfectoid_spaces_shield_service,
+)
 from app.services.schwinger_vacuum_harvester import get_schwinger_vacuum_harvester
 from app.services.seiberg_witten_monopole import (
     get_seiberg_witten_monopole_shield,
+)
+from app.services.serre_tate_canonical_lift_firewall import (
+    get_serre_tate_canonical_lift_firewall_service,
+)
+from app.services.simpson_nonabelian_hodge_shield import (
+    get_simpson_nonabelian_hodge_shield_service,
 )
 from app.services.singularity_containment import micro_singularity_containment
 from app.services.skyrmion_instanton_qcd import get_skyrmion_instanton_shield
 from app.services.solar_sail_laser import relativistic_solar_sail_laser_mesh
 from app.services.space_ground_qkd.space_ground_qkd_mesh import space_ground_qkd_mesh
+from app.services.spin7_cayley_shield import get_spin7_cayley_shield_service
 from app.services.spin_caloritronic_power import get_spin_caloritronic_power_grid
 from app.services.spin_foam_quantizer import get_spin_foam_geometry_quantizer
 from app.services.string_field_theory import get_string_field_theory_integrator
@@ -250,79 +401,42 @@ from app.services.swampland_wgc import get_swampland_wgc_firewall
 from app.services.syk_chaos_guard import get_syk_chaos_guard
 from app.services.symplectic_fukaya_floer import get_fukaya_floer_shield
 from app.services.tachyon_horizon_sentinel import tachyon_horizon_sentinel
+from app.services.tate_shafarevich_selmer_descent_shield import (
+    get_tate_shafarevich_selmer_descent_shield_service,
+)
+from app.services.taubes_vortex_sw_barrier import get_taubes_vortex_sw_barrier_service
 from app.services.telecom_5g_ran.telecom_5g_slice_guard import telecom_5g_slice_guard
 from app.services.teleparallel_gravity import get_teleparallel_gravity_engine
 from app.services.time_crystal_power import get_time_crystal_power_grid
 from app.services.tmf_cohomology import get_tmf_cohomology_shield
 from app.services.topos_grothendieck_firewall import get_topos_grothendieck_firewall
 from app.services.twisted_bilayer_supergrid import get_twisted_trilayer_supergrid
-from app.services.twistor_holonomy import get_twistor_holonomy_stabilizer
-from app.services.unruh_rindler_power import get_unruh_rindler_power_grid
-from app.services.weyl_chiral_supergrid import get_weyl_chiral_supergrid
-from app.services.spin7_cayley_shield import get_spin7_cayley_shield_service
-from app.services.voevodsky_motivic_shield import get_voevodsky_motivic_shield_service
 from app.services.twisted_k_theory import get_twisted_k_theory_service
-from app.services.rydberg_polariton_supergrid import get_rydberg_polariton_supergrid_service
-from app.services.langlands_automorphic_shield import get_langlands_automorphic_shield_service
-from app.services.calabi_yau_mirror_wall import get_calabi_yau_mirror_wall_service
-from app.services.connes_spectral_geometry import get_connes_spectral_geometry_service
-from app.services.gravitational_phonon_lattice import get_gravitational_phonon_lattice_service
-from app.services.kontsevich_deformation_shield import get_kontsevich_deformation_shield_service
-from app.services.novikov_shubin_barrier import get_novikov_shubin_barrier_service
-from app.services.aps_eta_invariant_firewall import get_aps_eta_invariant_firewall_service
-from app.services.magneto_acoustic_soliton_supergrid import get_magneto_acoustic_soliton_supergrid_service
-from app.services.perelman_ricci_flow_shield import get_perelman_ricci_flow_shield_service
-from app.services.gromov_witten_cohomology_barrier import get_gromov_witten_cohomology_barrier_service
-from app.services.quillen_determinant_firewall import get_quillen_determinant_firewall_service
-from app.services.core_mantle_seebeck_supergrid import get_core_mantle_seebeck_supergrid_service
-from app.services.uhlenbeck_gauge_compactness_shield import get_uhlenbeck_gauge_compactness_shield_service
-from app.services.taubes_vortex_sw_barrier import get_taubes_vortex_sw_barrier_service
-from app.services.grothendieck_teichmuller_galois_firewall import get_grothendieck_teichmuller_galois_firewall_service
-from app.services.geodynamo_helical_turbulent_supergrid import get_geodynamo_helical_turbulent_supergrid_service
-from app.services.yau_tian_donaldson_k_stability_shield import get_yau_tian_donaldson_k_stability_shield_service
-from app.services.deligne_lusztig_character_barrier import get_deligne_lusztig_character_barrier_service
-from app.services.atiyah_segal_tqft_functor_firewall import get_atiyah_segal_tqft_functor_firewall_service
-from app.services.mantle_transition_zone_wadsleyite_supergrid import get_mantle_transition_zone_wadsleyite_supergrid_service
-from app.services.simpson_nonabelian_hodge_shield import get_simpson_nonabelian_hodge_shield_service
-from app.services.cannon_thurston_hyperbolic_barrier import get_cannon_thurston_hyperbolic_barrier_service
-from app.services.waldhausen_algebraic_k_firewall import get_waldhausen_algebraic_k_firewall_service
-from app.services.ulvz_magneto_thermal_waveguide_supergrid import get_ulvz_magneto_thermal_waveguide_supergrid_service
-from app.services.lurie_higher_topos_spectral_shield import get_lurie_higher_topos_spectral_shield_service
-from app.services.grr_baum_fulton_macpherson_barrier import get_grr_baum_fulton_macpherson_barrier_service
-from app.services.kazhdan_lusztig_hecke_firewall import get_kazhdan_lusztig_hecke_firewall_service
-from app.services.icb_dendritic_solidification_supergrid import get_icb_dendritic_solidification_supergrid_service
-from app.services.kashiwara_schapira_microlocal_shield import get_kashiwara_schapira_microlocal_shield_service
-from app.services.macdonald_daha_polynomial_barrier import get_macdonald_daha_polynomial_barrier_service
-from app.services.gromov_eliashberg_symplectic_firewall import get_gromov_eliashberg_symplectic_firewall_service
-from app.services.planetary_f_layer_slurry_supergrid import get_planetary_f_layer_slurry_supergrid_service
-from app.services.faltings_almost_etale_shield import get_faltings_almost_etale_shield_service
-from app.services.beilinson_bernstein_localization_barrier import get_beilinson_bernstein_localization_barrier_service
-from app.services.connes_kreimer_hopf_firewall import get_connes_kreimer_hopf_firewall_service
-from app.services.planetary_outer_core_tangent_cylinder_jet_supergrid import get_planetary_outer_core_tangent_cylinder_jet_supergrid_service
-from app.services.scholze_perfectoid_spaces_shield import get_scholze_perfectoid_spaces_shield_service
-from app.services.borcherds_kac_moody_moonshine_barrier import get_borcherds_kac_moody_moonshine_barrier_service
-from app.services.kontsevich_noncommutative_motives_firewall import get_kontsevich_noncommutative_motives_firewall_service
-from app.services.planetary_innermost_inner_core_anisotropy_supergrid import get_planetary_innermost_inner_core_anisotropy_supergrid_service
-from app.services.fargues_fontaine_curve_shield import get_fargues_fontaine_curve_shield_service
-from app.services.voevodsky_bloch_kato_barrier import get_voevodsky_bloch_kato_barrier_service
-from app.services.donaldson_gauge_moduli_firewall import get_donaldson_gauge_moduli_firewall_service
-from app.services.planetary_coupled_dynasphere_resonance_supergrid import get_planetary_coupled_dynasphere_resonance_supergrid_service
-from app.services.gaitsgory_categorical_langlands_shield import get_gaitsgory_categorical_langlands_shield_service
-from app.services.wiles_taylor_modularity_lifting_barrier import get_wiles_taylor_modularity_lifting_barrier_service
-from app.services.atiyah_singer_index_heat_kernel_firewall import get_atiyah_singer_index_heat_kernel_firewall_service
-from app.services.planetary_geomagnetic_reversal_flux_capacitor_supergrid import get_planetary_geomagnetic_reversal_flux_capacitor_supergrid_service
-from app.services.hirzebruch_riemann_roch_todd_shield import get_hirzebruch_riemann_roch_todd_shield_service
-from app.services.weil_conjectures_frobenius_purity_barrier import get_weil_conjectures_frobenius_purity_barrier_service
-from app.services.kontsevich_cyclic_homotopy_firewall import get_kontsevich_cyclic_homotopy_firewall_service
-from app.services.planetary_magnetospheric_birkeland_auroral_electrojet_supergrid import get_planetary_magnetospheric_birkeland_auroral_electrojet_supergrid_service
-from app.services.grothendieck_standard_conjectures_lefschetz_shield import get_grothendieck_standard_conjectures_lefschetz_shield_service
-from app.services.hodge_deligne_mixed_motives_barrier import get_hodge_deligne_mixed_motives_barrier_service
-from app.services.serre_tate_canonical_lift_firewall import get_serre_tate_canonical_lift_firewall_service
-from app.services.planetary_telluric_schumann_cavity_waveguide_supergrid import get_planetary_telluric_schumann_cavity_waveguide_supergrid_service
-from app.services.tate_shafarevich_selmer_descent_shield import get_tate_shafarevich_selmer_descent_shield_service
-from app.services.bloch_kato_tamagawa_number_barrier import get_bloch_kato_tamagawa_number_barrier_service
-from app.services.fontaine_mazur_galois_geometricity_firewall import get_fontaine_mazur_galois_geometricity_firewall_service
-from app.services.planetary_piezoelectric_tectonic_subduction_supergrid import get_planetary_piezoelectric_tectonic_subduction_supergrid_service
+from app.services.twistor_holonomy import get_twistor_holonomy_stabilizer
+from app.services.uhlenbeck_gauge_compactness_shield import (
+    get_uhlenbeck_gauge_compactness_shield_service,
+)
+from app.services.ulvz_magneto_thermal_waveguide_supergrid import (
+    get_ulvz_magneto_thermal_waveguide_supergrid_service,
+)
+from app.services.unruh_rindler_power import get_unruh_rindler_power_grid
+from app.services.voevodsky_bloch_kato_barrier import (
+    get_voevodsky_bloch_kato_barrier_service,
+)
+from app.services.voevodsky_motivic_shield import get_voevodsky_motivic_shield_service
+from app.services.waldhausen_algebraic_k_firewall import (
+    get_waldhausen_algebraic_k_firewall_service,
+)
+from app.services.weil_conjectures_frobenius_purity_barrier import (
+    get_weil_conjectures_frobenius_purity_barrier_service,
+)
+from app.services.weyl_chiral_supergrid import get_weyl_chiral_supergrid
+from app.services.wiles_taylor_modularity_lifting_barrier import (
+    get_wiles_taylor_modularity_lifting_barrier_service,
+)
+from app.services.yau_tian_donaldson_k_stability_shield import (
+    get_yau_tian_donaldson_k_stability_shield_service,
+)
 
 CYAN = "\033[96m"
 GREEN = "\033[92m"
@@ -2177,11 +2291,13 @@ def run_master_drill():
     print(
         f"\n{CYAN}{BOLD}[45/47] Uhlenbeck Gauge Compactness, Taubes Vortices, Grothendieck-Teichmuller & Geodynamo Supergrid (Wave 53){RESET}"
     )
-    uhlenbeck_res = get_uhlenbeck_gauge_compactness_shield_service().enforce_compactness(
-        connection_id="UHLENBECK-SU2-INSTANTON-01",
-        curvature_threshold=1e-4,
-        bubbling_radius_delta=0.02,
-        sobolev_gain=1.25,
+    uhlenbeck_res = (
+        get_uhlenbeck_gauge_compactness_shield_service().enforce_compactness(
+            connection_id="UHLENBECK-SU2-INSTANTON-01",
+            curvature_threshold=1e-4,
+            bubbling_radius_delta=0.02,
+            sobolev_gain=1.25,
+        )
     )
     print(
         f"  {GREEN}✓ Uhlenbeck Gauge Theory Compactness Shield (Cap 179):{RESET} Connection={uhlenbeck_res['connection_id']} | Epsilon={uhlenbeck_res['uhlenbeck_epsilon']} | Removable Singularities={uhlenbeck_res['removable_singularities_count']} | Barrier={uhlenbeck_res['uhlenbeck_shield_strength_pev']:.1f} PeV | Suppr={uhlenbeck_res['bubbling_suppression_db']:.1f} dB | Status={uhlenbeck_res['status']}"
@@ -2207,11 +2323,13 @@ def run_master_drill():
         f"  {GREEN}✓ Grothendieck-Teichmüller & Galois Dessins Firewall (Cap 181):{RESET} Dessin={gt_res['dessin_id']} | Associator Norm={gt_res['drinfeld_associator_norm']} | Belyi Verified={gt_res['belyi_monodromy_verified']} | Barrier={gt_res['gt_firewall_strength_pev']:.1f} PeV | Suppr={gt_res['galois_suppression_db']:.1f} dB | Status={gt_res['status']}"
     )
 
-    geodynamo_res = get_geodynamo_helical_turbulent_supergrid_service().harvest_induction_power(
-        array_id="DYNAMO-EQUATORIAL-COLUMN-01",
-        helicity_override_alpha=0.045,
-        induction_efficiency=0.95,
-        dispatch_duration_s=60.0,
+    geodynamo_res = (
+        get_geodynamo_helical_turbulent_supergrid_service().harvest_induction_power(
+            array_id="DYNAMO-EQUATORIAL-COLUMN-01",
+            helicity_override_alpha=0.045,
+            induction_efficiency=0.95,
+            dispatch_duration_s=60.0,
+        )
     )
     print(
         f"  {GREEN}✓ Planetary Outer-Core Geodynamo Induction Supergrid (Option B Wave 53):{RESET} Array={geodynamo_res['array_id']} | Harvested={geodynamo_res['harvested_power_gw']:.2f} GW | Rm={geodynamo_res['magnetic_reynolds_rm']} | EMF={geodynamo_res['dynamo_emf_kv']:.1f} kV | Grid Stability={geodynamo_res['grid_stability_pct']:.2f}% | Status={geodynamo_res['status']}"
@@ -2295,11 +2413,13 @@ def run_master_drill():
         f"  {GREEN}✓ Waldhausen Algebraic K-Firewall (Cap 187):{RESET} Complex={wald_res['complex_id']} | Trace={wald_res['cyclotomic_trace_norm']} | Motivic Degeneration={wald_res['motivic_spectral_degeneration']} | Filtration={wald_res['filtration_degree']} | Firewall={wald_res['waldhausen_firewall_strength_pev']:.1f} PeV | Status={wald_res['status']}"
     )
 
-    ulvz_res = get_ulvz_magneto_thermal_waveguide_supergrid_service().harvest_waveguide_power(
-        array_id="ULVZ-HAWAII-PLUME-ROOT-01",
-        iron_enrichment_override_x_fe=0.18,
-        waveguide_efficiency=0.95,
-        dispatch_duration_s=60.0,
+    ulvz_res = (
+        get_ulvz_magneto_thermal_waveguide_supergrid_service().harvest_waveguide_power(
+            array_id="ULVZ-HAWAII-PLUME-ROOT-01",
+            iron_enrichment_override_x_fe=0.18,
+            waveguide_efficiency=0.95,
+            dispatch_duration_s=60.0,
+        )
     )
     print(
         f"  {GREEN}✓ Planetary D'' Layer ULVZ Magneto-Thermal Waveguide Supergrid (Option B Wave 55):{RESET} Array={ulvz_res['array_id']} | Dispatch={ulvz_res['harvested_power_gw']:.3f} GW | Iron x_Fe={ulvz_res['iron_enrichment_x_fe']} | Stability={ulvz_res['grid_stability_pct']:.2f}% | Status={ulvz_res['status']}"
@@ -2309,11 +2429,13 @@ def run_master_drill():
     print(
         f"\n{CYAN}{BOLD}[48/50] Lurie Higher Topos Spectral Shield, GRR Baum-Fulton-MacPherson Barrier, Kazhdan-Lusztig Hecke Firewall & ICB Solidification Supergrid (Wave 56){RESET}"
     )
-    lurie_res = get_lurie_higher_topos_spectral_shield_service().evaluate_spectral_descent(
-        topos_id="LURIE-SPECTRAL-SCHEME-01",
-        truncation_level=4,
-        e_infinity_order=8,
-        shield_gain=1.25,
+    lurie_res = (
+        get_lurie_higher_topos_spectral_shield_service().evaluate_spectral_descent(
+            topos_id="LURIE-SPECTRAL-SCHEME-01",
+            truncation_level=4,
+            e_infinity_order=8,
+            shield_gain=1.25,
+        )
     )
     print(
         f"  {GREEN}✓ Lurie Higher Topos Spectral Shield (Cap 188):{RESET} Topos={lurie_res['topos_id']} | Descent Res={lurie_res['spectral_descent_residual']} | Hypercomplete={lurie_res['hypercomplete']} | Truncation={lurie_res['truncation_level']} | Shield={lurie_res['lurie_shield_strength_pev']:.1f} PeV | Suppr={lurie_res['homological_suppression_db']:.1f} dB | Status={lurie_res['status']}"
@@ -2353,21 +2475,25 @@ def run_master_drill():
     print(
         f"\n{CYAN}{BOLD}[49/50] Kashiwara-Schapira Microlocal Shield, Macdonald DAHA Barrier, Gromov Symplectic Firewall & F-Layer Slurry Supergrid (Wave 57){RESET}"
     )
-    ks_res = get_kashiwara_schapira_microlocal_shield_service().evaluate_microlocal_support(
-        sheaf_id="KS-COTANGENT-BUNDLE-01",
-        cotangent_order=4,
-        contact_gain=1.25,
-        phase_cutoff=1e-4,
+    ks_res = (
+        get_kashiwara_schapira_microlocal_shield_service().evaluate_microlocal_support(
+            sheaf_id="KS-COTANGENT-BUNDLE-01",
+            cotangent_order=4,
+            contact_gain=1.25,
+            phase_cutoff=1e-4,
+        )
     )
     print(
         f"  {GREEN}✓ Kashiwara-Schapira Microlocal Shield (Cap 191):{RESET} Sheaf={ks_res['sheaf_id']} | Residual={ks_res['microlocal_residual']} | Involutive={ks_res['involutive_verified']} | Order={ks_res['cotangent_order']} | Shield={ks_res['ks_shield_strength_pev']:.1f} PeV | Suppr={ks_res['cotangent_suppression_db']:.1f} dB | Status={ks_res['status']}"
     )
 
-    daha_res = get_macdonald_daha_polynomial_barrier_service().evaluate_macdonald_duality(
-        algebra_id="DAHA-GLN-ROOT-01",
-        polynomial_degree=4,
-        dunkl_order=6,
-        barrier_gain=1.25,
+    daha_res = (
+        get_macdonald_daha_polynomial_barrier_service().evaluate_macdonald_duality(
+            algebra_id="DAHA-GLN-ROOT-01",
+            polynomial_degree=4,
+            dunkl_order=6,
+            barrier_gain=1.25,
+        )
     )
     print(
         f"  {GREEN}✓ Macdonald DAHA Polynomial Barrier (Cap 192):{RESET} Algebra={daha_res['algebra_id']} | Defect={daha_res['daha_duality_defect']} | Degree={daha_res['polynomial_degree']} | Duality={daha_res['duality_verified']} | Barrier={daha_res['daha_barrier_strength_pev']:.1f} PeV | Status={daha_res['status']}"
@@ -2397,11 +2523,13 @@ def run_master_drill():
     print(
         f"\n{CYAN}{BOLD}[50/51] Faltings Almost Étale, Beilinson-Bernstein Localization & Connes-Kreimer Hopf (Wave 58){RESET}"
     )
-    faltings_res = get_faltings_almost_etale_shield_service().evaluate_almost_etale_descent(
-        scheme_id="FALTINGS-PADIC-CURVE-01",
-        p_prime=5,
-        truncation_degree=4,
-        shield_gain=1.25,
+    faltings_res = (
+        get_faltings_almost_etale_shield_service().evaluate_almost_etale_descent(
+            scheme_id="FALTINGS-PADIC-CURVE-01",
+            p_prime=5,
+            truncation_degree=4,
+            shield_gain=1.25,
+        )
     )
     print(
         f"  {GREEN}✓ Faltings Almost Étale Shield (Cap 194):{RESET} Scheme={faltings_res['scheme_id']} | Residual={faltings_res['almost_etale_residual']} | Prime={faltings_res['prime_p']} | Period={faltings_res['period_ring']} | Shield={faltings_res['faltings_shield_strength_pev']:.1f} PeV | Suppr={faltings_res['galois_suppression_db']:.1f} dB | Status={faltings_res['status']}"
@@ -2441,11 +2569,13 @@ def run_master_drill():
     print(
         f"\n{CYAN}{BOLD}[51/53] Scholze Perfectoid, Borcherds Moonshine & Kontsevich Motives (Wave 59){RESET}"
     )
-    scholze_res = get_scholze_perfectoid_spaces_shield_service().evaluate_tilting_equivalence(
-        space_id="SCHOLZE-PERFECTOID-BALL-01",
-        prime_p=5,
-        tilt_precision=4,
-        shield_gain=1.25,
+    scholze_res = (
+        get_scholze_perfectoid_spaces_shield_service().evaluate_tilting_equivalence(
+            space_id="SCHOLZE-PERFECTOID-BALL-01",
+            prime_p=5,
+            tilt_precision=4,
+            shield_gain=1.25,
+        )
     )
     print(
         f"  {GREEN}✓ Scholze Perfectoid Spaces Shield (Cap 197):{RESET} Space={scholze_res['space_id']} | Residual={scholze_res['tilt_residual']} | Prime={scholze_res['prime_p']} | Tilt Char={scholze_res['characteristic_tilt']} | Shield={scholze_res['scholze_shield_strength_pev']:.1f} PeV | Suppr={scholze_res['mixed_characteristic_suppression_db']:.1f} dB | Status={scholze_res['status']}"
@@ -2485,31 +2615,37 @@ def run_master_drill():
     print(
         f"\n{CYAN}{BOLD}[52/54] Fargues-Fontaine Curve, Voevodsky Bloch-Kato & Donaldson Gauge Moduli (Wave 60 - Bicentennial Milestone){RESET}"
     )
-    fargues_res = get_fargues_fontaine_curve_shield_service().evaluate_vector_bundle_slope(
-        bundle_id="FF-CURVE-RANK2-SLOPE0-01",
-        bundle_rank=2,
-        bundle_degree=0,
-        shield_gain=1.25,
+    fargues_res = (
+        get_fargues_fontaine_curve_shield_service().evaluate_vector_bundle_slope(
+            bundle_id="FF-CURVE-RANK2-SLOPE0-01",
+            bundle_rank=2,
+            bundle_degree=0,
+            shield_gain=1.25,
+        )
     )
     print(
         f"  {GREEN}✓ Fargues-Fontaine Curve Shield (Cap 200 - Bicentennial Landmark):{RESET} Bundle={fargues_res['bundle_id']} | Defect={fargues_res['slope_semistability_defect']} | Rank={fargues_res['bundle_rank']} | Deg={fargues_res['bundle_degree']} | Slope={fargues_res['slope_mu']} | Shield={fargues_res['fargues_shield_strength_pev']:.1f} PeV | Status={fargues_res['status']}"
     )
 
-    voevodsky_res = get_voevodsky_bloch_kato_barrier_service().evaluate_norm_residue_isomorphism(
-        complex_id="VOEVODSKY-MILNOR-K3-01",
-        prime_l=2,
-        weight_n=3,
-        barrier_gain=1.25,
+    voevodsky_res = (
+        get_voevodsky_bloch_kato_barrier_service().evaluate_norm_residue_isomorphism(
+            complex_id="VOEVODSKY-MILNOR-K3-01",
+            prime_l=2,
+            weight_n=3,
+            barrier_gain=1.25,
+        )
     )
     print(
         f"  {GREEN}✓ Voevodsky Bloch-Kato Motivic Barrier (Cap 201):{RESET} Complex={voevodsky_res['complex_id']} | Defect={voevodsky_res['norm_residue_defect']} | Prime l={voevodsky_res['prime_l']} | Weight n={voevodsky_res['weight_n']} | Barrier={voevodsky_res['voevodsky_barrier_strength_pev']:.1f} PeV | Status={voevodsky_res['status']}"
     )
 
-    donaldson_res = get_donaldson_gauge_moduli_firewall_service().evaluate_donaldson_invariants(
-        manifold_id="DONALDSON-K3-SURFACE-01",
-        second_chern_number=2,
-        b2_plus=3,
-        firewall_gain=1.25,
+    donaldson_res = (
+        get_donaldson_gauge_moduli_firewall_service().evaluate_donaldson_invariants(
+            manifold_id="DONALDSON-K3-SURFACE-01",
+            second_chern_number=2,
+            b2_plus=3,
+            firewall_gain=1.25,
+        )
     )
     print(
         f"  {GREEN}✓ Donaldson Gauge Moduli Firewall (Cap 202):{RESET} Manifold={donaldson_res['manifold_id']} | Defect={donaldson_res['gauge_moduli_defect']} | c2={donaldson_res['second_chern_number']} | b2+={donaldson_res['b2_plus']} | Firewall={donaldson_res['donaldson_firewall_strength_pev']:.1f} PeV | Status={donaldson_res['status']}"
@@ -2661,11 +2797,13 @@ def run_master_drill():
     print(
         f"\n{CYAN}{BOLD}[56/57] Tate-Shafarevich Selmer, Bloch-Kato Tamagawa & Fontaine-Mazur Geometricity (Wave 64){RESET}"
     )
-    t_res = get_tate_shafarevich_selmer_descent_shield_service().evaluate_selmer_descent(
-        curve_id="SHA-BSD-RANK1-01",
-        selmer_rank=1,
-        sha_order=1,
-        shield_gain=1.25,
+    t_res = (
+        get_tate_shafarevich_selmer_descent_shield_service().evaluate_selmer_descent(
+            curve_id="SHA-BSD-RANK1-01",
+            selmer_rank=1,
+            sha_order=1,
+            shield_gain=1.25,
+        )
     )
     print(
         f"  {GREEN}✓ Tate-Shafarevich Selmer Shield (Cap 212):{RESET} Curve={t_res['curve_id']} | Defect={t_res['selmer_descent_defect']} | Shield={t_res['tate_shield_strength_pev']:.1f} PeV | Status={t_res['status']}"
@@ -2705,10 +2843,18 @@ def run_master_drill():
     print(
         f"\n{CYAN}{BOLD}[57/58] WAVE 65: IHARA GALOIS BRAID, SHIMURA-TANIYAMA, STARK REGULATOR & OCEANIC THERMOHALINE SUPERGRID (CAPS 215-217){RESET}"
     )
-    from app.services.ihara_galois_braid_profinite_shield import get_ihara_galois_braid_profinite_shield_service
-    from app.services.shimura_taniyama_modular_parametrization_barrier import get_shimura_taniyama_modular_parametrization_barrier_service
-    from app.services.stark_regulator_special_values_firewall import get_stark_regulator_special_values_firewall_service
-    from app.services.planetary_oceanic_thermohaline_coriolis_induction_supergrid import get_planetary_oceanic_thermohaline_coriolis_induction_supergrid_service
+    from app.services.ihara_galois_braid_profinite_shield import (
+        get_ihara_galois_braid_profinite_shield_service,
+    )
+    from app.services.planetary_oceanic_thermohaline_coriolis_induction_supergrid import (
+        get_planetary_oceanic_thermohaline_coriolis_induction_supergrid_service,
+    )
+    from app.services.shimura_taniyama_modular_parametrization_barrier import (
+        get_shimura_taniyama_modular_parametrization_barrier_service,
+    )
+    from app.services.stark_regulator_special_values_firewall import (
+        get_stark_regulator_special_values_firewall_service,
+    )
 
     ih_res = get_ihara_galois_braid_profinite_shield_service().evaluate_profinite_braid(
         braid_id="IHARA-P1-MINUS3-01",
@@ -2730,11 +2876,13 @@ def run_master_drill():
         f"  {GREEN}✓ Shimura-Taniyama Modular Barrier (Cap 216):{RESET} Curve={st_res['curve_id']} | Defect={st_res['q_expansion_defect']} | Barrier={st_res['shimura_barrier_strength_pev']:.1f} PeV | Status={st_res['status']}"
     )
 
-    sr_res = get_stark_regulator_special_values_firewall_service().evaluate_stark_regulator(
-        regulator_id="STARK-RANK1-ABELIAN-01",
-        vanishing_order_r=1,
-        class_number_h=1,
-        firewall_gain=1.25,
+    sr_res = (
+        get_stark_regulator_special_values_firewall_service().evaluate_stark_regulator(
+            regulator_id="STARK-RANK1-ABELIAN-01",
+            vanishing_order_r=1,
+            class_number_h=1,
+            firewall_gain=1.25,
+        )
     )
     print(
         f"  {GREEN}✓ Stark Regulator Firewall (Cap 217):{RESET} Regulator={sr_res['regulator_id']} | Defect={sr_res['artin_regulator_defect']} | Firewall={sr_res['stark_firewall_strength_pev']:.1f} PeV | Status={sr_res['status']}"
@@ -2754,16 +2902,26 @@ def run_master_drill():
     print(
         f"\n{CYAN}{BOLD}[58/59] WAVE 66: MAZUR EISENSTEIN, RIBET LEVEL-LOWERING, IWASAWA CONJECTURE & STRATOSPHERIC JETSTREAM (CAPS 218-220){RESET}"
     )
-    from app.services.mazur_eisenstein_ideal_torsion_shield import get_mazur_eisenstein_ideal_torsion_shield_service
-    from app.services.ribet_level_lowering_serre_barrier import get_ribet_level_lowering_serre_barrier_service
-    from app.services.iwasawa_main_conjecture_cyclotomic_firewall import get_iwasawa_main_conjecture_cyclotomic_firewall_service
-    from app.services.planetary_stratospheric_jetstream_triboelectric_supergrid import get_planetary_stratospheric_jetstream_triboelectric_supergrid_service
+    from app.services.iwasawa_main_conjecture_cyclotomic_firewall import (
+        get_iwasawa_main_conjecture_cyclotomic_firewall_service,
+    )
+    from app.services.mazur_eisenstein_ideal_torsion_shield import (
+        get_mazur_eisenstein_ideal_torsion_shield_service,
+    )
+    from app.services.planetary_stratospheric_jetstream_triboelectric_supergrid import (
+        get_planetary_stratospheric_jetstream_triboelectric_supergrid_service,
+    )
+    from app.services.ribet_level_lowering_serre_barrier import (
+        get_ribet_level_lowering_serre_barrier_service,
+    )
 
-    mz_res = get_mazur_eisenstein_ideal_torsion_shield_service().evaluate_eisenstein_torsion(
-        curve_id="MAZUR-EISENSTEIN-X0-11-01",
-        prime_n=11,
-        torsion_order=5,
-        shield_gain=1.25,
+    mz_res = (
+        get_mazur_eisenstein_ideal_torsion_shield_service().evaluate_eisenstein_torsion(
+            curve_id="MAZUR-EISENSTEIN-X0-11-01",
+            prime_n=11,
+            torsion_order=5,
+            shield_gain=1.25,
+        )
     )
     print(
         f"  {GREEN}✓ Mazur Eisenstein Torsion Shield (Cap 218):{RESET} Curve={mz_res['curve_id']} | Defect={mz_res['eisenstein_ideal_defect']} | Shield={mz_res['mazur_shield_strength_pev']:.1f} PeV | Status={mz_res['status']}"
@@ -2803,10 +2961,18 @@ def run_master_drill():
     print(
         f"\n{CYAN}{BOLD}[59/60] WAVE 67: KATO EULER SYSTEM, GROSS-ZAGIER HEEGNER, FALTINGS MORDELL & MESOSPHERIC PLASMA (CAPS 221-223){RESET}"
     )
-    from app.services.kato_euler_system_p_adic_shield import get_kato_euler_system_p_adic_shield_service
-    from app.services.gross_zagier_heegner_height_barrier import get_gross_zagier_heegner_height_barrier_service
-    from app.services.faltings_mordell_height_finiteness_firewall import get_faltings_mordell_height_finiteness_firewall_service
-    from app.services.planetary_mesospheric_noctilucent_plasma_induction_supergrid import get_planetary_mesospheric_noctilucent_plasma_induction_supergrid_service
+    from app.services.faltings_mordell_height_finiteness_firewall import (
+        get_faltings_mordell_height_finiteness_firewall_service,
+    )
+    from app.services.gross_zagier_heegner_height_barrier import (
+        get_gross_zagier_heegner_height_barrier_service,
+    )
+    from app.services.kato_euler_system_p_adic_shield import (
+        get_kato_euler_system_p_adic_shield_service,
+    )
+    from app.services.planetary_mesospheric_noctilucent_plasma_induction_supergrid import (
+        get_planetary_mesospheric_noctilucent_plasma_induction_supergrid_service,
+    )
 
     kt_res = get_kato_euler_system_p_adic_shield_service().evaluate_euler_system(
         system_id="KATO-EULER-ZETA-01",
@@ -2852,10 +3018,18 @@ def run_master_drill():
     print(
         f"\n{CYAN}{BOLD}[60/61] WAVE 68: SZPIRO ABC, ANDRE-OORT SHIMURA, ARTHUR ENDOSCOPY & THERMOSPHERIC DYNAMO (CAPS 224-226){RESET}"
     )
-    from app.services.szpiro_abc_height_discriminant_shield import get_szpiro_abc_height_discriminant_shield_service
-    from app.services.andre_oort_shimura_special_points_barrier import get_andre_oort_shimura_special_points_barrier_service
-    from app.services.langlands_arthur_endoscopy_trace_firewall import get_langlands_arthur_endoscopy_trace_firewall_service
-    from app.services.planetary_thermospheric_auroral_birkeland_ion_supergrid import get_planetary_thermospheric_auroral_birkeland_ion_supergrid_service
+    from app.services.andre_oort_shimura_special_points_barrier import (
+        get_andre_oort_shimura_special_points_barrier_service,
+    )
+    from app.services.langlands_arthur_endoscopy_trace_firewall import (
+        get_langlands_arthur_endoscopy_trace_firewall_service,
+    )
+    from app.services.planetary_thermospheric_auroral_birkeland_ion_supergrid import (
+        get_planetary_thermospheric_auroral_birkeland_ion_supergrid_service,
+    )
+    from app.services.szpiro_abc_height_discriminant_shield import (
+        get_szpiro_abc_height_discriminant_shield_service,
+    )
 
     sz_res = get_szpiro_abc_height_discriminant_shield_service().evaluate_abc_radical(
         bound_id="SZPIRO-DISCRIMINANT-01",
@@ -2867,21 +3041,25 @@ def run_master_drill():
         f"  {GREEN}✓ Szpiro ABC Height Shield (Cap 224):{RESET} Bound={sz_res['bound_id']} | Defect={sz_res['radical_defect']} | Shield={sz_res['szpiro_shield_strength_pev']:.1f} PeV | Status={sz_res['status']}"
     )
 
-    ao_res = get_andre_oort_shimura_special_points_barrier_service().evaluate_special_points(
-        variety_id="ANDRE-OORT-CM-POINTS-01",
-        shimura_dimension=2,
-        cm_discriminant=19,
-        barrier_gain=1.25,
+    ao_res = (
+        get_andre_oort_shimura_special_points_barrier_service().evaluate_special_points(
+            variety_id="ANDRE-OORT-CM-POINTS-01",
+            shimura_dimension=2,
+            cm_discriminant=19,
+            barrier_gain=1.25,
+        )
     )
     print(
         f"  {GREEN}✓ Andre-Oort Shimura Barrier (Cap 225):{RESET} Variety={ao_res['variety_id']} | Defect={ao_res['special_point_defect']} | Barrier={ao_res['andre_oort_barrier_strength_pev']:.1f} PeV | Status={ao_res['status']}"
     )
 
-    ar_res = get_langlands_arthur_endoscopy_trace_firewall_service().evaluate_arthur_trace(
-        endoscopy_id="ARTHUR-ENDOSCOPY-SL2-01",
-        group_rank=2,
-        packet_dimension=4,
-        firewall_gain=1.25,
+    ar_res = (
+        get_langlands_arthur_endoscopy_trace_firewall_service().evaluate_arthur_trace(
+            endoscopy_id="ARTHUR-ENDOSCOPY-SL2-01",
+            group_rank=2,
+            packet_dimension=4,
+            firewall_gain=1.25,
+        )
     )
     print(
         f"  {GREEN}✓ Arthur Endoscopy Firewall (Cap 226):{RESET} Endoscopy={ar_res['endoscopy_id']} | Defect={ar_res['orbital_integral_defect']} | Firewall={ar_res['arthur_firewall_strength_pev']:.1f} PeV | Status={ar_res['status']}"
@@ -2901,10 +3079,18 @@ def run_master_drill():
     print(
         f"\n{CYAN}{BOLD}[61/62] WAVE 69: JACQUET-LANGLANDS, BEILINSON REGULATOR, MILNOR K-THEORY & EXOSPHERIC GEOCORONA (CAPS 227-229){RESET}"
     )
-    from app.services.jacquet_langlands_quaternion_shimura_shield import get_jacquet_langlands_quaternion_shimura_shield_service
-    from app.services.beilinson_deligne_regulator_motive_barrier import get_beilinson_deligne_regulator_motive_barrier_service
-    from app.services.milnor_bloch_kato_k_theory_firewall import get_milnor_bloch_kato_k_theory_firewall_service
-    from app.services.planetary_exospheric_geocorona_solar_wind_supergrid import get_planetary_exospheric_geocorona_solar_wind_supergrid_service
+    from app.services.beilinson_deligne_regulator_motive_barrier import (
+        get_beilinson_deligne_regulator_motive_barrier_service,
+    )
+    from app.services.jacquet_langlands_quaternion_shimura_shield import (
+        get_jacquet_langlands_quaternion_shimura_shield_service,
+    )
+    from app.services.milnor_bloch_kato_k_theory_firewall import (
+        get_milnor_bloch_kato_k_theory_firewall_service,
+    )
+    from app.services.planetary_exospheric_geocorona_solar_wind_supergrid import (
+        get_planetary_exospheric_geocorona_solar_wind_supergrid_service,
+    )
 
     jl_res = get_jacquet_langlands_quaternion_shimura_shield_service().evaluate_quaternion_transfer(
         correspondence_id="JACQUET-LANGLANDS-GL2-01",
@@ -2950,16 +3136,26 @@ def run_master_drill():
     print(
         f"\n{CYAN}{BOLD}[62/63] WAVE 70: KOLLAR-BIRKAR MMP, PERELMAN W-ENTROPY, KONTSEVICH WALL & VAN ALLEN BELT (CAPS 230-232){RESET}"
     )
-    from app.services.kollar_birkar_mmp_log_canonical_shield import get_kollar_birkar_mmp_log_canonical_shield_service
-    from app.services.perelman_hamilton_ricci_entropy_barrier import get_perelman_hamilton_ricci_entropy_barrier_service
-    from app.services.kontsevich_soibelman_wall_crossing_firewall import get_kontsevich_soibelman_wall_crossing_firewall_service
-    from app.services.planetary_van_allen_radiation_belt_betatron_supergrid import get_planetary_van_allen_radiation_belt_betatron_supergrid_service
+    from app.services.kollar_birkar_mmp_log_canonical_shield import (
+        get_kollar_birkar_mmp_log_canonical_shield_service,
+    )
+    from app.services.kontsevich_soibelman_wall_crossing_firewall import (
+        get_kontsevich_soibelman_wall_crossing_firewall_service,
+    )
+    from app.services.perelman_hamilton_ricci_entropy_barrier import (
+        get_perelman_hamilton_ricci_entropy_barrier_service,
+    )
+    from app.services.planetary_van_allen_radiation_belt_betatron_supergrid import (
+        get_planetary_van_allen_radiation_belt_betatron_supergrid_service,
+    )
 
-    kb_res = get_kollar_birkar_mmp_log_canonical_shield_service().evaluate_mmp_threshold(
-        model_id="KOLLAR-LOG-CANONICAL-01",
-        variety_dimension=3,
-        epsilon_lc=0.05,
-        shield_gain=1.25,
+    kb_res = (
+        get_kollar_birkar_mmp_log_canonical_shield_service().evaluate_mmp_threshold(
+            model_id="KOLLAR-LOG-CANONICAL-01",
+            variety_dimension=3,
+            epsilon_lc=0.05,
+            shield_gain=1.25,
+        )
     )
     print(
         f"  {GREEN}✓ Kollar-Birkar MMP Shield (Cap 230):{RESET} Model={kb_res['model_id']} | Defect={kb_res['discrepancy_defect']} | Shield={kb_res['kollar_shield_strength_pev']:.1f} PeV | Status={kb_res['status']}"
@@ -2999,16 +3195,26 @@ def run_master_drill():
     print(
         f"\n{CYAN}{BOLD}[63/64] NAKAJIMA QUIVER, PANDHARIPANDE-THOMAS, JOYCE-SONG & RING-CURRENT ALFVÉN SUPERGRID (WAVE 71){RESET}"
     )
-    from app.services.nakajima_quiver_variety_yangian_shield import get_nakajima_quiver_variety_yangian_shield_service
-    from app.services.pandharipande_thomas_gv_bps_barrier import get_pandharipande_thomas_gv_bps_barrier_service
-    from app.services.joyce_song_motivic_dt_invariants_firewall import get_joyce_song_motivic_dt_invariants_firewall_service
-    from app.services.planetary_ring_current_plasmasphere_alfven_supergrid import get_planetary_ring_current_plasmasphere_alfven_supergrid_service
+    from app.services.joyce_song_motivic_dt_invariants_firewall import (
+        get_joyce_song_motivic_dt_invariants_firewall_service,
+    )
+    from app.services.nakajima_quiver_variety_yangian_shield import (
+        get_nakajima_quiver_variety_yangian_shield_service,
+    )
+    from app.services.pandharipande_thomas_gv_bps_barrier import (
+        get_pandharipande_thomas_gv_bps_barrier_service,
+    )
+    from app.services.planetary_ring_current_plasmasphere_alfven_supergrid import (
+        get_planetary_ring_current_plasmasphere_alfven_supergrid_service,
+    )
 
-    nq_res = get_nakajima_quiver_variety_yangian_shield_service().evaluate_quiver_yangian(
-        quiver_id="NAKAJIMA-QUIVER-ADE-01",
-        framing_rank=2,
-        equivariant_weight=3,
-        shield_gain=1.25,
+    nq_res = (
+        get_nakajima_quiver_variety_yangian_shield_service().evaluate_quiver_yangian(
+            quiver_id="NAKAJIMA-QUIVER-ADE-01",
+            framing_rank=2,
+            equivariant_weight=3,
+            shield_gain=1.25,
+        )
     )
     print(
         f"  {GREEN}✓ Nakajima Quiver Yangian Shield (Cap 233):{RESET} Quiver={nq_res['quiver_id']} | Defect={nq_res['rmatrix_defect']} | Shield={nq_res['nakajima_shield_strength_pev']:.1f} PeV | Status={nq_res['status']}"
@@ -3022,11 +3228,13 @@ def run_master_drill():
     print(
         f"  {GREEN}✓ Pandharipande-Thomas BPS Barrier (Cap 234):{RESET} Pair={pt_res['pair_id']} | Defect={pt_res['bps_integrality_defect']} | Barrier={pt_res['pt_barrier_strength_pev']:.1f} PeV | Status={pt_res['status']}"
     )
-    js_res = get_joyce_song_motivic_dt_invariants_firewall_service().evaluate_joyce_song(
-        invariant_id="JOYCE-SONG-HALL-ALGEBRA-01",
-        chern_rank=2,
-        behrend_weight=1,
-        firewall_gain=1.25,
+    js_res = (
+        get_joyce_song_motivic_dt_invariants_firewall_service().evaluate_joyce_song(
+            invariant_id="JOYCE-SONG-HALL-ALGEBRA-01",
+            chern_rank=2,
+            behrend_weight=1,
+            firewall_gain=1.25,
+        )
     )
     print(
         f"  {GREEN}✓ Joyce-Song Motivic DT Firewall (Cap 235):{RESET} Invariant={js_res['invariant_id']} | Defect={js_res['behrend_defect']} | Firewall={js_res['joyce_firewall_strength_pev']:.1f} PeV | Status={js_res['status']}"
@@ -3045,10 +3253,18 @@ def run_master_drill():
     print(
         f"\n{CYAN}{BOLD}[64/65] MAULIK-OKOUNKOV QC, BRIDGELAND STABILITY, GETZLER-KAPRANOV OPERAD & MAGNETOTAIL SUPERGRID (WAVE 72){RESET}"
     )
-    from app.services.maulik_okounkov_quantum_cohomology_shield import get_maulik_okounkov_quantum_cohomology_shield_service
-    from app.services.bridgeland_stability_wall_crossing_barrier import get_bridgeland_stability_wall_crossing_barrier_service
-    from app.services.getzler_kapranov_operad_homotopy_firewall import get_getzler_kapranov_operad_homotopy_firewall_service
-    from app.services.planetary_magnetotail_reconnection_plasmoid_supergrid import get_planetary_magnetotail_reconnection_plasmoid_supergrid_service
+    from app.services.bridgeland_stability_wall_crossing_barrier import (
+        get_bridgeland_stability_wall_crossing_barrier_service,
+    )
+    from app.services.getzler_kapranov_operad_homotopy_firewall import (
+        get_getzler_kapranov_operad_homotopy_firewall_service,
+    )
+    from app.services.maulik_okounkov_quantum_cohomology_shield import (
+        get_maulik_okounkov_quantum_cohomology_shield_service,
+    )
+    from app.services.planetary_magnetotail_reconnection_plasmoid_supergrid import (
+        get_planetary_magnetotail_reconnection_plasmoid_supergrid_service,
+    )
 
     mo_res = get_maulik_okounkov_quantum_cohomology_shield_service().evaluate_quantum_cohomology(
         cohomology_id="MAULIK-OKOUNKOV-QC-01",
@@ -3091,10 +3307,18 @@ def run_master_drill():
     print(
         f"\n{CYAN}{BOLD}[65/66] COSTELLO BV RENORM, PTVV SHIFTED SYMPLECTIC, GAITSGORY-ROZENBLYUM DAG & MAGNETOPAUSE SUPERGRID (WAVE 73){RESET}"
     )
-    from app.services.costello_bv_renormalization_shield import get_costello_bv_renormalization_shield_service
-    from app.services.pantev_toen_shifted_symplectic_barrier import get_pantev_toen_shifted_symplectic_barrier_service
-    from app.services.gaitsgory_rozenblyum_dg_indcoherent_firewall import get_gaitsgory_rozenblyum_dg_indcoherent_firewall_service
-    from app.services.planetary_magnetopause_kelvin_helmholtz_vortex_supergrid import get_planetary_magnetopause_kelvin_helmholtz_vortex_supergrid_service
+    from app.services.costello_bv_renormalization_shield import (
+        get_costello_bv_renormalization_shield_service,
+    )
+    from app.services.gaitsgory_rozenblyum_dg_indcoherent_firewall import (
+        get_gaitsgory_rozenblyum_dg_indcoherent_firewall_service,
+    )
+    from app.services.pantev_toen_shifted_symplectic_barrier import (
+        get_pantev_toen_shifted_symplectic_barrier_service,
+    )
+    from app.services.planetary_magnetopause_kelvin_helmholtz_vortex_supergrid import (
+        get_planetary_magnetopause_kelvin_helmholtz_vortex_supergrid_service,
+    )
 
     cb_res = get_costello_bv_renormalization_shield_service().evaluate_bv_renorm(
         theory_id="COSTELLO-BV-RENORM-01",
@@ -3137,10 +3361,18 @@ def run_master_drill():
     print(
         f"\n{CYAN}{BOLD}[66/67] KAPUSTIN-WITTEN S-DUALITY, BEN-ZVI-NADLER BETTI, KHOVANOV-BAR-NATAN & POLAR CUSP SUPERGRID (WAVE 74){RESET}"
     )
-    from app.services.kapustin_witten_s_duality_shield import get_kapustin_witten_s_duality_shield_service
-    from app.services.ben_zvi_nadler_spectral_langlands_barrier import get_ben_zvi_nadler_spectral_langlands_barrier_service
-    from app.services.bar_natan_khovanov_tangle_firewall import get_bar_natan_khovanov_tangle_firewall_service
-    from app.services.planetary_polar_cusp_solar_wind_funnel_supergrid import get_planetary_polar_cusp_solar_wind_funnel_supergrid_service
+    from app.services.bar_natan_khovanov_tangle_firewall import (
+        get_bar_natan_khovanov_tangle_firewall_service,
+    )
+    from app.services.ben_zvi_nadler_spectral_langlands_barrier import (
+        get_ben_zvi_nadler_spectral_langlands_barrier_service,
+    )
+    from app.services.kapustin_witten_s_duality_shield import (
+        get_kapustin_witten_s_duality_shield_service,
+    )
+    from app.services.planetary_polar_cusp_solar_wind_funnel_supergrid import (
+        get_planetary_polar_cusp_solar_wind_funnel_supergrid_service,
+    )
 
     kw_res = get_kapustin_witten_s_duality_shield_service().evaluate_s_duality(
         braneline_id="KAPUSTIN-WITTEN-SDUAL-01",
@@ -3183,10 +3415,18 @@ def run_master_drill():
     print(
         f"\n{CYAN}{BOLD}[67/68] WEBSTER KLR, ELIAS-WILLIAMSON SOERGEL, CHUANG-ROUQUIER SL2 & AURORAL AKR MASER SUPERGRID (WAVE 75){RESET}"
     )
-    from app.services.webster_klr_categorification_shield import get_webster_klr_categorification_shield_service
-    from app.services.elias_williamson_soergel_bimodule_barrier import get_elias_williamson_soergel_bimodule_barrier_service
-    from app.services.rouquier_chuang_derived_equivalence_firewall import get_rouquier_chuang_derived_equivalence_firewall_service
-    from app.services.planetary_aurora_kilometric_radiation_maser_supergrid import get_planetary_aurora_kilometric_radiation_maser_supergrid_service
+    from app.services.elias_williamson_soergel_bimodule_barrier import (
+        get_elias_williamson_soergel_bimodule_barrier_service,
+    )
+    from app.services.planetary_aurora_kilometric_radiation_maser_supergrid import (
+        get_planetary_aurora_kilometric_radiation_maser_supergrid_service,
+    )
+    from app.services.rouquier_chuang_derived_equivalence_firewall import (
+        get_rouquier_chuang_derived_equivalence_firewall_service,
+    )
+    from app.services.webster_klr_categorification_shield import (
+        get_webster_klr_categorification_shield_service,
+    )
 
     wk_res = get_webster_klr_categorification_shield_service().evaluate_klr_tensor(
         algebra_id="WEBSTER-KLR-TENSOR-01",
@@ -3197,11 +3437,13 @@ def run_master_drill():
     print(
         f"  {GREEN}✓ Webster KLR Shield (Cap 245):{RESET} Algebra={wk_res['algebra_id']} | Defect={wk_res['klr_nilhecke_defect']} | Shield={wk_res['klr_shield_strength_pev']:.1f} PeV | Status={wk_res['status']}"
     )
-    ew_res = get_elias_williamson_soergel_bimodule_barrier_service().evaluate_soergel_hodge(
-        bimodule_id="ELIAS-WILLIAMSON-SOERGEL-01",
-        hodge_rank=3,
-        bott_samelson_length=5,
-        barrier_gain=1.25,
+    ew_res = (
+        get_elias_williamson_soergel_bimodule_barrier_service().evaluate_soergel_hodge(
+            bimodule_id="ELIAS-WILLIAMSON-SOERGEL-01",
+            hodge_rank=3,
+            bott_samelson_length=5,
+            barrier_gain=1.25,
+        )
     )
     print(
         f"  {GREEN}✓ Elias-Williamson Soergel Barrier (Cap 246):{RESET} Bimodule={ew_res['bimodule_id']} | Defect={ew_res['hodge_riemann_defect']} | Barrier={ew_res['soergel_barrier_strength_pev']:.1f} PeV | Status={ew_res['status']}"
@@ -3229,10 +3471,18 @@ def run_master_drill():
     print(
         f"\n{CYAN}{BOLD}[68/69] LUSZTIG CANONICAL BASIS, KASHIWARA CRYSTAL, FOMIN-ZELEVINSKY CLUSTER & ELECTROJET SUPERGRID (WAVE 76){RESET}"
     )
-    from app.services.lusztig_canonical_basis_shield import get_lusztig_canonical_basis_shield_service
-    from app.services.kashiwara_crystal_graph_barrier import get_kashiwara_crystal_graph_barrier_service
-    from app.services.fomin_zelevinsky_cluster_algebra_firewall import get_fomin_zelevinsky_cluster_algebra_firewall_service
-    from app.services.planetary_geomagnetic_substorm_electrojet_supergrid import get_planetary_geomagnetic_substorm_electrojet_supergrid_service
+    from app.services.fomin_zelevinsky_cluster_algebra_firewall import (
+        get_fomin_zelevinsky_cluster_algebra_firewall_service,
+    )
+    from app.services.kashiwara_crystal_graph_barrier import (
+        get_kashiwara_crystal_graph_barrier_service,
+    )
+    from app.services.lusztig_canonical_basis_shield import (
+        get_lusztig_canonical_basis_shield_service,
+    )
+    from app.services.planetary_geomagnetic_substorm_electrojet_supergrid import (
+        get_planetary_geomagnetic_substorm_electrojet_supergrid_service,
+    )
 
     lc_res = get_lusztig_canonical_basis_shield_service().evaluate_canonical_basis(
         basis_id="LUSZTIG-CANONICAL-UQG-01",
@@ -3275,10 +3525,18 @@ def run_master_drill():
     print(
         f"\n{CYAN}{BOLD}[69/70] KAC-MOODY AFFINE, FRENKEL-BEN-ZVI VOA, BORCHERDS MOONSHINE & PLASMAPAUSE SUPERGRID (WAVE 77){RESET}"
     )
-    from app.services.kac_moody_affine_lie_shield import get_kac_moody_affine_lie_shield_service
-    from app.services.frenkel_ben_zvi_vertex_algebra_barrier import get_frenkel_ben_zvi_vertex_algebra_barrier_service
-    from app.services.borcherds_monster_moonshine_firewall import get_borcherds_monster_moonshine_firewall_service
-    from app.services.planetary_magnetospheric_plasmapause_whistler_supergrid import get_planetary_magnetospheric_plasmapause_whistler_supergrid_service
+    from app.services.borcherds_monster_moonshine_firewall import (
+        get_borcherds_monster_moonshine_firewall_service,
+    )
+    from app.services.frenkel_ben_zvi_vertex_algebra_barrier import (
+        get_frenkel_ben_zvi_vertex_algebra_barrier_service,
+    )
+    from app.services.kac_moody_affine_lie_shield import (
+        get_kac_moody_affine_lie_shield_service,
+    )
+    from app.services.planetary_magnetospheric_plasmapause_whistler_supergrid import (
+        get_planetary_magnetospheric_plasmapause_whistler_supergrid_service,
+    )
 
     km_res = get_kac_moody_affine_lie_shield_service().evaluate_kac_moody(
         algebra_id="KAC-MOODY-AFFINE-01",
@@ -3298,11 +3556,13 @@ def run_master_drill():
     print(
         f"  {GREEN}✓ Frenkel-Ben-Zvi VOA Barrier (Cap 252):{RESET} VOA={fv_res['voa_id']} | Defect={fv_res['ope_associativity_defect']} | Barrier={fv_res['fbz_barrier_strength_pev']:.1f} PeV | Status={fv_res['status']}"
     )
-    bm_res = get_borcherds_monster_moonshine_firewall_service().evaluate_borcherds_moonshine(
-        moonshine_id="BORCHERDS-MONSTER-VOA-01",
-        denominator_rank=2,
-        hauptmodul_order=1,
-        firewall_gain=1.25,
+    bm_res = (
+        get_borcherds_monster_moonshine_firewall_service().evaluate_borcherds_moonshine(
+            moonshine_id="BORCHERDS-MONSTER-VOA-01",
+            denominator_rank=2,
+            hauptmodul_order=1,
+            firewall_gain=1.25,
+        )
     )
     print(
         f"  {GREEN}✓ Borcherds Moonshine Firewall (Cap 253):{RESET} Module={bm_res['moonshine_id']} | Defect={bm_res['moonshine_defect']} | Firewall={bm_res['borcherds_firewall_strength_pev']:.1f} PeV | Status={bm_res['status']}"

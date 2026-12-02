@@ -115,7 +115,10 @@ def run_ephemeral_test_sandbox(
                     "-w",
                     "/workspace",
                     os.getenv("SAGEAI_SANDBOX_IMAGE", "python:3.13-slim"),
-                    *(test_command or ["python", "-m", "pytest", "-q", "test_sagepatch_verify.py"]),
+                    *(
+                        test_command
+                        or ["python", "-m", "pytest", "-q", "test_sagepatch_verify.py"]
+                    ),
                 ]
                 run_env = None
             else:

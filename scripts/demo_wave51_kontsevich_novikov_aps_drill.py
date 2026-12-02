@@ -12,15 +12,23 @@ from pathlib import Path
 # Add project root to path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from app.services.kontsevich_deformation_shield import get_kontsevich_deformation_shield_service
+from app.services.aps_eta_invariant_firewall import (
+    get_aps_eta_invariant_firewall_service,
+)
+from app.services.kontsevich_deformation_shield import (
+    get_kontsevich_deformation_shield_service,
+)
+from app.services.magneto_acoustic_soliton_supergrid import (
+    get_magneto_acoustic_soliton_supergrid_service,
+)
 from app.services.novikov_shubin_barrier import get_novikov_shubin_barrier_service
-from app.services.aps_eta_invariant_firewall import get_aps_eta_invariant_firewall_service
-from app.services.magneto_acoustic_soliton_supergrid import get_magneto_acoustic_soliton_supergrid_service
 
 
 def run_wave51_drill() -> None:
     print("=" * 80)
-    print("SAGEAI WAVE 51: KONTSEVICH, NOVIKOV-SHUBIN, APS ETA & SOLITON DRILL (v9.1.0)")
+    print(
+        "SAGEAI WAVE 51: KONTSEVICH, NOVIKOV-SHUBIN, APS ETA & SOLITON DRILL (v9.1.0)"
+    )
     print("=" * 80)
 
     # Capability 173: Kontsevich Deformation Quantization Shield

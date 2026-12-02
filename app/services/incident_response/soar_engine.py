@@ -292,7 +292,9 @@ class IncidentResponseEngine:
                 status=incident.get("status", "OPEN"),
                 source=incident.get("source", "SOAR"),
                 details_json=json.dumps(incident.get("details", {})),
-                suggested_actions_json=json.dumps(incident.get("suggested_actions", [])),
+                suggested_actions_json=json.dumps(
+                    incident.get("suggested_actions", [])
+                ),
                 executed_actions_json=json.dumps(incident.get("executed_actions", [])),
                 ai_summary=incident.get("ai_summary"),
                 created_at=now,

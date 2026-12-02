@@ -24,7 +24,9 @@ def _row_to_dict(row: DeadLetterJob) -> Dict[str, Any]:
         "attempts": row.attempts,
         "status": row.status,
         "created_at": row.created_at.isoformat() if row.created_at else None,
-        "last_attempt_at": row.last_attempt_at.isoformat() if row.last_attempt_at else None,
+        "last_attempt_at": row.last_attempt_at.isoformat()
+        if row.last_attempt_at
+        else None,
         "resolved_at": row.resolved_at.isoformat() if row.resolved_at else None,
     }
 
@@ -101,7 +103,11 @@ async def replay_dead_letter(
     job.attempts += 1
     job.last_attempt_at = utc_now()
 
-    if job.queue_name == "scan_worker" and payload.get("scan_id") and payload.get("target"):
+    if (
+        job.queue_name == "scan_worker"
+        and payload.get("scan_id")
+        and payload.get("target")
+    ):
         from app.services.worker.fleet_manager import fleet_manager
 
         await fleet_manager.dispatch_scan(

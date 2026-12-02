@@ -16,7 +16,9 @@ router = APIRouter(
 
 
 class EnforceCompactnessRequest(BaseModel):
-    connection_id: str = Field(..., description="ID of the gauge connection configuration")
+    connection_id: str = Field(
+        ..., description="ID of the gauge connection configuration"
+    )
     curvature_threshold: float = Field(
         default=1e-4, ge=1e-8, le=1e-2, description="Curvature concentration threshold"
     )
@@ -24,7 +26,10 @@ class EnforceCompactnessRequest(BaseModel):
         default=0.02, ge=1e-4, le=1.0, description="Instanton bubbling radius delta"
     )
     sobolev_gain: float = Field(
-        default=1.25, ge=0.5, le=3.0, description="Sobolev W^{2,p} regularity pinning gain"
+        default=1.25,
+        ge=0.5,
+        le=3.0,
+        description="Sobolev W^{2,p} regularity pinning gain",
     )
 
 

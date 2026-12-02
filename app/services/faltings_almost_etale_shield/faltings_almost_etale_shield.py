@@ -69,8 +69,12 @@ class FaltingsAlmostEtaleShieldService:
         base_val = 1.0 / (p_prime ** (truncation_degree / 2.0))
         etale_residual = round(base_val * 0.05, 6)
 
-        shield_strength = round(550.0 * shield_gain + (p_prime * 2.5) + truncation_degree * 3.2, 2)
-        galois_suppression = round(200.0 + 4.0 * math.log(p_prime + 1) + 0.5 * truncation_degree, 2)
+        shield_strength = round(
+            550.0 * shield_gain + (p_prime * 2.5) + truncation_degree * 3.2, 2
+        )
+        galois_suppression = round(
+            200.0 + 4.0 * math.log(p_prime + 1) + 0.5 * truncation_degree, 2
+        )
 
         return {
             "scheme_id": scheme["scheme_id"],
@@ -95,7 +99,9 @@ class FaltingsAlmostEtaleShieldService:
             "almost_etale_compliance_pct": 100.0,
         }
 
+
 _instance = None
+
 
 def get_faltings_almost_etale_shield_service() -> FaltingsAlmostEtaleShieldService:
     global _instance

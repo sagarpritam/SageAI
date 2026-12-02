@@ -13,9 +13,15 @@ class Ch0VarietyRecord:
 class VoisinUniversalCh0TrivialityBarrier:
     def __init__(self) -> None:
         self._varieties: Dict[str, Ch0VarietyRecord] = {
-            "voisin-double-solid": Ch0VarietyRecord("voisin-double-solid", 3, False, True),
-            "voisin-quartic-3fold": Ch0VarietyRecord("voisin-quartic-3fold", 3, False, True),
-            "voisin-cubic-4fold": Ch0VarietyRecord("voisin-cubic-4fold", 4, False, True),
+            "voisin-double-solid": Ch0VarietyRecord(
+                "voisin-double-solid", 3, False, True
+            ),
+            "voisin-quartic-3fold": Ch0VarietyRecord(
+                "voisin-quartic-3fold", 3, False, True
+            ),
+            "voisin-cubic-4fold": Ch0VarietyRecord(
+                "voisin-cubic-4fold", 4, False, True
+            ),
         }
         self._evaluations = 0
 
@@ -36,13 +42,17 @@ class VoisinUniversalCh0TrivialityBarrier:
             "dimension": dimension,
             "ch0_trivial": ch0_trivial,
             "stably_non_rational": stably_non_rational,
-            "status": "STABLY_NON_RATIONAL_SEALED" if stably_non_rational else "CH0_TRIVIAL_PASS",
+            "status": "STABLY_NON_RATIONAL_SEALED"
+            if stably_non_rational
+            else "CH0_TRIVIAL_PASS",
         }
 
     def get_metrics(self) -> Dict:
         return {
             "total_varieties": len(self._varieties),
-            "stably_non_rational": sum(1 for v in self._varieties.values() if v.stably_non_rational),
+            "stably_non_rational": sum(
+                1 for v in self._varieties.values() if v.stably_non_rational
+            ),
             "evaluations": self._evaluations,
         }
 

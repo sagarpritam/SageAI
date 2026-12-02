@@ -12,9 +12,6 @@ import sys
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from app.services.scholze_perfectoid_spaces_shield import (
-    get_scholze_perfectoid_spaces_shield_service,
-)
 from app.services.borcherds_kac_moody_moonshine_barrier import (
     get_borcherds_kac_moody_moonshine_barrier_service,
 )
@@ -23,6 +20,9 @@ from app.services.kontsevich_noncommutative_motives_firewall import (
 )
 from app.services.planetary_innermost_inner_core_anisotropy_supergrid import (
     get_planetary_innermost_inner_core_anisotropy_supergrid_service,
+)
+from app.services.scholze_perfectoid_spaces_shield import (
+    get_scholze_perfectoid_spaces_shield_service,
 )
 
 CYAN = "\033[96m"
@@ -34,11 +34,15 @@ BOLD = "\033[1m"
 
 def run_wave59_drill():
     print(f"\n{CYAN}{BOLD}{'=' * 70}{RESET}")
-    print(f"{CYAN}{BOLD} SAGEAI WAVE 59 DEDICATED SOVEREIGN VERIFICATION DRILL (v9.9.0){RESET}")
+    print(
+        f"{CYAN}{BOLD} SAGEAI WAVE 59 DEDICATED SOVEREIGN VERIFICATION DRILL (v9.9.0){RESET}"
+    )
     print(f"{CYAN}{BOLD}{'=' * 70}{RESET}\n")
 
     # [1/4] Scholze Perfectoid Spaces & Tilting Equivalence Shield (Cap 197)
-    print(f"{YELLOW}[1/4] Enforcing Scholze Perfectoid Spaces Tilting Equivalence (Cap 197)...{RESET}")
+    print(
+        f"{YELLOW}[1/4] Enforcing Scholze Perfectoid Spaces Tilting Equivalence (Cap 197)...{RESET}"
+    )
     scholze_svc = get_scholze_perfectoid_spaces_shield_service()
     scholze_res = scholze_svc.evaluate_tilting_equivalence(
         space_id="SCHOLZE-PERFECTOID-BALL-01",
@@ -54,7 +58,9 @@ def run_wave59_drill():
     )
 
     # [2/4] Borcherds Monstrous Moonshine Barrier (Cap 198)
-    print(f"{YELLOW}[2/4] Evaluating Borcherds Monstrous Moonshine Automorphic Products (Cap 198)...{RESET}")
+    print(
+        f"{YELLOW}[2/4] Evaluating Borcherds Monstrous Moonshine Automorphic Products (Cap 198)...{RESET}"
+    )
     borcherds_svc = get_borcherds_kac_moody_moonshine_barrier_service()
     borcherds_res = borcherds_svc.evaluate_automorphic_product(
         algebra_id="BORCHERDS-MONSTER-VOA-01",
@@ -70,7 +76,9 @@ def run_wave59_drill():
     )
 
     # [3/4] Kontsevich Noncommutative Motives Firewall (Cap 199)
-    print(f"{YELLOW}[3/4] Enforcing Kontsevich Noncommutative Motivic Chern Character (Cap 199)...{RESET}")
+    print(
+        f"{YELLOW}[3/4] Enforcing Kontsevich Noncommutative Motivic Chern Character (Cap 199)...{RESET}"
+    )
     kontsevich_svc = get_kontsevich_noncommutative_motives_firewall_service()
     kontsevich_res = kontsevich_svc.evaluate_noncommutative_chern_character(
         motive_id="KONTSEVICH-DG-CAT-01",
@@ -86,7 +94,9 @@ def run_wave59_drill():
     )
 
     # [4/4] Planetary Innermost Inner Core Anisotropy Supergrid (Option B Wave 59)
-    print(f"{YELLOW}[4/4] Harvesting Planetary Innermost Inner Core (IMIC) Baseload Power (Option B Wave 59)...{RESET}")
+    print(
+        f"{YELLOW}[4/4] Harvesting Planetary Innermost Inner Core (IMIC) Baseload Power (Option B Wave 59)...{RESET}"
+    )
     imic_svc = get_planetary_innermost_inner_core_anisotropy_supergrid_service()
     imic_res = imic_svc.harvest_innermost_core_power(
         array_id="IMIC-EQUATORIAL-FAST-AXIS-01",
@@ -103,7 +113,9 @@ def run_wave59_drill():
     )
 
     print(f"{CYAN}{BOLD}{'=' * 70}{RESET}")
-    print(f"{GREEN}{BOLD} ALL 4 WAVE 59 CAPABILITIES SUCCESSFULLY VALIDATED & VERIFIED!{RESET}")
+    print(
+        f"{GREEN}{BOLD} ALL 4 WAVE 59 CAPABILITIES SUCCESSFULLY VALIDATED & VERIFIED!{RESET}"
+    )
     print(f"{CYAN}{BOLD}{'=' * 70}{RESET}\n")
 
 

@@ -233,7 +233,11 @@ class SagePatchEngine:
         )
         if not validation["tested_and_green"]:
             record_patch_validation_outcome(False)
-            err_detail = sandbox_exec.get("stderr") or sandbox_exec.get("stdout") or "Sandbox test execution failed"
+            err_detail = (
+                sandbox_exec.get("stderr")
+                or sandbox_exec.get("stdout")
+                or "Sandbox test execution failed"
+            )
             raise SandboxedValidationError(
                 f"Ephemeral sandbox test run failed (exit={sandbox_exec['exit_code']}): {err_detail}"
             )

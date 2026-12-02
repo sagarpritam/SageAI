@@ -5,7 +5,9 @@ from app.services.pantev_toen_shifted_symplectic_barrier import (
     get_pantev_toen_shifted_symplectic_barrier_service,
 )
 
-router = APIRouter(prefix="/api/ptvv-shifted-symplectic", tags=["Wave 73 PTVV Shifted Symplectic"])
+router = APIRouter(
+    prefix="/api/ptvv-shifted-symplectic", tags=["Wave 73 PTVV Shifted Symplectic"]
+)
 
 
 class ShiftedSymplecticRequest(BaseModel):

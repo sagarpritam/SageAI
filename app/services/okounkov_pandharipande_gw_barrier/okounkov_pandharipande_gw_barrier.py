@@ -33,11 +33,16 @@ class OkounkovPandharipandeGwBarrier:
             "total": len(self._correspondences),
         }
 
-    def evaluate_gw_hurwitz(self, payload: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    def evaluate_gw_hurwitz(
+        self, payload: Dict[str, Any] | None = None
+    ) -> Dict[str, Any]:
         self._evaluations += 1
         req = payload or {}
         cid = str(req.get("correspondence_id") or "op-gw-hurwitz-p1")
-        selected = next((c for c in self._correspondences if c["id"] == cid), self._correspondences[0])
+        selected = next(
+            (c for c in self._correspondences if c["id"] == cid),
+            self._correspondences[0],
+        )
         return {
             "status": "OKOUNOV_PANDHARIPANDE_LOCKED",
             "capability": "261",

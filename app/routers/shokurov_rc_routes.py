@@ -19,7 +19,9 @@ def list_fibrations():
 
 @router.post("/evaluate-rc")
 def evaluate_rc(req: EvaluateRcRequest):
-    return get_shokurov_rc_shield().evaluate_rc(req.fibration_id, req.dimension, req.pl_flip_depth)
+    return get_shokurov_rc_shield().evaluate_rc(
+        req.fibration_id, req.dimension, req.pl_flip_depth
+    )
 
 
 @router.get("/metrics")

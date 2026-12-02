@@ -75,9 +75,14 @@ class MantleTransitionZoneWadsleyiteSupergridService:
             * induction_efficiency,
             3,
         )
-        telluric_emf_kv = round((cond * 110.0 + water_content * 18.5) * induction_efficiency, 2)
+        telluric_emf_kv = round(
+            (cond * 110.0 + water_content * 18.5) * induction_efficiency, 2
+        )
         grid_stability_pct = round(
-            min(99.99, 99.50 + 0.3 * (water_content / 2.5) + 0.15 * induction_efficiency), 2
+            min(
+                99.99, 99.50 + 0.3 * (water_content / 2.5) + 0.15 * induction_efficiency
+            ),
+            2,
         )
 
         record = {
@@ -111,7 +116,9 @@ class MantleTransitionZoneWadsleyiteSupergridService:
 _INSTANCE: Optional[MantleTransitionZoneWadsleyiteSupergridService] = None
 
 
-def get_mantle_transition_zone_wadsleyite_supergrid_service() -> MantleTransitionZoneWadsleyiteSupergridService:
+def get_mantle_transition_zone_wadsleyite_supergrid_service() -> (
+    MantleTransitionZoneWadsleyiteSupergridService
+):
     """Return singleton instance of mantle transition zone supergrid service."""
     global _INSTANCE
     if _INSTANCE is None:

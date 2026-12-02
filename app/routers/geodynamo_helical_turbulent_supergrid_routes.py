@@ -21,10 +21,16 @@ class HarvestInductionPowerRequest(BaseModel):
         default=0.045, ge=0.01, le=0.1, description="Turbulent alpha-effect helicity"
     )
     induction_efficiency: float = Field(
-        default=0.95, ge=0.5, le=1.0, description="Electromagnetic induction coupling efficiency"
+        default=0.95,
+        ge=0.5,
+        le=1.0,
+        description="Electromagnetic induction coupling efficiency",
     )
     dispatch_duration_s: float = Field(
-        default=60.0, ge=1.0, le=3600.0, description="Continuous dispatch duration in seconds"
+        default=60.0,
+        ge=1.0,
+        le=3600.0,
+        description="Continuous dispatch duration in seconds",
     )
 
 

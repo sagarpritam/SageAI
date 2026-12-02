@@ -33,7 +33,9 @@ class FultonPandharipandeMapsShield:
             "total": len(self._spaces),
         }
 
-    def evaluate_stable_maps(self, payload: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    def evaluate_stable_maps(
+        self, payload: Dict[str, Any] | None = None
+    ) -> Dict[str, Any]:
         self._evaluations += 1
         req = payload or {}
         sid = str(req.get("space_id") or "fp-m-bar-0-n-p3")

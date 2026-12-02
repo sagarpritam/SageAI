@@ -6,7 +6,10 @@ from app.services.planetary_polar_wind_outflow_supergrid import (
     planetary_polar_wind_outflow_supergrid,
 )
 
-router = APIRouter(prefix="/api/planetary-polar-wind", tags=["Wave 78 - Planetary Polar Wind Supergrid"])
+router = APIRouter(
+    prefix="/api/planetary-polar-wind",
+    tags=["Wave 78 - Planetary Polar Wind Supergrid"],
+)
 
 
 @router.get("/arrays")
@@ -15,7 +18,9 @@ def list_arrays() -> Dict[str, Any]:
 
 
 @router.post("/harvest-polar-wind-power")
-def harvest_polar_wind_power(payload: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+def harvest_polar_wind_power(
+    payload: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
     return planetary_polar_wind_outflow_supergrid.harvest_polar_wind_power(payload)
 
 

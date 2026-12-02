@@ -59,8 +59,12 @@ class BlochKatoTamagawaNumberBarrierService:
         self._evaluations_count += 1
 
         defect = round(0.0000011 / (motive_weight + tamagawa_product + 1), 8)
-        barrier_strength = round(634.0 * barrier_gain + (motive_weight * 3.0) + (tamagawa_product * 2.5), 2)
-        suppression_db = round(206.5 + 3.6 * math.log(motive_weight + 1) + 0.5 * tamagawa_product, 2)
+        barrier_strength = round(
+            634.0 * barrier_gain + (motive_weight * 3.0) + (tamagawa_product * 2.5), 2
+        )
+        suppression_db = round(
+            206.5 + 3.6 * math.log(motive_weight + 1) + 0.5 * tamagawa_product, 2
+        )
 
         return {
             "system_id": sys_obj["system_id"],
@@ -88,7 +92,9 @@ class BlochKatoTamagawaNumberBarrierService:
 _instance = None
 
 
-def get_bloch_kato_tamagawa_number_barrier_service() -> BlochKatoTamagawaNumberBarrierService:
+def get_bloch_kato_tamagawa_number_barrier_service() -> (
+    BlochKatoTamagawaNumberBarrierService
+):
     global _instance
     if _instance is None:
         _instance = BlochKatoTamagawaNumberBarrierService()

@@ -50,7 +50,9 @@ class AtiyahSingerIndexHeatKernelFirewallService:
         return self.list_operators()
 
     def get_operator(self, operator_id: str) -> Dict[str, Any]:
-        return self._operators.get(operator_id, self._operators["ATIYAH-SINGER-DIRAC-SPIN4-01"])
+        return self._operators.get(
+            operator_id, self._operators["ATIYAH-SINGER-DIRAC-SPIN4-01"]
+        )
 
     def evaluate_index_heat_kernel(
         self,
@@ -64,8 +66,12 @@ class AtiyahSingerIndexHeatKernelFirewallService:
 
         analytical_index = max(1, (manifold_dimension // 2) * chern_rank)
         defect = round(0.000003 / (manifold_dimension + chern_rank + 1), 8)
-        firewall_strength = round(600.0 * firewall_gain + (manifold_dimension * 2.5) + (chern_rank * 3.0), 2)
-        suppression_db = round(202.5 + 3.5 * math.log(manifold_dimension + 1) + 0.5 * chern_rank, 2)
+        firewall_strength = round(
+            600.0 * firewall_gain + (manifold_dimension * 2.5) + (chern_rank * 3.0), 2
+        )
+        suppression_db = round(
+            202.5 + 3.5 * math.log(manifold_dimension + 1) + 0.5 * chern_rank, 2
+        )
 
         return {
             "operator_id": op["operator_id"],
@@ -94,7 +100,9 @@ class AtiyahSingerIndexHeatKernelFirewallService:
 _instance = None
 
 
-def get_atiyah_singer_index_heat_kernel_firewall_service() -> AtiyahSingerIndexHeatKernelFirewallService:
+def get_atiyah_singer_index_heat_kernel_firewall_service() -> (
+    AtiyahSingerIndexHeatKernelFirewallService
+):
     global _instance
     if _instance is None:
         _instance = AtiyahSingerIndexHeatKernelFirewallService()

@@ -16,16 +16,28 @@ router = APIRouter(
 class HarvestSolitonsRequest(BaseModel):
     cavity_id: str = Field(..., description="ID of the magneto-acoustic soliton cavity")
     magnetic_field_tesla: float = Field(
-        default=0.005, ge=0.001, le=0.05, description="Core-mantle boundary magnetic induction in Tesla"
+        default=0.005,
+        ge=0.001,
+        le=0.05,
+        description="Core-mantle boundary magnetic induction in Tesla",
     )
     acoustic_velocity_km_s: float = Field(
-        default=13.6, ge=5.0, le=25.0, description="D'' layer magneto-acoustic speed in km/s"
+        default=13.6,
+        ge=5.0,
+        le=25.0,
+        description="D'' layer magneto-acoustic speed in km/s",
     )
     piezo_efficiency: float = Field(
-        default=0.95, ge=0.5, le=1.0, description="Piezoelectric electromechanical transduction efficiency"
+        default=0.95,
+        ge=0.5,
+        le=1.0,
+        description="Piezoelectric electromechanical transduction efficiency",
     )
     extraction_duration_s: float = Field(
-        default=60.0, ge=1.0, le=3600.0, description="Soliton energy extraction duration in seconds"
+        default=60.0,
+        ge=1.0,
+        le=3600.0,
+        description="Soliton energy extraction duration in seconds",
     )
 
 

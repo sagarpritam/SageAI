@@ -59,7 +59,9 @@ class BeilinsonDeligneRegulatorMotiveBarrierService:
         )
         strength = round(base["beilinson_barrier_strength_pev"] * barrier_gain, 2)
         suppression = round(
-            base["regulator_suppression_db"] + 2.5 * math.log10(max(barrier_gain, 0.1) + 1.0) + 0.1 * motivic_weight,
+            base["regulator_suppression_db"]
+            + 2.5 * math.log10(max(barrier_gain, 0.1) + 1.0)
+            + 0.1 * motivic_weight,
             2,
         )
         return {
@@ -76,8 +78,12 @@ class BeilinsonDeligneRegulatorMotiveBarrierService:
         }
 
     def get_metrics(self) -> Dict[str, Any]:
-        mean_strength = sum(r["beilinson_barrier_strength_pev"] for r in self._regulators) / len(self._regulators)
-        mean_supp = sum(r["regulator_suppression_db"] for r in self._regulators) / len(self._regulators)
+        mean_strength = sum(
+            r["beilinson_barrier_strength_pev"] for r in self._regulators
+        ) / len(self._regulators)
+        mean_supp = sum(r["regulator_suppression_db"] for r in self._regulators) / len(
+            self._regulators
+        )
         return {
             "active_regulators_count": len(self._regulators),
             "evaluations_total": self._evaluations_total,
@@ -90,5 +96,7 @@ class BeilinsonDeligneRegulatorMotiveBarrierService:
 _service = BeilinsonDeligneRegulatorMotiveBarrierService()
 
 
-def get_beilinson_deligne_regulator_motive_barrier_service() -> BeilinsonDeligneRegulatorMotiveBarrierService:
+def get_beilinson_deligne_regulator_motive_barrier_service() -> (
+    BeilinsonDeligneRegulatorMotiveBarrierService
+):
     return _service

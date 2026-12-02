@@ -52,10 +52,15 @@ class KacMoodyAffineLieShieldService:
         shield_gain: float = 1.25,
     ) -> Dict[str, Any]:
         self._evaluations_total += 1
-        base = next((a for a in self._algebras if a["algebra_id"] == algebra_id), self._algebras[0])
+        base = next(
+            (a for a in self._algebras if a["algebra_id"] == algebra_id),
+            self._algebras[0],
+        )
         strength = round(base["km_shield_strength_pev"] * shield_gain, 2)
         suppression = round(
-            base["kac_moody_suppression_db"] + 2.5 * math.log10(max(shield_gain, 0.1) + 1.0) + 0.1 * central_level_k,
+            base["kac_moody_suppression_db"]
+            + 2.5 * math.log10(max(shield_gain, 0.1) + 1.0)
+            + 0.1 * central_level_k,
             2,
         )
         return {
@@ -72,8 +77,12 @@ class KacMoodyAffineLieShieldService:
         }
 
     def get_metrics(self) -> Dict[str, Any]:
-        mean_strength = sum(a["km_shield_strength_pev"] for a in self._algebras) / len(self._algebras)
-        mean_supp = sum(a["kac_moody_suppression_db"] for a in self._algebras) / len(self._algebras)
+        mean_strength = sum(a["km_shield_strength_pev"] for a in self._algebras) / len(
+            self._algebras
+        )
+        mean_supp = sum(a["kac_moody_suppression_db"] for a in self._algebras) / len(
+            self._algebras
+        )
         return {
             "active_algebras_count": len(self._algebras),
             "evaluations_total": self._evaluations_total,

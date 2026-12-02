@@ -33,7 +33,9 @@ class PlanetaryLithosphericPiezoTectonicSupergrid:
             "nominal_baseload_gw": 12.440,
         }
 
-    def harvest_litho_piezo_power(self, payload: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    def harvest_litho_piezo_power(
+        self, payload: Dict[str, Any] | None = None
+    ) -> Dict[str, Any]:
         self._dispatches += 1
         req = payload or {}
         gain = float(req.get("strain_gain", 1.04))
@@ -57,4 +59,6 @@ class PlanetaryLithosphericPiezoTectonicSupergrid:
         }
 
 
-planetary_lithospheric_piezo_tectonic_supergrid = PlanetaryLithosphericPiezoTectonicSupergrid()
+planetary_lithospheric_piezo_tectonic_supergrid = (
+    PlanetaryLithosphericPiezoTectonicSupergrid()
+)

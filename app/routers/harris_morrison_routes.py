@@ -4,7 +4,9 @@ from fastapi import APIRouter
 
 from app.services.harris_morrison_moduli_barrier import harris_morrison_moduli_barrier
 
-router = APIRouter(prefix="/api/harris-morrison", tags=["Wave 82 - Harris-Morrison Moduli"])
+router = APIRouter(
+    prefix="/api/harris-morrison", tags=["Wave 82 - Harris-Morrison Moduli"]
+)
 
 
 @router.get("/moduli")

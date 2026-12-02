@@ -19,9 +19,15 @@ router = APIRouter(
 
 class HarvestTectonicPiezoPowerRequest(BaseModel):
     slab_id: str = Field(..., description="ID of subduction slab piezo array")
-    strain_multiplier: Optional[float] = Field(1.05, description="Tectonic strain multiplier")
-    piezo_efficiency: Optional[float] = Field(0.982, description="Piezoelectric coupling efficiency")
-    dispatch_duration_s: Optional[float] = Field(60.0, description="Dispatch duration in seconds")
+    strain_multiplier: Optional[float] = Field(
+        1.05, description="Tectonic strain multiplier"
+    )
+    piezo_efficiency: Optional[float] = Field(
+        0.982, description="Piezoelectric coupling efficiency"
+    )
+    dispatch_duration_s: Optional[float] = Field(
+        60.0, description="Dispatch duration in seconds"
+    )
 
 
 @router.get("/slabs")

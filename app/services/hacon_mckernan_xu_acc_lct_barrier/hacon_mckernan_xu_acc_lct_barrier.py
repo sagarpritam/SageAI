@@ -46,7 +46,9 @@ class HaconMcKernanXuAccLctBarrier:
     def get_metrics(self) -> Dict:
         return {
             "total_chains": len(self._chains),
-            "acc_satisfied_chains": sum(1 for c in self._chains.values() if c.acc_satisfied),
+            "acc_satisfied_chains": sum(
+                1 for c in self._chains.values() if c.acc_satisfied
+            ),
             "evaluations": self._evaluations,
         }
 

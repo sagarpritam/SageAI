@@ -39,7 +39,9 @@ class NicaiseShinderMotivicVolumeFirewall:
     def get_metrics(self) -> Dict:
         return {
             "total_degenerations": len(self._degenerations),
-            "sealed_degenerations": sum(1 for d in self._degenerations.values() if d.motivic_obstruction),
+            "sealed_degenerations": sum(
+                1 for d in self._degenerations.values() if d.motivic_obstruction
+            ),
             "evaluations": self._evaluations,
         }
 

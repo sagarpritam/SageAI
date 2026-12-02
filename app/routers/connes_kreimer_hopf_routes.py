@@ -16,19 +16,26 @@ router = APIRouter(
     tags=["Connes-Kreimer Hopf Firewall"],
 )
 
+
 class EvaluateBirkhoffDecompositionRequest(BaseModel):
     graph_id: str = Field(..., description="ID of Feynman graph to evaluate")
     loop_order: Optional[int] = Field(2, description="Loop order of graph")
-    dimensional_epsilon: Optional[float] = Field(0.01, description="Dimensional regularization parameter")
+    dimensional_epsilon: Optional[float] = Field(
+        0.01, description="Dimensional regularization parameter"
+    )
     firewall_gain: Optional[float] = Field(1.25, description="Firewall gain multiplier")
+
 
 @router.get("/graphs")
 async def list_graphs():
     service = get_connes_kreimer_hopf_firewall_service()
     return {"graphs": service.list_graphs()}
 
+
 @router.post("/evaluate-birkhoff-decomposition")
-async def evaluate_birkhoff_decomposition(request: EvaluateBirkhoffDecompositionRequest):
+async def evaluate_birkhoff_decomposition(
+    request: EvaluateBirkhoffDecompositionRequest,
+):
     service = get_connes_kreimer_hopf_firewall_service()
     try:
         return service.evaluate_birkhoff_decomposition(
@@ -39,6 +46,7 @@ async def evaluate_birkhoff_decomposition(request: EvaluateBirkhoffDecomposition
         )
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
 
 @router.get("/metrics")
 async def get_metrics():

@@ -22,7 +22,10 @@ class EquateSWGromovRequest(BaseModel):
         default=0.01, ge=1e-4, le=1.0, description="Self-dual 2-form perturbation eta"
     )
     coupling_gain: float = Field(
-        default=1.25, ge=0.5, le=3.0, description="Symplectic pseudoholomorphic coupling gain"
+        default=1.25,
+        ge=0.5,
+        le=3.0,
+        description="Symplectic pseudoholomorphic coupling gain",
     )
 
 

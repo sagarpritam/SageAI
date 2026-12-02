@@ -33,7 +33,12 @@ logger = logging.getLogger("SageAI.fleet")
 def is_broker_online(timeout: float = 0.2) -> bool:
     """Fast socket probe to determine whether the Celery Redis broker is responsive."""
     try:
-        redis_url = os.getenv("REDIS_URL", "redis://localhost:6379/0")
+        raw_url = os.getenv("REDIS_URL")
+        if raw_url is not None and not raw_url.strip():
+            return False
+        redis_url = (raw_url or "redis://localhost:6379/0").strip()
+        if not redis_url.startswith(("redis://", "rediss://")):
+            return False
         parsed = urllib.parse.urlparse(redis_url)
         host = parsed.hostname or "localhost"
         port = parsed.port or 6379
@@ -57,6 +62,16 @@ class FleetManager:
 
     def __init__(self):
         self._max_retries = 3
+        self._local_tasks: Dict[str, asyncio.Task[Any]] = {}
+
+    def _spawn_local_worker(
+        self, scan_id: str, target: str, org_id: str, deep_scan: bool
+    ) -> None:
+        task = asyncio.create_task(
+            self._execute_scan_worker(scan_id, target, org_id, deep_scan)
+        )
+        self._local_tasks[scan_id] = task
+        task.add_done_callback(lambda _t, sid=scan_id: self._local_tasks.pop(sid, None))
 
     async def check_idempotency(
         self,
@@ -137,17 +152,13 @@ class FleetManager:
                     f"Celery broker unavailable ({e}); falling back to in-process worker fleet runner."
                 )
                 dispatched_via = "local_fleet_async"
-                asyncio.create_task(
-                    self._execute_scan_worker(scan_id, target, org_id, deep_scan)
-                )
+                self._spawn_local_worker(scan_id, target, org_id, deep_scan)
         else:
             logger.info(
                 "Redis broker offline; using resilient in-process worker fleet runner."
             )
             dispatched_via = "local_fleet_async"
-            asyncio.create_task(
-                self._execute_scan_worker(scan_id, target, org_id, deep_scan)
-            )
+            self._spawn_local_worker(scan_id, target, org_id, deep_scan)
 
         return {
             "scan_id": scan.id,
@@ -276,13 +287,18 @@ class FleetManager:
                 },
             )
 
+        except asyncio.CancelledError:
+            logger.info("Worker scan %s cancelled cleanly.", scan_id)
+            if scan.status not in ("completed", "failed"):
+                scan.status = "cancelled"
+                scan.stage = "cancelled"
+                await db.commit()
+            return
         except Exception as e:
             logger.error(
                 f"Worker scan {scan_id} encountered fatal error: {e}", exc_info=True
             )
-            record_scan_observation(
-                "failed", "worker", time.perf_counter() - worker_t0
-            )
+            record_scan_observation("failed", "worker", time.perf_counter() - worker_t0)
             scan.status = "failed"
             scan.stage = "error"
             scan.retry_count += 1
@@ -335,6 +351,11 @@ class FleetManager:
                 "status": scan.status,
                 "message": f"Scan is already in final state: {scan.status}",
             }
+
+        # Cancel in-process worker task if running locally
+        local_task = self._local_tasks.pop(scan_id, None)
+        if local_task and not local_task.done():
+            local_task.cancel()
 
         # Revoke Celery task if ID exists
         if scan.celery_task_id:

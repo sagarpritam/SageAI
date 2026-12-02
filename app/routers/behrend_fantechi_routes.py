@@ -6,7 +6,9 @@ from app.services.behrend_fantechi_virtual_cycle_barrier import (
     behrend_fantechi_virtual_cycle_barrier,
 )
 
-router = APIRouter(prefix="/api/behrend-fantechi", tags=["Wave 81 - Behrend-Fantechi Virtual Cycle"])
+router = APIRouter(
+    prefix="/api/behrend-fantechi", tags=["Wave 81 - Behrend-Fantechi Virtual Cycle"]
+)
 
 
 @router.get("/cones")

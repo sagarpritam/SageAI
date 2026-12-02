@@ -37,7 +37,9 @@ class MaulikNekovarDtPtFirewall:
         self._evaluations += 1
         req = payload or {}
         vid = str(req.get("vertex_id") or "mnop-dt-pt-calabi-yau")
-        selected = next((v for v in self._vertices if v["id"] == vid), self._vertices[0])
+        selected = next(
+            (v for v in self._vertices if v["id"] == vid), self._vertices[0]
+        )
         return {
             "status": "MAULIK_NEKOVAR_DT_PT_LOCKED",
             "capability": "262",

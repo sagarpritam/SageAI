@@ -14,18 +14,32 @@ router = APIRouter(
 
 
 class SynthesizeHeckeRequest(BaseModel):
-    packet_id: str = Field(..., description="ID of the automorphic representation packet")
+    packet_id: str = Field(
+        ..., description="ID of the automorphic representation packet"
+    )
     prime_cutoff: int = Field(
-        default=17, ge=2, le=23, description="Maximum prime p for Hecke eigenvalue synthesis"
+        default=17,
+        ge=2,
+        le=23,
+        description="Maximum prime p for Hecke eigenvalue synthesis",
     )
     ram_bound_tolerance: float = Field(
-        default=1e-5, ge=1e-9, le=1e-2, description="Ramanujan-Petersson bound tolerance"
+        default=1e-5,
+        ge=1e-9,
+        le=1e-2,
+        description="Ramanujan-Petersson bound tolerance",
     )
     l_function_s: float = Field(
-        default=1.0, ge=0.5, le=3.0, description="Complex evaluation argument s for L(s, pi)"
+        default=1.0,
+        ge=0.5,
+        le=3.0,
+        description="Complex evaluation argument s for L(s, pi)",
     )
     hecke_gain: float = Field(
-        default=1.25, ge=0.5, le=3.0, description="Hecke spectral eigenform pinning gain"
+        default=1.25,
+        ge=0.5,
+        le=3.0,
+        description="Hecke spectral eigenform pinning gain",
     )
 
 

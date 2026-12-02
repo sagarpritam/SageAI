@@ -116,7 +116,9 @@ class MacdonaldDAHAPolynomialBarrierService:
 _instance: MacdonaldDAHAPolynomialBarrierService | None = None
 
 
-def get_macdonald_daha_polynomial_barrier_service() -> MacdonaldDAHAPolynomialBarrierService:
+def get_macdonald_daha_polynomial_barrier_service() -> (
+    MacdonaldDAHAPolynomialBarrierService
+):
     global _instance
     if _instance is None:
         _instance = MacdonaldDAHAPolynomialBarrierService()

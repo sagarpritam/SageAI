@@ -33,11 +33,15 @@ class ZhuangOptimalDestabilizationShield:
             "total": len(self._valuations),
         }
 
-    def evaluate_destabilization(self, payload: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    def evaluate_destabilization(
+        self, payload: Dict[str, Any] | None = None
+    ) -> Dict[str, Any]:
         self._evaluations += 1
         req = payload or {}
         vid = str(req.get("valuation_id") or "zhuang-equivariant-delta")
-        selected = next((v for v in self._valuations if v["id"] == vid), self._valuations[0])
+        selected = next(
+            (v for v in self._valuations if v["id"] == vid), self._valuations[0]
+        )
         return {
             "status": "ZHUANG_DESTABILIZATION_LOCKED",
             "capability": "290",

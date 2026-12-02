@@ -16,16 +16,19 @@ router = APIRouter(
     tags=["Borcherds Kac-Moody Moonshine Barrier"],
 )
 
+
 class EvaluateAutomorphicProductRequest(BaseModel):
     algebra_id: str = Field(..., description="ID of algebra to evaluate")
     central_charge: Optional[int] = Field(24, description="Central charge c")
     q_expansion_order: Optional[int] = Field(4, description="q-expansion order")
     barrier_gain: Optional[float] = Field(1.25, description="Barrier gain multiplier")
 
+
 @router.get("/algebras")
 async def list_algebras():
     service = get_borcherds_kac_moody_moonshine_barrier_service()
     return {"algebras": service.list_algebras()}
+
 
 @router.post("/evaluate-automorphic-product")
 async def evaluate_automorphic_product(request: EvaluateAutomorphicProductRequest):
@@ -39,6 +42,7 @@ async def evaluate_automorphic_product(request: EvaluateAutomorphicProductReques
         )
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
 
 @router.get("/metrics")
 async def get_metrics():

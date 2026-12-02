@@ -57,7 +57,9 @@ class PlanetaryMagnetosphericBirkelandAuroralElectrojetSupergridService:
         return self.list_electrojets()
 
     def get_electrojet(self, electrojet_id: str) -> Dict[str, Any]:
-        return self._electrojets.get(electrojet_id, self._electrojets["BIRKELAND-REGION1-AURORAL-OVAL-01"])
+        return self._electrojets.get(
+            electrojet_id, self._electrojets["BIRKELAND-REGION1-AURORAL-OVAL-01"]
+        )
 
     def harvest_birkeland_electrojet_power(
         self,
@@ -74,7 +76,9 @@ class PlanetaryMagnetosphericBirkelandAuroralElectrojetSupergridService:
         self._total_baseload_gw += harvested_gw
 
         ionospheric_flux_mw = round(harvested_gw * 87.2, 2)
-        grid_stability = round(99.97 + 0.02 * math.sin(jet["field_aligned_current_ma"]), 2)
+        grid_stability = round(
+            99.97 + 0.02 * math.sin(jet["field_aligned_current_ma"]), 2
+        )
 
         return {
             "electrojet_id": jet["electrojet_id"],
@@ -104,7 +108,9 @@ class PlanetaryMagnetosphericBirkelandAuroralElectrojetSupergridService:
 _instance = None
 
 
-def get_planetary_magnetospheric_birkeland_auroral_electrojet_supergrid_service() -> PlanetaryMagnetosphericBirkelandAuroralElectrojetSupergridService:
+def get_planetary_magnetospheric_birkeland_auroral_electrojet_supergrid_service() -> (
+    PlanetaryMagnetosphericBirkelandAuroralElectrojetSupergridService
+):
     global _instance
     if _instance is None:
         _instance = PlanetaryMagnetosphericBirkelandAuroralElectrojetSupergridService()

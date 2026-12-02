@@ -5,7 +5,9 @@ from app.services.bridgeland_stability_wall_crossing_barrier import (
     get_bridgeland_stability_wall_crossing_barrier_service,
 )
 
-router = APIRouter(prefix="/api/bridgeland-stability", tags=["Wave 72 Bridgeland Stability"])
+router = APIRouter(
+    prefix="/api/bridgeland-stability", tags=["Wave 72 Bridgeland Stability"]
+)
 
 
 class BridgelandStabilityRequest(BaseModel):

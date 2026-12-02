@@ -39,7 +39,9 @@ class BayerMacriBridgelandStabilityShield:
     def get_metrics(self) -> Dict:
         return {
             "total_moduli": len(self._moduli),
-            "stable_moduli": sum(1 for m in self._moduli.values() if m.bridgeland_stable),
+            "stable_moduli": sum(
+                1 for m in self._moduli.values() if m.bridgeland_stable
+            ),
             "evaluations": self._evaluations,
         }
 

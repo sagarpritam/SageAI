@@ -55,10 +55,15 @@ class MaulikOkounkovQuantumCohomologyShieldService:
         shield_gain: float = 1.25,
     ) -> Dict[str, Any]:
         self._evaluations_total += 1
-        base = next((c for c in self._cohomologies if c["cohomology_id"] == cohomology_id), self._cohomologies[0])
+        base = next(
+            (c for c in self._cohomologies if c["cohomology_id"] == cohomology_id),
+            self._cohomologies[0],
+        )
         strength = round(base["maulik_shield_strength_pev"] * shield_gain, 2)
         suppression = round(
-            base["quantum_cohomology_suppression_db"] + 2.5 * math.log10(max(shield_gain, 0.1) + 1.0) + 0.1 * torus_rank,
+            base["quantum_cohomology_suppression_db"]
+            + 2.5 * math.log10(max(shield_gain, 0.1) + 1.0)
+            + 0.1 * torus_rank,
             2,
         )
         return {
@@ -75,8 +80,12 @@ class MaulikOkounkovQuantumCohomologyShieldService:
         }
 
     def get_metrics(self) -> Dict[str, Any]:
-        mean_strength = sum(c["maulik_shield_strength_pev"] for c in self._cohomologies) / len(self._cohomologies)
-        mean_supp = sum(c["quantum_cohomology_suppression_db"] for c in self._cohomologies) / len(self._cohomologies)
+        mean_strength = sum(
+            c["maulik_shield_strength_pev"] for c in self._cohomologies
+        ) / len(self._cohomologies)
+        mean_supp = sum(
+            c["quantum_cohomology_suppression_db"] for c in self._cohomologies
+        ) / len(self._cohomologies)
         return {
             "active_cohomologies_count": len(self._cohomologies),
             "evaluations_total": self._evaluations_total,
@@ -89,5 +98,7 @@ class MaulikOkounkovQuantumCohomologyShieldService:
 _service = MaulikOkounkovQuantumCohomologyShieldService()
 
 
-def get_maulik_okounkov_quantum_cohomology_shield_service() -> MaulikOkounkovQuantumCohomologyShieldService:
+def get_maulik_okounkov_quantum_cohomology_shield_service() -> (
+    MaulikOkounkovQuantumCohomologyShieldService
+):
     return _service

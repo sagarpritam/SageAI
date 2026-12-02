@@ -112,7 +112,11 @@ async def get_repo_security_badge(
     color = (
         "#10b981"
         if row.grade.startswith("A")
-        else ("#eab308" if row.grade == "B" else ("#f97316" if row.grade == "C" else "#ef4444"))
+        else (
+            "#eab308"
+            if row.grade == "B"
+            else ("#f97316" if row.grade == "C" else "#ef4444")
+        )
     )
     svg = render_badge_svg(
         label="SageAI Verified",
@@ -200,4 +204,8 @@ async def submit_patch_outcome(
         provider=payload.provider,
         model=payload.model,
     )
-    return {"status": "recorded", "feedback_id": row.id, "patch_status": patch.status.value}
+    return {
+        "status": "recorded",
+        "feedback_id": row.id,
+        "patch_status": patch.status.value,
+    }

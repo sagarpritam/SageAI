@@ -53,10 +53,14 @@ class KatoEulerSystemPAdicShieldService:
         shield_gain: float = 1.25,
     ) -> Dict[str, Any]:
         self._evaluations_total += 1
-        base = next((s for s in self._systems if s["system_id"] == system_id), self._systems[0])
+        base = next(
+            (s for s in self._systems if s["system_id"] == system_id), self._systems[0]
+        )
         strength = round(base["kato_shield_strength_pev"] * shield_gain, 2)
         suppression = round(
-            base["euler_system_suppression_db"] + 2.5 * math.log10(max(shield_gain, 0.1) + 1.0) + 0.1 * prime_p,
+            base["euler_system_suppression_db"]
+            + 2.5 * math.log10(max(shield_gain, 0.1) + 1.0)
+            + 0.1 * prime_p,
             2,
         )
         return {
@@ -73,8 +77,12 @@ class KatoEulerSystemPAdicShieldService:
         }
 
     def get_metrics(self) -> Dict[str, Any]:
-        mean_strength = sum(s["kato_shield_strength_pev"] for s in self._systems) / len(self._systems)
-        mean_supp = sum(s["euler_system_suppression_db"] for s in self._systems) / len(self._systems)
+        mean_strength = sum(s["kato_shield_strength_pev"] for s in self._systems) / len(
+            self._systems
+        )
+        mean_supp = sum(s["euler_system_suppression_db"] for s in self._systems) / len(
+            self._systems
+        )
         return {
             "active_systems_count": len(self._systems),
             "evaluations_total": self._evaluations_total,

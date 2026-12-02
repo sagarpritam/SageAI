@@ -42,7 +42,9 @@ class KawamataBasepointFreeFirewall:
     def get_metrics(self) -> Dict:
         return {
             "total_divisors": len(self._divisors),
-            "semi_ample_divisors": sum(1 for d in self._divisors.values() if d.semi_ample),
+            "semi_ample_divisors": sum(
+                1 for d in self._divisors.values() if d.semi_ample
+            ),
             "evaluations": self._evaluations,
         }
 

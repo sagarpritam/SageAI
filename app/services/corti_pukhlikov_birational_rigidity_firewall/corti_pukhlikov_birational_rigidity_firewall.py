@@ -22,7 +22,9 @@ class CortiPukhlikovBirationalRigidityFirewall:
     def list_varieties(self) -> List[Dict]:
         return [asdict(v) for v in self._varieties.values()]
 
-    def evaluate_rigidity(self, variety_id: str, dimension: int, noether_fano_satisfied: bool) -> Dict:
+    def evaluate_rigidity(
+        self, variety_id: str, dimension: int, noether_fano_satisfied: bool
+    ) -> Dict:
         self._evaluations += 1
         rigid = dimension >= 3 and noether_fano_satisfied
         self._varieties[variety_id] = RigidityRecord(
@@ -42,7 +44,9 @@ class CortiPukhlikovBirationalRigidityFirewall:
     def get_metrics(self) -> Dict:
         return {
             "total_varieties": len(self._varieties),
-            "rigid_varieties": sum(1 for v in self._varieties.values() if v.birationally_rigid),
+            "rigid_varieties": sum(
+                1 for v in self._varieties.values() if v.birationally_rigid
+            ),
             "evaluations": self._evaluations,
         }
 

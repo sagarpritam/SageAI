@@ -52,10 +52,14 @@ class LusztigCanonicalBasisShieldService:
         shield_gain: float = 1.25,
     ) -> Dict[str, Any]:
         self._evaluations_total += 1
-        base = next((b for b in self._bases if b["basis_id"] == basis_id), self._bases[0])
+        base = next(
+            (b for b in self._bases if b["basis_id"] == basis_id), self._bases[0]
+        )
         strength = round(base["lusztig_shield_strength_pev"] * shield_gain, 2)
         suppression = round(
-            base["canonical_basis_suppression_db"] + 2.5 * math.log10(max(shield_gain, 0.1) + 1.0) + 0.1 * crystal_rank,
+            base["canonical_basis_suppression_db"]
+            + 2.5 * math.log10(max(shield_gain, 0.1) + 1.0)
+            + 0.1 * crystal_rank,
             2,
         )
         return {
@@ -72,8 +76,12 @@ class LusztigCanonicalBasisShieldService:
         }
 
     def get_metrics(self) -> Dict[str, Any]:
-        mean_strength = sum(b["lusztig_shield_strength_pev"] for b in self._bases) / len(self._bases)
-        mean_supp = sum(b["canonical_basis_suppression_db"] for b in self._bases) / len(self._bases)
+        mean_strength = sum(
+            b["lusztig_shield_strength_pev"] for b in self._bases
+        ) / len(self._bases)
+        mean_supp = sum(b["canonical_basis_suppression_db"] for b in self._bases) / len(
+            self._bases
+        )
         return {
             "active_bases_count": len(self._bases),
             "evaluations_total": self._evaluations_total,

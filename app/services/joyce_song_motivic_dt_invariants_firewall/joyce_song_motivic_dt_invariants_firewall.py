@@ -53,10 +53,15 @@ class JoyceSongMotivicDtInvariantsFirewallService:
         firewall_gain: float = 1.25,
     ) -> Dict[str, Any]:
         self._evaluations_total += 1
-        base = next((i for i in self._invariants if i["invariant_id"] == invariant_id), self._invariants[0])
+        base = next(
+            (i for i in self._invariants if i["invariant_id"] == invariant_id),
+            self._invariants[0],
+        )
         strength = round(base["joyce_firewall_strength_pev"] * firewall_gain, 2)
         suppression = round(
-            base["hall_algebra_suppression_db"] + 2.5 * math.log10(max(firewall_gain, 0.1) + 1.0) + 0.1 * chern_rank,
+            base["hall_algebra_suppression_db"]
+            + 2.5 * math.log10(max(firewall_gain, 0.1) + 1.0)
+            + 0.1 * chern_rank,
             2,
         )
         return {
@@ -73,8 +78,12 @@ class JoyceSongMotivicDtInvariantsFirewallService:
         }
 
     def get_metrics(self) -> Dict[str, Any]:
-        mean_strength = sum(i["joyce_firewall_strength_pev"] for i in self._invariants) / len(self._invariants)
-        mean_supp = sum(i["hall_algebra_suppression_db"] for i in self._invariants) / len(self._invariants)
+        mean_strength = sum(
+            i["joyce_firewall_strength_pev"] for i in self._invariants
+        ) / len(self._invariants)
+        mean_supp = sum(
+            i["hall_algebra_suppression_db"] for i in self._invariants
+        ) / len(self._invariants)
         return {
             "active_invariants_count": len(self._invariants),
             "evaluations_total": self._evaluations_total,
@@ -87,5 +96,7 @@ class JoyceSongMotivicDtInvariantsFirewallService:
 _service = JoyceSongMotivicDtInvariantsFirewallService()
 
 
-def get_joyce_song_motivic_dt_invariants_firewall_service() -> JoyceSongMotivicDtInvariantsFirewallService:
+def get_joyce_song_motivic_dt_invariants_firewall_service() -> (
+    JoyceSongMotivicDtInvariantsFirewallService
+):
     return _service

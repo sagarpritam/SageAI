@@ -51,8 +51,16 @@ class PlanetaryMagnetotailReconnectionPlasmoidSupergridService:
         dispatch_duration_s: float = 60.0,
     ) -> Dict[str, Any]:
         self._harvest_events_total += 1
-        base = next((l for l in self._lobes if l["lobe_id"] == lobe_id), self._lobes[0])
-        harvested_gw = round(base["nominal_baseload_gw"] * plasmoid_multiplier * reconnection_efficiency * 2.8, 3)
+        base = next(
+            (lobe for lobe in self._lobes if lobe["lobe_id"] == lobe_id), self._lobes[0]
+        )
+        harvested_gw = round(
+            base["nominal_baseload_gw"]
+            * plasmoid_multiplier
+            * reconnection_efficiency
+            * 2.8,
+            3,
+        )
         return {
             "lobe_id": base["lobe_id"],
             "status": "MAGNETOTAIL_POWER_DISPATCHED",
@@ -68,8 +76,12 @@ class PlanetaryMagnetotailReconnectionPlasmoidSupergridService:
         }
 
     def get_metrics(self) -> Dict[str, Any]:
-        total_gw = round(sum(l["nominal_baseload_gw"] for l in self._lobes), 3)
-        mean_eff = round(sum(l["reconnection_efficiency_pct"] for l in self._lobes) / len(self._lobes), 2)
+        total_gw = round(sum(lobe["nominal_baseload_gw"] for lobe in self._lobes), 3)
+        mean_eff = round(
+            sum(lobe["reconnection_efficiency_pct"] for lobe in self._lobes)
+            / len(self._lobes),
+            2,
+        )
         return {
             "active_lobes_count": len(self._lobes),
             "harvest_events_total": self._harvest_events_total,
@@ -82,5 +94,7 @@ class PlanetaryMagnetotailReconnectionPlasmoidSupergridService:
 _service = PlanetaryMagnetotailReconnectionPlasmoidSupergridService()
 
 
-def get_planetary_magnetotail_reconnection_plasmoid_supergrid_service() -> PlanetaryMagnetotailReconnectionPlasmoidSupergridService:
+def get_planetary_magnetotail_reconnection_plasmoid_supergrid_service() -> (
+    PlanetaryMagnetotailReconnectionPlasmoidSupergridService
+):
     return _service

@@ -5,7 +5,9 @@ from app.services.bar_natan_khovanov_tangle_firewall import (
     get_bar_natan_khovanov_tangle_firewall_service,
 )
 
-router = APIRouter(prefix="/api/khovanov-barnatan-tangle", tags=["Wave 74 Khovanov-Bar-Natan Tangle"])
+router = APIRouter(
+    prefix="/api/khovanov-barnatan-tangle", tags=["Wave 74 Khovanov-Bar-Natan Tangle"]
+)
 
 
 class KhovanovTangleRequest(BaseModel):

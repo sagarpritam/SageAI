@@ -68,10 +68,16 @@ class WaldhausenAlgebraicKFirewallService:
         motivic_degeneration = filtration_degree >= 2
 
         waldhausen_firewall_strength_pev = round(
-            (h_dim * 42.6 + k_rank * 31.8 + filtration_degree * 24.2) * firewall_gain + 180.0, 3
+            (h_dim * 42.6 + k_rank * 31.8 + filtration_degree * 24.2) * firewall_gain
+            + 180.0,
+            3,
         )
         arithmetic_anomaly_suppression_db = round(
-            199.3 + 3.7 * math.log10(max(1.0, float(h_dim * k_rank * filtration_degree * 5))) * firewall_gain, 2
+            199.3
+            + 3.7
+            * math.log10(max(1.0, float(h_dim * k_rank * filtration_degree * 5)))
+            * firewall_gain,
+            2,
         )
         effective_fidelity_pct = round(
             min(99.9999, c["base_ktheory_fidelity_pct"] + 0.0001), 4
@@ -106,7 +112,9 @@ class WaldhausenAlgebraicKFirewallService:
 _INSTANCE: Optional[WaldhausenAlgebraicKFirewallService] = None
 
 
-def get_waldhausen_algebraic_k_firewall_service() -> WaldhausenAlgebraicKFirewallService:
+def get_waldhausen_algebraic_k_firewall_service() -> (
+    WaldhausenAlgebraicKFirewallService
+):
     """Return singleton instance of Waldhausen algebraic K firewall service."""
     global _INSTANCE
     if _INSTANCE is None:

@@ -20,7 +20,9 @@ def list_nodes():
 
 @router.post("/harvest-sgl-power")
 def harvest_sgl_power(req: HarvestSglRequest):
-    return get_planetary_oort_lens_supergrid().harvest_sgl_power(req.node_id, req.focal_au)
+    return get_planetary_oort_lens_supergrid().harvest_sgl_power(
+        req.node_id, req.focal_au
+    )
 
 
 @router.get("/metrics")

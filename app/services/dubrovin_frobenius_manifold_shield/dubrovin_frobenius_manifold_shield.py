@@ -35,11 +35,15 @@ class DubrovinFrobeniusManifoldShield:
             "total": len(self._manifolds),
         }
 
-    def evaluate_frobenius(self, payload: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    def evaluate_frobenius(
+        self, payload: Dict[str, Any] | None = None
+    ) -> Dict[str, Any]:
         self._evaluations += 1
         req = payload or {}
         mid = str(req.get("manifold_id") or "dubrovin-wdvv-an")
-        selected = next((m for m in self._manifolds if m["id"] == mid), self._manifolds[0])
+        selected = next(
+            (m for m in self._manifolds if m["id"] == mid), self._manifolds[0]
+        )
         return {
             "status": "DUBROVIN_FROBENIUS_LOCKED",
             "capability": "260",

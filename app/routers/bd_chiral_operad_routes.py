@@ -6,7 +6,9 @@ from app.services.beilinson_drinfeld_chiral_operad_barrier import (
     beilinson_drinfeld_chiral_operad_barrier,
 )
 
-router = APIRouter(prefix="/api/bd-chiral-operad", tags=["Wave 78 - Beilinson-Drinfeld Chiral Operad"])
+router = APIRouter(
+    prefix="/api/bd-chiral-operad", tags=["Wave 78 - Beilinson-Drinfeld Chiral Operad"]
+)
 
 
 @router.get("/operads")

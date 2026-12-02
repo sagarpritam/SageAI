@@ -5,7 +5,9 @@ from app.services.nakajima_quiver_variety_yangian_shield import (
     get_nakajima_quiver_variety_yangian_shield_service,
 )
 
-router = APIRouter(prefix="/api/nakajima-quiver-yangian", tags=["Wave 71 Nakajima Quiver"])
+router = APIRouter(
+    prefix="/api/nakajima-quiver-yangian", tags=["Wave 71 Nakajima Quiver"]
+)
 
 
 class QuiverYangianRequest(BaseModel):

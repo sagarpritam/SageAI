@@ -10,7 +10,10 @@ def test_wave90_zhuang_destabilization():
     assert res_list.status_code == 200
     assert res_list.json()["capability"] == "290"
 
-    res_eval = client.post("/api/zhuang-destabilization/evaluate-destabilization", json={"valuation_id": "zhuang-equivariant-delta"})
+    res_eval = client.post(
+        "/api/zhuang-destabilization/evaluate-destabilization",
+        json={"valuation_id": "zhuang-equivariant-delta"},
+    )
     assert res_eval.status_code == 200
     assert res_eval.json()["status"] == "ZHUANG_DESTABILIZATION_LOCKED"
 
@@ -26,7 +29,9 @@ def test_wave90_xu_zhuang_fg():
     assert res_list.status_code == 200
     assert res_list.json()["capability"] == "291"
 
-    res_eval = client.post("/api/xu-zhuang-fg/evaluate-fg", json={"ring_id": "xz-graded-ring-gr-v"})
+    res_eval = client.post(
+        "/api/xu-zhuang-fg/evaluate-fg", json={"ring_id": "xz-graded-ring-gr-v"}
+    )
     assert res_eval.status_code == 200
     assert res_eval.json()["status"] == "XU_ZHUANG_FG_LOCKED"
 
@@ -42,7 +47,10 @@ def test_wave90_halpern_leistner():
     assert res_list.status_code == 200
     assert res_list.json()["capability"] == "292"
 
-    res_eval = client.post("/api/halpern-leistner/evaluate-theta", json={"stratum_id": "hl-theta-stratification"})
+    res_eval = client.post(
+        "/api/halpern-leistner/evaluate-theta",
+        json={"stratum_id": "hl-theta-stratification"},
+    )
     assert res_eval.status_code == 200
     assert res_eval.json()["status"] == "HALPERN_LEISTNER_LOCKED"
 
@@ -58,7 +66,10 @@ def test_wave90_plasmasheet_supergrid():
     assert res_list.status_code == 200
     assert res_list.json()["nominal_baseload_gw"] == 13.0
 
-    res_harvest = client.post("/api/planetary-plasmasheet/harvest-plasmasheet-power", json={"reconnection_gain": 1.04})
+    res_harvest = client.post(
+        "/api/planetary-plasmasheet/harvest-plasmasheet-power",
+        json={"reconnection_gain": 1.04},
+    )
     assert res_harvest.status_code == 200
     assert res_harvest.json()["status"] == "PLASMASHEET_POWER_DISPATCHED"
 

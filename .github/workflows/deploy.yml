@@ -50,7 +50,10 @@ jobs:
           env_vars: |-
             ENV=production
             DEBUG=false
+            SAGEAI_ENABLE_LABS=false
             WEB_CONCURRENCY=2
+            REDIS_URL=${{ secrets.REDIS_URL }}
+            OTLP_HTTP_ENDPOINT=${{ secrets.OTLP_HTTP_ENDPOINT }}
             DATABASE_URL=${{ secrets.PROD_DATABASE_URL }}
             SECRET_KEY=${{ secrets.PROD_SECRET_KEY }}
             NVIDIA_API_KEY=${{ secrets.NVIDIA_API_KEY }}

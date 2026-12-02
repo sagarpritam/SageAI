@@ -74,7 +74,11 @@ class GeodynamoHelicalTurbulentSupergridService:
         dynamo_emf_kv = round(78.5 * (alpha / 0.045) * (rm / 800.0), 2)
 
         grid_stability_pct = round(
-            min(99.999, arr["base_induction_efficiency_pct"] + 0.20 * induction_efficiency), 3
+            min(
+                99.999,
+                arr["base_induction_efficiency_pct"] + 0.20 * induction_efficiency,
+            ),
+            3,
         )
 
         record = {
@@ -107,7 +111,9 @@ class GeodynamoHelicalTurbulentSupergridService:
 _INSTANCE: GeodynamoHelicalTurbulentSupergridService = None
 
 
-def get_geodynamo_helical_turbulent_supergrid_service() -> GeodynamoHelicalTurbulentSupergridService:
+def get_geodynamo_helical_turbulent_supergrid_service() -> (
+    GeodynamoHelicalTurbulentSupergridService
+):
     """Return singleton instance of geodynamo turbulent supergrid service."""
     global _INSTANCE
     if _INSTANCE is None:

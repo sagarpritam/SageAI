@@ -69,14 +69,26 @@ class PlanetaryInnermostInnerCoreAnisotropySupergridService:
         array = self.get_array(array_id)
         self._harvest_events_count += 1
 
-        anisotropy = anisotropy_factor_override if anisotropy_factor_override > 0 else array["base_anisotropy_pct"]
+        anisotropy = (
+            anisotropy_factor_override
+            if anisotropy_factor_override > 0
+            else array["base_anisotropy_pct"]
+        )
         # Central baseload power from 360+ GPa gravitational compression & lattice anisotropy:
         # P = P_base * (pressure / 360) * (anisotropy / 3.0) * efficiency
-        harvested_gw = round(7.5 * (array["pressure_gpa"] / 360.0) * (anisotropy / 3.0) * piezo_coupling_efficiency, 3)
+        harvested_gw = round(
+            7.5
+            * (array["pressure_gpa"] / 360.0)
+            * (anisotropy / 3.0)
+            * piezo_coupling_efficiency,
+            3,
+        )
         self._total_baseload_gw += harvested_gw
 
         compression_flux_mw = round(harvested_gw * 82.5, 2)
-        grid_stability = round(99.92 + 0.05 * math.cos(math.radians(array["tilt_angle_deg"])), 2)
+        grid_stability = round(
+            99.92 + 0.05 * math.cos(math.radians(array["tilt_angle_deg"])), 2
+        )
 
         return {
             "array_id": array["array_id"],
@@ -89,7 +101,9 @@ class PlanetaryInnermostInnerCoreAnisotropySupergridService:
             "temperature_k": array["temperature_k"],
             "tilt_angle_deg": array["tilt_angle_deg"],
             "anisotropy_factor_pct": anisotropy,
-            "piezo_coupling_efficiency_pct": round(piezo_coupling_efficiency * 100.0, 1),
+            "piezo_coupling_efficiency_pct": round(
+                piezo_coupling_efficiency * 100.0, 1
+            ),
             "grid_stability_pct": grid_stability,
             "dispatch_duration_s": dispatch_duration_s,
             "innermost_lattice_state": "BCC_ANISOTROPIC_EQUATORIAL_FAST_AXIS_LOCKED",
@@ -105,9 +119,13 @@ class PlanetaryInnermostInnerCoreAnisotropySupergridService:
             "innermost_core_coupling_status": "INNERMOST_INNER_CORE_ANISOTROPY_LOCKED",
         }
 
+
 _instance = None
 
-def get_planetary_innermost_inner_core_anisotropy_supergrid_service() -> PlanetaryInnermostInnerCoreAnisotropySupergridService:
+
+def get_planetary_innermost_inner_core_anisotropy_supergrid_service() -> (
+    PlanetaryInnermostInnerCoreAnisotropySupergridService
+):
     global _instance
     if _instance is None:
         _instance = PlanetaryInnermostInnerCoreAnisotropySupergridService()

@@ -12,14 +12,14 @@ import sys
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from app.services.faltings_almost_etale_shield import (
-    get_faltings_almost_etale_shield_service,
-)
 from app.services.beilinson_bernstein_localization_barrier import (
     get_beilinson_bernstein_localization_barrier_service,
 )
 from app.services.connes_kreimer_hopf_firewall import (
     get_connes_kreimer_hopf_firewall_service,
+)
+from app.services.faltings_almost_etale_shield import (
+    get_faltings_almost_etale_shield_service,
 )
 from app.services.planetary_outer_core_tangent_cylinder_jet_supergrid import (
     get_planetary_outer_core_tangent_cylinder_jet_supergrid_service,
@@ -34,11 +34,15 @@ BOLD = "\033[1m"
 
 def run_wave58_drill():
     print(f"\n{CYAN}{BOLD}{'=' * 70}{RESET}")
-    print(f"{CYAN}{BOLD} SAGEAI WAVE 58 DEDICATED SOVEREIGN VERIFICATION DRILL (v9.8.0){RESET}")
+    print(
+        f"{CYAN}{BOLD} SAGEAI WAVE 58 DEDICATED SOVEREIGN VERIFICATION DRILL (v9.8.0){RESET}"
+    )
     print(f"{CYAN}{BOLD}{'=' * 70}{RESET}\n")
 
     # [1/4] Faltings Almost Étale & Fontaine Period Ring Shield (Cap 194)
-    print(f"{YELLOW}[1/4] Enforcing Faltings p-Adic Hodge Almost Étale Descent (Cap 194)...{RESET}")
+    print(
+        f"{YELLOW}[1/4] Enforcing Faltings p-Adic Hodge Almost Étale Descent (Cap 194)...{RESET}"
+    )
     faltings_svc = get_faltings_almost_etale_shield_service()
     faltings_res = faltings_svc.evaluate_almost_etale_descent(
         scheme_id="FALTINGS-PADIC-CURVE-01",
@@ -54,7 +58,9 @@ def run_wave58_drill():
     )
 
     # [2/4] Beilinson-Bernstein Localization Barrier (Cap 195)
-    print(f"{YELLOW}[2/4] Evaluating Beilinson-Bernstein D-Module Flag Localization (Cap 195)...{RESET}")
+    print(
+        f"{YELLOW}[2/4] Evaluating Beilinson-Bernstein D-Module Flag Localization (Cap 195)...{RESET}"
+    )
     bb_svc = get_beilinson_bernstein_localization_barrier_service()
     bb_res = bb_svc.evaluate_d_module_localization(
         variety_id="BB-SL2-FLAG-01",
@@ -70,7 +76,9 @@ def run_wave58_drill():
     )
 
     # [3/4] Connes-Kreimer Hopf Renormalization Firewall (Cap 196)
-    print(f"{YELLOW}[3/4] Enforcing Connes-Kreimer Hopf Birkhoff Decomposition (Cap 196)...{RESET}")
+    print(
+        f"{YELLOW}[3/4] Enforcing Connes-Kreimer Hopf Birkhoff Decomposition (Cap 196)...{RESET}"
+    )
     ck_svc = get_connes_kreimer_hopf_firewall_service()
     ck_res = ck_svc.evaluate_birkhoff_decomposition(
         graph_id="CK-PHI4-TWO-LOOP-01",
@@ -86,7 +94,9 @@ def run_wave58_drill():
     )
 
     # [4/4] Planetary Outer-Core Tangent Cylinder Jet Supergrid (Option B Wave 58)
-    print(f"{YELLOW}[4/4] Harvesting Outer-Core Tangent Cylinder Circumpolar Jet Power (Wave 58 Option B)...{RESET}")
+    print(
+        f"{YELLOW}[4/4] Harvesting Outer-Core Tangent Cylinder Circumpolar Jet Power (Wave 58 Option B)...{RESET}"
+    )
     tc_svc = get_planetary_outer_core_tangent_cylinder_jet_supergrid_service()
     tc_res = tc_svc.harvest_tangent_jet_power(
         array_id="TC-NORTHERN-ARCTIC-JET-01",
@@ -101,7 +111,9 @@ def run_wave58_drill():
         f"Grid Stability={tc_res['grid_stability_pct']:.2f}% | Status={tc_res['status']}\n"
     )
 
-    print(f"{GREEN}{BOLD}✓ ALL WAVE 58 CAPABILITIES & SUPERGRID DRILLS VERIFIED SUCCESSFULLY!{RESET}\n")
+    print(
+        f"{GREEN}{BOLD}✓ ALL WAVE 58 CAPABILITIES & SUPERGRID DRILLS VERIFIED SUCCESSFULLY!{RESET}\n"
+    )
 
 
 if __name__ == "__main__":

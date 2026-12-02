@@ -6,7 +6,10 @@ from app.services.graber_pandharipande_localization_firewall import (
     graber_pandharipande_localization_firewall,
 )
 
-router = APIRouter(prefix="/api/graber-pandharipande", tags=["Wave 81 - Graber-Pandharipande Localization"])
+router = APIRouter(
+    prefix="/api/graber-pandharipande",
+    tags=["Wave 81 - Graber-Pandharipande Localization"],
+)
 
 
 @router.get("/loci")

@@ -5,7 +5,10 @@ from app.services.planetary_exospheric_geocorona_solar_wind_supergrid import (
     get_planetary_exospheric_geocorona_solar_wind_supergrid_service,
 )
 
-router = APIRouter(prefix="/api/planetary-exospheric-geocorona", tags=["Wave 69 Planetary Exospheric Geocorona"])
+router = APIRouter(
+    prefix="/api/planetary-exospheric-geocorona",
+    tags=["Wave 69 Planetary Exospheric Geocorona"],
+)
 
 
 class ExosphericHarvestRequest(BaseModel):
@@ -17,7 +20,9 @@ class ExosphericHarvestRequest(BaseModel):
 
 @router.get("/shells")
 async def list_shells():
-    return get_planetary_exospheric_geocorona_solar_wind_supergrid_service().list_shells()
+    return (
+        get_planetary_exospheric_geocorona_solar_wind_supergrid_service().list_shells()
+    )
 
 
 @router.post("/harvest-exospheric-power")
@@ -32,4 +37,6 @@ async def harvest_exospheric_power(req: ExosphericHarvestRequest):
 
 @router.get("/metrics")
 async def get_metrics():
-    return get_planetary_exospheric_geocorona_solar_wind_supergrid_service().get_metrics()
+    return (
+        get_planetary_exospheric_geocorona_solar_wind_supergrid_service().get_metrics()
+    )

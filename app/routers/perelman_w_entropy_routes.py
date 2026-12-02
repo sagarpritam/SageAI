@@ -5,7 +5,9 @@ from app.services.perelman_hamilton_ricci_entropy_barrier import (
     get_perelman_hamilton_ricci_entropy_barrier_service,
 )
 
-router = APIRouter(prefix="/api/perelman-w-entropy", tags=["Wave 70 Perelman W-Entropy"])
+router = APIRouter(
+    prefix="/api/perelman-w-entropy", tags=["Wave 70 Perelman W-Entropy"]
+)
 
 
 class WEntropyRequest(BaseModel):

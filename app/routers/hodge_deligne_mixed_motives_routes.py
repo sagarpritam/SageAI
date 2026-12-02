@@ -19,7 +19,9 @@ router = APIRouter(
 
 class EvaluateMixedHodgeRequest(BaseModel):
     structure_id: str = Field(..., description="ID of Mixed Hodge structure")
-    weight_filtration_k: Optional[int] = Field(2, description="Weight filtration index k")
+    weight_filtration_k: Optional[int] = Field(
+        2, description="Weight filtration index k"
+    )
     hodge_filtration_p: Optional[int] = Field(1, description="Hodge filtration index p")
     barrier_gain: Optional[float] = Field(1.25, description="Barrier gain multiplier")
 

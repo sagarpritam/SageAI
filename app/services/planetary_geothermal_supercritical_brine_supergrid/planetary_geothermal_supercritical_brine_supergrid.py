@@ -33,7 +33,9 @@ class PlanetaryGeothermalSupercriticalBrineSupergrid:
             "nominal_baseload_gw": 12.600,
         }
 
-    def harvest_supercritical_brine_power(self, payload: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    def harvest_supercritical_brine_power(
+        self, payload: Dict[str, Any] | None = None
+    ) -> Dict[str, Any]:
         self._dispatches += 1
         req = payload or {}
         gain = float(req.get("enthalpy_gain", 1.04))

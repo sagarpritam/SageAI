@@ -33,7 +33,9 @@ class PlanetaryMagnetosphericPlasmasheetReconnectionSupergrid:
             "nominal_baseload_gw": 13.000,
         }
 
-    def harvest_plasmasheet_power(self, payload: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    def harvest_plasmasheet_power(
+        self, payload: Dict[str, Any] | None = None
+    ) -> Dict[str, Any]:
         self._dispatches += 1
         req = payload or {}
         gain = float(req.get("reconnection_gain", 1.04))

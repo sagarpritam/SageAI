@@ -70,7 +70,9 @@ class YauTianDonaldsonKStabilityShieldService:
         coercivity = var["ding_functional_coercivity"]
 
         futaki_val = round(
-            abs(var["donaldson_futaki_invariant"]) + 1e-6 * (test_configuration_exponent - 1), 6
+            abs(var["donaldson_futaki_invariant"])
+            + 1e-6 * (test_configuration_exponent - 1),
+            6,
         )
         is_k_polystable = futaki_val < 1e-4 and coercivity >= coercivity_threshold
 
@@ -114,7 +116,9 @@ class YauTianDonaldsonKStabilityShieldService:
 _INSTANCE: Optional[YauTianDonaldsonKStabilityShieldService] = None
 
 
-def get_yau_tian_donaldson_k_stability_shield_service() -> YauTianDonaldsonKStabilityShieldService:
+def get_yau_tian_donaldson_k_stability_shield_service() -> (
+    YauTianDonaldsonKStabilityShieldService
+):
     """Return singleton instance of YTD K-stability shield service."""
     global _INSTANCE
     if _INSTANCE is None:

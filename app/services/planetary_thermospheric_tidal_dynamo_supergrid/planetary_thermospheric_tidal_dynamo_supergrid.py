@@ -33,7 +33,9 @@ class PlanetaryThermosphericTidalDynamoSupergrid:
             "nominal_baseload_gw": 12.840,
         }
 
-    def harvest_thermospheric_tidal_power(self, payload: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    def harvest_thermospheric_tidal_power(
+        self, payload: Dict[str, Any] | None = None
+    ) -> Dict[str, Any]:
         self._dispatches += 1
         req = payload or {}
         gain = float(req.get("tidal_gain", 1.04))
@@ -57,4 +59,6 @@ class PlanetaryThermosphericTidalDynamoSupergrid:
         }
 
 
-planetary_thermospheric_tidal_dynamo_supergrid = PlanetaryThermosphericTidalDynamoSupergrid()
+planetary_thermospheric_tidal_dynamo_supergrid = (
+    PlanetaryThermosphericTidalDynamoSupergrid()
+)

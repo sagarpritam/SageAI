@@ -52,10 +52,15 @@ class KashiwaraCrystalGraphBarrierService:
         barrier_gain: float = 1.25,
     ) -> Dict[str, Any]:
         self._evaluations_total += 1
-        base = next((c for c in self._crystals if c["crystal_id"] == crystal_id), self._crystals[0])
+        base = next(
+            (c for c in self._crystals if c["crystal_id"] == crystal_id),
+            self._crystals[0],
+        )
         strength = round(base["kashiwara_barrier_strength_pev"] * barrier_gain, 2)
         suppression = round(
-            base["crystal_graph_suppression_db"] + 2.5 * math.log10(max(barrier_gain, 0.1) + 1.0) + 0.1 * string_cone_dim,
+            base["crystal_graph_suppression_db"]
+            + 2.5 * math.log10(max(barrier_gain, 0.1) + 1.0)
+            + 0.1 * string_cone_dim,
             2,
         )
         return {
@@ -72,8 +77,12 @@ class KashiwaraCrystalGraphBarrierService:
         }
 
     def get_metrics(self) -> Dict[str, Any]:
-        mean_strength = sum(c["kashiwara_barrier_strength_pev"] for c in self._crystals) / len(self._crystals)
-        mean_supp = sum(c["crystal_graph_suppression_db"] for c in self._crystals) / len(self._crystals)
+        mean_strength = sum(
+            c["kashiwara_barrier_strength_pev"] for c in self._crystals
+        ) / len(self._crystals)
+        mean_supp = sum(
+            c["crystal_graph_suppression_db"] for c in self._crystals
+        ) / len(self._crystals)
         return {
             "active_crystals_count": len(self._crystals),
             "evaluations_total": self._evaluations_total,
@@ -86,5 +95,7 @@ class KashiwaraCrystalGraphBarrierService:
 _service = KashiwaraCrystalGraphBarrierService()
 
 
-def get_kashiwara_crystal_graph_barrier_service() -> KashiwaraCrystalGraphBarrierService:
+def get_kashiwara_crystal_graph_barrier_service() -> (
+    KashiwaraCrystalGraphBarrierService
+):
     return _service

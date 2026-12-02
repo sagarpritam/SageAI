@@ -19,7 +19,9 @@ def list_links():
 
 @router.post("/evaluate-link")
 def evaluate_link(req: EvaluateLinkRequest):
-    return get_sarkisov_link_shield().evaluate_link(req.link_id, req.link_type, req.degree_drop)
+    return get_sarkisov_link_shield().evaluate_link(
+        req.link_id, req.link_type, req.degree_drop
+    )
 
 
 @router.get("/metrics")

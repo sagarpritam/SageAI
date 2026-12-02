@@ -35,11 +35,15 @@ class GiventalQuantizationRMatrixFirewall:
             "total": len(self._operators),
         }
 
-    def evaluate_r_matrix(self, payload: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    def evaluate_r_matrix(
+        self, payload: Dict[str, Any] | None = None
+    ) -> Dict[str, Any]:
         self._evaluations += 1
         req = payload or {}
         oid = str(req.get("operator_id") or "givental-symplectic-loop-r")
-        selected = next((o for o in self._operators if o["id"] == oid), self._operators[0])
+        selected = next(
+            (o for o in self._operators if o["id"] == oid), self._operators[0]
+        )
         return {
             "status": "GIVENTAL_R_MATRIX_LOCKED",
             "capability": "259",

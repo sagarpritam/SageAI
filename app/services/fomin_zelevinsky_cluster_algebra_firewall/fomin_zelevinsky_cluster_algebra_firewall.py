@@ -52,10 +52,15 @@ class FominZelevinskyClusterAlgebraFirewallService:
         firewall_gain: float = 1.25,
     ) -> Dict[str, Any]:
         self._evaluations_total += 1
-        base = next((c for c in self._clusters if c["cluster_id"] == cluster_id), self._clusters[0])
+        base = next(
+            (c for c in self._clusters if c["cluster_id"] == cluster_id),
+            self._clusters[0],
+        )
         strength = round(base["fz_firewall_strength_pev"] * firewall_gain, 2)
         suppression = round(
-            base["cluster_algebra_suppression_db"] + 2.5 * math.log10(max(firewall_gain, 0.1) + 1.0) + 0.1 * seed_rank,
+            base["cluster_algebra_suppression_db"]
+            + 2.5 * math.log10(max(firewall_gain, 0.1) + 1.0)
+            + 0.1 * seed_rank,
             2,
         )
         return {
@@ -72,8 +77,12 @@ class FominZelevinskyClusterAlgebraFirewallService:
         }
 
     def get_metrics(self) -> Dict[str, Any]:
-        mean_strength = sum(c["fz_firewall_strength_pev"] for c in self._clusters) / len(self._clusters)
-        mean_supp = sum(c["cluster_algebra_suppression_db"] for c in self._clusters) / len(self._clusters)
+        mean_strength = sum(
+            c["fz_firewall_strength_pev"] for c in self._clusters
+        ) / len(self._clusters)
+        mean_supp = sum(
+            c["cluster_algebra_suppression_db"] for c in self._clusters
+        ) / len(self._clusters)
         return {
             "active_clusters_count": len(self._clusters),
             "evaluations_total": self._evaluations_total,
@@ -86,5 +95,7 @@ class FominZelevinskyClusterAlgebraFirewallService:
 _service = FominZelevinskyClusterAlgebraFirewallService()
 
 
-def get_fomin_zelevinsky_cluster_algebra_firewall_service() -> FominZelevinskyClusterAlgebraFirewallService:
+def get_fomin_zelevinsky_cluster_algebra_firewall_service() -> (
+    FominZelevinskyClusterAlgebraFirewallService
+):
     return _service

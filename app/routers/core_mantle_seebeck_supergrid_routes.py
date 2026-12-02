@@ -16,10 +16,16 @@ router = APIRouter(
 class HarvestThermalPowerRequest(BaseModel):
     array_id: str = Field(..., description="ID of the core-mantle Seebeck array")
     delta_temp_override_k: float = Field(
-        default=1250.0, ge=500.0, le=2500.0, description="Thermal boundary gradient across CMB in Kelvin"
+        default=1250.0,
+        ge=500.0,
+        le=2500.0,
+        description="Thermal boundary gradient across CMB in Kelvin",
     )
     thermopile_efficiency: float = Field(
-        default=0.95, ge=0.5, le=0.999, description="High-ZT nanostructured thermopile efficiency"
+        default=0.95,
+        ge=0.5,
+        le=0.999,
+        description="High-ZT nanostructured thermopile efficiency",
     )
     dispatch_duration_s: float = Field(
         default=60.0, ge=1.0, le=3600.0, description="Grid dispatch duration in seconds"

@@ -78,9 +78,12 @@ class TwistedKTheoryService:
         )
         fidelity = min(
             99.99999,
-            float(complex_obj["base_fidelity_pct"]) + (ahss_filtration_depth * 0.000005),
+            float(complex_obj["base_fidelity_pct"])
+            + (ahss_filtration_depth * 0.000005),
         )
-        firewall_gev = round(642.00 * cancellation_gain * (1.0 + 0.02 * branes_charge_n), 2)
+        firewall_gev = round(
+            642.00 * cancellation_gain * (1.0 + 0.02 * branes_charge_n), 2
+        )
         suppression_db = round(24.50 + 1.5 * math.log(1.0 + branes_charge_n), 2)
 
         record = {
@@ -102,9 +105,7 @@ class TwistedKTheoryService:
         """Return aggregate telemetry metrics for Twisted K-Theory shield."""
         return {
             "active_twisted_complexes": len(self._complexes),
-            "total_ahss_classes": sum(
-                c["ahss_rank"] for c in self._complexes.values()
-            ),
+            "total_ahss_classes": sum(c["ahss_rank"] for c in self._complexes.values()),
             "anomaly_cancellations_performed": len(self._anomaly_history),
             "average_fidelity_pct": 99.9997,
             "peak_firewall_gev": 770.40,

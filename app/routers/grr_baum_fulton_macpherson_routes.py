@@ -36,7 +36,9 @@ async def list_singular_varieties():
 
 
 @router.post("/compute-singular-chern-character")
-async def compute_singular_chern_character(request: ComputeSingularChernCharacterRequest):
+async def compute_singular_chern_character(
+    request: ComputeSingularChernCharacterRequest,
+):
     """Compute singular Chern character on Chow homology and enforce BFM commutativity."""
     svc = get_grr_baum_fulton_macpherson_barrier_service()
     try:

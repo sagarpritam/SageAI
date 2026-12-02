@@ -16,16 +16,19 @@ router = APIRouter(
     tags=["Donaldson Gauge Moduli Firewall"],
 )
 
+
 class EvaluateDonaldsonInvariantsRequest(BaseModel):
     manifold_id: str = Field(..., description="ID of 4-manifold to evaluate")
     second_chern_number: Optional[int] = Field(2, description="Second Chern number c2")
     b2_plus: Optional[int] = Field(3, description="Positive second Betti number b2+")
     firewall_gain: Optional[float] = Field(1.25, description="Firewall gain multiplier")
 
+
 @router.get("/manifolds")
 async def list_manifolds():
     service = get_donaldson_gauge_moduli_firewall_service()
     return {"manifolds": service.list_manifolds()}
+
 
 @router.post("/evaluate-donaldson-invariants")
 async def evaluate_donaldson_invariants(request: EvaluateDonaldsonInvariantsRequest):
@@ -39,6 +42,7 @@ async def evaluate_donaldson_invariants(request: EvaluateDonaldsonInvariantsRequ
         )
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
 
 @router.get("/metrics")
 async def get_metrics():

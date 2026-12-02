@@ -33,11 +33,15 @@ class TianMabuchiKEnergyBarrier:
             "total": len(self._functionals),
         }
 
-    def evaluate_k_energy(self, payload: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    def evaluate_k_energy(
+        self, payload: Dict[str, Any] | None = None
+    ) -> Dict[str, Any]:
         self._evaluations += 1
         req = payload or {}
         fid = str(req.get("functional_id") or "tm-mabuchi-k-energy")
-        selected = next((f for f in self._functionals if f["id"] == fid), self._functionals[0])
+        selected = next(
+            (f for f in self._functionals if f["id"] == fid), self._functionals[0]
+        )
         return {
             "status": "TIAN_MABUCHI_LOCKED",
             "capability": "282",

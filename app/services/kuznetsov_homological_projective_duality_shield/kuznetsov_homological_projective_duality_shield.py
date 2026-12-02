@@ -33,13 +33,17 @@ class KuznetsovHomologicalProjectiveDualityShield:
             "category_id": category_id,
             "lefschetz_length": lefschetz_length,
             "hpd_dual_exists": dual_exists,
-            "status": "HPD_DUAL_SEALED" if dual_exists else "NO_LEFSCHETZ_DECOMPOSITION",
+            "status": "HPD_DUAL_SEALED"
+            if dual_exists
+            else "NO_LEFSCHETZ_DECOMPOSITION",
         }
 
     def get_metrics(self) -> Dict:
         return {
             "total_categories": len(self._categories),
-            "sealed_categories": sum(1 for c in self._categories.values() if c.hpd_dual_exists),
+            "sealed_categories": sum(
+                1 for c in self._categories.values() if c.hpd_dual_exists
+            ),
             "evaluations": self._evaluations,
         }
 

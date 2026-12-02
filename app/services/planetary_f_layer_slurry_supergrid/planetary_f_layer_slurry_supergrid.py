@@ -67,7 +67,11 @@ class PlanetaryFLayerSlurrySupergridService:
     ) -> Dict[str, Any]:
         arr = self.get_array(array_id)
 
-        rate = sedimentation_rate_override_mm_yr if sedimentation_rate_override_mm_yr > 0 else arr["iron_sedimentation_rate_mm_yr"]
+        rate = (
+            sedimentation_rate_override_mm_yr
+            if sedimentation_rate_override_mm_yr > 0
+            else arr["iron_sedimentation_rate_mm_yr"]
+        )
         depth = arr["depth_km"]
         thickness = arr["layer_thickness_km"]
         buoyancy = arr["stratification_buoyancy_ms2"]
@@ -85,7 +89,9 @@ class PlanetaryFLayerSlurrySupergridService:
         )
 
         # Stratification Brunt-Vaisala frequency
-        strat_freq = round(math.sqrt(max(1e-6, buoyancy / (thickness * 1000.0))) * 1000.0, 4)
+        strat_freq = round(
+            math.sqrt(max(1e-6, buoyancy / (thickness * 1000.0))) * 1000.0, 4
+        )
 
         grid_stability_pct = round(
             min(99.99, arr["base_stability_pct"] + 0.01),
@@ -106,7 +112,9 @@ class PlanetaryFLayerSlurrySupergridService:
             "temperature_k": arr["temperature_k"],
             "sedimentation_rate_mm_yr": rate,
             "stratification_frequency_rad_s": strat_freq,
-            "magnetostrictive_efficiency_pct": round(magnetostrictive_efficiency * 100.0, 1),
+            "magnetostrictive_efficiency_pct": round(
+                magnetostrictive_efficiency * 100.0, 1
+            ),
             "grid_stability_pct": grid_stability_pct,
             "dispatch_duration_s": dispatch_duration_s,
             "slurry_phase": "STABLY_STRATIFIED_EPSILON_FE_SEDIMENT",
@@ -126,7 +134,9 @@ class PlanetaryFLayerSlurrySupergridService:
 _instance: PlanetaryFLayerSlurrySupergridService | None = None
 
 
-def get_planetary_f_layer_slurry_supergrid_service() -> PlanetaryFLayerSlurrySupergridService:
+def get_planetary_f_layer_slurry_supergrid_service() -> (
+    PlanetaryFLayerSlurrySupergridService
+):
     global _instance
     if _instance is None:
         _instance = PlanetaryFLayerSlurrySupergridService()

@@ -16,16 +16,19 @@ router = APIRouter(
     tags=["Scholze Perfectoid Spaces Shield"],
 )
 
+
 class EvaluateTiltingEquivalenceRequest(BaseModel):
     space_id: str = Field(..., description="ID of space to evaluate")
     prime_p: Optional[int] = Field(5, description="p-adic prime parameter")
     tilt_precision: Optional[int] = Field(4, description="Tilting precision degree")
     shield_gain: Optional[float] = Field(1.25, description="Shield gain multiplier")
 
+
 @router.get("/spaces")
 async def list_spaces():
     service = get_scholze_perfectoid_spaces_shield_service()
     return {"spaces": service.list_spaces()}
+
 
 @router.post("/evaluate-tilting-equivalence")
 async def evaluate_tilting_equivalence(request: EvaluateTiltingEquivalenceRequest):
@@ -39,6 +42,7 @@ async def evaluate_tilting_equivalence(request: EvaluateTiltingEquivalenceReques
         )
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
 
 @router.get("/metrics")
 async def get_metrics():

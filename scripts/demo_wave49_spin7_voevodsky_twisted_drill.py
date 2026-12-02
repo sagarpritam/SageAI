@@ -12,10 +12,12 @@ from pathlib import Path
 # Add project root to path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from app.services.rydberg_polariton_supergrid import (
+    get_rydberg_polariton_supergrid_service,
+)
 from app.services.spin7_cayley_shield import get_spin7_cayley_shield_service
-from app.services.voevodsky_motivic_shield import get_voevodsky_motivic_shield_service
 from app.services.twisted_k_theory import get_twisted_k_theory_service
-from app.services.rydberg_polariton_supergrid import get_rydberg_polariton_supergrid_service
+from app.services.voevodsky_motivic_shield import get_voevodsky_motivic_shield_service
 
 
 def run_wave49_drill() -> None:

@@ -51,7 +51,9 @@ class PlanetaryCoupledDynasphereResonanceSupergridService:
         return self.list_nodes()
 
     def get_node(self, node_id: str) -> Dict[str, Any]:
-        return self._nodes.get(node_id, self._nodes["DYNASPHERE-WHOLE-EARTH-RESONATOR-01"])
+        return self._nodes.get(
+            node_id, self._nodes["DYNASPHERE-WHOLE-EARTH-RESONATOR-01"]
+        )
 
     def harvest_dynasphere_resonance_power(
         self,
@@ -63,14 +65,25 @@ class PlanetaryCoupledDynasphereResonanceSupergridService:
         node = self.get_node(node_id)
         self._harvest_events_count += 1
 
-        multiplier = resonance_multiplier_override if resonance_multiplier_override > 0 else 1.05
+        multiplier = (
+            resonance_multiplier_override if resonance_multiplier_override > 0 else 1.05
+        )
         # Dynasphere multi-harmonic standing wave power:
         # P = 8.0 * (depth / 6371) * (pressure / 364) * multiplier * efficiency
-        harvested_gw = round(8.0 * (node["core_depth_span_km"] / 6371.0) * (node["central_pressure_gpa"] / 364.0) * multiplier * telluric_waveguide_efficiency, 3)
+        harvested_gw = round(
+            8.0
+            * (node["core_depth_span_km"] / 6371.0)
+            * (node["central_pressure_gpa"] / 364.0)
+            * multiplier
+            * telluric_waveguide_efficiency,
+            3,
+        )
         self._total_baseload_gw += harvested_gw
 
         standing_wave_flux_mw = round(harvested_gw * 86.4, 2)
-        grid_stability = round(99.96 + 0.02 * math.sin(node["resonant_frequency_mhz"]), 2)
+        grid_stability = round(
+            99.96 + 0.02 * math.sin(node["resonant_frequency_mhz"]), 2
+        )
 
         return {
             "node_id": node["node_id"],
@@ -81,7 +94,9 @@ class PlanetaryCoupledDynasphereResonanceSupergridService:
             "standing_wave_mode": node["standing_wave_mode"],
             "core_depth_span_km": node["core_depth_span_km"],
             "central_pressure_gpa": node["central_pressure_gpa"],
-            "telluric_waveguide_efficiency_pct": round(telluric_waveguide_efficiency * 100.0, 1),
+            "telluric_waveguide_efficiency_pct": round(
+                telluric_waveguide_efficiency * 100.0, 1
+            ),
             "grid_stability_pct": grid_stability,
             "dispatch_duration_s": dispatch_duration_s,
             "dynasphere_resonance_state": "WHOLE_EARTH_COUPLING_RESONANCE_LOCKED",
@@ -97,9 +112,13 @@ class PlanetaryCoupledDynasphereResonanceSupergridService:
             "dynasphere_coupling_status": "COUPLED_DYNASPHERE_RESONANCE_LOCKED",
         }
 
+
 _instance = None
 
-def get_planetary_coupled_dynasphere_resonance_supergrid_service() -> PlanetaryCoupledDynasphereResonanceSupergridService:
+
+def get_planetary_coupled_dynasphere_resonance_supergrid_service() -> (
+    PlanetaryCoupledDynasphereResonanceSupergridService
+):
     global _instance
     if _instance is None:
         _instance = PlanetaryCoupledDynasphereResonanceSupergridService()

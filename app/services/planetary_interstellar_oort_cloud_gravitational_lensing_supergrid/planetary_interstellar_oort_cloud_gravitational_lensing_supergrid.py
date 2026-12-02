@@ -14,9 +14,15 @@ class OortLensNode:
 class PlanetaryInterstellarOortCloudGravitationalLensingSupergrid:
     def __init__(self) -> None:
         self._nodes: Dict[str, OortLensNode] = {
-            "sgl-focal-550au-01": OortLensNode("sgl-focal-550au-01", 550.0, 1.0e9, 4.90, True),
-            "sgl-focal-650au-02": OortLensNode("sgl-focal-650au-02", 650.0, 1.1e9, 4.65, True),
-            "sgl-oort-rim-03": OortLensNode("sgl-oort-rim-03", 800.0, 1.2e9, 4.45, True),
+            "sgl-focal-550au-01": OortLensNode(
+                "sgl-focal-550au-01", 550.0, 1.0e9, 4.90, True
+            ),
+            "sgl-focal-650au-02": OortLensNode(
+                "sgl-focal-650au-02", 650.0, 1.1e9, 4.65, True
+            ),
+            "sgl-oort-rim-03": OortLensNode(
+                "sgl-oort-rim-03", 800.0, 1.2e9, 4.45, True
+            ),
         }
         self._harvest_events = 0
         self._nominal_baseload_gw = 14.000
@@ -55,5 +61,7 @@ class PlanetaryInterstellarOortCloudGravitationalLensingSupergrid:
 _instance = PlanetaryInterstellarOortCloudGravitationalLensingSupergrid()
 
 
-def get_planetary_oort_lens_supergrid() -> PlanetaryInterstellarOortCloudGravitationalLensingSupergrid:
+def get_planetary_oort_lens_supergrid() -> (
+    PlanetaryInterstellarOortCloudGravitationalLensingSupergrid
+):
     return _instance

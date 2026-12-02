@@ -6,7 +6,9 @@ from app.services.dubrovin_frobenius_manifold_shield import (
     dubrovin_frobenius_manifold_shield,
 )
 
-router = APIRouter(prefix="/api/dubrovin-frobenius", tags=["Wave 80 - Dubrovin Frobenius"])
+router = APIRouter(
+    prefix="/api/dubrovin-frobenius", tags=["Wave 80 - Dubrovin Frobenius"]
+)
 
 
 @router.get("/manifolds")

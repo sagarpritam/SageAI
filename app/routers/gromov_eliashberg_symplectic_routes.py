@@ -19,19 +19,33 @@ router = APIRouter(
 
 
 class EvaluateSymplecticCapacityRequest(BaseModel):
-    manifold_id: str = Field("GROMOV-CYLINDER-PHASE-01", description="Identifier of the symplectic manifold / cylinder")
-    ball_radius: float = Field(1.0, ge=0.1, le=10.0, description="Phase-space ball radius R")
-    cylinder_radius: float = Field(1.0, ge=0.1, le=10.0, description="Phase-space cylinder radius r")
-    firewall_gain: float = Field(1.25, ge=0.1, le=10.0, description="Symplectic capacity firewall gain")
+    manifold_id: str = Field(
+        "GROMOV-CYLINDER-PHASE-01",
+        description="Identifier of the symplectic manifold / cylinder",
+    )
+    ball_radius: float = Field(
+        1.0, ge=0.1, le=10.0, description="Phase-space ball radius R"
+    )
+    cylinder_radius: float = Field(
+        1.0, ge=0.1, le=10.0, description="Phase-space cylinder radius r"
+    )
+    firewall_gain: float = Field(
+        1.25, ge=0.1, le=10.0, description="Symplectic capacity firewall gain"
+    )
 
 
 @router.get("/manifolds", summary="List Gromov-Eliashberg Symplectic Manifolds")
-async def list_manifolds(_user: Dict[str, Any] = Depends(get_current_user)) -> Dict[str, Any]:
+async def list_manifolds(
+    _user: Dict[str, Any] = Depends(get_current_user),
+) -> Dict[str, Any]:
     svc = get_gromov_eliashberg_symplectic_firewall_service()
     return {"manifolds": svc.get_manifolds()}
 
 
-@router.post("/evaluate-symplectic-capacity", summary="Evaluate Symplectic Capacity & Non-Squeezing Rigidity")
+@router.post(
+    "/evaluate-symplectic-capacity",
+    summary="Evaluate Symplectic Capacity & Non-Squeezing Rigidity",
+)
 async def evaluate_symplectic_capacity(
     req: EvaluateSymplecticCapacityRequest,
     _user: Dict[str, Any] = Depends(get_current_user),
@@ -46,6 +60,8 @@ async def evaluate_symplectic_capacity(
 
 
 @router.get("/metrics", summary="Get Gromov-Eliashberg Firewall Telemetry Metrics")
-async def get_metrics(_user: Dict[str, Any] = Depends(get_current_user)) -> Dict[str, Any]:
+async def get_metrics(
+    _user: Dict[str, Any] = Depends(get_current_user),
+) -> Dict[str, Any]:
     svc = get_gromov_eliashberg_symplectic_firewall_service()
     return svc.get_metrics()

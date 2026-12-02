@@ -46,7 +46,9 @@ class StarkRegulatorSpecialValuesFirewallService:
         return self.list_regulators()
 
     def get_regulator(self, regulator_id: str) -> Dict[str, Any]:
-        return self._regulators.get(regulator_id, self._regulators["STARK-RANK1-ABELIAN-01"])
+        return self._regulators.get(
+            regulator_id, self._regulators["STARK-RANK1-ABELIAN-01"]
+        )
 
     def evaluate_stark_regulator(
         self,
@@ -59,8 +61,13 @@ class StarkRegulatorSpecialValuesFirewallService:
         self._evaluations_count += 1
 
         defect = round(0.0000007 / (vanishing_order_r + class_number_h + 1), 8)
-        firewall_strength = round(650.0 * firewall_gain + (vanishing_order_r * 4.0) + (class_number_h * 2.0), 2)
-        suppression_db = round(208.5 + 3.6 * math.log(vanishing_order_r + 2) + 0.4 * class_number_h, 2)
+        firewall_strength = round(
+            650.0 * firewall_gain + (vanishing_order_r * 4.0) + (class_number_h * 2.0),
+            2,
+        )
+        suppression_db = round(
+            208.5 + 3.6 * math.log(vanishing_order_r + 2) + 0.4 * class_number_h, 2
+        )
 
         return {
             "regulator_id": reg["regulator_id"],
@@ -88,7 +95,9 @@ class StarkRegulatorSpecialValuesFirewallService:
 _instance = None
 
 
-def get_stark_regulator_special_values_firewall_service() -> StarkRegulatorSpecialValuesFirewallService:
+def get_stark_regulator_special_values_firewall_service() -> (
+    StarkRegulatorSpecialValuesFirewallService
+):
     global _instance
     if _instance is None:
         _instance = StarkRegulatorSpecialValuesFirewallService()

@@ -4,7 +4,9 @@ from fastapi import APIRouter
 
 from app.services.kontsevich_manin_gw_shield import kontsevich_manin_gw_shield
 
-router = APIRouter(prefix="/api/kontsevich-manin", tags=["Wave 81 - Kontsevich-Manin GW"])
+router = APIRouter(
+    prefix="/api/kontsevich-manin", tags=["Wave 81 - Kontsevich-Manin GW"]
+)
 
 
 @router.get("/axioms")

@@ -43,11 +43,15 @@ class BeilinsonDrinfeldChiralOperadBarrier:
             "total": len(self._operads),
         }
 
-    def evaluate_bd_operad(self, payload: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    def evaluate_bd_operad(
+        self, payload: Dict[str, Any] | None = None
+    ) -> Dict[str, Any]:
         self._evaluations += 1
         req = payload or {}
         operad_id = str(req.get("operad_id") or "bd-ran-space-factorization")
-        selected = next((o for o in self._operads if o["id"] == operad_id), self._operads[0])
+        selected = next(
+            (o for o in self._operads if o["id"] == operad_id), self._operads[0]
+        )
         return {
             "status": "BD_CHIRAL_OPERAD_LOCKED",
             "capability": "255",

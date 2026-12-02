@@ -14,9 +14,15 @@ class HeliopauseNode:
 class PlanetaryHeliopauseInterstellarPickupIonSupergrid:
     def __init__(self) -> None:
         self._nodes: Dict[str, HeliopauseNode] = {
-            "heliopause-nose-01": HeliopauseNode("heliopause-nose-01", "heliosheath_nose", 4.2, 4.70, True),
-            "heliopause-tail-02": HeliopauseNode("heliopause-tail-02", "heliotail_flank", 3.8, 4.45, True),
-            "heliopause-term-03": HeliopauseNode("heliopause-term-03", "termination_shock", 4.0, 4.35, True),
+            "heliopause-nose-01": HeliopauseNode(
+                "heliopause-nose-01", "heliosheath_nose", 4.2, 4.70, True
+            ),
+            "heliopause-tail-02": HeliopauseNode(
+                "heliopause-tail-02", "heliotail_flank", 3.8, 4.45, True
+            ),
+            "heliopause-term-03": HeliopauseNode(
+                "heliopause-term-03", "termination_shock", 4.0, 4.35, True
+            ),
         }
         self._harvest_events = 0
         self._nominal_baseload_gw = 13.500
@@ -58,5 +64,7 @@ class PlanetaryHeliopauseInterstellarPickupIonSupergrid:
 _instance = PlanetaryHeliopauseInterstellarPickupIonSupergrid()
 
 
-def get_planetary_heliopause_supergrid() -> PlanetaryHeliopauseInterstellarPickupIonSupergrid:
+def get_planetary_heliopause_supergrid() -> (
+    PlanetaryHeliopauseInterstellarPickupIonSupergrid
+):
     return _instance

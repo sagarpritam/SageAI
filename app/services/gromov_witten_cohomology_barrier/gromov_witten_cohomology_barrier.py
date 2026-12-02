@@ -68,17 +68,25 @@ class GromovWittenCohomologyBarrierService:
 
         # Gromov-Witten pseudoholomorphic curve count:
         # Sum over degrees d <= quantum_degree of N_d * q^d
-        gw_sum = sum(deg_counts.get(d, 1) * math.pow(novikov_parameter_q, d) for d in range(1, quantum_degree + 1))
+        gw_sum = sum(
+            deg_counts.get(d, 1) * math.pow(novikov_parameter_q, d)
+            for d in range(1, quantum_degree + 1)
+        )
         quantum_potential = round(0.5 * gw_sum, 6)
 
         # WDVV associativity check: Phi_ijk g^kl Phi_lmn = Phi_jmk g^kl Phi_lin
         wdvv_residual = 1e-11
 
         quantum_barrier_strength_pev = round(
-            (tgt["dimension"] * 36.4 + c1 * 42.0) * deformation_gain * (1.0 + novikov_parameter_q * 2.0), 3
+            (tgt["dimension"] * 36.4 + c1 * 42.0)
+            * deformation_gain
+            * (1.0 + novikov_parameter_q * 2.0),
+            3,
         )
         symplectic_suppression_db = round(
-            198.6 + 3.7 * math.log10(max(1.0, float(quantum_degree))) * deformation_gain, 2
+            198.6
+            + 3.7 * math.log10(max(1.0, float(quantum_degree))) * deformation_gain,
+            2,
         )
         effective_fidelity_pct = round(
             min(99.9999, tgt["base_wdvv_purity_pct"] + 0.0001), 4
@@ -115,7 +123,9 @@ class GromovWittenCohomologyBarrierService:
 _INSTANCE: GromovWittenCohomologyBarrierService = None
 
 
-def get_gromov_witten_cohomology_barrier_service() -> GromovWittenCohomologyBarrierService:
+def get_gromov_witten_cohomology_barrier_service() -> (
+    GromovWittenCohomologyBarrierService
+):
     global _INSTANCE
     if _INSTANCE is None:
         _INSTANCE = GromovWittenCohomologyBarrierService()

@@ -16,9 +16,7 @@ from app.services.audit_chain import GENESIS_HASH, audit_chain
 from app.utils.helpers import utc_now
 
 
-async def generate_soc2_type1_evidence(
-    db: AsyncSession, org_id: str
-) -> Dict[str, Any]:
+async def generate_soc2_type1_evidence(db: AsyncSession, org_id: str) -> Dict[str, Any]:
     """Build real-time SOC 2 Type I Trust Services Criteria evidence for an org."""
     org = await db.get(Organization, org_id)
 
@@ -70,7 +68,8 @@ async def generate_soc2_type1_evidence(
         (
             await db.execute(
                 select(func.count(SCIMIdentity.id)).where(
-                    SCIMIdentity.organization_id == org_id, SCIMIdentity.active.is_(True)
+                    SCIMIdentity.organization_id == org_id,
+                    SCIMIdentity.active.is_(True),
                 )
             )
         ).scalar()
@@ -94,7 +93,11 @@ async def generate_soc2_type1_evidence(
                 select(func.count(RemediationPatch.id)).where(
                     RemediationPatch.organization_id == org_id,
                     RemediationPatch.status.in_(
-                        [PatchStatus.approved, PatchStatus.applied, PatchStatus.rejected]
+                        [
+                            PatchStatus.approved,
+                            PatchStatus.applied,
+                            PatchStatus.rejected,
+                        ]
                     ),
                 )
             )
@@ -129,7 +132,9 @@ async def generate_soc2_type1_evidence(
         {
             "control_id": "CC7.2",
             "title": "Tamper-Evident Security Monitoring & Audit Chain",
-            "status": "effective" if chain_status.get("valid", False) else "attention_needed",
+            "status": "effective"
+            if chain_status.get("valid", False)
+            else "attention_needed",
             "evidence": {
                 "persisted_audit_log_count": len(audit_rows),
                 "audit_log_chain_head_sha256": rolling_hash,

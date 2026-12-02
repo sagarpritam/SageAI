@@ -5,7 +5,9 @@ from app.services.ben_zvi_nadler_spectral_langlands_barrier import (
     get_ben_zvi_nadler_spectral_langlands_barrier_service,
 )
 
-router = APIRouter(prefix="/api/ben-zvi-nadler-betti", tags=["Wave 74 Ben-Zvi-Nadler Betti"])
+router = APIRouter(
+    prefix="/api/ben-zvi-nadler-betti", tags=["Wave 74 Ben-Zvi-Nadler Betti"]
+)
 
 
 class BettiLanglandsRequest(BaseModel):

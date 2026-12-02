@@ -6,7 +6,9 @@ from app.services.givental_quantization_r_matrix_firewall import (
     givental_quantization_r_matrix_firewall,
 )
 
-router = APIRouter(prefix="/api/givental-r-matrix", tags=["Wave 79 - Givental R-Matrix"])
+router = APIRouter(
+    prefix="/api/givental-r-matrix", tags=["Wave 79 - Givental R-Matrix"]
+)
 
 
 @router.get("/operators")

@@ -50,7 +50,9 @@ class WeilConjecturesFrobeniusPurityBarrierService:
         return self.list_varieties()
 
     def get_variety(self, variety_id: str) -> Dict[str, Any]:
-        return self._varieties.get(variety_id, self._varieties["WEIL-ELLIPTIC-CURVE-FQ-01"])
+        return self._varieties.get(
+            variety_id, self._varieties["WEIL-ELLIPTIC-CURVE-FQ-01"]
+        )
 
     def evaluate_frobenius_purity(
         self,
@@ -62,10 +64,17 @@ class WeilConjecturesFrobeniusPurityBarrierService:
         variety = self.get_variety(variety_id)
         self._evaluations_count += 1
 
-        eigenvalue_modulus = round(math.pow(finite_field_q, cohomology_weight_w / 2.0), 4)
+        eigenvalue_modulus = round(
+            math.pow(finite_field_q, cohomology_weight_w / 2.0), 4
+        )
         defect = round(0.0000025 / (finite_field_q + cohomology_weight_w + 1), 8)
-        barrier_strength = round(608.0 * barrier_gain + (finite_field_q * 1.2) + (cohomology_weight_w * 4.0), 2)
-        suppression_db = round(203.5 + 3.4 * math.log(finite_field_q + 1) + 0.6 * cohomology_weight_w, 2)
+        barrier_strength = round(
+            608.0 * barrier_gain + (finite_field_q * 1.2) + (cohomology_weight_w * 4.0),
+            2,
+        )
+        suppression_db = round(
+            203.5 + 3.4 * math.log(finite_field_q + 1) + 0.6 * cohomology_weight_w, 2
+        )
 
         return {
             "variety_id": variety["variety_id"],
@@ -94,7 +103,9 @@ class WeilConjecturesFrobeniusPurityBarrierService:
 _instance = None
 
 
-def get_weil_conjectures_frobenius_purity_barrier_service() -> WeilConjecturesFrobeniusPurityBarrierService:
+def get_weil_conjectures_frobenius_purity_barrier_service() -> (
+    WeilConjecturesFrobeniusPurityBarrierService
+):
     global _instance
     if _instance is None:
         _instance = WeilConjecturesFrobeniusPurityBarrierService()

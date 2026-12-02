@@ -13,8 +13,12 @@ class QuarticRecord:
 class IskovskikhManinQuarticBarrier:
     def __init__(self) -> None:
         self._quartics: Dict[str, QuarticRecord] = {
-            "smooth-quartic-3fold": QuarticRecord("smooth-quartic-3fold", 4, True, True),
-            "weighted-quartic-3fold": QuarticRecord("weighted-quartic-3fold", 4, True, True),
+            "smooth-quartic-3fold": QuarticRecord(
+                "smooth-quartic-3fold", 4, True, True
+            ),
+            "weighted-quartic-3fold": QuarticRecord(
+                "weighted-quartic-3fold", 4, True, True
+            ),
             "fano-index1-deg4": QuarticRecord("fano-index1-deg4", 4, True, True),
         }
         self._evaluations = 0
@@ -42,7 +46,9 @@ class IskovskikhManinQuarticBarrier:
     def get_metrics(self) -> Dict:
         return {
             "total_quartics": len(self._quartics),
-            "non_rational_quartics": sum(1 for q in self._quartics.values() if q.non_rational),
+            "non_rational_quartics": sum(
+                1 for q in self._quartics.values() if q.non_rational
+            ),
             "evaluations": self._evaluations,
         }
 

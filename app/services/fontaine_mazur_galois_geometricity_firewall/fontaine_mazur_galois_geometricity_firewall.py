@@ -46,7 +46,9 @@ class FontaineMazurGaloisGeometricityFirewallService:
         return self.list_representations()
 
     def get_representation(self, rep_id: str) -> Dict[str, Any]:
-        return self._representations.get(rep_id, self._representations["FONTAINE-MAZUR-GL2-DE-RHAM-01"])
+        return self._representations.get(
+            rep_id, self._representations["FONTAINE-MAZUR-GL2-DE-RHAM-01"]
+        )
 
     def evaluate_galois_geometricity(
         self,
@@ -59,8 +61,12 @@ class FontaineMazurGaloisGeometricityFirewallService:
         self._evaluations_count += 1
 
         defect = round(0.0000010 / (prime_p + hodge_tate_span + 1), 8)
-        firewall_strength = round(638.0 * firewall_gain + (prime_p * 1.5) + (hodge_tate_span * 3.0), 2)
-        suppression_db = round(207.0 + 3.5 * math.log(prime_p + 1) + 0.5 * hodge_tate_span, 2)
+        firewall_strength = round(
+            638.0 * firewall_gain + (prime_p * 1.5) + (hodge_tate_span * 3.0), 2
+        )
+        suppression_db = round(
+            207.0 + 3.5 * math.log(prime_p + 1) + 0.5 * hodge_tate_span, 2
+        )
 
         return {
             "rep_id": rep["rep_id"],
@@ -88,7 +94,9 @@ class FontaineMazurGaloisGeometricityFirewallService:
 _instance = None
 
 
-def get_fontaine_mazur_galois_geometricity_firewall_service() -> FontaineMazurGaloisGeometricityFirewallService:
+def get_fontaine_mazur_galois_geometricity_firewall_service() -> (
+    FontaineMazurGaloisGeometricityFirewallService
+):
     global _instance
     if _instance is None:
         _instance = FontaineMazurGaloisGeometricityFirewallService()

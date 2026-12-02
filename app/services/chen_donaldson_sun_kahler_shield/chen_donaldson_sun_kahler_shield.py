@@ -37,7 +37,9 @@ class ChenDonaldsonSunKahlerShield:
         self._evaluations += 1
         req = payload or {}
         mid = str(req.get("metric_id") or "cds-ytd-conjecture-ke")
-        selected = next((m for m in self._metrics_list if m["id"] == mid), self._metrics_list[0])
+        selected = next(
+            (m for m in self._metrics_list if m["id"] == mid), self._metrics_list[0]
+        )
         return {
             "status": "CHEN_DONALDSON_SUN_LOCKED",
             "capability": "281",

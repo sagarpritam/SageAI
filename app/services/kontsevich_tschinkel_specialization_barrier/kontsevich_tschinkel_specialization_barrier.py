@@ -14,7 +14,9 @@ class KontsevichTschinkelSpecializationBarrier:
         self._varieties: Dict[str, BurnsideRecord] = {
             "kt-burnside-3fold": BurnsideRecord("kt-burnside-3fold", "Burn_3(k)", True),
             "kt-burnside-4fold": BurnsideRecord("kt-burnside-4fold", "Burn_4(k)", True),
-            "kt-burnside-galois": BurnsideRecord("kt-burnside-galois", "Burn_G(k)", True),
+            "kt-burnside-galois": BurnsideRecord(
+                "kt-burnside-galois", "Burn_G(k)", True
+            ),
         }
         self._evaluations = 0
 
@@ -33,13 +35,17 @@ class KontsevichTschinkelSpecializationBarrier:
             "variety_id": variety_id,
             "burnside_invariant": burnside_invariant,
             "specialization_closed": closed,
-            "status": "BURNSIDE_SPECIALIZATION_SEALED" if closed else "INVALID_INVARIANT",
+            "status": "BURNSIDE_SPECIALIZATION_SEALED"
+            if closed
+            else "INVALID_INVARIANT",
         }
 
     def get_metrics(self) -> Dict:
         return {
             "total_varieties": len(self._varieties),
-            "closed_varieties": sum(1 for v in self._varieties.values() if v.specialization_closed),
+            "closed_varieties": sum(
+                1 for v in self._varieties.values() if v.specialization_closed
+            ),
             "evaluations": self._evaluations,
         }
 

@@ -53,10 +53,15 @@ class IwasawaMainConjectureCyclotomicFirewallService:
         firewall_gain: float = 1.25,
     ) -> Dict[str, Any]:
         self._evaluations_total += 1
-        base = next((e for e in self._extensions if e["extension_id"] == extension_id), self._extensions[0])
+        base = next(
+            (e for e in self._extensions if e["extension_id"] == extension_id),
+            self._extensions[0],
+        )
         strength = round(base["iwasawa_firewall_strength_pev"] * firewall_gain, 2)
         suppression = round(
-            base["cyclotomic_suppression_db"] + 2.5 * math.log10(max(firewall_gain, 0.1) + 1.0) + 0.12 * prime_p,
+            base["cyclotomic_suppression_db"]
+            + 2.5 * math.log10(max(firewall_gain, 0.1) + 1.0)
+            + 0.12 * prime_p,
             2,
         )
         return {
@@ -73,8 +78,12 @@ class IwasawaMainConjectureCyclotomicFirewallService:
         }
 
     def get_metrics(self) -> Dict[str, Any]:
-        mean_strength = sum(e["iwasawa_firewall_strength_pev"] for e in self._extensions) / len(self._extensions)
-        mean_supp = sum(e["cyclotomic_suppression_db"] for e in self._extensions) / len(self._extensions)
+        mean_strength = sum(
+            e["iwasawa_firewall_strength_pev"] for e in self._extensions
+        ) / len(self._extensions)
+        mean_supp = sum(e["cyclotomic_suppression_db"] for e in self._extensions) / len(
+            self._extensions
+        )
         return {
             "active_extensions_count": len(self._extensions),
             "evaluations_total": self._evaluations_total,
@@ -87,5 +96,7 @@ class IwasawaMainConjectureCyclotomicFirewallService:
 _service = IwasawaMainConjectureCyclotomicFirewallService()
 
 
-def get_iwasawa_main_conjecture_cyclotomic_firewall_service() -> IwasawaMainConjectureCyclotomicFirewallService:
+def get_iwasawa_main_conjecture_cyclotomic_firewall_service() -> (
+    IwasawaMainConjectureCyclotomicFirewallService
+):
     return _service

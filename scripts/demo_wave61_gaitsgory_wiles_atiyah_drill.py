@@ -12,17 +12,17 @@ import sys
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from app.services.gaitsgory_categorical_langlands_shield import (
-    get_gaitsgory_categorical_langlands_shield_service,
-)
-from app.services.wiles_taylor_modularity_lifting_barrier import (
-    get_wiles_taylor_modularity_lifting_barrier_service,
-)
 from app.services.atiyah_singer_index_heat_kernel_firewall import (
     get_atiyah_singer_index_heat_kernel_firewall_service,
 )
+from app.services.gaitsgory_categorical_langlands_shield import (
+    get_gaitsgory_categorical_langlands_shield_service,
+)
 from app.services.planetary_geomagnetic_reversal_flux_capacitor_supergrid import (
     get_planetary_geomagnetic_reversal_flux_capacitor_supergrid_service,
+)
+from app.services.wiles_taylor_modularity_lifting_barrier import (
+    get_wiles_taylor_modularity_lifting_barrier_service,
 )
 
 CYAN = "\033[96m"
@@ -34,10 +34,14 @@ BOLD = "\033[1m"
 
 def run_wave61_drill():
     print(f"\n{CYAN}{BOLD}{'=' * 75}{RESET}")
-    print(f"{CYAN}{BOLD} SAGEAI WAVE 61 DEDICATED SOVEREIGN VERIFICATION DRILL (v10.1.0){RESET}")
+    print(
+        f"{CYAN}{BOLD} SAGEAI WAVE 61 DEDICATED SOVEREIGN VERIFICATION DRILL (v10.1.0){RESET}"
+    )
     print(f"{CYAN}{BOLD}{'=' * 75}{RESET}\n")
 
-    print(f"{YELLOW}[1/4] Enforcing Gaitsgory Categorical Langlands Equivalence (Cap 203)...{RESET}")
+    print(
+        f"{YELLOW}[1/4] Enforcing Gaitsgory Categorical Langlands Equivalence (Cap 203)...{RESET}"
+    )
     g_res = get_gaitsgory_categorical_langlands_shield_service().evaluate_categorical_equivalence(
         functor_id="GAITSGORY-INDCOH-SL2-01",
         dual_rank=2,
@@ -50,7 +54,9 @@ def run_wave61_drill():
         f"Suppression={g_res['spectral_anomaly_suppression_db']:.1f} dB | Status={g_res['status']}\n"
     )
 
-    print(f"{YELLOW}[2/4] Enforcing Wiles-Taylor R = T Modularity Lifting (Cap 204)...{RESET}")
+    print(
+        f"{YELLOW}[2/4] Enforcing Wiles-Taylor R = T Modularity Lifting (Cap 204)...{RESET}"
+    )
     w_res = get_wiles_taylor_modularity_lifting_barrier_service().evaluate_modularity_lifting(
         ring_id="WILES-FREY-SEMISTABLE-01",
         conductor_n=11,
@@ -63,7 +69,9 @@ def run_wave61_drill():
         f"Suppression={w_res['galois_obstruction_suppression_db']:.1f} dB | Status={w_res['status']}\n"
     )
 
-    print(f"{YELLOW}[3/4] Evaluating Atiyah-Singer Index & Heat Kernel Firewall (Cap 205)...{RESET}")
+    print(
+        f"{YELLOW}[3/4] Evaluating Atiyah-Singer Index & Heat Kernel Firewall (Cap 205)...{RESET}"
+    )
     a_res = get_atiyah_singer_index_heat_kernel_firewall_service().evaluate_index_heat_kernel(
         operator_id="ATIYAH-SINGER-DIRAC-SPIN4-01",
         manifold_dimension=4,
@@ -76,7 +84,9 @@ def run_wave61_drill():
         f"Suppression={a_res['topological_anomaly_suppression_db']:.1f} dB | Status={a_res['status']}\n"
     )
 
-    print(f"{YELLOW}[4/4] Harvesting Planetary Geomagnetic Reversal Flux Capacitor Power (Option B Wave 61)...{RESET}")
+    print(
+        f"{YELLOW}[4/4] Harvesting Planetary Geomagnetic Reversal Flux Capacitor Power (Option B Wave 61)...{RESET}"
+    )
     m_res = get_planetary_geomagnetic_reversal_flux_capacitor_supergrid_service().harvest_geomagnetic_reversal_power(
         capacitor_id="GEOMAG-SOUTH-ATLANTIC-ANOMALY-01",
         multipole_order_override=3,
@@ -90,7 +100,9 @@ def run_wave61_drill():
     )
 
     print(f"{CYAN}{BOLD}{'=' * 75}{RESET}")
-    print(f"{GREEN}{BOLD} ALL 4/4 WAVE 61 SOVEREIGN MODULES DRILL PASSED SUCCESSFULLY (v10.1.0){RESET}")
+    print(
+        f"{GREEN}{BOLD} ALL 4/4 WAVE 61 SOVEREIGN MODULES DRILL PASSED SUCCESSFULLY (v10.1.0){RESET}"
+    )
     print(f"{CYAN}{BOLD}{'=' * 75}{RESET}\n")
 
 

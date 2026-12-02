@@ -76,10 +76,14 @@ class TaubesVortexSWBarrierService:
         )
 
         taubes_barrier_strength_pev = round(
-            (k * 48.6 + sw * 38.2) * coupling_gain * (1.0 + vortex_parameter_r * 0.25) + 150.0, 3
+            (k * 48.6 + sw * 38.2) * coupling_gain * (1.0 + vortex_parameter_r * 0.25)
+            + 150.0,
+            3,
         )
         vortex_suppression_db = round(
-            199.1 + 3.8 * math.log10(max(1.0, vortex_parameter_r * 10.0)) * coupling_gain, 2
+            199.1
+            + 3.8 * math.log10(max(1.0, vortex_parameter_r * 10.0)) * coupling_gain,
+            2,
         )
         effective_fidelity_pct = round(
             min(99.9999, man["base_sw_fidelity_pct"] + 0.0001), 4

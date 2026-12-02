@@ -52,10 +52,15 @@ class WebsterKlrCategorificationShieldService:
         shield_gain: float = 1.25,
     ) -> Dict[str, Any]:
         self._evaluations_total += 1
-        base = next((a for a in self._algebras if a["algebra_id"] == algebra_id), self._algebras[0])
+        base = next(
+            (a for a in self._algebras if a["algebra_id"] == algebra_id),
+            self._algebras[0],
+        )
         strength = round(base["klr_shield_strength_pev"] * shield_gain, 2)
         suppression = round(
-            base["klr_suppression_db"] + 2.5 * math.log10(max(shield_gain, 0.1) + 1.0) + 0.1 * highest_weight_rank,
+            base["klr_suppression_db"]
+            + 2.5 * math.log10(max(shield_gain, 0.1) + 1.0)
+            + 0.1 * highest_weight_rank,
             2,
         )
         return {
@@ -72,8 +77,12 @@ class WebsterKlrCategorificationShieldService:
         }
 
     def get_metrics(self) -> Dict[str, Any]:
-        mean_strength = sum(a["klr_shield_strength_pev"] for a in self._algebras) / len(self._algebras)
-        mean_supp = sum(a["klr_suppression_db"] for a in self._algebras) / len(self._algebras)
+        mean_strength = sum(a["klr_shield_strength_pev"] for a in self._algebras) / len(
+            self._algebras
+        )
+        mean_supp = sum(a["klr_suppression_db"] for a in self._algebras) / len(
+            self._algebras
+        )
         return {
             "active_algebras_count": len(self._algebras),
             "evaluations_total": self._evaluations_total,
@@ -86,5 +95,7 @@ class WebsterKlrCategorificationShieldService:
 _service = WebsterKlrCategorificationShieldService()
 
 
-def get_webster_klr_categorification_shield_service() -> WebsterKlrCategorificationShieldService:
+def get_webster_klr_categorification_shield_service() -> (
+    WebsterKlrCategorificationShieldService
+):
     return _service

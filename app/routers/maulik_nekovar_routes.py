@@ -4,7 +4,9 @@ from fastapi import APIRouter
 
 from app.services.maulik_nekovar_dt_pt_firewall import maulik_nekovar_dt_pt_firewall
 
-router = APIRouter(prefix="/api/maulik-nekovar", tags=["Wave 80 - Maulik-Nekovar DT/PT"])
+router = APIRouter(
+    prefix="/api/maulik-nekovar", tags=["Wave 80 - Maulik-Nekovar DT/PT"]
+)
 
 
 @router.get("/vertices")

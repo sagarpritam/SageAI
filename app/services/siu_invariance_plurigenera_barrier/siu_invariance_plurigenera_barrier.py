@@ -43,7 +43,9 @@ class SiuInvariancePlurigeneraBarrier:
     def get_metrics(self) -> Dict:
         return {
             "total_families": len(self._families),
-            "invariant_families": sum(1 for f in self._families.values() if f.deformation_invariant),
+            "invariant_families": sum(
+                1 for f in self._families.values() if f.deformation_invariant
+            ),
             "evaluations": self._evaluations,
         }
 

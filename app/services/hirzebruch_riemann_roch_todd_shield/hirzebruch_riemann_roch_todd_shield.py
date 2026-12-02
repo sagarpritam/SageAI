@@ -64,8 +64,12 @@ class HirzebruchRiemannRochToddShieldService:
 
         euler_char = max(1, complex_dimension * bundle_rank)
         defect = round(0.000003 / (complex_dimension + bundle_rank + 1), 8)
-        shield_strength = round(604.0 * shield_gain + (complex_dimension * 3.0) + (bundle_rank * 2.5), 2)
-        suppression_db = round(203.0 + 3.6 * math.log(complex_dimension + 1) + 0.4 * bundle_rank, 2)
+        shield_strength = round(
+            604.0 * shield_gain + (complex_dimension * 3.0) + (bundle_rank * 2.5), 2
+        )
+        suppression_db = round(
+            203.0 + 3.6 * math.log(complex_dimension + 1) + 0.4 * bundle_rank, 2
+        )
 
         return {
             "sheaf_id": sheaf["sheaf_id"],
@@ -94,7 +98,9 @@ class HirzebruchRiemannRochToddShieldService:
 _instance = None
 
 
-def get_hirzebruch_riemann_roch_todd_shield_service() -> HirzebruchRiemannRochToddShieldService:
+def get_hirzebruch_riemann_roch_todd_shield_service() -> (
+    HirzebruchRiemannRochToddShieldService
+):
     global _instance
     if _instance is None:
         _instance = HirzebruchRiemannRochToddShieldService()

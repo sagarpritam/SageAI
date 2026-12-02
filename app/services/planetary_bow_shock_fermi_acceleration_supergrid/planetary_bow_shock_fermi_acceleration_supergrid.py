@@ -14,9 +14,15 @@ class BowShockNode:
 class PlanetaryBowShockFermiAccelerationSupergrid:
     def __init__(self) -> None:
         self._nodes: Dict[str, BowShockNode] = {
-            "bowshock-quasi-par-01": BowShockNode("bowshock-quasi-par-01", "quasi_parallel", 3.8, 4.55, True),
-            "bowshock-quasi-perp-02": BowShockNode("bowshock-quasi-perp-02", "quasi_perpendicular", 3.6, 4.40, True),
-            "bowshock-foreshock-03": BowShockNode("bowshock-foreshock-03", "foreshock_ion_beam", 3.5, 4.25, True),
+            "bowshock-quasi-par-01": BowShockNode(
+                "bowshock-quasi-par-01", "quasi_parallel", 3.8, 4.55, True
+            ),
+            "bowshock-quasi-perp-02": BowShockNode(
+                "bowshock-quasi-perp-02", "quasi_perpendicular", 3.6, 4.40, True
+            ),
+            "bowshock-foreshock-03": BowShockNode(
+                "bowshock-foreshock-03", "foreshock_ion_beam", 3.5, 4.25, True
+            ),
         }
         self._harvest_events = 0
         self._nominal_baseload_gw = 13.200

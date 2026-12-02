@@ -21,7 +21,10 @@ class VerifyKStabilityRequest(BaseModel):
         default=2, ge=1, le=10, description="Test configuration exponent"
     )
     coercivity_threshold: float = Field(
-        default=0.05, ge=1e-4, le=1.0, description="Ding functional coercivity threshold"
+        default=0.05,
+        ge=1e-4,
+        le=1.0,
+        description="Ding functional coercivity threshold",
     )
     kahler_gain: float = Field(
         default=1.25, ge=0.5, le=3.0, description="Kähler-Einstein metric gain"

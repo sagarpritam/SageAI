@@ -18,7 +18,9 @@ def list_families():
 
 @router.post("/evaluate-plurigenera")
 def evaluate_plurigenera(req: EvaluatePlurigeneraRequest):
-    return get_siu_plurigenera_barrier().evaluate_plurigenera(req.family_id, req.genus_order)
+    return get_siu_plurigenera_barrier().evaluate_plurigenera(
+        req.family_id, req.genus_order
+    )
 
 
 @router.get("/metrics")

@@ -14,9 +14,15 @@ class IcmeNode:
 class PlanetarySolarWindAlfvenIcmeSupergrid:
     def __init__(self) -> None:
         self._nodes: Dict[str, IcmeNode] = {
-            "icme-sheath-01": IcmeNode("icme-sheath-01", "magnetic_cloud_rope", -18.5, 4.65, True),
-            "icme-alfven-02": IcmeNode("icme-alfven-02", "alfvenic_wind_stream", -12.0, 4.45, True),
-            "icme-shock-03": IcmeNode("icme-shock-03", "ip_shock_sheath", -15.2, 4.30, True),
+            "icme-sheath-01": IcmeNode(
+                "icme-sheath-01", "magnetic_cloud_rope", -18.5, 4.65, True
+            ),
+            "icme-alfven-02": IcmeNode(
+                "icme-alfven-02", "alfvenic_wind_stream", -12.0, 4.45, True
+            ),
+            "icme-shock-03": IcmeNode(
+                "icme-shock-03", "ip_shock_sheath", -15.2, 4.30, True
+            ),
         }
         self._harvest_events = 0
         self._nominal_baseload_gw = 13.400

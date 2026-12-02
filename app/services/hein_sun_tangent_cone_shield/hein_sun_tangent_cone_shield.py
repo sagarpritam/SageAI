@@ -33,7 +33,9 @@ class HeinSunTangentConeShield:
             "total": len(self._cones),
         }
 
-    def evaluate_tangent_cone(self, payload: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    def evaluate_tangent_cone(
+        self, payload: Dict[str, Any] | None = None
+    ) -> Dict[str, Any]:
         self._evaluations += 1
         req = payload or {}
         cid = str(req.get("cone_id") or "hs-two-step-tangent")

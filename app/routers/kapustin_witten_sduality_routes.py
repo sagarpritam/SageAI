@@ -5,7 +5,9 @@ from app.services.kapustin_witten_s_duality_shield import (
     get_kapustin_witten_s_duality_shield_service,
 )
 
-router = APIRouter(prefix="/api/kapustin-witten-sduality", tags=["Wave 74 Kapustin-Witten S-Duality"])
+router = APIRouter(
+    prefix="/api/kapustin-witten-sduality", tags=["Wave 74 Kapustin-Witten S-Duality"]
+)
 
 
 class SDualityRequest(BaseModel):

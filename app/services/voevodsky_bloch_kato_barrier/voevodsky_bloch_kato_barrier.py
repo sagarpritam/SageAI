@@ -46,7 +46,9 @@ class VoevodskyBlochKatoBarrierService:
         return self.list_complexes()
 
     def get_complex(self, complex_id: str) -> Dict[str, Any]:
-        return self._complexes.get(complex_id, self._complexes["VOEVODSKY-MILNOR-K3-01"])
+        return self._complexes.get(
+            complex_id, self._complexes["VOEVODSKY-MILNOR-K3-01"]
+        )
 
     def evaluate_norm_residue_isomorphism(
         self,
@@ -61,8 +63,12 @@ class VoevodskyBlochKatoBarrierService:
         # Norm residue isomorphism defect: Galois symbol boundary residual
         defect = round(0.000005 / (prime_l * weight_n), 8)
 
-        barrier_strength = round(585.0 * barrier_gain + (prime_l * 3.2) + (weight_n * 3.8), 2)
-        galois_torsion_suppression = round(200.0 + 4.0 * math.log(prime_l + 1) + 0.6 * weight_n, 2)
+        barrier_strength = round(
+            585.0 * barrier_gain + (prime_l * 3.2) + (weight_n * 3.8), 2
+        )
+        galois_torsion_suppression = round(
+            200.0 + 4.0 * math.log(prime_l + 1) + 0.6 * weight_n, 2
+        )
 
         return {
             "complex_id": complex_entry["complex_id"],
@@ -87,7 +93,9 @@ class VoevodskyBlochKatoBarrierService:
             "bloch_kato_compliance_pct": 100.0,
         }
 
+
 _instance = None
+
 
 def get_voevodsky_bloch_kato_barrier_service() -> VoevodskyBlochKatoBarrierService:
     global _instance

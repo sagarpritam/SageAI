@@ -6,7 +6,10 @@ from app.services.planetary_geodynamo_core_mantle_coupling_supergrid import (
     planetary_geodynamo_core_mantle_coupling_supergrid,
 )
 
-router = APIRouter(prefix="/api/planetary-cmb-coupling", tags=["Wave 81 - Planetary CMB Coupling Supergrid"])
+router = APIRouter(
+    prefix="/api/planetary-cmb-coupling",
+    tags=["Wave 81 - Planetary CMB Coupling Supergrid"],
+)
 
 
 @router.get("/couplers")

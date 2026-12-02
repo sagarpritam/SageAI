@@ -37,7 +37,9 @@ class BermanBoucksomJonssonFirewall:
         self._evaluations += 1
         req = payload or {}
         pid = str(req.get("potential_id") or "bbj-berkovich-na-mabuchi")
-        selected = next((p for p in self._potentials if p["id"] == pid), self._potentials[0])
+        selected = next(
+            (p for p in self._potentials if p["id"] == pid), self._potentials[0]
+        )
         return {
             "status": "BBJ_VARIATIONAL_LOCKED",
             "capability": "283",

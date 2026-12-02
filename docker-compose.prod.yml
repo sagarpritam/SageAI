@@ -63,6 +63,8 @@ services:
     environment:
       ENV: production
       DEBUG: "false"
+      SAGEAI_ENABLE_LABS: ${SAGEAI_ENABLE_LABS:-false}
+      OTLP_HTTP_ENDPOINT: ${OTLP_HTTP_ENDPOINT:-}
       WEB_CONCURRENCY: "2"
       DATABASE_URL: postgresql+asyncpg://sageai:${POSTGRES_PASSWORD}@postgres:5432/sageai
       SECRET_KEY: ${SECRET_KEY}

@@ -47,7 +47,9 @@ INITIAL_TOPOI: List[Dict[str, Any]] = [
 
 class LurieHigherToposSpectralShieldService:
     def __init__(self) -> None:
-        self._topoi: Dict[str, Dict[str, Any]] = {t["topos_id"]: dict(t) for t in INITIAL_TOPOI}
+        self._topoi: Dict[str, Dict[str, Any]] = {
+            t["topos_id"]: dict(t) for t in INITIAL_TOPOI
+        }
         self._evaluations_total: int = 0
 
     def get_topoi(self) -> List[Dict[str, Any]]:
@@ -82,7 +84,9 @@ class LurieHigherToposSpectralShieldService:
             2,
         )
         homological_suppression_db = round(
-            198.0 + (2.5 * math.log10(max(1.0, e_infinity_order))) + (shield_gain * 3.2),
+            198.0
+            + (2.5 * math.log10(max(1.0, e_infinity_order)))
+            + (shield_gain * 3.2),
             2,
         )
 
@@ -117,7 +121,9 @@ class LurieHigherToposSpectralShieldService:
 _instance: LurieHigherToposSpectralShieldService | None = None
 
 
-def get_lurie_higher_topos_spectral_shield_service() -> LurieHigherToposSpectralShieldService:
+def get_lurie_higher_topos_spectral_shield_service() -> (
+    LurieHigherToposSpectralShieldService
+):
     global _instance
     if _instance is None:
         _instance = LurieHigherToposSpectralShieldService()

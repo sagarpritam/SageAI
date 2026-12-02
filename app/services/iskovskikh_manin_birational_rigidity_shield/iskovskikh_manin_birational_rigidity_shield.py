@@ -33,11 +33,15 @@ class IskovskikhManinBirationalRigidityShield:
             "total": len(self._quartics),
         }
 
-    def evaluate_rigidity(self, payload: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    def evaluate_rigidity(
+        self, payload: Dict[str, Any] | None = None
+    ) -> Dict[str, Any]:
         self._evaluations += 1
         req = payload or {}
         qid = str(req.get("quartic_id") or "im-quartic-threefold-p4")
-        selected = next((q for q in self._quartics if q["id"] == qid), self._quartics[0])
+        selected = next(
+            (q for q in self._quartics if q["id"] == qid), self._quartics[0]
+        )
         return {
             "status": "ISKOVSKIKH_MANIN_LOCKED",
             "capability": "275",

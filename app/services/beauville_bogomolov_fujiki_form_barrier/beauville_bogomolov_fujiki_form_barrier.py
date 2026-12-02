@@ -42,7 +42,9 @@ class BeauvilleBogomolovFujikiFormBarrier:
     def get_metrics(self) -> Dict:
         return {
             "total_forms": len(self._forms),
-            "nondegenerate_forms": sum(1 for f in self._forms.values() if f.bbf_nondegenerate),
+            "nondegenerate_forms": sum(
+                1 for f in self._forms.values() if f.bbf_nondegenerate
+            ),
             "evaluations": self._evaluations,
         }
 

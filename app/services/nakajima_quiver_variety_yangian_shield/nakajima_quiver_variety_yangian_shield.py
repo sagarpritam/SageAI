@@ -53,10 +53,14 @@ class NakajimaQuiverVarietyYangianShieldService:
         shield_gain: float = 1.25,
     ) -> Dict[str, Any]:
         self._evaluations_total += 1
-        base = next((q for q in self._quivers if q["quiver_id"] == quiver_id), self._quivers[0])
+        base = next(
+            (q for q in self._quivers if q["quiver_id"] == quiver_id), self._quivers[0]
+        )
         strength = round(base["nakajima_shield_strength_pev"] * shield_gain, 2)
         suppression = round(
-            base["quiver_yangian_suppression_db"] + 2.5 * math.log10(max(shield_gain, 0.1) + 1.0) + 0.1 * framing_rank,
+            base["quiver_yangian_suppression_db"]
+            + 2.5 * math.log10(max(shield_gain, 0.1) + 1.0)
+            + 0.1 * framing_rank,
             2,
         )
         return {
@@ -73,8 +77,12 @@ class NakajimaQuiverVarietyYangianShieldService:
         }
 
     def get_metrics(self) -> Dict[str, Any]:
-        mean_strength = sum(q["nakajima_shield_strength_pev"] for q in self._quivers) / len(self._quivers)
-        mean_supp = sum(q["quiver_yangian_suppression_db"] for q in self._quivers) / len(self._quivers)
+        mean_strength = sum(
+            q["nakajima_shield_strength_pev"] for q in self._quivers
+        ) / len(self._quivers)
+        mean_supp = sum(
+            q["quiver_yangian_suppression_db"] for q in self._quivers
+        ) / len(self._quivers)
         return {
             "active_quivers_count": len(self._quivers),
             "evaluations_total": self._evaluations_total,
@@ -87,5 +95,7 @@ class NakajimaQuiverVarietyYangianShieldService:
 _service = NakajimaQuiverVarietyYangianShieldService()
 
 
-def get_nakajima_quiver_variety_yangian_shield_service() -> NakajimaQuiverVarietyYangianShieldService:
+def get_nakajima_quiver_variety_yangian_shield_service() -> (
+    NakajimaQuiverVarietyYangianShieldService
+):
     return _service

@@ -16,19 +16,24 @@ router = APIRouter(
     tags=["Kontsevich Noncommutative Motives Firewall"],
 )
 
+
 class EvaluateNoncommutativeChernRequest(BaseModel):
     motive_id: str = Field(..., description="ID of motive to evaluate")
     categorical_dimension: Optional[int] = Field(3, description="Categorical dimension")
     hochschild_degree: Optional[int] = Field(2, description="Hochschild degree")
     firewall_gain: Optional[float] = Field(1.25, description="Firewall gain multiplier")
 
+
 @router.get("/motives")
 async def list_motives():
     service = get_kontsevich_noncommutative_motives_firewall_service()
     return {"motives": service.list_motives()}
 
+
 @router.post("/evaluate-noncommutative-chern-character")
-async def evaluate_noncommutative_chern_character(request: EvaluateNoncommutativeChernRequest):
+async def evaluate_noncommutative_chern_character(
+    request: EvaluateNoncommutativeChernRequest,
+):
     service = get_kontsevich_noncommutative_motives_firewall_service()
     try:
         return service.evaluate_noncommutative_chern_character(
@@ -39,6 +44,7 @@ async def evaluate_noncommutative_chern_character(request: EvaluateNoncommutativ
         )
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
 
 @router.get("/metrics")
 async def get_metrics():

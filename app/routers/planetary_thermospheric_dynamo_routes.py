@@ -5,7 +5,10 @@ from app.services.planetary_thermospheric_auroral_birkeland_ion_supergrid import
     get_planetary_thermospheric_auroral_birkeland_ion_supergrid_service,
 )
 
-router = APIRouter(prefix="/api/planetary-thermospheric-dynamo", tags=["Wave 68 Planetary Thermospheric Dynamo"])
+router = APIRouter(
+    prefix="/api/planetary-thermospheric-dynamo",
+    tags=["Wave 68 Planetary Thermospheric Dynamo"],
+)
 
 
 class ThermosphericHarvestRequest(BaseModel):

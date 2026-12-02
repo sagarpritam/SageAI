@@ -5,7 +5,9 @@ from app.services.maulik_okounkov_quantum_cohomology_shield import (
     get_maulik_okounkov_quantum_cohomology_shield_service,
 )
 
-router = APIRouter(prefix="/api/maulik-okounkov-qc", tags=["Wave 72 Maulik-Okounkov QC"])
+router = APIRouter(
+    prefix="/api/maulik-okounkov-qc", tags=["Wave 72 Maulik-Okounkov QC"]
+)
 
 
 class QuantumCohomologyRequest(BaseModel):

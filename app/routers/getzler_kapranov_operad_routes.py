@@ -5,7 +5,9 @@ from app.services.getzler_kapranov_operad_homotopy_firewall import (
     get_getzler_kapranov_operad_homotopy_firewall_service,
 )
 
-router = APIRouter(prefix="/api/getzler-kapranov-operad", tags=["Wave 72 Getzler-Kapranov Operad"])
+router = APIRouter(
+    prefix="/api/getzler-kapranov-operad", tags=["Wave 72 Getzler-Kapranov Operad"]
+)
 
 
 class OperadBvRequest(BaseModel):

@@ -53,10 +53,14 @@ class MazurEisensteinIdealTorsionShieldService:
         shield_gain: float = 1.25,
     ) -> Dict[str, Any]:
         self._evaluations_total += 1
-        base = next((c for c in self._curves if c["curve_id"] == curve_id), self._curves[0])
+        base = next(
+            (c for c in self._curves if c["curve_id"] == curve_id), self._curves[0]
+        )
         strength = round(base["mazur_shield_strength_pev"] * shield_gain, 2)
         suppression = round(
-            base["eisenstein_torsion_suppression_db"] + 2.5 * math.log10(max(shield_gain, 0.1) + 1.0) + 0.15 * prime_n,
+            base["eisenstein_torsion_suppression_db"]
+            + 2.5 * math.log10(max(shield_gain, 0.1) + 1.0)
+            + 0.15 * prime_n,
             2,
         )
         return {
@@ -73,8 +77,12 @@ class MazurEisensteinIdealTorsionShieldService:
         }
 
     def get_metrics(self) -> Dict[str, Any]:
-        mean_strength = sum(c["mazur_shield_strength_pev"] for c in self._curves) / len(self._curves)
-        mean_supp = sum(c["eisenstein_torsion_suppression_db"] for c in self._curves) / len(self._curves)
+        mean_strength = sum(c["mazur_shield_strength_pev"] for c in self._curves) / len(
+            self._curves
+        )
+        mean_supp = sum(
+            c["eisenstein_torsion_suppression_db"] for c in self._curves
+        ) / len(self._curves)
         return {
             "active_curves_count": len(self._curves),
             "evaluations_total": self._evaluations_total,
@@ -87,5 +95,7 @@ class MazurEisensteinIdealTorsionShieldService:
 _service = MazurEisensteinIdealTorsionShieldService()
 
 
-def get_mazur_eisenstein_ideal_torsion_shield_service() -> MazurEisensteinIdealTorsionShieldService:
+def get_mazur_eisenstein_ideal_torsion_shield_service() -> (
+    MazurEisensteinIdealTorsionShieldService
+):
     return _service

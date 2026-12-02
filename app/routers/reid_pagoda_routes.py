@@ -19,7 +19,9 @@ def list_flops():
 
 @router.post("/evaluate-flop")
 def evaluate_flop(req: EvaluateFlopRequest):
-    return get_reid_pagoda_barrier().evaluate_flop(req.flop_id, req.width_k, req.terminal_index)
+    return get_reid_pagoda_barrier().evaluate_flop(
+        req.flop_id, req.width_k, req.terminal_index
+    )
 
 
 @router.get("/metrics")

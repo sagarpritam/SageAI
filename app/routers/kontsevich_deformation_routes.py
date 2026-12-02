@@ -19,10 +19,16 @@ class QuantizeDeformationRequest(BaseModel):
         default=4, ge=1, le=10, description="Perturbative expansion order in hbar"
     )
     harmonic_precision: float = Field(
-        default=1e-6, ge=1e-12, le=1e-2, description="Harmonic propagator integration precision"
+        default=1e-6,
+        ge=1e-12,
+        le=1e-2,
+        description="Harmonic propagator integration precision",
     )
     deformation_gain: float = Field(
-        default=1.25, ge=0.5, le=3.0, description="Non-commutative deformation pinning gain"
+        default=1.25,
+        ge=0.5,
+        le=3.0,
+        description="Non-commutative deformation pinning gain",
     )
 
 

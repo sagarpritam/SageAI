@@ -18,10 +18,16 @@ router = APIRouter(
 class EvaluateFunctorRequest(BaseModel):
     bordism_id: str = Field(..., description="ID of the bordism category configuration")
     gluing_cut_count: int = Field(
-        default=2, ge=1, le=8, description="Number of cutting-and-gluing cobordism slices"
+        default=2,
+        ge=1,
+        le=8,
+        description="Number of cutting-and-gluing cobordism slices",
     )
     mapping_class_order: int = Field(
-        default=12, ge=1, le=48, description="Mapping class group Mod(g, n) representation order"
+        default=12,
+        ge=1,
+        le=48,
+        description="Mapping class group Mod(g, n) representation order",
     )
     functor_gain: float = Field(
         default=1.25, ge=0.5, le=3.0, description="Symmetric monoidal functorial gain"

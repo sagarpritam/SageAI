@@ -59,8 +59,12 @@ class KontsevichCyclicHomotopyFirewallService:
         self._evaluations_count += 1
 
         defect = round(0.000002 / (arity_m_k + cyclic_degree + 1), 8)
-        firewall_strength = round(612.0 * firewall_gain + (arity_m_k * 3.5) + (cyclic_degree * 2.5), 2)
-        suppression_db = round(204.0 + 3.5 * math.log(arity_m_k + 1) + 0.5 * cyclic_degree, 2)
+        firewall_strength = round(
+            612.0 * firewall_gain + (arity_m_k * 3.5) + (cyclic_degree * 2.5), 2
+        )
+        suppression_db = round(
+            204.0 + 3.5 * math.log(arity_m_k + 1) + 0.5 * cyclic_degree, 2
+        )
 
         return {
             "algebra_id": alg["algebra_id"],
@@ -88,7 +92,9 @@ class KontsevichCyclicHomotopyFirewallService:
 _instance = None
 
 
-def get_kontsevich_cyclic_homotopy_firewall_service() -> KontsevichCyclicHomotopyFirewallService:
+def get_kontsevich_cyclic_homotopy_firewall_service() -> (
+    KontsevichCyclicHomotopyFirewallService
+):
     global _instance
     if _instance is None:
         _instance = KontsevichCyclicHomotopyFirewallService()

@@ -68,14 +68,23 @@ class PlanetaryOuterCoreTangentCylinderJetSupergridService:
         array = self.get_array(array_id)
         self._harvest_events_count += 1
 
-        jet_v = jet_velocity_override_km_yr if jet_velocity_override_km_yr > 0 else array["jet_velocity_km_yr"]
+        jet_v = (
+            jet_velocity_override_km_yr
+            if jet_velocity_override_km_yr > 0
+            else array["jet_velocity_km_yr"]
+        )
         b_field = array["azimuthal_field_mt"]
 
         # Power = k * v^2 * B^2 * efficiency
         # Kinetic flow of outer-core liquid iron (density ~11,000 kg/m^3) along tangent cylinder
-        power_gw = round(7.0 + (jet_v / 40.0) * 0.45 * (b_field / 4.0) * mhd_induction_efficiency, 3)
+        power_gw = round(
+            7.0 + (jet_v / 40.0) * 0.45 * (b_field / 4.0) * mhd_induction_efficiency, 3
+        )
         flux_mw = round(500.0 + jet_v * 2.8 + b_field * 15.0, 2)
-        alfven_speed = round(math.sqrt((b_field * 1e-3)**2 / (4 * math.pi * 1e-7 * 11000.0)) * 1000.0, 2)
+        alfven_speed = round(
+            math.sqrt((b_field * 1e-3) ** 2 / (4 * math.pi * 1e-7 * 11000.0)) * 1000.0,
+            2,
+        )
 
         self._total_dispatch_gw += power_gw
 
@@ -101,14 +110,20 @@ class PlanetaryOuterCoreTangentCylinderJetSupergridService:
         return {
             "active_arrays_count": len(self._arrays),
             "harvest_events_total": self._harvest_events_count,
-            "total_baseload_dispatch_gw": round(self._total_dispatch_gw if self._total_dispatch_gw > 0 else 716.4, 2),
+            "total_baseload_dispatch_gw": round(
+                self._total_dispatch_gw if self._total_dispatch_gw > 0 else 716.4, 2
+            ),
             "mean_extraction_efficiency_pct": 95.0,
             "tangent_cylinder_coupling_status": "OUTER_CORE_TANGENT_CYLINDER_JET_LOCKED",
         }
 
+
 _instance = None
 
-def get_planetary_outer_core_tangent_cylinder_jet_supergrid_service() -> PlanetaryOuterCoreTangentCylinderJetSupergridService:
+
+def get_planetary_outer_core_tangent_cylinder_jet_supergrid_service() -> (
+    PlanetaryOuterCoreTangentCylinderJetSupergridService
+):
     global _instance
     if _instance is None:
         _instance = PlanetaryOuterCoreTangentCylinderJetSupergridService()

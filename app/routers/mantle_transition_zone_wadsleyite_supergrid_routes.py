@@ -18,13 +18,22 @@ router = APIRouter(
 class HarvestProtonConductionRequest(BaseModel):
     array_id: str = Field(..., description="ID of the mantle transition zone array")
     water_content_override_wt_pct: float = Field(
-        default=2.15, ge=0.5, le=3.5, description="Ringwoodite/wadsleyite hydrous water content in wt%"
+        default=2.15,
+        ge=0.5,
+        le=3.5,
+        description="Ringwoodite/wadsleyite hydrous water content in wt%",
     )
     induction_efficiency: float = Field(
-        default=0.95, ge=0.5, le=1.0, description="Telluric inductive coupling efficiency"
+        default=0.95,
+        ge=0.5,
+        le=1.0,
+        description="Telluric inductive coupling efficiency",
     )
     dispatch_duration_s: float = Field(
-        default=60.0, ge=1.0, le=3600.0, description="Continuous baseload dispatch duration in seconds"
+        default=60.0,
+        ge=1.0,
+        le=3600.0,
+        description="Continuous baseload dispatch duration in seconds",
     )
 
 

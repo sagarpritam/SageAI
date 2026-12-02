@@ -33,7 +33,9 @@ class BehrendFantechiVirtualCycleBarrier:
             "total": len(self._cones),
         }
 
-    def evaluate_virtual_cycle(self, payload: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    def evaluate_virtual_cycle(
+        self, payload: Dict[str, Any] | None = None
+    ) -> Dict[str, Any]:
         self._evaluations += 1
         req = payload or {}
         cid = str(req.get("cone_id") or "bf-perfect-obstruction-theory")

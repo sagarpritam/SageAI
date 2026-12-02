@@ -37,7 +37,9 @@ class KollarMoriBirationalShield:
         self._evaluations += 1
         req = payload or {}
         cid = str(req.get("contraction_id") or "km-mmp-extremal-ray")
-        selected = next((c for c in self._contractions if c["id"] == cid), self._contractions[0])
+        selected = next(
+            (c for c in self._contractions if c["id"] == cid), self._contractions[0]
+        )
         return {
             "status": "KOLLAR_MORI_MMP_LOCKED",
             "capability": "269",

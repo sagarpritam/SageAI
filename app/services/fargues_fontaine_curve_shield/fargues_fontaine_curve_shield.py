@@ -66,8 +66,12 @@ class FarguesFontaineCurveShieldService:
         # Harder-Narasimhan slope semistability defect: vanishes under Fargues-Fontaine classification
         defect = round(0.000006 / (bundle_rank + abs(bundle_degree) + 1), 8)
 
-        shield_strength = round(580.0 * shield_gain + (bundle_rank * 3.5) + (abs(bundle_degree) * 2.5), 2)
-        slope_suppression = round(200.0 + 4.5 * math.log(bundle_rank + 1) + 0.4 * abs(bundle_degree), 2)
+        shield_strength = round(
+            580.0 * shield_gain + (bundle_rank * 3.5) + (abs(bundle_degree) * 2.5), 2
+        )
+        slope_suppression = round(
+            200.0 + 4.5 * math.log(bundle_rank + 1) + 0.4 * abs(bundle_degree), 2
+        )
 
         return {
             "bundle_id": bundle["bundle_id"],
@@ -92,7 +96,9 @@ class FarguesFontaineCurveShieldService:
             "harder_narasimhan_compliance_pct": 100.0,
         }
 
+
 _instance = None
+
 
 def get_fargues_fontaine_curve_shield_service() -> FarguesFontaineCurveShieldService:
     global _instance

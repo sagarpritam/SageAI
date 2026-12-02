@@ -5,7 +5,10 @@ from app.services.planetary_mesospheric_noctilucent_plasma_induction_supergrid i
     get_planetary_mesospheric_noctilucent_plasma_induction_supergrid_service,
 )
 
-router = APIRouter(prefix="/api/planetary-mesospheric-plasma", tags=["Wave 67 Planetary Mesospheric Plasma"])
+router = APIRouter(
+    prefix="/api/planetary-mesospheric-plasma",
+    tags=["Wave 67 Planetary Mesospheric Plasma"],
+)
 
 
 class MesosphericHarvestRequest(BaseModel):

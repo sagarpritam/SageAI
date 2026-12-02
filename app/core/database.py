@@ -143,7 +143,9 @@ async def init_db():
                 exc,
             )
             await engine.dispose()
-            engine = create_async_engine("sqlite+aiosqlite:///./sageai_fallback.db", echo=False)
+            engine = create_async_engine(
+                "sqlite+aiosqlite:///./sageai_fallback.db", echo=False
+            )
             AsyncSessionLocal = async_sessionmaker(
                 bind=engine,
                 class_=AsyncSession,

@@ -26,7 +26,9 @@ def main() -> None:
     assert r1.status_code == 200, r1.text
     d1 = r1.json()
     assert d1["status"] == "COSTELLO_BV_RENORM_LOCKED"
-    print(f"[1/4] Cap 239 Costello BV Renorm Shield: {d1['status']} | Shield={d1['costello_shield_strength_pev']:.1f} PeV")
+    print(
+        f"[1/4] Cap 239 Costello BV Renorm Shield: {d1['status']} | Shield={d1['costello_shield_strength_pev']:.1f} PeV"
+    )
 
     # 2. Capability 240: PTVV Shifted Symplectic & Derived Stack Barrier
     r2 = client.post(
@@ -41,7 +43,9 @@ def main() -> None:
     assert r2.status_code == 200, r2.text
     d2 = r2.json()
     assert d2["status"] == "PTVV_SHIFTED_SYMPLECTIC_LOCKED"
-    print(f"[2/4] Cap 240 PTVV Shifted Symplectic Barrier: {d2['status']} | Barrier={d2['ptvv_barrier_strength_pev']:.1f} PeV")
+    print(
+        f"[2/4] Cap 240 PTVV Shifted Symplectic Barrier: {d2['status']} | Barrier={d2['ptvv_barrier_strength_pev']:.1f} PeV"
+    )
 
     # 3. Capability 241: Gaitsgory-Rozenblyum Ind-Coherent Sheaves & DAG Crystal Firewall
     r3 = client.post(
@@ -56,7 +60,9 @@ def main() -> None:
     assert r3.status_code == 200, r3.text
     d3 = r3.json()
     assert d3["status"] == "GAITSGORY_ROZENBLYUM_DAG_LOCKED"
-    print(f"[3/4] Cap 241 Gaitsgory-Rozenblyum DAG Firewall: {d3['status']} | Firewall={d3['gr_firewall_strength_pev']:.1f} PeV")
+    print(
+        f"[3/4] Cap 241 Gaitsgory-Rozenblyum DAG Firewall: {d3['status']} | Firewall={d3['gr_firewall_strength_pev']:.1f} PeV"
+    )
 
     # 4. Option B Wave 73: Planetary Magnetopause Kelvin-Helmholtz Vortex Supergrid
     r4 = client.post(

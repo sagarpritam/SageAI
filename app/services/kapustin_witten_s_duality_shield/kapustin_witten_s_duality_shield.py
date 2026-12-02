@@ -52,10 +52,15 @@ class KapustinWittenSDualityShieldService:
         shield_gain: float = 1.25,
     ) -> Dict[str, Any]:
         self._evaluations_total += 1
-        base = next((b for b in self._branelines if b["braneline_id"] == braneline_id), self._branelines[0])
+        base = next(
+            (b for b in self._branelines if b["braneline_id"] == braneline_id),
+            self._branelines[0],
+        )
         strength = round(base["kw_shield_strength_pev"] * shield_gain, 2)
         suppression = round(
-            base["s_duality_suppression_db"] + 2.5 * math.log10(max(shield_gain, 0.1) + 1.0) + 0.1 * hecke_rank,
+            base["s_duality_suppression_db"]
+            + 2.5 * math.log10(max(shield_gain, 0.1) + 1.0)
+            + 0.1 * hecke_rank,
             2,
         )
         return {
@@ -72,8 +77,12 @@ class KapustinWittenSDualityShieldService:
         }
 
     def get_metrics(self) -> Dict[str, Any]:
-        mean_strength = sum(b["kw_shield_strength_pev"] for b in self._branelines) / len(self._branelines)
-        mean_supp = sum(b["s_duality_suppression_db"] for b in self._branelines) / len(self._branelines)
+        mean_strength = sum(
+            b["kw_shield_strength_pev"] for b in self._branelines
+        ) / len(self._branelines)
+        mean_supp = sum(b["s_duality_suppression_db"] for b in self._branelines) / len(
+            self._branelines
+        )
         return {
             "active_branelines_count": len(self._branelines),
             "evaluations_total": self._evaluations_total,
@@ -86,5 +95,7 @@ class KapustinWittenSDualityShieldService:
 _service = KapustinWittenSDualityShieldService()
 
 
-def get_kapustin_witten_s_duality_shield_service() -> KapustinWittenSDualityShieldService:
+def get_kapustin_witten_s_duality_shield_service() -> (
+    KapustinWittenSDualityShieldService
+):
     return _service

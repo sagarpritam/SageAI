@@ -18,7 +18,10 @@ router = APIRouter(
 class EvaluateCyclotomicTraceRequest(BaseModel):
     complex_id: str = Field(..., description="ID of the algebraic K-theory complex")
     filtration_degree: int = Field(
-        default=3, ge=1, le=10, description="Motivic spectral sequence filtration degree"
+        default=3,
+        ge=1,
+        le=10,
+        description="Motivic spectral sequence filtration degree",
     )
     cyclotomic_prime: int = Field(
         default=3, ge=2, le=31, description="Cyclotomic trace evaluation prime p"

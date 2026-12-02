@@ -71,13 +71,22 @@ class AtiyahSegalTQFTFunctorFirewallService:
         c_charge = b["modular_central_charge_c"]
 
         functor_amplitude = round(
-            math.cos(math.pi * c_charge / 24.0) * math.sqrt(float(gluing_cut_count + 1)), 4
+            math.cos(math.pi * c_charge / 24.0)
+            * math.sqrt(float(gluing_cut_count + 1)),
+            4,
         )
         tqft_firewall_strength_pev = round(
-            (n_dim * 42.5 + (genus + 1) * 38.4 + mapping_class_order * 14.2) * functor_gain + 175.0, 3
+            (n_dim * 42.5 + (genus + 1) * 38.4 + mapping_class_order * 14.2)
+            * functor_gain
+            + 175.0,
+            3,
         )
         anomaly_suppression_db = round(
-            199.1 + 3.7 * math.log10(max(1.0, float(mapping_class_order * gluing_cut_count * 10))) * functor_gain, 2
+            199.1
+            + 3.7
+            * math.log10(max(1.0, float(mapping_class_order * gluing_cut_count * 10)))
+            * functor_gain,
+            2,
         )
         effective_fidelity_pct = round(
             min(99.9999, b["base_gluing_fidelity_pct"] + 0.0001), 4
@@ -112,7 +121,9 @@ class AtiyahSegalTQFTFunctorFirewallService:
 _INSTANCE: Optional[AtiyahSegalTQFTFunctorFirewallService] = None
 
 
-def get_atiyah_segal_tqft_functor_firewall_service() -> AtiyahSegalTQFTFunctorFirewallService:
+def get_atiyah_segal_tqft_functor_firewall_service() -> (
+    AtiyahSegalTQFTFunctorFirewallService
+):
     """Return singleton instance of Atiyah-Segal TQFT firewall service."""
     global _INSTANCE
     if _INSTANCE is None:

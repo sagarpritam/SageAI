@@ -16,16 +16,21 @@ router = APIRouter(
     tags=["Beilinson-Bernstein Localization Barrier"],
 )
 
+
 class EvaluateDModuleLocalizationRequest(BaseModel):
     variety_id: str = Field(..., description="ID of flag variety to evaluate")
     flag_dimension: Optional[int] = Field(3, description="Dimension of flag variety")
-    twisted_lambda: Optional[float] = Field(1.0, description="Twisted character parameter")
+    twisted_lambda: Optional[float] = Field(
+        1.0, description="Twisted character parameter"
+    )
     barrier_gain: Optional[float] = Field(1.25, description="Barrier gain multiplier")
+
 
 @router.get("/algebras")
 async def list_algebras():
     service = get_beilinson_bernstein_localization_barrier_service()
     return {"algebras": service.list_algebras()}
+
 
 @router.post("/evaluate-d-module-localization")
 async def evaluate_d_module_localization(request: EvaluateDModuleLocalizationRequest):
@@ -39,6 +44,7 @@ async def evaluate_d_module_localization(request: EvaluateDModuleLocalizationReq
         )
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
 
 @router.get("/metrics")
 async def get_metrics():

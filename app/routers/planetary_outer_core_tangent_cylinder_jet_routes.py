@@ -16,16 +16,25 @@ router = APIRouter(
     tags=["Planetary Outer-Core Tangent Cylinder Jet Supergrid"],
 )
 
+
 class HarvestTangentJetPowerRequest(BaseModel):
     array_id: str = Field(..., description="ID of Tangent Cylinder array to harvest")
-    jet_velocity_override_km_yr: Optional[float] = Field(42.5, description="Jet velocity override in km/year")
-    mhd_induction_efficiency: Optional[float] = Field(0.95, description="MHD induction stator efficiency")
-    dispatch_duration_s: Optional[float] = Field(60.0, description="Dispatch duration in seconds")
+    jet_velocity_override_km_yr: Optional[float] = Field(
+        42.5, description="Jet velocity override in km/year"
+    )
+    mhd_induction_efficiency: Optional[float] = Field(
+        0.95, description="MHD induction stator efficiency"
+    )
+    dispatch_duration_s: Optional[float] = Field(
+        60.0, description="Dispatch duration in seconds"
+    )
+
 
 @router.get("/arrays")
 async def list_arrays():
     service = get_planetary_outer_core_tangent_cylinder_jet_supergrid_service()
     return {"arrays": service.list_arrays()}
+
 
 @router.post("/harvest-tangent-jet-power")
 async def harvest_tangent_jet_power(request: HarvestTangentJetPowerRequest):
@@ -39,6 +48,7 @@ async def harvest_tangent_jet_power(request: HarvestTangentJetPowerRequest):
         )
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
 
 @router.get("/metrics")
 async def get_metrics():

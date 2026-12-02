@@ -69,8 +69,12 @@ class ScholzePerfectoidSpacesShieldService:
         base_val = 1.0 / (prime_p ** (tilt_precision / 2.0))
         tilt_residual = round(base_val * 0.04, 6)
 
-        shield_strength = round(560.0 * shield_gain + (prime_p * 2.8) + tilt_precision * 3.5, 2)
-        mixed_suppression = round(200.0 + 4.2 * math.log(prime_p + 1) + 0.6 * tilt_precision, 2)
+        shield_strength = round(
+            560.0 * shield_gain + (prime_p * 2.8) + tilt_precision * 3.5, 2
+        )
+        mixed_suppression = round(
+            200.0 + 4.2 * math.log(prime_p + 1) + 0.6 * tilt_precision, 2
+        )
 
         return {
             "space_id": space["space_id"],
@@ -95,9 +99,13 @@ class ScholzePerfectoidSpacesShieldService:
             "almost_purity_compliance_pct": 100.0,
         }
 
+
 _instance = None
 
-def get_scholze_perfectoid_spaces_shield_service() -> ScholzePerfectoidSpacesShieldService:
+
+def get_scholze_perfectoid_spaces_shield_service() -> (
+    ScholzePerfectoidSpacesShieldService
+):
     global _instance
     if _instance is None:
         _instance = ScholzePerfectoidSpacesShieldService()

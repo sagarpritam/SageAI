@@ -47,7 +47,9 @@ INITIAL_VARIETIES: List[Dict[str, Any]] = [
 
 class GRRBaumFultonMacPhersonBarrierService:
     def __init__(self) -> None:
-        self._varieties: Dict[str, Dict[str, Any]] = {v["variety_id"]: dict(v) for v in INITIAL_VARIETIES}
+        self._varieties: Dict[str, Dict[str, Any]] = {
+            v["variety_id"]: dict(v) for v in INITIAL_VARIETIES
+        }
         self._computations_total: int = 0
 
     def get_varieties(self) -> List[Dict[str, Any]]:
@@ -118,7 +120,9 @@ class GRRBaumFultonMacPhersonBarrierService:
 _instance: GRRBaumFultonMacPhersonBarrierService | None = None
 
 
-def get_grr_baum_fulton_macpherson_barrier_service() -> GRRBaumFultonMacPhersonBarrierService:
+def get_grr_baum_fulton_macpherson_barrier_service() -> (
+    GRRBaumFultonMacPhersonBarrierService
+):
     global _instance
     if _instance is None:
         _instance = GRRBaumFultonMacPhersonBarrierService()

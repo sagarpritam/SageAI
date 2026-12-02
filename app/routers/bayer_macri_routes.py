@@ -18,7 +18,9 @@ def list_moduli():
 
 @router.post("/evaluate-stability")
 def evaluate_stability(req: EvaluateStabilityRequest):
-    return get_bayer_macri_shield().evaluate_stability(req.moduli_id, req.mukai_vector_sq)
+    return get_bayer_macri_shield().evaluate_stability(
+        req.moduli_id, req.mukai_vector_sq
+    )
 
 
 @router.get("/metrics")

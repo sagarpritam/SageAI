@@ -52,10 +52,15 @@ class CostelloBvRenormalizationShieldService:
         shield_gain: float = 1.25,
     ) -> Dict[str, Any]:
         self._evaluations_total += 1
-        base = next((t for t in self._theories if t["theory_id"] == theory_id), self._theories[0])
+        base = next(
+            (t for t in self._theories if t["theory_id"] == theory_id),
+            self._theories[0],
+        )
         strength = round(base["costello_shield_strength_pev"] * shield_gain, 2)
         suppression = round(
-            base["bv_renorm_suppression_db"] + 2.5 * math.log10(max(shield_gain, 0.1) + 1.0) + 0.1 * loop_order,
+            base["bv_renorm_suppression_db"]
+            + 2.5 * math.log10(max(shield_gain, 0.1) + 1.0)
+            + 0.1 * loop_order,
             2,
         )
         return {
@@ -72,8 +77,12 @@ class CostelloBvRenormalizationShieldService:
         }
 
     def get_metrics(self) -> Dict[str, Any]:
-        mean_strength = sum(t["costello_shield_strength_pev"] for t in self._theories) / len(self._theories)
-        mean_supp = sum(t["bv_renorm_suppression_db"] for t in self._theories) / len(self._theories)
+        mean_strength = sum(
+            t["costello_shield_strength_pev"] for t in self._theories
+        ) / len(self._theories)
+        mean_supp = sum(t["bv_renorm_suppression_db"] for t in self._theories) / len(
+            self._theories
+        )
         return {
             "active_theories_count": len(self._theories),
             "evaluations_total": self._evaluations_total,
@@ -86,5 +95,7 @@ class CostelloBvRenormalizationShieldService:
 _service = CostelloBvRenormalizationShieldService()
 
 
-def get_costello_bv_renormalization_shield_service() -> CostelloBvRenormalizationShieldService:
+def get_costello_bv_renormalization_shield_service() -> (
+    CostelloBvRenormalizationShieldService
+):
     return _service

@@ -72,11 +72,20 @@ class CoreMantleSeebeckSupergridService:
         # Scaled to continuous baseload multi-GW tier (4.1 - 5.4 GW)
         dt = max(800.0, min(1600.0, delta_temp_override_k))
         harvested_power_gw = round(
-            4.45 * (dt / 1250.0) * (seebeck_s / 380.0) * (zt / 3.2) * thermopile_efficiency, 3
+            4.45
+            * (dt / 1250.0)
+            * (seebeck_s / 380.0)
+            * (zt / 3.2)
+            * thermopile_efficiency,
+            3,
         )
 
         grid_stability_pct = round(
-            min(99.999, arr["base_conversion_efficiency_pct"] + 0.25 * thermopile_efficiency), 3
+            min(
+                99.999,
+                arr["base_conversion_efficiency_pct"] + 0.25 * thermopile_efficiency,
+            ),
+            3,
         )
 
         record = {

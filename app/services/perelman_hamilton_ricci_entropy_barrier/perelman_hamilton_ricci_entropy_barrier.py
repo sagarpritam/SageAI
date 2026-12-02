@@ -56,7 +56,9 @@ class PerelmanHamiltonRicciEntropyBarrierService:
         base = next((f for f in self._flows if f["flow_id"] == flow_id), self._flows[0])
         strength = round(base["perelman_barrier_strength_pev"] * barrier_gain, 2)
         suppression = round(
-            base["w_entropy_suppression_db"] + 2.5 * math.log10(max(barrier_gain, 0.1) + 1.0) + 0.2 * tau_scale,
+            base["w_entropy_suppression_db"]
+            + 2.5 * math.log10(max(barrier_gain, 0.1) + 1.0)
+            + 0.2 * tau_scale,
             2,
         )
         return {
@@ -73,8 +75,12 @@ class PerelmanHamiltonRicciEntropyBarrierService:
         }
 
     def get_metrics(self) -> Dict[str, Any]:
-        mean_strength = sum(f["perelman_barrier_strength_pev"] for f in self._flows) / len(self._flows)
-        mean_supp = sum(f["w_entropy_suppression_db"] for f in self._flows) / len(self._flows)
+        mean_strength = sum(
+            f["perelman_barrier_strength_pev"] for f in self._flows
+        ) / len(self._flows)
+        mean_supp = sum(f["w_entropy_suppression_db"] for f in self._flows) / len(
+            self._flows
+        )
         return {
             "active_flows_count": len(self._flows),
             "evaluations_total": self._evaluations_total,
@@ -87,5 +93,7 @@ class PerelmanHamiltonRicciEntropyBarrierService:
 _service = PerelmanHamiltonRicciEntropyBarrierService()
 
 
-def get_perelman_hamilton_ricci_entropy_barrier_service() -> PerelmanHamiltonRicciEntropyBarrierService:
+def get_perelman_hamilton_ricci_entropy_barrier_service() -> (
+    PerelmanHamiltonRicciEntropyBarrierService
+):
     return _service

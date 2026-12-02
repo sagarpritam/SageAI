@@ -5,7 +5,9 @@ from app.services.planetary_magnetotail_reconnection_plasmoid_supergrid import (
     get_planetary_magnetotail_reconnection_plasmoid_supergrid_service,
 )
 
-router = APIRouter(prefix="/api/planetary-magnetotail", tags=["Wave 72 Planetary Magnetotail"])
+router = APIRouter(
+    prefix="/api/planetary-magnetotail", tags=["Wave 72 Planetary Magnetotail"]
+)
 
 
 class MagnetotailHarvestRequest(BaseModel):
@@ -17,7 +19,9 @@ class MagnetotailHarvestRequest(BaseModel):
 
 @router.get("/lobes")
 async def list_lobes():
-    return get_planetary_magnetotail_reconnection_plasmoid_supergrid_service().list_lobes()
+    return (
+        get_planetary_magnetotail_reconnection_plasmoid_supergrid_service().list_lobes()
+    )
 
 
 @router.post("/harvest-magnetotail-power")

@@ -14,9 +14,15 @@ class DustLorentzNode:
 class PlanetaryInterstellarDustLorentzCouplingSupergrid:
     def __init__(self) -> None:
         self._nodes: Dict[str, DustLorentzNode] = {
-            "dust-lorentz-01": DustLorentzNode("dust-lorentz-01", "submicron_silicate", 1.85, 4.80, True),
-            "dust-lorentz-02": DustLorentzNode("dust-lorentz-02", "carbonaceous_pah", 1.72, 4.60, True),
-            "dust-lorentz-03": DustLorentzNode("dust-lorentz-03", "iron_oxide_core", 1.60, 4.40, True),
+            "dust-lorentz-01": DustLorentzNode(
+                "dust-lorentz-01", "submicron_silicate", 1.85, 4.80, True
+            ),
+            "dust-lorentz-02": DustLorentzNode(
+                "dust-lorentz-02", "carbonaceous_pah", 1.72, 4.60, True
+            ),
+            "dust-lorentz-03": DustLorentzNode(
+                "dust-lorentz-03", "iron_oxide_core", 1.60, 4.40, True
+            ),
         }
         self._harvest_events = 0
         self._nominal_baseload_gw = 13.800
@@ -58,5 +64,7 @@ class PlanetaryInterstellarDustLorentzCouplingSupergrid:
 _instance = PlanetaryInterstellarDustLorentzCouplingSupergrid()
 
 
-def get_planetary_dust_lorentz_supergrid() -> PlanetaryInterstellarDustLorentzCouplingSupergrid:
+def get_planetary_dust_lorentz_supergrid() -> (
+    PlanetaryInterstellarDustLorentzCouplingSupergrid
+):
     return _instance

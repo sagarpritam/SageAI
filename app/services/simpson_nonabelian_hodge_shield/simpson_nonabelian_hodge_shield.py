@@ -59,7 +59,9 @@ class SimpsonNonabelianHodgeShieldService:
     ) -> Dict[str, Any]:
         """Solve Hitchin-Simpson harmonic metric equation F_H + [theta, theta*] = 0."""
         if bundle_id not in self._bundles:
-            raise ValueError(f"Higgs bundle configuration '{bundle_id}' not recognized.")
+            raise ValueError(
+                f"Higgs bundle configuration '{bundle_id}' not recognized."
+            )
 
         b = self._bundles[bundle_id]
         genus = b["spectral_curve_genus"]
@@ -72,10 +74,16 @@ class SimpsonNonabelianHodgeShieldService:
         is_solvable = harmonic_metric_residual < 0.1
 
         simpson_shield_strength_pev = round(
-            (genus * 34.5 + h_norm * 52.8 + spectral_cutoff * 18.4) * hodge_gain + 185.0, 3
+            (genus * 34.5 + h_norm * 52.8 + spectral_cutoff * 18.4) * hodge_gain
+            + 185.0,
+            3,
         )
         curvature_suppression_db = round(
-            199.5 + 3.5 * math.log10(max(1.0, float(genus * spectral_cutoff * 10))) * hodge_gain, 2
+            199.5
+            + 3.5
+            * math.log10(max(1.0, float(genus * spectral_cutoff * 10)))
+            * hodge_gain,
+            2,
         )
         effective_fidelity_pct = round(
             min(99.9999, b["base_hodge_fidelity_pct"] + 0.0001), 4
@@ -110,7 +118,9 @@ class SimpsonNonabelianHodgeShieldService:
 _INSTANCE: Optional[SimpsonNonabelianHodgeShieldService] = None
 
 
-def get_simpson_nonabelian_hodge_shield_service() -> SimpsonNonabelianHodgeShieldService:
+def get_simpson_nonabelian_hodge_shield_service() -> (
+    SimpsonNonabelianHodgeShieldService
+):
     """Return singleton instance of Simpson nonabelian Hodge shield service."""
     global _INSTANCE
     if _INSTANCE is None:

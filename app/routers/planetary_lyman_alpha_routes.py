@@ -18,7 +18,9 @@ def list_collectors() -> Dict[str, Any]:
 
 
 @router.post("/harvest-lyman-alpha-power")
-def harvest_lyman_alpha_power(payload: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+def harvest_lyman_alpha_power(
+    payload: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
     return planetary_exospheric_lyman_alpha_supergrid.harvest_lyman_alpha_power(payload)
 
 

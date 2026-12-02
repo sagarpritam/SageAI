@@ -53,10 +53,14 @@ class FaltingsMordellHeightFinitenessFirewallService:
         firewall_gain: float = 1.25,
     ) -> Dict[str, Any]:
         self._evaluations_total += 1
-        base = next((c for c in self._curves if c["curve_id"] == curve_id), self._curves[0])
+        base = next(
+            (c for c in self._curves if c["curve_id"] == curve_id), self._curves[0]
+        )
         strength = round(base["faltings_firewall_strength_pev"] * firewall_gain, 2)
         suppression = round(
-            base["mordell_finiteness_suppression_db"] + 2.5 * math.log10(max(firewall_gain, 0.1) + 1.0) + 0.1 * genus_g,
+            base["mordell_finiteness_suppression_db"]
+            + 2.5 * math.log10(max(firewall_gain, 0.1) + 1.0)
+            + 0.1 * genus_g,
             2,
         )
         return {
@@ -73,8 +77,12 @@ class FaltingsMordellHeightFinitenessFirewallService:
         }
 
     def get_metrics(self) -> Dict[str, Any]:
-        mean_strength = sum(c["faltings_firewall_strength_pev"] for c in self._curves) / len(self._curves)
-        mean_supp = sum(c["mordell_finiteness_suppression_db"] for c in self._curves) / len(self._curves)
+        mean_strength = sum(
+            c["faltings_firewall_strength_pev"] for c in self._curves
+        ) / len(self._curves)
+        mean_supp = sum(
+            c["mordell_finiteness_suppression_db"] for c in self._curves
+        ) / len(self._curves)
         return {
             "active_curves_count": len(self._curves),
             "evaluations_total": self._evaluations_total,
@@ -87,5 +95,7 @@ class FaltingsMordellHeightFinitenessFirewallService:
 _service = FaltingsMordellHeightFinitenessFirewallService()
 
 
-def get_faltings_mordell_height_finiteness_firewall_service() -> FaltingsMordellHeightFinitenessFirewallService:
+def get_faltings_mordell_height_finiteness_firewall_service() -> (
+    FaltingsMordellHeightFinitenessFirewallService
+):
     return _service

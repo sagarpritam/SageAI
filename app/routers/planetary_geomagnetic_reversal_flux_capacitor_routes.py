@@ -19,9 +19,15 @@ router = APIRouter(
 
 class HarvestGeomagneticReversalPowerRequest(BaseModel):
     capacitor_id: str = Field(..., description="ID of geomagnetic flux capacitor node")
-    multipole_order_override: Optional[int] = Field(3, description="Multipole harmonic order override")
-    lorentz_coupling_efficiency: Optional[float] = Field(0.97, description="Lorentz coupling efficiency")
-    dispatch_duration_s: Optional[float] = Field(60.0, description="Dispatch duration in seconds")
+    multipole_order_override: Optional[int] = Field(
+        3, description="Multipole harmonic order override"
+    )
+    lorentz_coupling_efficiency: Optional[float] = Field(
+        0.97, description="Lorentz coupling efficiency"
+    )
+    dispatch_duration_s: Optional[float] = Field(
+        60.0, description="Dispatch duration in seconds"
+    )
 
 
 @router.get("/capacitors")
@@ -31,7 +37,9 @@ async def list_capacitors():
 
 
 @router.post("/harvest-geomagnetic-reversal-power")
-async def harvest_geomagnetic_reversal_power(request: HarvestGeomagneticReversalPowerRequest):
+async def harvest_geomagnetic_reversal_power(
+    request: HarvestGeomagneticReversalPowerRequest,
+):
     service = get_planetary_geomagnetic_reversal_flux_capacitor_supergrid_service()
     try:
         return service.harvest_geomagnetic_reversal_power(

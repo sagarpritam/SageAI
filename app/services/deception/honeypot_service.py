@@ -490,7 +490,9 @@ class DeceptionHoneypotService:
                 user_agent=user_agent,
                 label=token_row.label,
                 token_id=token_row.id,
-                payload_json=json.dumps({"token_type": token_row.token_type, "alert": verdict}),
+                payload_json=json.dumps(
+                    {"token_type": token_row.token_type, "alert": verdict}
+                ),
                 threat_verdict=verdict,
                 created_at=now,
             )

@@ -26,7 +26,9 @@ def main() -> None:
     assert r1.status_code == 200, r1.text
     d1 = r1.json()
     assert d1["status"] == "KAPUSTIN_WITTEN_SDUAL_LOCKED"
-    print(f"[1/4] Cap 242 Kapustin-Witten S-Duality Shield: {d1['status']} | Shield={d1['kw_shield_strength_pev']:.1f} PeV")
+    print(
+        f"[1/4] Cap 242 Kapustin-Witten S-Duality Shield: {d1['status']} | Shield={d1['kw_shield_strength_pev']:.1f} PeV"
+    )
 
     # 2. Capability 243: Ben-Zvi-Nadler Spectral Langlands & Betti Stack Barrier
     r2 = client.post(
@@ -41,7 +43,9 @@ def main() -> None:
     assert r2.status_code == 200, r2.text
     d2 = r2.json()
     assert d2["status"] == "BEN_ZVI_NADLER_BETTI_LOCKED"
-    print(f"[2/4] Cap 243 Ben-Zvi-Nadler Betti Barrier: {d2['status']} | Barrier={d2['bzn_barrier_strength_pev']:.1f} PeV")
+    print(
+        f"[2/4] Cap 243 Ben-Zvi-Nadler Betti Barrier: {d2['status']} | Barrier={d2['bzn_barrier_strength_pev']:.1f} PeV"
+    )
 
     # 3. Capability 244: Khovanov-Bar-Natan Categorified Knot Homology & Tangle Firewall
     r3 = client.post(
@@ -56,7 +60,9 @@ def main() -> None:
     assert r3.status_code == 200, r3.text
     d3 = r3.json()
     assert d3["status"] == "KHOVANOV_BARNATAN_LOCKED"
-    print(f"[3/4] Cap 244 Khovanov-Bar-Natan Tangle Firewall: {d3['status']} | Firewall={d3['kb_firewall_strength_pev']:.1f} PeV")
+    print(
+        f"[3/4] Cap 244 Khovanov-Bar-Natan Tangle Firewall: {d3['status']} | Firewall={d3['kb_firewall_strength_pev']:.1f} PeV"
+    )
 
     # 4. Option B Wave 74: Planetary Polar Cusp & Magnetosheath Solar-Wind Funnel Supergrid
     r4 = client.post(

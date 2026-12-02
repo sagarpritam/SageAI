@@ -11,7 +11,12 @@ PLAN_LIMITS: Dict[str, Dict[str, Any]] = {
         "max_scans_per_month": 3,
         "max_users": 2,
         "max_autofix_prs_per_month": 5,
-        "features": ["basic_scanning", "json_reports", "security_badge", "public_repos"],
+        "features": [
+            "basic_scanning",
+            "json_reports",
+            "security_badge",
+            "public_repos",
+        ],
         "price_monthly": 0,
         "scan_credits_per_month": 3,
         "max_llm_cost_usd_per_month": 2.0,

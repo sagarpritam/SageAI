@@ -82,8 +82,13 @@ class GravitationalPhononLatticeService:
         # Yields continuous power in gigawatts (GW):
         # Base power model scaled into nominal 1.5 - 3.5 GW industrial tier
         effective_h = max(1e-25, min(1e-20, strain_amplitude_h))
-        power_scaling = (q_factor / 1e9) * (volume / 50.0) * acoustic_coupling * piezo_efficiency
-        harvested_power_gw = round(1.85 * power_scaling * (1.0 + 0.1 * math.log10(effective_h / 1e-22 + 1.0)), 3)
+        power_scaling = (
+            (q_factor / 1e9) * (volume / 50.0) * acoustic_coupling * piezo_efficiency
+        )
+        harvested_power_gw = round(
+            1.85 * power_scaling * (1.0 + 0.1 * math.log10(effective_h / 1e-22 + 1.0)),
+            3,
+        )
 
         grid_stability_pct = round(
             min(99.999, lat["base_grid_efficiency_pct"] + 0.5 * piezo_efficiency), 3

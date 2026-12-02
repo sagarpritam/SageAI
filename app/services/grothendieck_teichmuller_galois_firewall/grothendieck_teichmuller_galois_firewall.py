@@ -73,14 +73,22 @@ class GrothendieckTeichmullerGaloisFirewallService:
         # Drinfeld associator Lie bracket norm:
         # Phi(A, B) = 1 + c_2 [A, B] + c_3 [A, [A, B]] + ...
         associator_norm = round(
-            1.0 + (math.pi**2 / 24.0) * drinfeld_lambda * (1.0 / max(1, associator_order)), 5
+            1.0
+            + (math.pi**2 / 24.0) * drinfeld_lambda * (1.0 / max(1, associator_order)),
+            5,
         )
 
         gt_firewall_strength_pev = round(
-            (deg * 28.4 + orb * 24.2 + (g + 1) * 32.5) * firewall_gain * (1.0 + drinfeld_lambda * 0.1) + 160.0, 3
+            (deg * 28.4 + orb * 24.2 + (g + 1) * 32.5)
+            * firewall_gain
+            * (1.0 + drinfeld_lambda * 0.1)
+            + 160.0,
+            3,
         )
         galois_suppression_db = round(
-            199.3 + 3.6 * math.log10(max(1.0, float(associator_order * 10))) * firewall_gain, 2
+            199.3
+            + 3.6 * math.log10(max(1.0, float(associator_order * 10))) * firewall_gain,
+            2,
         )
         effective_fidelity_pct = round(
             min(99.9999, des["base_galois_purity_pct"] + 0.0001), 4
@@ -115,7 +123,9 @@ class GrothendieckTeichmullerGaloisFirewallService:
 _INSTANCE: GrothendieckTeichmullerGaloisFirewallService = None
 
 
-def get_grothendieck_teichmuller_galois_firewall_service() -> GrothendieckTeichmullerGaloisFirewallService:
+def get_grothendieck_teichmuller_galois_firewall_service() -> (
+    GrothendieckTeichmullerGaloisFirewallService
+):
     """Return singleton instance of Grothendieck-Teichmuller firewall service."""
     global _INSTANCE
     if _INSTANCE is None:

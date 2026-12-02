@@ -6,7 +6,9 @@ from app.services.fulton_pandharipande_maps_shield import (
     fulton_pandharipande_maps_shield,
 )
 
-router = APIRouter(prefix="/api/fulton-pandharipande", tags=["Wave 82 - Fulton-Pandharipande Maps"])
+router = APIRouter(
+    prefix="/api/fulton-pandharipande", tags=["Wave 82 - Fulton-Pandharipande Maps"]
+)
 
 
 @router.get("/spaces")

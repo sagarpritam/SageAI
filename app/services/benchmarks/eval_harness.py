@@ -194,7 +194,11 @@ def evaluate_swe_bench_security() -> Dict[str, Any]:
             patched_code=case["patched_code"],
             test_code=case["test_code"],
         )
-        if static_res["safe"] and exec_res["compile_passed"] and exec_res["tests_passed"]:
+        if (
+            static_res["safe"]
+            and exec_res["compile_passed"]
+            and exec_res["tests_passed"]
+        ):
             tp += 1
         else:
             fn += 1
@@ -262,7 +266,9 @@ async def run_security_benchmarks(
     return _summarize_suites(results, evaluated_at=now.isoformat())
 
 
-def _summarize_suites(results: List[Dict[str, Any]], evaluated_at: str) -> Dict[str, Any]:
+def _summarize_suites(
+    results: List[Dict[str, Any]], evaluated_at: str
+) -> Dict[str, Any]:
     total_cases = sum(r["total_cases"] for r in results) or 1
     avg_precision = round(
         sum(r["precision"] for r in results) / max(len(results), 1), 4
@@ -322,7 +328,9 @@ async def get_latest_benchmark_report(db: AsyncSession) -> Dict[str, Any]:
             latest_ts = row.executed_at.isoformat() if row.executed_at else latest_ts
 
     if len(latest) == len(_SUITE_RUNNERS):
-        return _summarize_suites(latest, evaluated_at=latest_ts or utc_now().isoformat())
+        return _summarize_suites(
+            latest, evaluated_at=latest_ts or utc_now().isoformat()
+        )
 
     return await run_security_benchmarks(db=db)
 

@@ -33,11 +33,15 @@ class GraberPandharipandeLocalizationFirewall:
             "total": len(self._loci),
         }
 
-    def evaluate_localization(self, payload: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    def evaluate_localization(
+        self, payload: Dict[str, Any] | None = None
+    ) -> Dict[str, Any]:
         self._evaluations += 1
         req = payload or {}
         lid = str(req.get("locus_id") or "gp-torus-fixed-locus")
-        selected = next((l for l in self._loci if l["id"] == lid), self._loci[0])
+        selected = next(
+            (locus for locus in self._loci if locus["id"] == lid), self._loci[0]
+        )
         return {
             "status": "GRABER_PANDHARIPANDE_LOCKED",
             "capability": "265",

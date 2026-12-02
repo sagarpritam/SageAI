@@ -5,7 +5,9 @@ from app.services.planetary_magnetospheric_plasmapause_whistler_supergrid import
     get_planetary_magnetospheric_plasmapause_whistler_supergrid_service,
 )
 
-router = APIRouter(prefix="/api/planetary-plasmapause", tags=["Wave 77 Planetary Plasmapause"])
+router = APIRouter(
+    prefix="/api/planetary-plasmapause", tags=["Wave 77 Planetary Plasmapause"]
+)
 
 
 class PlasmapauseHarvestRequest(BaseModel):

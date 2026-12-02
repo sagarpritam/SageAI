@@ -19,7 +19,9 @@ router = APIRouter(
 
 class EvaluateIndexHeatKernelRequest(BaseModel):
     operator_id: str = Field(..., description="ID of Dirac operator to evaluate")
-    manifold_dimension: Optional[int] = Field(4, description="Dimension of spin manifold")
+    manifold_dimension: Optional[int] = Field(
+        4, description="Dimension of spin manifold"
+    )
     chern_rank: Optional[int] = Field(2, description="Rank of twisting vector bundle E")
     firewall_gain: Optional[float] = Field(1.25, description="Firewall gain multiplier")
 

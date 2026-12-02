@@ -49,7 +49,9 @@ class DonaldsonGaugeModuliFirewallService:
         return self.list_manifolds()
 
     def get_manifold(self, manifold_id: str) -> Dict[str, Any]:
-        return self._manifolds.get(manifold_id, self._manifolds["DONALDSON-K3-SURFACE-01"])
+        return self._manifolds.get(
+            manifold_id, self._manifolds["DONALDSON-K3-SURFACE-01"]
+        )
 
     def evaluate_donaldson_invariants(
         self,
@@ -64,8 +66,12 @@ class DonaldsonGaugeModuliFirewallService:
         # Gauge moduli compactness defect: reducible connection boundary defect
         defect = round(0.000005 / (second_chern_number + b2_plus), 8)
 
-        firewall_strength = round(590.0 * firewall_gain + (second_chern_number * 3.6) + (b2_plus * 2.8), 2)
-        exotic_suppression = round(200.0 + 3.8 * math.log(second_chern_number + 1) + 0.5 * b2_plus, 2)
+        firewall_strength = round(
+            590.0 * firewall_gain + (second_chern_number * 3.6) + (b2_plus * 2.8), 2
+        )
+        exotic_suppression = round(
+            200.0 + 3.8 * math.log(second_chern_number + 1) + 0.5 * b2_plus, 2
+        )
 
         return {
             "manifold_id": manifold["manifold_id"],
@@ -90,9 +96,13 @@ class DonaldsonGaugeModuliFirewallService:
             "donaldson_moduli_compliance_pct": 100.0,
         }
 
+
 _instance = None
 
-def get_donaldson_gauge_moduli_firewall_service() -> DonaldsonGaugeModuliFirewallService:
+
+def get_donaldson_gauge_moduli_firewall_service() -> (
+    DonaldsonGaugeModuliFirewallService
+):
     global _instance
     if _instance is None:
         _instance = DonaldsonGaugeModuliFirewallService()

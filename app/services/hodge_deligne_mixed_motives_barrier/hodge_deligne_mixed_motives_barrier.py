@@ -46,7 +46,9 @@ class HodgeDeligneMixedMotivesBarrierService:
         return self.list_structures()
 
     def get_structure(self, structure_id: str) -> Dict[str, Any]:
-        return self._structures.get(structure_id, self._structures["DELIGNE-MIXED-HODGE-01"])
+        return self._structures.get(
+            structure_id, self._structures["DELIGNE-MIXED-HODGE-01"]
+        )
 
     def evaluate_mixed_hodge(
         self,
@@ -59,8 +61,16 @@ class HodgeDeligneMixedMotivesBarrierService:
         self._evaluations_count += 1
 
         defect = round(0.0000016 / (weight_filtration_k + hodge_filtration_p + 1), 8)
-        barrier_strength = round(622.0 * barrier_gain + (weight_filtration_k * 3.0) + (hodge_filtration_p * 3.5), 2)
-        suppression_db = round(205.0 + 3.5 * math.log(weight_filtration_k + 1) + 0.6 * hodge_filtration_p, 2)
+        barrier_strength = round(
+            622.0 * barrier_gain
+            + (weight_filtration_k * 3.0)
+            + (hodge_filtration_p * 3.5),
+            2,
+        )
+        suppression_db = round(
+            205.0 + 3.5 * math.log(weight_filtration_k + 1) + 0.6 * hodge_filtration_p,
+            2,
+        )
 
         return {
             "structure_id": struct["structure_id"],
@@ -88,7 +98,9 @@ class HodgeDeligneMixedMotivesBarrierService:
 _instance = None
 
 
-def get_hodge_deligne_mixed_motives_barrier_service() -> HodgeDeligneMixedMotivesBarrierService:
+def get_hodge_deligne_mixed_motives_barrier_service() -> (
+    HodgeDeligneMixedMotivesBarrierService
+):
     global _instance
     if _instance is None:
         _instance = HodgeDeligneMixedMotivesBarrierService()

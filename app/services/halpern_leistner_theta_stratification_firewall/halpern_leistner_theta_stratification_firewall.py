@@ -57,4 +57,6 @@ class HalpernLeistnerThetaStratificationFirewall:
         }
 
 
-halpern_leistner_theta_stratification_firewall = HalpernLeistnerThetaStratificationFirewall()
+halpern_leistner_theta_stratification_firewall = (
+    HalpernLeistnerThetaStratificationFirewall()
+)

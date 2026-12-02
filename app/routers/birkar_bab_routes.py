@@ -19,7 +19,9 @@ def list_families():
 
 @router.post("/evaluate-bab")
 def evaluate_bab(req: EvaluateBabRequest):
-    return get_birkar_bab_shield().evaluate_bab(req.family_id, req.epsilon_lc, req.dimension)
+    return get_birkar_bab_shield().evaluate_bab(
+        req.family_id, req.epsilon_lc, req.dimension
+    )
 
 
 @router.get("/metrics")

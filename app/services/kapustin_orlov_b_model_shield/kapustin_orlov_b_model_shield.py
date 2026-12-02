@@ -39,7 +39,9 @@ class KapustinOrlovBModelShield:
         self._evaluations += 1
         req = payload or {}
         fid = str(req.get("factorization_id") or "ko-lg-quintic-w")
-        selected = next((f for f in self._factorizations if f["id"] == fid), self._factorizations[0])
+        selected = next(
+            (f for f in self._factorizations if f["id"] == fid), self._factorizations[0]
+        )
         return {
             "status": "KAPUSTIN_ORLOV_B_MODEL_LOCKED",
             "capability": "257",

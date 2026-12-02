@@ -49,7 +49,9 @@ class BorcherdsKacMoodyMoonshineBarrierService:
         return self.list_algebras()
 
     def get_algebra(self, algebra_id: str) -> Dict[str, Any]:
-        return self._algebras.get(algebra_id, self._algebras["BORCHERDS-MONSTER-VOA-01"])
+        return self._algebras.get(
+            algebra_id, self._algebras["BORCHERDS-MONSTER-VOA-01"]
+        )
 
     def evaluate_automorphic_product(
         self,
@@ -65,8 +67,12 @@ class BorcherdsKacMoodyMoonshineBarrierService:
         # Exponentially suppressed with higher q-expansion order
         defect = round(0.000008 / (q_expansion_order * 1.5), 8)
 
-        barrier_strength = round(570.0 * barrier_gain + (central_charge * 3.1) + q_expansion_order * 2.8, 2)
-        non_modular_suppression = round(200.0 + 3.8 * math.log(central_charge + 1) + 0.5 * q_expansion_order, 2)
+        barrier_strength = round(
+            570.0 * barrier_gain + (central_charge * 3.1) + q_expansion_order * 2.8, 2
+        )
+        non_modular_suppression = round(
+            200.0 + 3.8 * math.log(central_charge + 1) + 0.5 * q_expansion_order, 2
+        )
 
         return {
             "algebra_id": algebra["algebra_id"],
@@ -91,9 +97,13 @@ class BorcherdsKacMoodyMoonshineBarrierService:
             "moonshine_symmetry_compliance_pct": 100.0,
         }
 
+
 _instance = None
 
-def get_borcherds_kac_moody_moonshine_barrier_service() -> BorcherdsKacMoodyMoonshineBarrierService:
+
+def get_borcherds_kac_moody_moonshine_barrier_service() -> (
+    BorcherdsKacMoodyMoonshineBarrierService
+):
     global _instance
     if _instance is None:
         _instance = BorcherdsKacMoodyMoonshineBarrierService()

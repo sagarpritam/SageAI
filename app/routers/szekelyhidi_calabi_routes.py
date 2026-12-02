@@ -4,7 +4,9 @@ from fastapi import APIRouter
 
 from app.services.szekelyhidi_calabi_flow_shield import szekelyhidi_calabi_flow_shield
 
-router = APIRouter(prefix="/api/szekelyhidi-calabi", tags=["Wave 88 - Szekelyhidi Calabi Flow"])
+router = APIRouter(
+    prefix="/api/szekelyhidi-calabi", tags=["Wave 88 - Szekelyhidi Calabi Flow"]
+)
 
 
 @router.get("/flows")

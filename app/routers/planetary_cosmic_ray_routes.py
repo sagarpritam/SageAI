@@ -20,7 +20,9 @@ def list_nodes():
 
 @router.post("/harvest-gcr-power")
 def harvest_gcr_power(req: HarvestGcrRequest):
-    return get_planetary_cosmic_ray_supergrid().harvest_gcr_power(req.node_id, req.rigidity_gv)
+    return get_planetary_cosmic_ray_supergrid().harvest_gcr_power(
+        req.node_id, req.rigidity_gv
+    )
 
 
 @router.get("/metrics")

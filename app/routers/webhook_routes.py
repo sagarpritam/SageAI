@@ -232,9 +232,7 @@ async def deliver_single_webhook(
         return False, f"Blocked unsafe URL: {error_msg}"
 
     body = json.dumps(payload, default=str)
-    signature = hmac.new(
-        secret.encode(), body.encode(), hashlib.sha256
-    ).hexdigest()
+    signature = hmac.new(secret.encode(), body.encode(), hashlib.sha256).hexdigest()
     headers = {
         "Content-Type": "application/json",
         "X-SageAI-Signature": f"sha256={signature}",

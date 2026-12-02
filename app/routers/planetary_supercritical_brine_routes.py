@@ -18,8 +18,12 @@ def list_wells() -> Dict[str, Any]:
 
 
 @router.post("/harvest-supercritical-brine-power")
-def harvest_supercritical_brine_power(payload: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
-    return planetary_geothermal_supercritical_brine_supergrid.harvest_supercritical_brine_power(payload)
+def harvest_supercritical_brine_power(
+    payload: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    return planetary_geothermal_supercritical_brine_supergrid.harvest_supercritical_brine_power(
+        payload
+    )
 
 
 @router.get("/metrics")

@@ -33,7 +33,9 @@ class PlanetaryIonosphericAlfvenResonatorSupergrid:
             "nominal_baseload_gw": 12.120,
         }
 
-    def harvest_iar_power(self, payload: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    def harvest_iar_power(
+        self, payload: Dict[str, Any] | None = None
+    ) -> Dict[str, Any]:
         self._dispatches += 1
         req = payload or {}
         q_factor = float(req.get("q_factor_gain", 1.04))
@@ -57,4 +59,6 @@ class PlanetaryIonosphericAlfvenResonatorSupergrid:
         }
 
 
-planetary_ionospheric_alfven_resonator_supergrid = PlanetaryIonosphericAlfvenResonatorSupergrid()
+planetary_ionospheric_alfven_resonator_supergrid = (
+    PlanetaryIonosphericAlfvenResonatorSupergrid()
+)

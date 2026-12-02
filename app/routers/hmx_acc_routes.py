@@ -19,7 +19,9 @@ def list_chains():
 
 @router.post("/evaluate-acc")
 def evaluate_acc(req: EvaluateAccRequest):
-    return get_hmx_acc_barrier().evaluate_acc(req.chain_id, req.dimension, req.lct_value)
+    return get_hmx_acc_barrier().evaluate_acc(
+        req.chain_id, req.dimension, req.lct_value
+    )
 
 
 @router.get("/metrics")

@@ -77,7 +77,11 @@ def build_pr_annotations(findings: List[Dict[str, Any]]) -> List[Dict[str, Any]]
     annotations: List[Dict[str, Any]] = []
     for f in findings[:50]:
         sev = str(f.get("severity", "LOW")).upper()
-        level = "failure" if sev in ("CRITICAL", "HIGH") else ("warning" if sev == "MEDIUM" else "notice")
+        level = (
+            "failure"
+            if sev in ("CRITICAL", "HIGH")
+            else ("warning" if sev == "MEDIUM" else "notice")
+        )
         line_no = max(int(f.get("line") or 1), 1)
         annotations.append(
             {
@@ -86,7 +90,11 @@ def build_pr_annotations(findings: List[Dict[str, Any]]) -> List[Dict[str, Any]]
                 "end_line": line_no,
                 "annotation_level": level,
                 "title": f"[{sev}] {f.get('type', 'Security Finding')}",
-                "message": str(f.get("issue_text") or f.get("description") or f.get("type", "Vulnerability detected")),
+                "message": str(
+                    f.get("issue_text")
+                    or f.get("description")
+                    or f.get("type", "Vulnerability detected")
+                ),
             }
         )
     return annotations
@@ -105,22 +113,30 @@ def build_pr_comment_markdown(
     status_label = "PASSED" if evaluation["passed"] else "ACTION REQUIRED"
     frontend = settings.FRONTEND_URL.rstrip("/")
     badge_url = f"{frontend}/api/badge/repo/{repository}"
-    patch_cta = f"{frontend}/dashboard?tab=autofix&repo={repository}&sha={commit_sha[:12]}"
+    patch_cta = (
+        f"{frontend}/dashboard?tab=autofix&repo={repository}&sha={commit_sha[:12]}"
+    )
 
     lines = [
         f"## SageAI Security Gate — Grade **{grade}** ({score}/100) · `{status_label}`",
         "",
         f"[![SageAI Verified Grade {grade}]({badge_url})]({patch_cta})",
         "",
-        f"| Critical | High | Medium | Low | Total Violations |",
-        f"| :---: | :---: | :---: | :---: | :---: |",
+        "| Critical | High | Medium | Low | Total Violations |",
+        "| :---: | :---: | :---: | :---: | :---: |",
         f"| {counts['critical']} | {counts['high']} | {counts['medium']} | {counts['low']} | {evaluation['total_violations']} |",
         "",
     ]
     if remediation_result and remediation_result.get("pull_requests"):
-        pr_links = ", ".join(pr.get("url", "") for pr in remediation_result["pull_requests"] if pr.get("url"))
+        pr_links = ", ".join(
+            pr.get("url", "")
+            for pr in remediation_result["pull_requests"]
+            if pr.get("url")
+        )
         lines.append(f"- **SagePatch Auto-PRs:** {pr_links}")
-    lines.append(f"- **1-Click Action:** [Generate Verified SagePatch Fixes]({patch_cta})")
+    lines.append(
+        f"- **1-Click Action:** [Generate Verified SagePatch Fixes]({patch_cta})"
+    )
     return "\n".join(lines)
 
 

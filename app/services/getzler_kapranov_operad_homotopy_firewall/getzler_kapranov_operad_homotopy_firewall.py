@@ -55,10 +55,14 @@ class GetzlerKapranovOperadHomotopyFirewallService:
         firewall_gain: float = 1.25,
     ) -> Dict[str, Any]:
         self._evaluations_total += 1
-        base = next((o for o in self._operads if o["operad_id"] == operad_id), self._operads[0])
+        base = next(
+            (o for o in self._operads if o["operad_id"] == operad_id), self._operads[0]
+        )
         strength = round(base["operad_firewall_strength_pev"] * firewall_gain, 2)
         suppression = round(
-            base["operad_homotopy_suppression_db"] + 2.5 * math.log10(max(firewall_gain, 0.1) + 1.0) + 0.1 * arity_n,
+            base["operad_homotopy_suppression_db"]
+            + 2.5 * math.log10(max(firewall_gain, 0.1) + 1.0)
+            + 0.1 * arity_n,
             2,
         )
         return {
@@ -75,8 +79,12 @@ class GetzlerKapranovOperadHomotopyFirewallService:
         }
 
     def get_metrics(self) -> Dict[str, Any]:
-        mean_strength = sum(o["operad_firewall_strength_pev"] for o in self._operads) / len(self._operads)
-        mean_supp = sum(o["operad_homotopy_suppression_db"] for o in self._operads) / len(self._operads)
+        mean_strength = sum(
+            o["operad_firewall_strength_pev"] for o in self._operads
+        ) / len(self._operads)
+        mean_supp = sum(
+            o["operad_homotopy_suppression_db"] for o in self._operads
+        ) / len(self._operads)
         return {
             "active_operads_count": len(self._operads),
             "evaluations_total": self._evaluations_total,
@@ -89,5 +97,7 @@ class GetzlerKapranovOperadHomotopyFirewallService:
 _service = GetzlerKapranovOperadHomotopyFirewallService()
 
 
-def get_getzler_kapranov_operad_homotopy_firewall_service() -> GetzlerKapranovOperadHomotopyFirewallService:
+def get_getzler_kapranov_operad_homotopy_firewall_service() -> (
+    GetzlerKapranovOperadHomotopyFirewallService
+):
     return _service

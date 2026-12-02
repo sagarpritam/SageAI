@@ -51,7 +51,9 @@ INITIAL_ARRAYS: List[Dict[str, Any]] = [
 
 class ICBDendriticSolidificationSupergridService:
     def __init__(self) -> None:
-        self._arrays: Dict[str, Dict[str, Any]] = {a["array_id"]: dict(a) for a in INITIAL_ARRAYS}
+        self._arrays: Dict[str, Dict[str, Any]] = {
+            a["array_id"]: dict(a) for a in INITIAL_ARRAYS
+        }
         self._harvest_events_total: int = 0
         self._total_baseload_gw: float = 0.0
 
@@ -82,7 +84,9 @@ class ICBDendriticSolidificationSupergridService:
         latent_heat_flux_mw = round(harvested_gw * 78.4, 1)
         compositional_buoyancy_ms2 = round(0.045 * rate_factor, 4)
 
-        grid_stability_pct = round(99.90 + 0.09 * math.cos(crystallization_rate_override_mm_yr), 2)
+        grid_stability_pct = round(
+            99.90 + 0.09 * math.cos(crystallization_rate_override_mm_yr), 2
+        )
 
         self._harvest_events_total += 1
         self._total_baseload_gw = round(self._total_baseload_gw + harvested_gw, 2)
@@ -97,7 +101,9 @@ class ICBDendriticSolidificationSupergridService:
             "temperature_k": temp,
             "crystallization_rate_mm_yr": crystallization_rate_override_mm_yr,
             "compositional_buoyancy_ms2": compositional_buoyancy_ms2,
-            "thermo_acoustic_efficiency_pct": round(thermo_acoustic_efficiency * 100.0, 1),
+            "thermo_acoustic_efficiency_pct": round(
+                thermo_acoustic_efficiency * 100.0, 1
+            ),
             "grid_stability_pct": grid_stability_pct,
             "dispatch_duration_s": dispatch_duration_s,
             "crystal_phase": array["crystal_phase"],
@@ -117,7 +123,9 @@ class ICBDendriticSolidificationSupergridService:
 _instance: ICBDendriticSolidificationSupergridService | None = None
 
 
-def get_icb_dendritic_solidification_supergrid_service() -> ICBDendriticSolidificationSupergridService:
+def get_icb_dendritic_solidification_supergrid_service() -> (
+    ICBDendriticSolidificationSupergridService
+):
     global _instance
     if _instance is None:
         _instance = ICBDendriticSolidificationSupergridService()

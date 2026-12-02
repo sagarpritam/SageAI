@@ -36,13 +36,17 @@ class ColliotThelenePirutkaUnramifiedFirewall:
             "cohomology_degree": cohomology_degree,
             "unramified_obstruction": obstruction,
             "specialization_valid": obstruction,
-            "status": "UNRAMIFIED_OBSTRUCTION_SEALED" if obstruction else "NO_OBSTRUCTION",
+            "status": "UNRAMIFIED_OBSTRUCTION_SEALED"
+            if obstruction
+            else "NO_OBSTRUCTION",
         }
 
     def get_metrics(self) -> Dict:
         return {
             "total_families": len(self._families),
-            "sealed_families": sum(1 for f in self._families.values() if f.unramified_obstruction),
+            "sealed_families": sum(
+                1 for f in self._families.values() if f.unramified_obstruction
+            ),
             "evaluations": self._evaluations,
         }
 

@@ -39,7 +39,9 @@ class YauCalabiRicciFlatFirewall:
     def get_metrics(self) -> Dict:
         return {
             "total_manifolds": len(self._manifolds),
-            "ricci_flat_count": sum(1 for m in self._manifolds.values() if m.ricci_flat_metric),
+            "ricci_flat_count": sum(
+                1 for m in self._manifolds.values() if m.ricci_flat_metric
+            ),
             "evaluations": self._evaluations,
         }
 

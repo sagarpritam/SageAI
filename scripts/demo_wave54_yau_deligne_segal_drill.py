@@ -14,10 +14,18 @@ from pathlib import Path
 # Add project root to path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from app.services.yau_tian_donaldson_k_stability_shield import get_yau_tian_donaldson_k_stability_shield_service
-from app.services.deligne_lusztig_character_barrier import get_deligne_lusztig_character_barrier_service
-from app.services.atiyah_segal_tqft_functor_firewall import get_atiyah_segal_tqft_functor_firewall_service
-from app.services.mantle_transition_zone_wadsleyite_supergrid import get_mantle_transition_zone_wadsleyite_supergrid_service
+from app.services.atiyah_segal_tqft_functor_firewall import (
+    get_atiyah_segal_tqft_functor_firewall_service,
+)
+from app.services.deligne_lusztig_character_barrier import (
+    get_deligne_lusztig_character_barrier_service,
+)
+from app.services.mantle_transition_zone_wadsleyite_supergrid import (
+    get_mantle_transition_zone_wadsleyite_supergrid_service,
+)
+from app.services.yau_tian_donaldson_k_stability_shield import (
+    get_yau_tian_donaldson_k_stability_shield_service,
+)
 
 GREEN = "\033[92m"
 CYAN = "\033[96m"
@@ -26,12 +34,20 @@ RESET = "\033[0m"
 
 
 def run_wave54_drill():
-    print(f"\n{CYAN}{BOLD}======================================================================{RESET}")
-    print(f"{CYAN}{BOLD} SAGEAI WAVE 54 DEDICATED SOVEREIGN VERIFICATION DRILL (v9.4.0){RESET}")
-    print(f"{CYAN}{BOLD}======================================================================{RESET}\n")
+    print(
+        f"\n{CYAN}{BOLD}======================================================================{RESET}"
+    )
+    print(
+        f"{CYAN}{BOLD} SAGEAI WAVE 54 DEDICATED SOVEREIGN VERIFICATION DRILL (v9.4.0){RESET}"
+    )
+    print(
+        f"{CYAN}{BOLD}======================================================================{RESET}\n"
+    )
 
     # 1. Capability 182: YTD K-Stability Shield
-    print(f"{BOLD}[1/4] Enforcing Yau-Tian-Donaldson K-Stability & Kähler-Einstein Metric (Cap 182)...{RESET}")
+    print(
+        f"{BOLD}[1/4] Enforcing Yau-Tian-Donaldson K-Stability & Kähler-Einstein Metric (Cap 182)...{RESET}"
+    )
     ytd_svc = get_yau_tian_donaldson_k_stability_shield_service()
     ytd_res = ytd_svc.verify_k_stability(
         variety_id="YTD-FANO-CP3-01",
@@ -51,7 +67,9 @@ def run_wave54_drill():
     )
 
     # 2. Capability 183: Deligne-Lusztig Character Sheaves Barrier
-    print(f"\n{BOLD}[2/4] Evaluating Deligne-Lusztig Virtual Character & Green Functions (Cap 183)...{RESET}")
+    print(
+        f"\n{BOLD}[2/4] Evaluating Deligne-Lusztig Virtual Character & Green Functions (Cap 183)...{RESET}"
+    )
     dl_svc = get_deligne_lusztig_character_barrier_service()
     dl_res = dl_svc.evaluate_character(
         variety_id="DL-GL3-FLAG-01",
@@ -71,7 +89,9 @@ def run_wave54_drill():
     )
 
     # 3. Capability 184: Atiyah-Segal Axiomatic Functorial TQFT Firewall
-    print(f"\n{BOLD}[3/4] Evaluating Functorial Assignment & Cobordism Gluing Axiom (Cap 184)...{RESET}")
+    print(
+        f"\n{BOLD}[3/4] Evaluating Functorial Assignment & Cobordism Gluing Axiom (Cap 184)...{RESET}"
+    )
     as_svc = get_atiyah_segal_tqft_functor_firewall_service()
     as_res = as_svc.evaluate_functor(
         bordism_id="TQFT-TORUS-DEHN-TWIST-01",
@@ -91,7 +111,9 @@ def run_wave54_drill():
     )
 
     # 4. Wave 54 Option B: Planetary Mantle Transition Zone Wadsleyite Supergrid
-    print(f"\n{BOLD}[4/4] Harvesting Mantle Transition Zone Wadsleyite Supergrid (Wave 54 Option B)...{RESET}")
+    print(
+        f"\n{BOLD}[4/4] Harvesting Mantle Transition Zone Wadsleyite Supergrid (Wave 54 Option B)...{RESET}"
+    )
     wadsleyite_svc = get_mantle_transition_zone_wadsleyite_supergrid_service()
     wadsleyite_res = wadsleyite_svc.harvest_proton_conduction(
         array_id="WADSLEYITE-PACIFIC-SLAB-01",
@@ -109,9 +131,15 @@ def run_wave54_drill():
         f"Status={wadsleyite_res['status']}"
     )
 
-    print(f"\n{GREEN}{BOLD}======================================================================{RESET}")
-    print(f"{GREEN}{BOLD} [PASS] ALL 4 WAVE 54 SOVEREIGN CAPABILITIES VERIFIED (182-184 & W54B){RESET}")
-    print(f"{GREEN}{BOLD}======================================================================{RESET}\n")
+    print(
+        f"\n{GREEN}{BOLD}======================================================================{RESET}"
+    )
+    print(
+        f"{GREEN}{BOLD} [PASS] ALL 4 WAVE 54 SOVEREIGN CAPABILITIES VERIFIED (182-184 & W54B){RESET}"
+    )
+    print(
+        f"{GREEN}{BOLD}======================================================================{RESET}\n"
+    )
 
 
 if __name__ == "__main__":

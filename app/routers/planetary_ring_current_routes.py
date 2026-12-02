@@ -5,7 +5,9 @@ from app.services.planetary_ring_current_plasmasphere_alfven_supergrid import (
     get_planetary_ring_current_plasmasphere_alfven_supergrid_service,
 )
 
-router = APIRouter(prefix="/api/planetary-ring-current", tags=["Wave 71 Planetary Ring Current"])
+router = APIRouter(
+    prefix="/api/planetary-ring-current", tags=["Wave 71 Planetary Ring Current"]
+)
 
 
 class RingCurrentHarvestRequest(BaseModel):
@@ -17,7 +19,9 @@ class RingCurrentHarvestRequest(BaseModel):
 
 @router.get("/tori")
 async def list_tori():
-    return get_planetary_ring_current_plasmasphere_alfven_supergrid_service().list_tori()
+    return (
+        get_planetary_ring_current_plasmasphere_alfven_supergrid_service().list_tori()
+    )
 
 
 @router.post("/harvest-ring-current-power")
@@ -32,4 +36,6 @@ async def harvest_ring_current_power(req: RingCurrentHarvestRequest):
 
 @router.get("/metrics")
 async def get_metrics():
-    return get_planetary_ring_current_plasmasphere_alfven_supergrid_service().get_metrics()
+    return (
+        get_planetary_ring_current_plasmasphere_alfven_supergrid_service().get_metrics()
+    )

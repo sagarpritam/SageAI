@@ -60,7 +60,9 @@ async def test_public_benchmark_harness_and_persistence(client):
 @pytest.mark.asyncio
 async def test_sagepatch_ephemeral_test_sandbox_enforcement(client):
     """Verify SagePatch executes unit tests in an isolated secret-stripped sandbox."""
-    with patch.dict(os.environ, {"SECRET_KEY": "super-secret", "DATABASE_URL": "postgres://x"}):
+    with patch.dict(
+        os.environ, {"SECRET_KEY": "super-secret", "DATABASE_URL": "postgres://x"}
+    ):
         sandbox_env = _sanitized_sandbox_env(Path("."))
     assert "SECRET_KEY" not in sandbox_env
     assert "DATABASE_URL" not in sandbox_env
@@ -163,13 +165,17 @@ async def test_scim_v2_directory_sync_and_tenant_isolation(client):
     assert list_res.json()["Resources"][0]["id"] == uid
 
     # Org B cannot read, patch, or delete Org A's SCIM user
-    assert (await client.get(f"/scim/v2/Users/{uid}", headers=headers_b)).status_code == 404
+    assert (
+        await client.get(f"/scim/v2/Users/{uid}", headers=headers_b)
+    ).status_code == 404
     assert (
         await client.patch(
             f"/scim/v2/Users/{uid}", headers=headers_b, json={"active": False}
         )
     ).status_code == 404
-    assert (await client.delete(f"/scim/v2/Users/{uid}", headers=headers_b)).status_code == 404
+    assert (
+        await client.delete(f"/scim/v2/Users/{uid}", headers=headers_b)
+    ).status_code == 404
 
     # Org A deactivates via SCIM PatchOp then deletes user
     patch_res = await client.patch(
@@ -197,8 +203,12 @@ def test_helm_terraform_and_nightly_workflow_artifacts_present_and_valid():
     nightly = yaml.safe_load(
         Path(".github/workflows/nightly-benchmarks.yml").read_text(encoding="utf-8")
     )
-    netpol = Path("helm/sageai/templates/networkpolicy.yaml").read_text(encoding="utf-8")
-    tf_main = Path("terraform/modules/sageai_enclave/main.tf").read_text(encoding="utf-8")
+    netpol = Path("helm/sageai/templates/networkpolicy.yaml").read_text(
+        encoding="utf-8"
+    )
+    tf_main = Path("terraform/modules/sageai_enclave/main.tf").read_text(
+        encoding="utf-8"
+    )
 
     assert chart["name"] == "sageai"
     assert values["env"]["SAGEAI_ENABLE_LABS"] == "false"

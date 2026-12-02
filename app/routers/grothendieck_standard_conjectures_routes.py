@@ -19,7 +19,9 @@ router = APIRouter(
 
 class EvaluateStandardConjecturesRequest(BaseModel):
     motive_id: str = Field(..., description="ID of Chow motive to evaluate")
-    cycle_codimension: Optional[int] = Field(1, description="Codimension of algebraic cycle")
+    cycle_codimension: Optional[int] = Field(
+        1, description="Codimension of algebraic cycle"
+    )
     lefschetz_degree: Optional[int] = Field(2, description="Hard Lefschetz degree")
     shield_gain: Optional[float] = Field(1.25, description="Shield gain multiplier")
 

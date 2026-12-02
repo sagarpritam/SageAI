@@ -53,7 +53,9 @@ class PlanetaryRingCurrentPlasmasphereAlfvenSupergridService:
     ) -> Dict[str, Any]:
         self._harvest_events_total += 1
         base = next((t for t in self._tori if t["torus_id"] == torus_id), self._tori[0])
-        harvested_gw = round(base["nominal_baseload_gw"] * alfven_multiplier * alfven_efficiency * 2.8, 3)
+        harvested_gw = round(
+            base["nominal_baseload_gw"] * alfven_multiplier * alfven_efficiency * 2.8, 3
+        )
         return {
             "torus_id": base["torus_id"],
             "status": "RING_CURRENT_POWER_DISPATCHED",
@@ -70,7 +72,9 @@ class PlanetaryRingCurrentPlasmasphereAlfvenSupergridService:
 
     def get_metrics(self) -> Dict[str, Any]:
         total_gw = round(sum(t["nominal_baseload_gw"] for t in self._tori), 3)
-        mean_eff = round(sum(t["alfven_efficiency_pct"] for t in self._tori) / len(self._tori), 2)
+        mean_eff = round(
+            sum(t["alfven_efficiency_pct"] for t in self._tori) / len(self._tori), 2
+        )
         return {
             "active_tori_count": len(self._tori),
             "harvest_events_total": self._harvest_events_total,
@@ -83,5 +87,7 @@ class PlanetaryRingCurrentPlasmasphereAlfvenSupergridService:
 _service = PlanetaryRingCurrentPlasmasphereAlfvenSupergridService()
 
 
-def get_planetary_ring_current_plasmasphere_alfven_supergrid_service() -> PlanetaryRingCurrentPlasmasphereAlfvenSupergridService:
+def get_planetary_ring_current_plasmasphere_alfven_supergrid_service() -> (
+    PlanetaryRingCurrentPlasmasphereAlfvenSupergridService
+):
     return _service

@@ -12,14 +12,14 @@ import sys
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
+from app.services.gromov_eliashberg_symplectic_firewall import (
+    get_gromov_eliashberg_symplectic_firewall_service,
+)
 from app.services.kashiwara_schapira_microlocal_shield import (
     get_kashiwara_schapira_microlocal_shield_service,
 )
 from app.services.macdonald_daha_polynomial_barrier import (
     get_macdonald_daha_polynomial_barrier_service,
-)
-from app.services.gromov_eliashberg_symplectic_firewall import (
-    get_gromov_eliashberg_symplectic_firewall_service,
 )
 from app.services.planetary_f_layer_slurry_supergrid import (
     get_planetary_f_layer_slurry_supergrid_service,
@@ -34,11 +34,15 @@ BOLD = "\033[1m"
 
 def run_wave57_drill():
     print(f"\n{CYAN}{BOLD}{'=' * 70}{RESET}")
-    print(f"{CYAN}{BOLD} SAGEAI WAVE 57 DEDICATED SOVEREIGN VERIFICATION DRILL (v9.7.0){RESET}")
+    print(
+        f"{CYAN}{BOLD} SAGEAI WAVE 57 DEDICATED SOVEREIGN VERIFICATION DRILL (v9.7.0){RESET}"
+    )
     print(f"{CYAN}{BOLD}{'=' * 70}{RESET}\n")
 
     # [1/4] Kashiwara-Schapira Sheaves & Microlocal Defect Shield (Cap 191)
-    print(f"{YELLOW}[1/4] Enforcing Kashiwara-Schapira Sheaves & Microlocal Singular Involutivity (Cap 191)...{RESET}")
+    print(
+        f"{YELLOW}[1/4] Enforcing Kashiwara-Schapira Sheaves & Microlocal Singular Involutivity (Cap 191)...{RESET}"
+    )
     ks_svc = get_kashiwara_schapira_microlocal_shield_service()
     ks_res = ks_svc.evaluate_microlocal_support(
         sheaf_id="KS-COTANGENT-BUNDLE-01",
@@ -54,7 +58,9 @@ def run_wave57_drill():
     )
 
     # [2/4] Macdonald DAHA Polynomial Barrier (Cap 192)
-    print(f"{YELLOW}[2/4] Evaluating Macdonald Polynomial Duality & DAHA Representations (Cap 192)...{RESET}")
+    print(
+        f"{YELLOW}[2/4] Evaluating Macdonald Polynomial Duality & DAHA Representations (Cap 192)...{RESET}"
+    )
     daha_svc = get_macdonald_daha_polynomial_barrier_service()
     daha_res = daha_svc.evaluate_macdonald_duality(
         algebra_id="DAHA-GLN-ROOT-01",
@@ -70,7 +76,9 @@ def run_wave57_drill():
     )
 
     # [3/4] Gromov-Eliashberg Symplectic Firewall (Cap 193)
-    print(f"{YELLOW}[3/4] Enforcing Gromov Symplectic Non-Squeezing Rigidity & C0-Invariance (Cap 193)...{RESET}")
+    print(
+        f"{YELLOW}[3/4] Enforcing Gromov Symplectic Non-Squeezing Rigidity & C0-Invariance (Cap 193)...{RESET}"
+    )
     gromov_svc = get_gromov_eliashberg_symplectic_firewall_service()
     gromov_res = gromov_svc.evaluate_symplectic_capacity(
         manifold_id="GROMOV-CYLINDER-PHASE-01",
@@ -86,7 +94,9 @@ def run_wave57_drill():
     )
 
     # [4/4] Planetary F-Layer Slurry Stratification Supergrid (Wave 57 Option B)
-    print(f"{YELLOW}[4/4] Harvesting Planetary F-Layer Slurry Stratification Energy (Wave 57 Option B)...{RESET}")
+    print(
+        f"{YELLOW}[4/4] Harvesting Planetary F-Layer Slurry Stratification Energy (Wave 57 Option B)...{RESET}"
+    )
     flayer_svc = get_planetary_f_layer_slurry_supergrid_service()
     flayer_res = flayer_svc.harvest_slurry_power(
         array_id="F-LAYER-PACIFIC-SEDIMENT-01",
@@ -101,7 +111,9 @@ def run_wave57_drill():
         f"Grid Stability={flayer_res['grid_stability_pct']:.2f}% | Status={flayer_res['status']}\n"
     )
 
-    print(f"{GREEN}{BOLD}✓ ALL WAVE 57 CAPABILITIES & SUPERGRID DRILLS VERIFIED SUCCESSFULLY!{RESET}\n")
+    print(
+        f"{GREEN}{BOLD}✓ ALL WAVE 57 CAPABILITIES & SUPERGRID DRILLS VERIFIED SUCCESSFULLY!{RESET}\n"
+    )
 
 
 if __name__ == "__main__":

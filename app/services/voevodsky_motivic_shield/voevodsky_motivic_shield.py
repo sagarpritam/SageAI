@@ -82,7 +82,9 @@ class VoevodskyMotivicShieldService:
             99.99999,
             float(motive["base_fidelity_pct"]) + (weight_p * 0.000005),
         )
-        barrier_gev = round(1124.50 * homotopy_gain * (1.0 + 0.03 * slice_filtration_level), 2)
+        barrier_gev = round(
+            1124.50 * homotopy_gain * (1.0 + 0.03 * slice_filtration_level), 2
+        )
         suppression_db = round(23.80 + 1.6 * math.log(1.0 + slice_filtration_level), 2)
 
         record = {

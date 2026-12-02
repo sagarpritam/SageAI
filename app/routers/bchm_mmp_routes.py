@@ -19,7 +19,9 @@ def list_runs():
 
 @router.post("/evaluate-mmp")
 def evaluate_mmp(req: EvaluateMmpRequest):
-    return get_bchm_mmp_firewall().evaluate_mmp(req.run_id, req.pair_type, req.flips_count)
+    return get_bchm_mmp_firewall().evaluate_mmp(
+        req.run_id, req.pair_type, req.flips_count
+    )
 
 
 @router.get("/metrics")

@@ -16,13 +16,22 @@ router = APIRouter(
 class EvaluateDeterminantRequest(BaseModel):
     bundle_id: str = Field(..., description="ID of the Quillen determinant bundle")
     regularization_cutoff: float = Field(
-        default=1e-5, ge=1e-10, le=1e-2, description="Zeta function spectral cutoff threshold"
+        default=1e-5,
+        ge=1e-10,
+        le=1e-2,
+        description="Zeta function spectral cutoff threshold",
     )
     zeta_derivative_scale: float = Field(
-        default=1.0, ge=0.1, le=5.0, description="Analytic torsion zeta derivative scale"
+        default=1.0,
+        ge=0.1,
+        le=5.0,
+        description="Analytic torsion zeta derivative scale",
     )
     firewall_gain: float = Field(
-        default=1.25, ge=0.5, le=3.0, description="Determinant line bundle firewall gain"
+        default=1.25,
+        ge=0.5,
+        le=3.0,
+        description="Determinant line bundle firewall gain",
     )
 
 

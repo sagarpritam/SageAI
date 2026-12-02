@@ -5,7 +5,9 @@ from app.services.planetary_aurora_kilometric_radiation_maser_supergrid import (
     get_planetary_aurora_kilometric_radiation_maser_supergrid_service,
 )
 
-router = APIRouter(prefix="/api/planetary-akr-maser", tags=["Wave 75 Planetary AKR Maser"])
+router = APIRouter(
+    prefix="/api/planetary-akr-maser", tags=["Wave 75 Planetary AKR Maser"]
+)
 
 
 class AkrHarvestRequest(BaseModel):

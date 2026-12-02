@@ -12,9 +12,6 @@ import sys
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from app.services.tate_shafarevich_selmer_descent_shield import (
-    get_tate_shafarevich_selmer_descent_shield_service,
-)
 from app.services.bloch_kato_tamagawa_number_barrier import (
     get_bloch_kato_tamagawa_number_barrier_service,
 )
@@ -23,6 +20,9 @@ from app.services.fontaine_mazur_galois_geometricity_firewall import (
 )
 from app.services.planetary_piezoelectric_tectonic_subduction_supergrid import (
     get_planetary_piezoelectric_tectonic_subduction_supergrid_service,
+)
+from app.services.tate_shafarevich_selmer_descent_shield import (
+    get_tate_shafarevich_selmer_descent_shield_service,
 )
 
 CYAN = "\033[96m"
@@ -34,15 +34,21 @@ BOLD = "\033[1m"
 
 def run_wave64_drill():
     print(f"\n{CYAN}{BOLD}{'=' * 75}{RESET}")
-    print(f"{CYAN}{BOLD} SAGEAI WAVE 64 DEDICATED SOVEREIGN VERIFICATION DRILL (v10.4.0){RESET}")
+    print(
+        f"{CYAN}{BOLD} SAGEAI WAVE 64 DEDICATED SOVEREIGN VERIFICATION DRILL (v10.4.0){RESET}"
+    )
     print(f"{CYAN}{BOLD}{'=' * 75}{RESET}\n")
 
-    print(f"{YELLOW}[1/4] Enforcing Tate-Shafarevich Selmer Descent (Cap 212)...{RESET}")
-    t_res = get_tate_shafarevich_selmer_descent_shield_service().evaluate_selmer_descent(
-        curve_id="SHA-BSD-RANK1-01",
-        selmer_rank=1,
-        sha_order=1,
-        shield_gain=1.25,
+    print(
+        f"{YELLOW}[1/4] Enforcing Tate-Shafarevich Selmer Descent (Cap 212)...{RESET}"
+    )
+    t_res = (
+        get_tate_shafarevich_selmer_descent_shield_service().evaluate_selmer_descent(
+            curve_id="SHA-BSD-RANK1-01",
+            selmer_rank=1,
+            sha_order=1,
+            shield_gain=1.25,
+        )
     )
     print(
         f"  {GREEN}✓ Tate-Shafarevich Selmer Shield:{RESET} Curve={t_res['curve_id']} | "
@@ -63,7 +69,9 @@ def run_wave64_drill():
         f"Suppression={b_res['euler_system_suppression_db']:.1f} dB | Status={b_res['status']}\n"
     )
 
-    print(f"{YELLOW}[3/4] Evaluating Fontaine-Mazur Galois Geometricity Firewall (Cap 214)...{RESET}")
+    print(
+        f"{YELLOW}[3/4] Evaluating Fontaine-Mazur Galois Geometricity Firewall (Cap 214)...{RESET}"
+    )
     f_res = get_fontaine_mazur_galois_geometricity_firewall_service().evaluate_galois_geometricity(
         rep_id="FONTAINE-MAZUR-GL2-DE-RHAM-01",
         prime_p=5,
@@ -76,7 +84,9 @@ def run_wave64_drill():
         f"Suppression={f_res['non_geometric_suppression_db']:.1f} dB | Status={f_res['status']}\n"
     )
 
-    print(f"{YELLOW}[4/4] Harvesting Planetary Piezoelectric Subduction Power (Option B Wave 64)...{RESET}")
+    print(
+        f"{YELLOW}[4/4] Harvesting Planetary Piezoelectric Subduction Power (Option B Wave 64)...{RESET}"
+    )
     p_res = get_planetary_piezoelectric_tectonic_subduction_supergrid_service().harvest_tectonic_piezo_power(
         slab_id="SUBDUCTION-CASCADIA-MEGATHRUST-01",
         strain_multiplier=1.05,
@@ -90,7 +100,9 @@ def run_wave64_drill():
     )
 
     print(f"{CYAN}{BOLD}{'=' * 75}{RESET}")
-    print(f"{GREEN}{BOLD} ALL 4/4 WAVE 64 SOVEREIGN MODULES DRILL PASSED SUCCESSFULLY (v10.4.0){RESET}")
+    print(
+        f"{GREEN}{BOLD} ALL 4/4 WAVE 64 SOVEREIGN MODULES DRILL PASSED SUCCESSFULLY (v10.4.0){RESET}"
+    )
     print(f"{CYAN}{BOLD}{'=' * 75}{RESET}\n")
 
 

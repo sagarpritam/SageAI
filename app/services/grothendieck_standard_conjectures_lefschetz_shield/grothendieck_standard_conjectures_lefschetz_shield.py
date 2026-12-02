@@ -59,8 +59,13 @@ class GrothendieckStandardConjecturesLefschetzShieldService:
         self._evaluations_count += 1
 
         defect = round(0.0000018 / (cycle_codimension + lefschetz_degree + 1), 8)
-        shield_strength = round(618.0 * shield_gain + (cycle_codimension * 3.5) + (lefschetz_degree * 2.5), 2)
-        suppression_db = round(204.5 + 3.8 * math.log(lefschetz_degree + 1) + 0.5 * cycle_codimension, 2)
+        shield_strength = round(
+            618.0 * shield_gain + (cycle_codimension * 3.5) + (lefschetz_degree * 2.5),
+            2,
+        )
+        suppression_db = round(
+            204.5 + 3.8 * math.log(lefschetz_degree + 1) + 0.5 * cycle_codimension, 2
+        )
 
         return {
             "motive_id": motive["motive_id"],
@@ -88,7 +93,9 @@ class GrothendieckStandardConjecturesLefschetzShieldService:
 _instance = None
 
 
-def get_grothendieck_standard_conjectures_lefschetz_shield_service() -> GrothendieckStandardConjecturesLefschetzShieldService:
+def get_grothendieck_standard_conjectures_lefschetz_shield_service() -> (
+    GrothendieckStandardConjecturesLefschetzShieldService
+):
     global _instance
     if _instance is None:
         _instance = GrothendieckStandardConjecturesLefschetzShieldService()

@@ -19,7 +19,9 @@ router = APIRouter(
 
 class EvaluateHrrToddGenusRequest(BaseModel):
     sheaf_id: str = Field(..., description="ID of sheaf/bundle to evaluate")
-    complex_dimension: Optional[int] = Field(2, description="Complex dimension of variety X")
+    complex_dimension: Optional[int] = Field(
+        2, description="Complex dimension of variety X"
+    )
     bundle_rank: Optional[int] = Field(3, description="Rank of holomorphic bundle E")
     shield_gain: Optional[float] = Field(1.25, description="Shield gain multiplier")
 

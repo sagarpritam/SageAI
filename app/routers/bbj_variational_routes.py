@@ -6,7 +6,9 @@ from app.services.berman_boucksom_jonsson_firewall import (
     berman_boucksom_jonsson_firewall,
 )
 
-router = APIRouter(prefix="/api/bbj-variational", tags=["Wave 87 - BBJ Variational K-Stability"])
+router = APIRouter(
+    prefix="/api/bbj-variational", tags=["Wave 87 - BBJ Variational K-Stability"]
+)
 
 
 @router.get("/potentials")

@@ -62,8 +62,16 @@ class KontsevichNoncommutativeMotivesFirewallService:
         # Noncommutative Chern character defect: localizing invariant boundary leakage
         defect = round(0.000007 / (categorical_dimension + hochschild_degree), 8)
 
-        firewall_strength = round(575.0 * firewall_gain + (categorical_dimension * 3.4) + hochschild_degree * 3.0, 2)
-        categorical_suppression = round(200.0 + 3.6 * math.log(categorical_dimension + 1) + 0.5 * hochschild_degree, 2)
+        firewall_strength = round(
+            575.0 * firewall_gain
+            + (categorical_dimension * 3.4)
+            + hochschild_degree * 3.0,
+            2,
+        )
+        categorical_suppression = round(
+            200.0 + 3.6 * math.log(categorical_dimension + 1) + 0.5 * hochschild_degree,
+            2,
+        )
 
         return {
             "motive_id": motive["motive_id"],
@@ -88,9 +96,13 @@ class KontsevichNoncommutativeMotivesFirewallService:
             "noncommutative_motivic_compliance_pct": 100.0,
         }
 
+
 _instance = None
 
-def get_kontsevich_noncommutative_motives_firewall_service() -> KontsevichNoncommutativeMotivesFirewallService:
+
+def get_kontsevich_noncommutative_motives_firewall_service() -> (
+    KontsevichNoncommutativeMotivesFirewallService
+):
     global _instance
     if _instance is None:
         _instance = KontsevichNoncommutativeMotivesFirewallService()

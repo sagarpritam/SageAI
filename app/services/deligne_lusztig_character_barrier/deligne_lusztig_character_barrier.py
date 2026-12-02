@@ -69,13 +69,21 @@ class DeligneLusztigCharacterBarrierService:
         l_w = var["weyl_length_l"]
 
         green_function_val = round(
-            (float(q) ** (l_w * 0.5)) * math.cos(math.pi * cohomology_degree / 4.0) + 1.0, 4
+            (float(q) ** (l_w * 0.5)) * math.cos(math.pi * cohomology_degree / 4.0)
+            + 1.0,
+            4,
         )
         dl_barrier_strength_pev = round(
-            (l_w * 38.6 + q * 18.2 + unipotent_rank * 29.5) * representation_gain + 160.0, 3
+            (l_w * 38.6 + q * 18.2 + unipotent_rank * 29.5) * representation_gain
+            + 160.0,
+            3,
         )
         character_suppression_db = round(
-            199.4 + 3.6 * math.log10(max(1.0, float(q * unipotent_rank * 5))) * representation_gain, 2
+            199.4
+            + 3.6
+            * math.log10(max(1.0, float(q * unipotent_rank * 5)))
+            * representation_gain,
+            2,
         )
         effective_fidelity_pct = round(
             min(99.9999, var["base_orthogonality_fidelity_pct"] + 0.0001), 4
@@ -111,7 +119,9 @@ class DeligneLusztigCharacterBarrierService:
 _INSTANCE: Optional[DeligneLusztigCharacterBarrierService] = None
 
 
-def get_deligne_lusztig_character_barrier_service() -> DeligneLusztigCharacterBarrierService:
+def get_deligne_lusztig_character_barrier_service() -> (
+    DeligneLusztigCharacterBarrierService
+):
     """Return singleton instance of Deligne-Lusztig character barrier service."""
     global _INSTANCE
     if _INSTANCE is None:

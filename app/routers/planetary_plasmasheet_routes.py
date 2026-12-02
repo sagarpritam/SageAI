@@ -18,8 +18,12 @@ def list_nodes() -> Dict[str, Any]:
 
 
 @router.post("/harvest-plasmasheet-power")
-def harvest_plasmasheet_power(payload: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
-    return planetary_magnetospheric_plasmasheet_reconnection_supergrid.harvest_plasmasheet_power(payload)
+def harvest_plasmasheet_power(
+    payload: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    return planetary_magnetospheric_plasmasheet_reconnection_supergrid.harvest_plasmasheet_power(
+        payload
+    )
 
 
 @router.get("/metrics")

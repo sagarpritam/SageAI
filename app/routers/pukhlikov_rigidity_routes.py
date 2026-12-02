@@ -4,7 +4,9 @@ from fastapi import APIRouter
 
 from app.services.pukhlikov_superrigidity_barrier import pukhlikov_superrigidity_barrier
 
-router = APIRouter(prefix="/api/pukhlikov-rigidity", tags=["Wave 85 - Pukhlikov Superrigidity"])
+router = APIRouter(
+    prefix="/api/pukhlikov-rigidity", tags=["Wave 85 - Pukhlikov Superrigidity"]
+)
 
 
 @router.get("/hypersurfaces")

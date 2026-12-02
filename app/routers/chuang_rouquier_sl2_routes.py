@@ -5,7 +5,9 @@ from app.services.rouquier_chuang_derived_equivalence_firewall import (
     get_rouquier_chuang_derived_equivalence_firewall_service,
 )
 
-router = APIRouter(prefix="/api/chuang-rouquier-sl2", tags=["Wave 75 Chuang-Rouquier sl2"])
+router = APIRouter(
+    prefix="/api/chuang-rouquier-sl2", tags=["Wave 75 Chuang-Rouquier sl2"]
+)
 
 
 class RickardComplexRequest(BaseModel):

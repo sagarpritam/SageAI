@@ -18,7 +18,9 @@ def list_orbits():
 
 @router.post("/evaluate-torelli")
 def evaluate_torelli(req: EvaluateTorelliRequest):
-    return get_markman_torelli_firewall().evaluate_torelli(req.orbit_id, req.monodromy_group)
+    return get_markman_torelli_firewall().evaluate_torelli(
+        req.orbit_id, req.monodromy_group
+    )
 
 
 @router.get("/metrics")

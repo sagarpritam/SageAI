@@ -18,13 +18,22 @@ router = APIRouter(
 class HarvestLatentHeatRequest(BaseModel):
     array_id: str = Field(..., description="ID of the ICB dendritic solidus array")
     crystallization_rate_override_mm_yr: float = Field(
-        default=1.5, ge=0.1, le=5.0, description="hcp epsilon-Fe crystallization rate in mm/year"
+        default=1.5,
+        ge=0.1,
+        le=5.0,
+        description="hcp epsilon-Fe crystallization rate in mm/year",
     )
     thermo_acoustic_efficiency: float = Field(
-        default=0.95, ge=0.5, le=1.0, description="Thermo-acoustic energy extraction efficiency"
+        default=0.95,
+        ge=0.5,
+        le=1.0,
+        description="Thermo-acoustic energy extraction efficiency",
     )
     dispatch_duration_s: float = Field(
-        default=60.0, ge=1.0, le=3600.0, description="Baseload electrical power dispatch duration"
+        default=60.0,
+        ge=1.0,
+        le=3600.0,
+        description="Baseload electrical power dispatch duration",
     )
 
 

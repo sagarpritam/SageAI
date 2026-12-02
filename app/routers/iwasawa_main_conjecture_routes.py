@@ -5,7 +5,9 @@ from app.services.iwasawa_main_conjecture_cyclotomic_firewall import (
     get_iwasawa_main_conjecture_cyclotomic_firewall_service,
 )
 
-router = APIRouter(prefix="/api/iwasawa-main-conjecture", tags=["Wave 66 Iwasawa Main Conjecture"])
+router = APIRouter(
+    prefix="/api/iwasawa-main-conjecture", tags=["Wave 66 Iwasawa Main Conjecture"]
+)
 
 
 class IwasawaRequest(BaseModel):

@@ -5,7 +5,9 @@ from app.services.pandharipande_thomas_gv_bps_barrier import (
     get_pandharipande_thomas_gv_bps_barrier_service,
 )
 
-router = APIRouter(prefix="/api/pandharipande-thomas-bps", tags=["Wave 71 Pandharipande-Thomas BPS"])
+router = APIRouter(
+    prefix="/api/pandharipande-thomas-bps", tags=["Wave 71 Pandharipande-Thomas BPS"]
+)
 
 
 class PtBpsRequest(BaseModel):

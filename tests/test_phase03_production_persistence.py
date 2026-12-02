@@ -177,8 +177,12 @@ async def test_incident_and_deception_persistence_and_idor_blocking(client):
         assert row.title == "SSRF Metadata Probe on Tenant A"
 
     # Tenant B MUST be blocked from reading, mutating, or remediating Tenant A's incident
-    assert (await client.get(f"/incidents/{inc_id}", headers=headers_a)).status_code == 200
-    assert (await client.get(f"/incidents/{inc_id}", headers=headers_b)).status_code == 404
+    assert (
+        await client.get(f"/incidents/{inc_id}", headers=headers_a)
+    ).status_code == 200
+    assert (
+        await client.get(f"/incidents/{inc_id}", headers=headers_b)
+    ).status_code == 404
     assert (
         await client.post(
             f"/incidents/{inc_id}/action",
@@ -212,15 +216,21 @@ async def test_incident_and_deception_persistence_and_idor_blocking(client):
         assert await db.get(DeceptionEventRecord, event_id) is not None
 
     # Tenant B sees none of Tenant A's deception artifacts
-    tokens_b = (await client.get("/deception/tokens", headers=headers_b)).json()["tokens"]
-    alerts_b = (await client.get("/deception/alerts", headers=headers_b)).json()["alerts"]
+    tokens_b = (await client.get("/deception/tokens", headers=headers_b)).json()[
+        "tokens"
+    ]
+    alerts_b = (await client.get("/deception/alerts", headers=headers_b)).json()[
+        "alerts"
+    ]
     assert all(t["token_id"] != token_id for t in tokens_b)
     assert all(a["event_id"] != event_id for a in alerts_b)
 
 
 def test_rate_limit_storage_uri_resolution():
     """Verify distributed Redis rate-limit storage selection with memory fallback."""
-    with patch.dict(os.environ, {"RATE_LIMIT_STORAGE_URI": "redis://custom-redis:6379/9"}):
+    with patch.dict(
+        os.environ, {"RATE_LIMIT_STORAGE_URI": "redis://custom-redis:6379/9"}
+    ):
         assert resolve_rate_limit_storage_uri() == "redis://custom-redis:6379/9"
 
     with patch.dict(os.environ, {"RATE_LIMIT_STORAGE_URI": ""}, clear=False):
@@ -305,7 +315,9 @@ async def test_dlq_webhook_failure_capture_replay_and_worker_health(client):
     """Verify failed webhooks enter Dead-Letter Queue, respect tenant isolation, replay cleanly, and report on /health/worker."""
     headers_a, _ = await _create_tenant_headers(client, "dlq_a")
     headers_b, _ = await _create_tenant_headers(client, "dlq_b")
-    org_a = (await client.get("/metrics/finops", headers=headers_a)).json()["organization_id"]
+    org_a = (await client.get("/metrics/finops", headers=headers_a)).json()[
+        "organization_id"
+    ]
 
     # Register active webhook for Org A and fail delivery
     async with db_module.AsyncSessionLocal() as db:
@@ -326,10 +338,14 @@ async def test_dlq_webhook_failure_capture_replay_and_worker_health(client):
             await fire_webhook("scan.completed", org_a, {"scan_id": "s1"}, db)
 
         dlq_rows = (
-            await db.execute(
-                select(DeadLetterJob).where(DeadLetterJob.organization_id == org_a)
+            (
+                await db.execute(
+                    select(DeadLetterJob).where(DeadLetterJob.organization_id == org_a)
+                )
             )
-        ).scalars().all()
+            .scalars()
+            .all()
+        )
         assert len(dlq_rows) >= 1
         job_id = dlq_rows[0].id
 
@@ -337,11 +353,15 @@ async def test_dlq_webhook_failure_capture_replay_and_worker_health(client):
     list_b = await client.get("/ops/dlq", headers=headers_b)
     assert list_b.status_code == 200
     assert all(j["id"] != job_id for j in list_b.json()["jobs"])
-    assert (await client.post(f"/ops/dlq/{job_id}/replay", headers=headers_b)).status_code == 404
+    assert (
+        await client.post(f"/ops/dlq/{job_id}/replay", headers=headers_b)
+    ).status_code == 404
 
     # Tenant A sees job and replays successfully
     list_a = await client.get("/ops/dlq", headers=headers_a)
-    assert any(j["id"] == job_id and j["status"] == "pending" for j in list_a.json()["jobs"])
+    assert any(
+        j["id"] == job_id and j["status"] == "pending" for j in list_a.json()["jobs"]
+    )
 
     with patch(
         "app.routers.webhook_routes.deliver_single_webhook",

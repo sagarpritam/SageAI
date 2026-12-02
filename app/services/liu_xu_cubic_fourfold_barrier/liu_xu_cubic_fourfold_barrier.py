@@ -37,7 +37,9 @@ class LiuXuCubicFourfoldBarrier:
         self._evaluations += 1
         req = payload or {}
         fid = str(req.get("fourfold_id") or "lx-cubic-fourfold-p5")
-        selected = next((f for f in self._fourfolds if f["id"] == fid), self._fourfolds[0])
+        selected = next(
+            (f for f in self._fourfolds if f["id"] == fid), self._fourfolds[0]
+        )
         return {
             "status": "LIU_XU_CUBIC_LOCKED",
             "capability": "288",

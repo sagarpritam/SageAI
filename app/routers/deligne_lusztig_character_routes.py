@@ -18,7 +18,10 @@ router = APIRouter(
 class EvaluateCharacterRequest(BaseModel):
     variety_id: str = Field(..., description="ID of the Deligne-Lusztig variety")
     cohomology_degree: int = Field(
-        default=2, ge=0, le=12, description="Compactly supported étale cohomology degree"
+        default=2,
+        ge=0,
+        le=12,
+        description="Compactly supported étale cohomology degree",
     )
     unipotent_rank: int = Field(
         default=3, ge=1, le=8, description="Unipotent character representation rank"

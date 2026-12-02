@@ -65,7 +65,7 @@ class GromovEliashbergSymplecticFirewallService:
         effective_cyl = max(cylinder_radius, manifold["cylinder_radius_r"])
 
         # Gromov capacity c(B^{2n}(R)) = \pi R^2
-        gromov_capacity = round(math.pi * (effective_r ** 2), 4)
+        gromov_capacity = round(math.pi * (effective_r**2), 4)
 
         # Capacity defect measuring volume-preserving vs symplectic embedding
         capacity_defect = round(
@@ -79,7 +79,9 @@ class GromovEliashbergSymplecticFirewallService:
             2,
         )
         phase_space_suppression_db = round(
-            199.0 + (3.0 * math.log10(max(1.0, effective_r * 10))) + (firewall_gain * 3.2),
+            199.0
+            + (3.0 * math.log10(max(1.0, effective_r * 10)))
+            + (firewall_gain * 3.2),
             2,
         )
 
@@ -115,7 +117,9 @@ class GromovEliashbergSymplecticFirewallService:
 _instance: GromovEliashbergSymplecticFirewallService | None = None
 
 
-def get_gromov_eliashberg_symplectic_firewall_service() -> GromovEliashbergSymplecticFirewallService:
+def get_gromov_eliashberg_symplectic_firewall_service() -> (
+    GromovEliashbergSymplecticFirewallService
+):
     global _instance
     if _instance is None:
         _instance = GromovEliashbergSymplecticFirewallService()

@@ -5,7 +5,9 @@ from app.services.lusztig_canonical_basis_shield import (
     get_lusztig_canonical_basis_shield_service,
 )
 
-router = APIRouter(prefix="/api/lusztig-canonical-basis", tags=["Wave 76 Lusztig Canonical Basis"])
+router = APIRouter(
+    prefix="/api/lusztig-canonical-basis", tags=["Wave 76 Lusztig Canonical Basis"]
+)
 
 
 class CanonicalBasisRequest(BaseModel):

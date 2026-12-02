@@ -18,21 +18,33 @@ router = APIRouter(
 
 
 class HarvestBirkelandElectrojetPowerRequest(BaseModel):
-    electrojet_id: str = Field(..., description="ID of Birkeland auroral electrojet node")
-    current_multiplier_override: Optional[float] = Field(1.05, description="Field-aligned current multiplier")
+    electrojet_id: str = Field(
+        ..., description="ID of Birkeland auroral electrojet node"
+    )
+    current_multiplier_override: Optional[float] = Field(
+        1.05, description="Field-aligned current multiplier"
+    )
     tether_efficiency: Optional[float] = Field(0.975, description="Tether efficiency")
-    dispatch_duration_s: Optional[float] = Field(60.0, description="Dispatch duration in seconds")
+    dispatch_duration_s: Optional[float] = Field(
+        60.0, description="Dispatch duration in seconds"
+    )
 
 
 @router.get("/electrojets")
 async def list_electrojets():
-    service = get_planetary_magnetospheric_birkeland_auroral_electrojet_supergrid_service()
+    service = (
+        get_planetary_magnetospheric_birkeland_auroral_electrojet_supergrid_service()
+    )
     return {"electrojets": service.list_electrojets()}
 
 
 @router.post("/harvest-birkeland-electrojet-power")
-async def harvest_birkeland_electrojet_power(request: HarvestBirkelandElectrojetPowerRequest):
-    service = get_planetary_magnetospheric_birkeland_auroral_electrojet_supergrid_service()
+async def harvest_birkeland_electrojet_power(
+    request: HarvestBirkelandElectrojetPowerRequest,
+):
+    service = (
+        get_planetary_magnetospheric_birkeland_auroral_electrojet_supergrid_service()
+    )
     try:
         return service.harvest_birkeland_electrojet_power(
             electrojet_id=request.electrojet_id,
@@ -46,5 +58,7 @@ async def harvest_birkeland_electrojet_power(request: HarvestBirkelandElectrojet
 
 @router.get("/metrics")
 async def get_metrics():
-    service = get_planetary_magnetospheric_birkeland_auroral_electrojet_supergrid_service()
+    service = (
+        get_planetary_magnetospheric_birkeland_auroral_electrojet_supergrid_service()
+    )
     return service.get_metrics()

@@ -33,7 +33,9 @@ class PlanetaryThermohalineAbyssalSalinitySupergrid:
             "nominal_baseload_gw": 12.520,
         }
 
-    def harvest_abyssal_salinity_power(self, payload: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    def harvest_abyssal_salinity_power(
+        self, payload: Dict[str, Any] | None = None
+    ) -> Dict[str, Any]:
         self._dispatches += 1
         req = payload or {}
         gain = float(req.get("osmotic_gain", 1.04))
@@ -57,4 +59,6 @@ class PlanetaryThermohalineAbyssalSalinitySupergrid:
         }
 
 
-planetary_thermohaline_abyssal_salinity_supergrid = PlanetaryThermohalineAbyssalSalinitySupergrid()
+planetary_thermohaline_abyssal_salinity_supergrid = (
+    PlanetaryThermohalineAbyssalSalinitySupergrid()
+)

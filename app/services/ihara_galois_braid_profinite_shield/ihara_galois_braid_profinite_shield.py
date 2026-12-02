@@ -60,8 +60,12 @@ class IharaGaloisBraidProfiniteShieldService:
         self._evaluations_count += 1
 
         defect = round(0.0000009 / (puncture_count + profinite_depth + 1), 8)
-        shield_strength = round(642.0 * shield_gain + (puncture_count * 3.5) + (profinite_depth * 2.5), 2)
-        suppression_db = round(207.5 + 3.5 * math.log(puncture_count + 1) + 0.5 * profinite_depth, 2)
+        shield_strength = round(
+            642.0 * shield_gain + (puncture_count * 3.5) + (profinite_depth * 2.5), 2
+        )
+        suppression_db = round(
+            207.5 + 3.5 * math.log(puncture_count + 1) + 0.5 * profinite_depth, 2
+        )
 
         return {
             "braid_id": braid["braid_id"],
@@ -89,7 +93,9 @@ class IharaGaloisBraidProfiniteShieldService:
 _instance = None
 
 
-def get_ihara_galois_braid_profinite_shield_service() -> IharaGaloisBraidProfiniteShieldService:
+def get_ihara_galois_braid_profinite_shield_service() -> (
+    IharaGaloisBraidProfiniteShieldService
+):
     global _instance
     if _instance is None:
         _instance = IharaGaloisBraidProfiniteShieldService()

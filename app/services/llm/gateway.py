@@ -75,9 +75,7 @@ class LLMGateway:
         """Determines the optimal LLM provider based on task requirements."""
         return TASK_SPECIALIZATION_ROUTING.get(task_type.lower(), self.default_provider)
 
-    async def async_route_task(
-        self, task_type: str, db: Optional[Any] = None
-    ) -> str:
+    async def async_route_task(self, task_type: str, db: Optional[Any] = None) -> str:
         """Select optimal LLM provider using closed-loop telemetry ranking with fallback."""
         base_provider = self.route_task(task_type)
         try:

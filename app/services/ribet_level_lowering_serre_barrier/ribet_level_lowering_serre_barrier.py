@@ -56,7 +56,9 @@ class RibetLevelLoweringSerreBarrierService:
         base = next((f for f in self._forms if f["form_id"] == form_id), self._forms[0])
         strength = round(base["ribet_barrier_strength_pev"] * barrier_gain, 2)
         suppression = round(
-            base["level_lowering_suppression_db"] + 2.5 * math.log10(max(barrier_gain, 0.1) + 1.0) + 0.1 * residual_prime_p,
+            base["level_lowering_suppression_db"]
+            + 2.5 * math.log10(max(barrier_gain, 0.1) + 1.0)
+            + 0.1 * residual_prime_p,
             2,
         )
         return {
@@ -73,8 +75,12 @@ class RibetLevelLoweringSerreBarrierService:
         }
 
     def get_metrics(self) -> Dict[str, Any]:
-        mean_strength = sum(f["ribet_barrier_strength_pev"] for f in self._forms) / len(self._forms)
-        mean_supp = sum(f["level_lowering_suppression_db"] for f in self._forms) / len(self._forms)
+        mean_strength = sum(f["ribet_barrier_strength_pev"] for f in self._forms) / len(
+            self._forms
+        )
+        mean_supp = sum(f["level_lowering_suppression_db"] for f in self._forms) / len(
+            self._forms
+        )
         return {
             "active_forms_count": len(self._forms),
             "evaluations_total": self._evaluations_total,
@@ -87,5 +93,7 @@ class RibetLevelLoweringSerreBarrierService:
 _service = RibetLevelLoweringSerreBarrierService()
 
 
-def get_ribet_level_lowering_serre_barrier_service() -> RibetLevelLoweringSerreBarrierService:
+def get_ribet_level_lowering_serre_barrier_service() -> (
+    RibetLevelLoweringSerreBarrierService
+):
     return _service

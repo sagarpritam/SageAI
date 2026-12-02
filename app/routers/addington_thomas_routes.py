@@ -20,7 +20,9 @@ def list_fourfolds():
 
 @router.post("/evaluate-k3")
 def evaluate_k3(req: EvaluateK3Request):
-    return get_addington_thomas_barrier().evaluate_k3(req.fourfold_id, req.discriminant_d)
+    return get_addington_thomas_barrier().evaluate_k3(
+        req.fourfold_id, req.discriminant_d
+    )
 
 
 @router.get("/metrics")

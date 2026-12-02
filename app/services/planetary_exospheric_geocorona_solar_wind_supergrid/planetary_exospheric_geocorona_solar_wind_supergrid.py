@@ -52,8 +52,16 @@ class PlanetaryExosphericGeocoronaSolarWindSupergridService:
         dispatch_duration_s: float = 60.0,
     ) -> Dict[str, Any]:
         self._harvest_events_total += 1
-        base = next((s for s in self._shells if s["shell_id"] == shell_id), self._shells[0])
-        harvested_gw = round(base["nominal_baseload_gw"] * reconnection_multiplier * reconnection_efficiency * 2.8, 3)
+        base = next(
+            (s for s in self._shells if s["shell_id"] == shell_id), self._shells[0]
+        )
+        harvested_gw = round(
+            base["nominal_baseload_gw"]
+            * reconnection_multiplier
+            * reconnection_efficiency
+            * 2.8,
+            3,
+        )
         return {
             "shell_id": base["shell_id"],
             "status": "EXOSPHERIC_POWER_DISPATCHED",
@@ -70,7 +78,11 @@ class PlanetaryExosphericGeocoronaSolarWindSupergridService:
 
     def get_metrics(self) -> Dict[str, Any]:
         total_gw = round(sum(s["nominal_baseload_gw"] for s in self._shells), 3)
-        mean_eff = round(sum(s["reconnection_efficiency_pct"] for s in self._shells) / len(self._shells), 2)
+        mean_eff = round(
+            sum(s["reconnection_efficiency_pct"] for s in self._shells)
+            / len(self._shells),
+            2,
+        )
         return {
             "active_shells_count": len(self._shells),
             "harvest_events_total": self._harvest_events_total,
@@ -83,5 +95,7 @@ class PlanetaryExosphericGeocoronaSolarWindSupergridService:
 _service = PlanetaryExosphericGeocoronaSolarWindSupergridService()
 
 
-def get_planetary_exospheric_geocorona_solar_wind_supergrid_service() -> PlanetaryExosphericGeocoronaSolarWindSupergridService:
+def get_planetary_exospheric_geocorona_solar_wind_supergrid_service() -> (
+    PlanetaryExosphericGeocoronaSolarWindSupergridService
+):
     return _service

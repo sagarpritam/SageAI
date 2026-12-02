@@ -52,10 +52,15 @@ class RouquierChuangDerivedEquivalenceFirewallService:
         firewall_gain: float = 1.25,
     ) -> Dict[str, Any]:
         self._evaluations_total += 1
-        base = next((c for c in self._complexes if c["complex_id"] == complex_id), self._complexes[0])
+        base = next(
+            (c for c in self._complexes if c["complex_id"] == complex_id),
+            self._complexes[0],
+        )
         strength = round(base["cr_firewall_strength_pev"] * firewall_gain, 2)
         suppression = round(
-            base["sl2_categorification_suppression_db"] + 2.5 * math.log10(max(firewall_gain, 0.1) + 1.0) + 0.1 * rickard_terms,
+            base["sl2_categorification_suppression_db"]
+            + 2.5 * math.log10(max(firewall_gain, 0.1) + 1.0)
+            + 0.1 * rickard_terms,
             2,
         )
         return {
@@ -72,8 +77,12 @@ class RouquierChuangDerivedEquivalenceFirewallService:
         }
 
     def get_metrics(self) -> Dict[str, Any]:
-        mean_strength = sum(c["cr_firewall_strength_pev"] for c in self._complexes) / len(self._complexes)
-        mean_supp = sum(c["sl2_categorification_suppression_db"] for c in self._complexes) / len(self._complexes)
+        mean_strength = sum(
+            c["cr_firewall_strength_pev"] for c in self._complexes
+        ) / len(self._complexes)
+        mean_supp = sum(
+            c["sl2_categorification_suppression_db"] for c in self._complexes
+        ) / len(self._complexes)
         return {
             "active_complexes_count": len(self._complexes),
             "evaluations_total": self._evaluations_total,
@@ -86,5 +95,7 @@ class RouquierChuangDerivedEquivalenceFirewallService:
 _service = RouquierChuangDerivedEquivalenceFirewallService()
 
 
-def get_rouquier_chuang_derived_equivalence_firewall_service() -> RouquierChuangDerivedEquivalenceFirewallService:
+def get_rouquier_chuang_derived_equivalence_firewall_service() -> (
+    RouquierChuangDerivedEquivalenceFirewallService
+):
     return _service

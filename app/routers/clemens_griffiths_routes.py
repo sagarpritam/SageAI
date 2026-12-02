@@ -20,7 +20,9 @@ def list_jacobians():
 
 @router.post("/evaluate-jacobian")
 def evaluate_jacobian(req: EvaluateJacobianRequest):
-    return get_clemens_griffiths_firewall().evaluate_jacobian(req.jacobian_id, req.h21_dimension)
+    return get_clemens_griffiths_firewall().evaluate_jacobian(
+        req.jacobian_id, req.h21_dimension
+    )
 
 
 @router.get("/metrics")

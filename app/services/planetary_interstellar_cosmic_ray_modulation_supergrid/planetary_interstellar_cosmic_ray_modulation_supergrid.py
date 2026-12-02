@@ -14,9 +14,15 @@ class CosmicRayNode:
 class PlanetaryInterstellarCosmicRayModulationSupergrid:
     def __init__(self) -> None:
         self._nodes: Dict[str, CosmicRayNode] = {
-            "gcr-drift-01": CosmicRayNode("gcr-drift-01", "heliospheric_drift", 12.5, 4.85, True),
-            "gcr-forbush-02": CosmicRayNode("gcr-forbush-02", "forbush_decrease", 11.8, 4.60, True),
-            "gcr-anomalous-03": CosmicRayNode("gcr-anomalous-03", "anomalous_cr_acr", 11.2, 4.45, True),
+            "gcr-drift-01": CosmicRayNode(
+                "gcr-drift-01", "heliospheric_drift", 12.5, 4.85, True
+            ),
+            "gcr-forbush-02": CosmicRayNode(
+                "gcr-forbush-02", "forbush_decrease", 11.8, 4.60, True
+            ),
+            "gcr-anomalous-03": CosmicRayNode(
+                "gcr-anomalous-03", "anomalous_cr_acr", 11.2, 4.45, True
+            ),
         }
         self._harvest_events = 0
         self._nominal_baseload_gw = 13.900
@@ -58,5 +64,7 @@ class PlanetaryInterstellarCosmicRayModulationSupergrid:
 _instance = PlanetaryInterstellarCosmicRayModulationSupergrid()
 
 
-def get_planetary_cosmic_ray_supergrid() -> PlanetaryInterstellarCosmicRayModulationSupergrid:
+def get_planetary_cosmic_ray_supergrid() -> (
+    PlanetaryInterstellarCosmicRayModulationSupergrid
+):
     return _instance

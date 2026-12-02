@@ -52,8 +52,17 @@ class PlanetaryMesosphericNoctilucentPlasmaInductionSupergridService:
         dispatch_duration_s: float = 60.0,
     ) -> Dict[str, Any]:
         self._harvest_events_total += 1
-        base = next((l for l in self._layers if l["layer_id"] == layer_id), self._layers[0])
-        harvested_gw = round(base["nominal_baseload_gw"] * electrojet_multiplier * plasma_efficiency * 2.8, 3)
+        base = next(
+            (layer for layer in self._layers if layer["layer_id"] == layer_id),
+            self._layers[0],
+        )
+        harvested_gw = round(
+            base["nominal_baseload_gw"]
+            * electrojet_multiplier
+            * plasma_efficiency
+            * 2.8,
+            3,
+        )
         return {
             "layer_id": base["layer_id"],
             "status": "MESOSPHERIC_POWER_DISPATCHED",
@@ -69,8 +78,12 @@ class PlanetaryMesosphericNoctilucentPlasmaInductionSupergridService:
         }
 
     def get_metrics(self) -> Dict[str, Any]:
-        total_gw = round(sum(l["nominal_baseload_gw"] for l in self._layers), 3)
-        mean_eff = round(sum(l["plasma_efficiency_pct"] for l in self._layers) / len(self._layers), 2)
+        total_gw = round(sum(layer["nominal_baseload_gw"] for layer in self._layers), 3)
+        mean_eff = round(
+            sum(layer["plasma_efficiency_pct"] for layer in self._layers)
+            / len(self._layers),
+            2,
+        )
         return {
             "active_layers_count": len(self._layers),
             "harvest_events_total": self._harvest_events_total,
@@ -83,5 +96,7 @@ class PlanetaryMesosphericNoctilucentPlasmaInductionSupergridService:
 _service = PlanetaryMesosphericNoctilucentPlasmaInductionSupergridService()
 
 
-def get_planetary_mesospheric_noctilucent_plasma_induction_supergrid_service() -> PlanetaryMesosphericNoctilucentPlasmaInductionSupergridService:
+def get_planetary_mesospheric_noctilucent_plasma_induction_supergrid_service() -> (
+    PlanetaryMesosphericNoctilucentPlasmaInductionSupergridService
+):
     return _service

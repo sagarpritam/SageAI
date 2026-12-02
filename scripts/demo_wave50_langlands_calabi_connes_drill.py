@@ -12,15 +12,21 @@ from pathlib import Path
 # Add project root to path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from app.services.langlands_automorphic_shield import get_langlands_automorphic_shield_service
 from app.services.calabi_yau_mirror_wall import get_calabi_yau_mirror_wall_service
 from app.services.connes_spectral_geometry import get_connes_spectral_geometry_service
-from app.services.gravitational_phonon_lattice import get_gravitational_phonon_lattice_service
+from app.services.gravitational_phonon_lattice import (
+    get_gravitational_phonon_lattice_service,
+)
+from app.services.langlands_automorphic_shield import (
+    get_langlands_automorphic_shield_service,
+)
 
 
 def run_wave50_drill() -> None:
     print("=" * 80)
-    print("SAGEAI WAVE 50 GOLDEN MILESTONE: LANGLANDS, CALABI-YAU & CONNES DRILL (v9.0.0)")
+    print(
+        "SAGEAI WAVE 50 GOLDEN MILESTONE: LANGLANDS, CALABI-YAU & CONNES DRILL (v9.0.0)"
+    )
     print("=" * 80)
 
     # Capability 170: Langlands Automorphic Shield

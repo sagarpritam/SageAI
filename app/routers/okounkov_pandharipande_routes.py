@@ -6,7 +6,9 @@ from app.services.okounkov_pandharipande_gw_barrier import (
     okounkov_pandharipande_gw_barrier,
 )
 
-router = APIRouter(prefix="/api/okounkov-pandharipande", tags=["Wave 80 - Okounkov-Pandharipande GW"])
+router = APIRouter(
+    prefix="/api/okounkov-pandharipande", tags=["Wave 80 - Okounkov-Pandharipande GW"]
+)
 
 
 @router.get("/correspondences")

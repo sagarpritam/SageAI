@@ -43,7 +43,9 @@ class MoriBendAndBreakShield:
     def get_metrics(self) -> Dict:
         return {
             "total_rays": len(self._rays),
-            "contracted_rays": sum(1 for r in self._rays.values() if r.rational_curve_exists),
+            "contracted_rays": sum(
+                1 for r in self._rays.values() if r.rational_curve_exists
+            ),
             "evaluations": self._evaluations,
         }
 

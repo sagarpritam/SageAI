@@ -65,8 +65,13 @@ class ConnesKreimerHopfRenormalizationFirewallService:
         # Antipode S removes subdivergences cleanly
         defect = round(abs(dimensional_epsilon) / (10.0 + loop_order * 5.0), 6)
 
-        firewall_strength = round(555.0 * firewall_gain + loop_order * 4.5 + abs(dimensional_epsilon) * 20.0, 2)
-        uv_suppression = round(200.0 + 3.5 * math.log(loop_order + 1) + 10.0 * abs(dimensional_epsilon), 2)
+        firewall_strength = round(
+            555.0 * firewall_gain + loop_order * 4.5 + abs(dimensional_epsilon) * 20.0,
+            2,
+        )
+        uv_suppression = round(
+            200.0 + 3.5 * math.log(loop_order + 1) + 10.0 * abs(dimensional_epsilon), 2
+        )
 
         return {
             "graph_id": graph["graph_id"],
@@ -91,9 +96,13 @@ class ConnesKreimerHopfRenormalizationFirewallService:
             "birkhoff_hopf_compliance_pct": 100.0,
         }
 
+
 _instance = None
 
-def get_connes_kreimer_hopf_firewall_service() -> ConnesKreimerHopfRenormalizationFirewallService:
+
+def get_connes_kreimer_hopf_firewall_service() -> (
+    ConnesKreimerHopfRenormalizationFirewallService
+):
     global _instance
     if _instance is None:
         _instance = ConnesKreimerHopfRenormalizationFirewallService()

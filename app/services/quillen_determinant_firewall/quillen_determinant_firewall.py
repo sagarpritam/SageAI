@@ -81,7 +81,12 @@ class QuillenDeterminantFirewallService:
             dim * 58.4 * firewall_gain * (1.0 + abs(torsion_base)), 3
         )
         spectral_suppression_db = round(
-            198.5 + 3.8 * math.log10(max(1.0, 1.0 / max(1e-6, regularization_cutoff))) * 0.25 * firewall_gain, 2
+            198.5
+            + 3.8
+            * math.log10(max(1.0, 1.0 / max(1e-6, regularization_cutoff)))
+            * 0.25
+            * firewall_gain,
+            2,
         )
         effective_fidelity_pct = round(
             min(99.9999, bdl["base_anomaly_fidelity_pct"] + 0.0001), 4

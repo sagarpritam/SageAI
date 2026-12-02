@@ -33,7 +33,9 @@ class PlanetaryMagnetotelluricTelluricCurrentSupergrid:
             "nominal_baseload_gw": 12.200,
         }
 
-    def harvest_telluric_power(self, payload: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    def harvest_telluric_power(
+        self, payload: Dict[str, Any] | None = None
+    ) -> Dict[str, Any]:
         self._dispatches += 1
         req = payload or {}
         gain = float(req.get("induction_gain", 1.04))
@@ -57,4 +59,6 @@ class PlanetaryMagnetotelluricTelluricCurrentSupergrid:
         }
 
 
-planetary_magnetotelluric_telluric_current_supergrid = PlanetaryMagnetotelluricTelluricCurrentSupergrid()
+planetary_magnetotelluric_telluric_current_supergrid = (
+    PlanetaryMagnetotelluricTelluricCurrentSupergrid()
+)

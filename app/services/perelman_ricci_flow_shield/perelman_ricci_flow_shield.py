@@ -73,7 +73,10 @@ class PerelmanRicciFlowShieldService:
         # W(g, f, tau) = int_M [tau (R + |grad f|^2) + f - n] (4 pi tau)^(-n/2) e^-f dV
         # Monotonicity dW/dt >= 0 ensures non-collapsing and limits singularity formation
         w_entropy = round(
-            -2.45 + 1.82 * math.log(1.0 + max(0.01, flow_time_tau)) + 0.15 * math.tanh(r0 / 10.0), 4
+            -2.45
+            + 1.82 * math.log(1.0 + max(0.01, flow_time_tau))
+            + 0.15 * math.tanh(r0 / 10.0),
+            4,
         )
 
         # Neck-pinch surgery excision: count canonical spherical cap surgeries

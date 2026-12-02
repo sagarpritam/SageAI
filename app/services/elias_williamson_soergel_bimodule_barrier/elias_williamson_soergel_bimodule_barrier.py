@@ -52,10 +52,15 @@ class EliasWilliamsonSoergelBimoduleBarrierService:
         barrier_gain: float = 1.25,
     ) -> Dict[str, Any]:
         self._evaluations_total += 1
-        base = next((b for b in self._bimodules if b["bimodule_id"] == bimodule_id), self._bimodules[0])
+        base = next(
+            (b for b in self._bimodules if b["bimodule_id"] == bimodule_id),
+            self._bimodules[0],
+        )
         strength = round(base["soergel_barrier_strength_pev"] * barrier_gain, 2)
         suppression = round(
-            base["soergel_suppression_db"] + 2.5 * math.log10(max(barrier_gain, 0.1) + 1.0) + 0.1 * hodge_rank,
+            base["soergel_suppression_db"]
+            + 2.5 * math.log10(max(barrier_gain, 0.1) + 1.0)
+            + 0.1 * hodge_rank,
             2,
         )
         return {
@@ -72,8 +77,12 @@ class EliasWilliamsonSoergelBimoduleBarrierService:
         }
 
     def get_metrics(self) -> Dict[str, Any]:
-        mean_strength = sum(b["soergel_barrier_strength_pev"] for b in self._bimodules) / len(self._bimodules)
-        mean_supp = sum(b["soergel_suppression_db"] for b in self._bimodules) / len(self._bimodules)
+        mean_strength = sum(
+            b["soergel_barrier_strength_pev"] for b in self._bimodules
+        ) / len(self._bimodules)
+        mean_supp = sum(b["soergel_suppression_db"] for b in self._bimodules) / len(
+            self._bimodules
+        )
         return {
             "active_bimodules_count": len(self._bimodules),
             "evaluations_total": self._evaluations_total,
@@ -86,5 +95,7 @@ class EliasWilliamsonSoergelBimoduleBarrierService:
 _service = EliasWilliamsonSoergelBimoduleBarrierService()
 
 
-def get_elias_williamson_soergel_bimodule_barrier_service() -> EliasWilliamsonSoergelBimoduleBarrierService:
+def get_elias_williamson_soergel_bimodule_barrier_service() -> (
+    EliasWilliamsonSoergelBimoduleBarrierService
+):
     return _service

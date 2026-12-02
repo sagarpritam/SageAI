@@ -39,7 +39,9 @@ class HassettNoetherLefschetzDivisorFirewall:
     def get_metrics(self) -> Dict:
         return {
             "total_divisors": len(self._divisors),
-            "admissible_divisors": sum(1 for d in self._divisors.values() if d.admissible),
+            "admissible_divisors": sum(
+                1 for d in self._divisors.values() if d.admissible
+            ),
             "evaluations": self._evaluations,
         }
 

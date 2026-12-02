@@ -36,13 +36,17 @@ class ClemensGriffithsIntermediateJacobianFirewall:
             "h21_dimension": h21_dimension,
             "theta_singularity_dim": 0,
             "non_rational_cubic": non_rational,
-            "status": "INTERMEDIATE_JACOBIAN_SEALED" if non_rational else "JACOBIAN_MISMATCH",
+            "status": "INTERMEDIATE_JACOBIAN_SEALED"
+            if non_rational
+            else "JACOBIAN_MISMATCH",
         }
 
     def get_metrics(self) -> Dict:
         return {
             "total_jacobians": len(self._jacobians),
-            "sealed_jacobians": sum(1 for j in self._jacobians.values() if j.non_rational_cubic),
+            "sealed_jacobians": sum(
+                1 for j in self._jacobians.values() if j.non_rational_cubic
+            ),
             "evaluations": self._evaluations,
         }
 

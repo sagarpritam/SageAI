@@ -20,7 +20,9 @@ router = APIRouter(
 class EvaluateCanonicalLiftRequest(BaseModel):
     lift_id: str = Field(..., description="ID of canonical Witt-vector lift")
     prime_p: Optional[int] = Field(5, description="Characteristic prime p")
-    abelian_dimension_g: Optional[int] = Field(2, description="Dimension g of abelian variety")
+    abelian_dimension_g: Optional[int] = Field(
+        2, description="Dimension g of abelian variety"
+    )
     firewall_gain: Optional[float] = Field(1.25, description="Firewall gain multiplier")
 
 

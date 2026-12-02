@@ -52,10 +52,14 @@ class FrenkelBenZviVertexAlgebraBarrierService:
         barrier_gain: float = 1.25,
     ) -> Dict[str, Any]:
         self._evaluations_total += 1
-        base = next((a for a in self._algebras if a["voa_id"] == voa_id), self._algebras[0])
+        base = next(
+            (a for a in self._algebras if a["voa_id"] == voa_id), self._algebras[0]
+        )
         strength = round(base["fbz_barrier_strength_pev"] * barrier_gain, 2)
         suppression = round(
-            base["voa_chiral_suppression_db"] + 2.5 * math.log10(max(barrier_gain, 0.1) + 1.0) + 0.1 * zhu_rank,
+            base["voa_chiral_suppression_db"]
+            + 2.5 * math.log10(max(barrier_gain, 0.1) + 1.0)
+            + 0.1 * zhu_rank,
             2,
         )
         return {
@@ -72,8 +76,12 @@ class FrenkelBenZviVertexAlgebraBarrierService:
         }
 
     def get_metrics(self) -> Dict[str, Any]:
-        mean_strength = sum(a["fbz_barrier_strength_pev"] for a in self._algebras) / len(self._algebras)
-        mean_supp = sum(a["voa_chiral_suppression_db"] for a in self._algebras) / len(self._algebras)
+        mean_strength = sum(
+            a["fbz_barrier_strength_pev"] for a in self._algebras
+        ) / len(self._algebras)
+        mean_supp = sum(a["voa_chiral_suppression_db"] for a in self._algebras) / len(
+            self._algebras
+        )
         return {
             "active_algebras_count": len(self._algebras),
             "evaluations_total": self._evaluations_total,
@@ -86,5 +94,7 @@ class FrenkelBenZviVertexAlgebraBarrierService:
 _service = FrenkelBenZviVertexAlgebraBarrierService()
 
 
-def get_frenkel_ben_zvi_vertex_algebra_barrier_service() -> FrenkelBenZviVertexAlgebraBarrierService:
+def get_frenkel_ben_zvi_vertex_algebra_barrier_service() -> (
+    FrenkelBenZviVertexAlgebraBarrierService
+):
     return _service

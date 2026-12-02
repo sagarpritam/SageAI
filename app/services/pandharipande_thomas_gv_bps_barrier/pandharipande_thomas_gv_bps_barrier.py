@@ -56,7 +56,9 @@ class PandharipandeThomasGvBpsBarrierService:
         base = next((p for p in self._pairs if p["pair_id"] == pair_id), self._pairs[0])
         strength = round(base["pt_barrier_strength_pev"] * barrier_gain, 2)
         suppression = round(
-            base["pt_bps_suppression_db"] + 2.5 * math.log10(max(barrier_gain, 0.1) + 1.0) + 0.1 * curve_degree,
+            base["pt_bps_suppression_db"]
+            + 2.5 * math.log10(max(barrier_gain, 0.1) + 1.0)
+            + 0.1 * curve_degree,
             2,
         )
         return {
@@ -73,8 +75,12 @@ class PandharipandeThomasGvBpsBarrierService:
         }
 
     def get_metrics(self) -> Dict[str, Any]:
-        mean_strength = sum(p["pt_barrier_strength_pev"] for p in self._pairs) / len(self._pairs)
-        mean_supp = sum(p["pt_bps_suppression_db"] for p in self._pairs) / len(self._pairs)
+        mean_strength = sum(p["pt_barrier_strength_pev"] for p in self._pairs) / len(
+            self._pairs
+        )
+        mean_supp = sum(p["pt_bps_suppression_db"] for p in self._pairs) / len(
+            self._pairs
+        )
         return {
             "active_pairs_count": len(self._pairs),
             "evaluations_total": self._evaluations_total,
@@ -87,5 +93,7 @@ class PandharipandeThomasGvBpsBarrierService:
 _service = PandharipandeThomasGvBpsBarrierService()
 
 
-def get_pandharipande_thomas_gv_bps_barrier_service() -> PandharipandeThomasGvBpsBarrierService:
+def get_pandharipande_thomas_gv_bps_barrier_service() -> (
+    PandharipandeThomasGvBpsBarrierService
+):
     return _service

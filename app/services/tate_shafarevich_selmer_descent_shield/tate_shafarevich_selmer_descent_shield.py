@@ -59,8 +59,12 @@ class TateShafarevichSelmerDescentShieldService:
         self._evaluations_count += 1
 
         defect = round(0.0000012 / (selmer_rank + sha_order + 1), 8)
-        shield_strength = round(630.0 * shield_gain + (selmer_rank * 4.0) + math.log(sha_order + 1) * 3.0, 2)
-        suppression_db = round(206.0 + 3.5 * math.log(selmer_rank + 2) + 0.4 * math.sqrt(sha_order), 2)
+        shield_strength = round(
+            630.0 * shield_gain + (selmer_rank * 4.0) + math.log(sha_order + 1) * 3.0, 2
+        )
+        suppression_db = round(
+            206.0 + 3.5 * math.log(selmer_rank + 2) + 0.4 * math.sqrt(sha_order), 2
+        )
 
         return {
             "curve_id": curve["curve_id"],
@@ -88,7 +92,9 @@ class TateShafarevichSelmerDescentShieldService:
 _instance = None
 
 
-def get_tate_shafarevich_selmer_descent_shield_service() -> TateShafarevichSelmerDescentShieldService:
+def get_tate_shafarevich_selmer_descent_shield_service() -> (
+    TateShafarevichSelmerDescentShieldService
+):
     global _instance
     if _instance is None:
         _instance = TateShafarevichSelmerDescentShieldService()

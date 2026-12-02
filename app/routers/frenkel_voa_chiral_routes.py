@@ -5,7 +5,9 @@ from app.services.frenkel_ben_zvi_vertex_algebra_barrier import (
     get_frenkel_ben_zvi_vertex_algebra_barrier_service,
 )
 
-router = APIRouter(prefix="/api/frenkel-voa-chiral", tags=["Wave 77 Frenkel VOA Chiral"])
+router = APIRouter(
+    prefix="/api/frenkel-voa-chiral", tags=["Wave 77 Frenkel VOA Chiral"]
+)
 
 
 class VoaChiralRequest(BaseModel):

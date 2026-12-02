@@ -5,7 +5,9 @@ from app.services.planetary_interstellar_dust_lorentz_coupling_supergrid import 
     get_planetary_dust_lorentz_supergrid,
 )
 
-router = APIRouter(prefix="/api/planetary-dust-lorentz", tags=["planetary-dust-lorentz"])
+router = APIRouter(
+    prefix="/api/planetary-dust-lorentz", tags=["planetary-dust-lorentz"]
+)
 
 
 class HarvestLorentzRequest(BaseModel):

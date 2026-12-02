@@ -20,7 +20,9 @@ def list_categories():
 
 @router.post("/evaluate-hpd")
 def evaluate_hpd(req: EvaluateHpdRequest):
-    return get_kuznetsov_hpd_shield().evaluate_hpd(req.category_id, req.lefschetz_length)
+    return get_kuznetsov_hpd_shield().evaluate_hpd(
+        req.category_id, req.lefschetz_length
+    )
 
 
 @router.get("/metrics")

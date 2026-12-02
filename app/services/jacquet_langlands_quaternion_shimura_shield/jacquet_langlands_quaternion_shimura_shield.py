@@ -54,12 +54,18 @@ class JacquetLanglandsQuaternionShimuraShieldService:
     ) -> Dict[str, Any]:
         self._evaluations_total += 1
         base = next(
-            (c for c in self._correspondences if c["correspondence_id"] == correspondence_id),
+            (
+                c
+                for c in self._correspondences
+                if c["correspondence_id"] == correspondence_id
+            ),
             self._correspondences[0],
         )
         strength = round(base["jacquet_shield_strength_pev"] * shield_gain, 2)
         suppression = round(
-            base["quaternion_suppression_db"] + 2.5 * math.log10(max(shield_gain, 0.1) + 1.0) + 0.05 * quaternion_discriminant,
+            base["quaternion_suppression_db"]
+            + 2.5 * math.log10(max(shield_gain, 0.1) + 1.0)
+            + 0.05 * quaternion_discriminant,
             2,
         )
         return {
@@ -76,8 +82,12 @@ class JacquetLanglandsQuaternionShimuraShieldService:
         }
 
     def get_metrics(self) -> Dict[str, Any]:
-        mean_strength = sum(c["jacquet_shield_strength_pev"] for c in self._correspondences) / len(self._correspondences)
-        mean_supp = sum(c["quaternion_suppression_db"] for c in self._correspondences) / len(self._correspondences)
+        mean_strength = sum(
+            c["jacquet_shield_strength_pev"] for c in self._correspondences
+        ) / len(self._correspondences)
+        mean_supp = sum(
+            c["quaternion_suppression_db"] for c in self._correspondences
+        ) / len(self._correspondences)
         return {
             "active_correspondences_count": len(self._correspondences),
             "evaluations_total": self._evaluations_total,
@@ -90,5 +100,7 @@ class JacquetLanglandsQuaternionShimuraShieldService:
 _service = JacquetLanglandsQuaternionShimuraShieldService()
 
 
-def get_jacquet_langlands_quaternion_shimura_shield_service() -> JacquetLanglandsQuaternionShimuraShieldService:
+def get_jacquet_langlands_quaternion_shimura_shield_service() -> (
+    JacquetLanglandsQuaternionShimuraShieldService
+):
     return _service

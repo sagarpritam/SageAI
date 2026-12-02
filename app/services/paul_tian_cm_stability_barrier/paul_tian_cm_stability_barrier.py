@@ -33,11 +33,15 @@ class PaulTianCmStabilityBarrier:
             "total": len(self._discriminants),
         }
 
-    def evaluate_cm_stability(self, payload: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    def evaluate_cm_stability(
+        self, payload: Dict[str, Any] | None = None
+    ) -> Dict[str, Any]:
         self._evaluations += 1
         req = payload or {}
         did = str(req.get("discriminant_id") or "pt-cm-hyperdiscriminant")
-        selected = next((d for d in self._discriminants if d["id"] == did), self._discriminants[0])
+        selected = next(
+            (d for d in self._discriminants if d["id"] == did), self._discriminants[0]
+        )
         return {
             "status": "PAUL_TIAN_CM_LOCKED",
             "capability": "285",

@@ -33,11 +33,15 @@ class VakilMurphyLawFirewall:
             "total": len(self._singularities),
         }
 
-    def evaluate_murphy_law(self, payload: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    def evaluate_murphy_law(
+        self, payload: Dict[str, Any] | None = None
+    ) -> Dict[str, Any]:
         self._evaluations += 1
         req = payload or {}
         sid = str(req.get("singularity_id") or "vakil-hilbert-scheme-p4")
-        selected = next((s for s in self._singularities if s["id"] == sid), self._singularities[0])
+        selected = next(
+            (s for s in self._singularities if s["id"] == sid), self._singularities[0]
+        )
         return {
             "status": "VAKIL_MURPHY_LAW_LOCKED",
             "capability": "268",

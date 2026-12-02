@@ -5,7 +5,9 @@ from app.services.planetary_polar_cusp_solar_wind_funnel_supergrid import (
     get_planetary_polar_cusp_solar_wind_funnel_supergrid_service,
 )
 
-router = APIRouter(prefix="/api/planetary-polar-cusp", tags=["Wave 74 Planetary Polar Cusp"])
+router = APIRouter(
+    prefix="/api/planetary-polar-cusp", tags=["Wave 74 Planetary Polar Cusp"]
+)
 
 
 class PolarCuspHarvestRequest(BaseModel):

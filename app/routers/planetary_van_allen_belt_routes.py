@@ -5,7 +5,9 @@ from app.services.planetary_van_allen_radiation_belt_betatron_supergrid import (
     get_planetary_van_allen_radiation_belt_betatron_supergrid_service,
 )
 
-router = APIRouter(prefix="/api/planetary-van-allen-belt", tags=["Wave 70 Planetary Van Allen Belt"])
+router = APIRouter(
+    prefix="/api/planetary-van-allen-belt", tags=["Wave 70 Planetary Van Allen Belt"]
+)
 
 
 class VanAllenHarvestRequest(BaseModel):
@@ -17,7 +19,9 @@ class VanAllenHarvestRequest(BaseModel):
 
 @router.get("/belts")
 async def list_belts():
-    return get_planetary_van_allen_radiation_belt_betatron_supergrid_service().list_belts()
+    return (
+        get_planetary_van_allen_radiation_belt_betatron_supergrid_service().list_belts()
+    )
 
 
 @router.post("/harvest-betatron-power")

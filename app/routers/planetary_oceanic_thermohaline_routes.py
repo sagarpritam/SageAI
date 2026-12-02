@@ -19,9 +19,15 @@ router = APIRouter(
 
 class HarvestThermohalinePowerRequest(BaseModel):
     current_id: str = Field(..., description="ID of oceanic thermohaline current")
-    coriolis_multiplier: Optional[float] = Field(1.05, description="Coriolis induction multiplier")
-    lorentz_efficiency: Optional[float] = Field(0.984, description="Lorentz coupling efficiency")
-    dispatch_duration_s: Optional[float] = Field(60.0, description="Dispatch duration in seconds")
+    coriolis_multiplier: Optional[float] = Field(
+        1.05, description="Coriolis induction multiplier"
+    )
+    lorentz_efficiency: Optional[float] = Field(
+        0.984, description="Lorentz coupling efficiency"
+    )
+    dispatch_duration_s: Optional[float] = Field(
+        60.0, description="Dispatch duration in seconds"
+    )
 
 
 @router.get("/currents")

@@ -43,11 +43,15 @@ class ChiralDeRhamSheafShield:
             "total": len(self._sheaves),
         }
 
-    def evaluate_chiral_de_rham(self, payload: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    def evaluate_chiral_de_rham(
+        self, payload: Dict[str, Any] | None = None
+    ) -> Dict[str, Any]:
         self._evaluations += 1
         req = payload or {}
         sheaf_id = str(req.get("sheaf_id") or "cdr-calabi-yau-cy3")
-        selected = next((s for s in self._sheaves if s["id"] == sheaf_id), self._sheaves[0])
+        selected = next(
+            (s for s in self._sheaves if s["id"] == sheaf_id), self._sheaves[0]
+        )
         return {
             "status": "CHIRAL_DE_RHAM_LOCKED",
             "capability": "254",

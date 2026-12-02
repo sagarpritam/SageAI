@@ -5,7 +5,10 @@ from app.services.planetary_stratospheric_jetstream_triboelectric_supergrid impo
     get_planetary_stratospheric_jetstream_triboelectric_supergrid_service,
 )
 
-router = APIRouter(prefix="/api/planetary-stratospheric-jetstream", tags=["Wave 66 Planetary Stratospheric Jetstream"])
+router = APIRouter(
+    prefix="/api/planetary-stratospheric-jetstream",
+    tags=["Wave 66 Planetary Stratospheric Jetstream"],
+)
 
 
 class JetstreamHarvestRequest(BaseModel):

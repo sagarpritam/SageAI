@@ -18,8 +18,12 @@ def list_kites() -> Dict[str, Any]:
 
 
 @router.post("/harvest-jetstream-kite-power")
-def harvest_jetstream_kite_power(payload: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
-    return planetary_tropospheric_jetstream_kite_supergrid.harvest_jetstream_kite_power(payload)
+def harvest_jetstream_kite_power(
+    payload: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    return planetary_tropospheric_jetstream_kite_supergrid.harvest_jetstream_kite_power(
+        payload
+    )
 
 
 @router.get("/metrics")

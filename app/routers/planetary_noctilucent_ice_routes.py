@@ -18,8 +18,12 @@ def list_capacitors() -> Dict[str, Any]:
 
 
 @router.post("/harvest-noctilucent-power")
-def harvest_noctilucent_power(payload: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
-    return planetary_mesospheric_noctilucent_ice_capacitor_supergrid.harvest_noctilucent_power(payload)
+def harvest_noctilucent_power(
+    payload: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    return planetary_mesospheric_noctilucent_ice_capacitor_supergrid.harvest_noctilucent_power(
+        payload
+    )
 
 
 @router.get("/metrics")

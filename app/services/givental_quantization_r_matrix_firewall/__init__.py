@@ -3,4 +3,7 @@ from .givental_quantization_r_matrix_firewall import (
     givental_quantization_r_matrix_firewall,
 )
 
-__all__ = ["GiventalQuantizationRMatrixFirewall", "givental_quantization_r_matrix_firewall"]
+__all__ = [
+    "GiventalQuantizationRMatrixFirewall",
+    "givental_quantization_r_matrix_firewall",
+]

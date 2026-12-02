@@ -5,7 +5,9 @@ from app.services.fomin_zelevinsky_cluster_algebra_firewall import (
     get_fomin_zelevinsky_cluster_algebra_firewall_service,
 )
 
-router = APIRouter(prefix="/api/fomin-zelevinsky-cluster", tags=["Wave 76 Fomin-Zelevinsky Cluster"])
+router = APIRouter(
+    prefix="/api/fomin-zelevinsky-cluster", tags=["Wave 76 Fomin-Zelevinsky Cluster"]
+)
 
 
 class ClusterMutationRequest(BaseModel):

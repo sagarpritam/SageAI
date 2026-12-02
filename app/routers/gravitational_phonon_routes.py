@@ -16,16 +16,25 @@ router = APIRouter(
 class HarvestPhononsRequest(BaseModel):
     lattice_id: str = Field(..., description="ID of the gravitational phonon lattice")
     strain_amplitude_h: float = Field(
-        default=1e-22, ge=1e-25, le=1e-20, description="Gravitational wave metric strain amplitude h"
+        default=1e-22,
+        ge=1e-25,
+        le=1e-20,
+        description="Gravitational wave metric strain amplitude h",
     )
     acoustic_coupling: float = Field(
         default=0.88, ge=0.1, le=1.0, description="Acoustic resonator coupling factor"
     )
     piezo_efficiency: float = Field(
-        default=0.94, ge=0.5, le=1.0, description="Piezoelectric electromechanical conversion efficiency"
+        default=0.94,
+        ge=0.5,
+        le=1.0,
+        description="Piezoelectric electromechanical conversion efficiency",
     )
     extraction_duration_s: float = Field(
-        default=60.0, ge=1.0, le=3600.0, description="Energy extraction duration in seconds"
+        default=60.0,
+        ge=1.0,
+        le=3600.0,
+        description="Energy extraction duration in seconds",
     )
 
 

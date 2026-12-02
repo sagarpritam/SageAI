@@ -4,7 +4,9 @@ from fastapi import APIRouter
 
 from app.services.kapustin_orlov_b_model_shield import kapustin_orlov_b_model_shield
 
-router = APIRouter(prefix="/api/kapustin-orlov", tags=["Wave 79 - Kapustin-Orlov B-Model"])
+router = APIRouter(
+    prefix="/api/kapustin-orlov", tags=["Wave 79 - Kapustin-Orlov B-Model"]
+)
 
 
 @router.get("/factorizations")

@@ -114,18 +114,29 @@ class LanglandsAutomorphicShieldService:
         euler_product = 1.0
         for p in active_primes:
             ap = hecke_eigenvalues[p]
-            term = 1.0 - (ap * math.pow(p, -l_function_s)) + math.pow(p, (k - 1) - 2 * l_function_s) if k > 0 else 1.0 - (ap * math.pow(p, -l_function_s))
+            term = (
+                1.0
+                - (ap * math.pow(p, -l_function_s))
+                + math.pow(p, (k - 1) - 2 * l_function_s)
+                if k > 0
+                else 1.0 - (ap * math.pow(p, -l_function_s))
+            )
             if abs(term) > 1e-7:
-                euler_product *= (1.0 / abs(term))
+                euler_product *= 1.0 / abs(term)
 
         hecke_shield_strength_pev = round(
             spectral_gap * 188.5 * hecke_gain * (1.05 if all_bounds_held else 0.95), 3
         )
         automorphic_suppression_db = round(
-            192.4 + 4.8 * math.log10(max(1.0, float(len(active_primes)))) * hecke_gain, 2
+            192.4 + 4.8 * math.log10(max(1.0, float(len(active_primes)))) * hecke_gain,
+            2,
         )
         effective_fidelity_pct = round(
-            min(99.9999, packet["base_fidelity_pct"] + (0.0001 if all_bounds_held else -0.01)), 4
+            min(
+                99.9999,
+                packet["base_fidelity_pct"] + (0.0001 if all_bounds_held else -0.01),
+            ),
+            4,
         )
 
         record = {

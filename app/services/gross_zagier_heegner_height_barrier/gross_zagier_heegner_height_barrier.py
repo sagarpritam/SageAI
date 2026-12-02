@@ -53,10 +53,15 @@ class GrossZagierHeegnerHeightBarrierService:
         barrier_gain: float = 1.25,
     ) -> Dict[str, Any]:
         self._evaluations_total += 1
-        base = next((p for p in self._pairings if p["pairing_id"] == pairing_id), self._pairings[0])
+        base = next(
+            (p for p in self._pairings if p["pairing_id"] == pairing_id),
+            self._pairings[0],
+        )
         strength = round(base["gross_zagier_barrier_strength_pev"] * barrier_gain, 2)
         suppression = round(
-            base["heegner_height_suppression_db"] + 2.5 * math.log10(max(barrier_gain, 0.1) + 1.0) + 0.05 * conductor_n,
+            base["heegner_height_suppression_db"]
+            + 2.5 * math.log10(max(barrier_gain, 0.1) + 1.0)
+            + 0.05 * conductor_n,
             2,
         )
         return {
@@ -73,8 +78,12 @@ class GrossZagierHeegnerHeightBarrierService:
         }
 
     def get_metrics(self) -> Dict[str, Any]:
-        mean_strength = sum(p["gross_zagier_barrier_strength_pev"] for p in self._pairings) / len(self._pairings)
-        mean_supp = sum(p["heegner_height_suppression_db"] for p in self._pairings) / len(self._pairings)
+        mean_strength = sum(
+            p["gross_zagier_barrier_strength_pev"] for p in self._pairings
+        ) / len(self._pairings)
+        mean_supp = sum(
+            p["heegner_height_suppression_db"] for p in self._pairings
+        ) / len(self._pairings)
         return {
             "active_pairings_count": len(self._pairings),
             "evaluations_total": self._evaluations_total,
@@ -87,5 +96,7 @@ class GrossZagierHeegnerHeightBarrierService:
 _service = GrossZagierHeegnerHeightBarrierService()
 
 
-def get_gross_zagier_heegner_height_barrier_service() -> GrossZagierHeegnerHeightBarrierService:
+def get_gross_zagier_heegner_height_barrier_service() -> (
+    GrossZagierHeegnerHeightBarrierService
+):
     return _service

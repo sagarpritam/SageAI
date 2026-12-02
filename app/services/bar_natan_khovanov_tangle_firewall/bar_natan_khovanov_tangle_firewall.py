@@ -52,10 +52,14 @@ class BarNatanKhovanovTangleFirewallService:
         firewall_gain: float = 1.25,
     ) -> Dict[str, Any]:
         self._evaluations_total += 1
-        base = next((t for t in self._tangles if t["tangle_id"] == tangle_id), self._tangles[0])
+        base = next(
+            (t for t in self._tangles if t["tangle_id"] == tangle_id), self._tangles[0]
+        )
         strength = round(base["kb_firewall_strength_pev"] * firewall_gain, 2)
         suppression = round(
-            base["khovanov_tangle_suppression_db"] + 2.5 * math.log10(max(firewall_gain, 0.1) + 1.0) + 0.05 * crossing_count,
+            base["khovanov_tangle_suppression_db"]
+            + 2.5 * math.log10(max(firewall_gain, 0.1) + 1.0)
+            + 0.05 * crossing_count,
             2,
         )
         return {
@@ -72,8 +76,12 @@ class BarNatanKhovanovTangleFirewallService:
         }
 
     def get_metrics(self) -> Dict[str, Any]:
-        mean_strength = sum(t["kb_firewall_strength_pev"] for t in self._tangles) / len(self._tangles)
-        mean_supp = sum(t["khovanov_tangle_suppression_db"] for t in self._tangles) / len(self._tangles)
+        mean_strength = sum(t["kb_firewall_strength_pev"] for t in self._tangles) / len(
+            self._tangles
+        )
+        mean_supp = sum(
+            t["khovanov_tangle_suppression_db"] for t in self._tangles
+        ) / len(self._tangles)
         return {
             "active_tangles_count": len(self._tangles),
             "evaluations_total": self._evaluations_total,
@@ -86,5 +94,7 @@ class BarNatanKhovanovTangleFirewallService:
 _service = BarNatanKhovanovTangleFirewallService()
 
 
-def get_bar_natan_khovanov_tangle_firewall_service() -> BarNatanKhovanovTangleFirewallService:
+def get_bar_natan_khovanov_tangle_firewall_service() -> (
+    BarNatanKhovanovTangleFirewallService
+):
     return _service

@@ -14,9 +14,15 @@ class MmpRunRecord:
 class BchmMinimalModelFirewall:
     def __init__(self) -> None:
         self._runs: Dict[str, MmpRunRecord] = {
-            "bchm-klt-3fold": MmpRunRecord("bchm-klt-3fold", "klt_general_type", 5, True, True),
-            "bchm-klt-4fold": MmpRunRecord("bchm-klt-4fold", "klt_mori_fiber", 9, True, True),
-            "bchm-dlt-4fold": MmpRunRecord("bchm-dlt-4fold", "dlt_log_canonical", 11, True, True),
+            "bchm-klt-3fold": MmpRunRecord(
+                "bchm-klt-3fold", "klt_general_type", 5, True, True
+            ),
+            "bchm-klt-4fold": MmpRunRecord(
+                "bchm-klt-4fold", "klt_mori_fiber", 9, True, True
+            ),
+            "bchm-dlt-4fold": MmpRunRecord(
+                "bchm-dlt-4fold", "dlt_log_canonical", 11, True, True
+            ),
         }
         self._evaluations = 0
 

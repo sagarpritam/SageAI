@@ -5,7 +5,9 @@ from app.services.planetary_magnetopause_kelvin_helmholtz_vortex_supergrid impor
     get_planetary_magnetopause_kelvin_helmholtz_vortex_supergrid_service,
 )
 
-router = APIRouter(prefix="/api/planetary-magnetopause", tags=["Wave 73 Planetary Magnetopause"])
+router = APIRouter(
+    prefix="/api/planetary-magnetopause", tags=["Wave 73 Planetary Magnetopause"]
+)
 
 
 class MagnetopauseHarvestRequest(BaseModel):

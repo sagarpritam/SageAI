@@ -48,8 +48,13 @@ class PlanetaryAuroraKilometricRadiationMaserSupergridService:
         dispatch_duration_s: float = 60.0,
     ) -> Dict[str, Any]:
         self._harvest_events_total += 1
-        base = next((c for c in self._cavities if c["cavity_id"] == cavity_id), self._cavities[0])
-        harvested_gw = round(base["nominal_baseload_gw"] * maser_multiplier * maser_efficiency * 2.8, 3)
+        base = next(
+            (c for c in self._cavities if c["cavity_id"] == cavity_id),
+            self._cavities[0],
+        )
+        harvested_gw = round(
+            base["nominal_baseload_gw"] * maser_multiplier * maser_efficiency * 2.8, 3
+        )
         return {
             "cavity_id": base["cavity_id"],
             "status": "AKR_MASER_POWER_DISPATCHED",
@@ -66,7 +71,11 @@ class PlanetaryAuroraKilometricRadiationMaserSupergridService:
 
     def get_metrics(self) -> Dict[str, Any]:
         total_gw = round(sum(c["nominal_baseload_gw"] for c in self._cavities), 3)
-        mean_eff = round(sum(c["maser_efficiency_pct"] for c in self._cavities) / len(self._cavities), 2)
+        mean_eff = round(
+            sum(c["maser_efficiency_pct"] for c in self._cavities)
+            / len(self._cavities),
+            2,
+        )
         return {
             "active_cavities_count": len(self._cavities),
             "harvest_events_total": self._harvest_events_total,
@@ -79,5 +88,7 @@ class PlanetaryAuroraKilometricRadiationMaserSupergridService:
 _service = PlanetaryAuroraKilometricRadiationMaserSupergridService()
 
 
-def get_planetary_aurora_kilometric_radiation_maser_supergrid_service() -> PlanetaryAuroraKilometricRadiationMaserSupergridService:
+def get_planetary_aurora_kilometric_radiation_maser_supergrid_service() -> (
+    PlanetaryAuroraKilometricRadiationMaserSupergridService
+):
     return _service

@@ -33,7 +33,9 @@ class PlanetaryTroposphericJetstreamKiteSupergrid:
             "nominal_baseload_gw": 12.680,
         }
 
-    def harvest_jetstream_kite_power(self, payload: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    def harvest_jetstream_kite_power(
+        self, payload: Dict[str, Any] | None = None
+    ) -> Dict[str, Any]:
         self._dispatches += 1
         req = payload or {}
         gain = float(req.get("aero_gain", 1.04))
@@ -57,4 +59,6 @@ class PlanetaryTroposphericJetstreamKiteSupergrid:
         }
 
 
-planetary_tropospheric_jetstream_kite_supergrid = PlanetaryTroposphericJetstreamKiteSupergrid()
+planetary_tropospheric_jetstream_kite_supergrid = (
+    PlanetaryTroposphericJetstreamKiteSupergrid()
+)

@@ -302,7 +302,10 @@ async def _post_otlp_span(endpoint: str, span_dict: Dict[str, Any]) -> None:
                 {
                     "resource": {
                         "attributes": [
-                            {"key": "service.name", "value": {"stringValue": "sageai-api"}}
+                            {
+                                "key": "service.name",
+                                "value": {"stringValue": "sageai-api"},
+                            }
                         ]
                     },
                     "scopeSpans": [

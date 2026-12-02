@@ -604,7 +604,11 @@ async def update_finding_status(
     await db.refresh(finding)
 
     # Record verified exploit vs false-positive telemetry when triaged
-    if new_status in (FindingStatus.confirmed, FindingStatus.accepted_risk, FindingStatus.fixed):
+    if new_status in (
+        FindingStatus.confirmed,
+        FindingStatus.accepted_risk,
+        FindingStatus.fixed,
+    ):
         from app.services.growth.telemetry_flywheel import record_exploit_outcome
 
         await record_exploit_outcome(

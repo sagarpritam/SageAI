@@ -26,7 +26,9 @@ def main() -> None:
     assert r1.status_code == 200, r1.text
     d1 = r1.json()
     assert d1["status"] == "KAC_MOODY_AFFINE_LOCKED"
-    print(f"[1/4] Cap 251 Kac-Moody Affine Shield: {d1['status']} | Shield={d1['km_shield_strength_pev']:.1f} PeV")
+    print(
+        f"[1/4] Cap 251 Kac-Moody Affine Shield: {d1['status']} | Shield={d1['km_shield_strength_pev']:.1f} PeV"
+    )
 
     # 2. Capability 252: Frenkel-Ben-Zvi Vertex Operator Algebra & Chiral Homology Barrier
     r2 = client.post(
@@ -41,7 +43,9 @@ def main() -> None:
     assert r2.status_code == 200, r2.text
     d2 = r2.json()
     assert d2["status"] == "FRENKEL_VOA_CHIRAL_LOCKED"
-    print(f"[2/4] Cap 252 Frenkel-Ben-Zvi VOA Barrier: {d2['status']} | Barrier={d2['fbz_barrier_strength_pev']:.1f} PeV")
+    print(
+        f"[2/4] Cap 252 Frenkel-Ben-Zvi VOA Barrier: {d2['status']} | Barrier={d2['fbz_barrier_strength_pev']:.1f} PeV"
+    )
 
     # 3. Capability 253: Borcherds Monster Lie Algebra & Monstrous Moonshine Firewall
     r3 = client.post(
@@ -56,7 +60,9 @@ def main() -> None:
     assert r3.status_code == 200, r3.text
     d3 = r3.json()
     assert d3["status"] == "BORCHERDS_MOONSHINE_LOCKED"
-    print(f"[3/4] Cap 253 Borcherds Moonshine Firewall: {d3['status']} | Firewall={d3['borcherds_firewall_strength_pev']:.1f} PeV")
+    print(
+        f"[3/4] Cap 253 Borcherds Moonshine Firewall: {d3['status']} | Firewall={d3['borcherds_firewall_strength_pev']:.1f} PeV"
+    )
 
     # 4. Option B Wave 77: Planetary Magnetospheric Plasmapause & Whistler-Mode Chorus Supergrid
     r4 = client.post(

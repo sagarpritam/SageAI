@@ -53,10 +53,14 @@ class SzpiroAbcHeightDiscriminantShieldService:
         shield_gain: float = 1.25,
     ) -> Dict[str, Any]:
         self._evaluations_total += 1
-        base = next((b for b in self._bounds if b["bound_id"] == bound_id), self._bounds[0])
+        base = next(
+            (b for b in self._bounds if b["bound_id"] == bound_id), self._bounds[0]
+        )
         strength = round(base["szpiro_shield_strength_pev"] * shield_gain, 2)
         suppression = round(
-            base["abc_radical_suppression_db"] + 2.5 * math.log10(max(shield_gain, 0.1) + 1.0) + 0.05 * conductor_n,
+            base["abc_radical_suppression_db"]
+            + 2.5 * math.log10(max(shield_gain, 0.1) + 1.0)
+            + 0.05 * conductor_n,
             2,
         )
         return {
@@ -73,8 +77,12 @@ class SzpiroAbcHeightDiscriminantShieldService:
         }
 
     def get_metrics(self) -> Dict[str, Any]:
-        mean_strength = sum(b["szpiro_shield_strength_pev"] for b in self._bounds) / len(self._bounds)
-        mean_supp = sum(b["abc_radical_suppression_db"] for b in self._bounds) / len(self._bounds)
+        mean_strength = sum(
+            b["szpiro_shield_strength_pev"] for b in self._bounds
+        ) / len(self._bounds)
+        mean_supp = sum(b["abc_radical_suppression_db"] for b in self._bounds) / len(
+            self._bounds
+        )
         return {
             "active_bounds_count": len(self._bounds),
             "evaluations_total": self._evaluations_total,
@@ -87,5 +95,7 @@ class SzpiroAbcHeightDiscriminantShieldService:
 _service = SzpiroAbcHeightDiscriminantShieldService()
 
 
-def get_szpiro_abc_height_discriminant_shield_service() -> SzpiroAbcHeightDiscriminantShieldService:
+def get_szpiro_abc_height_discriminant_shield_service() -> (
+    SzpiroAbcHeightDiscriminantShieldService
+):
     return _service

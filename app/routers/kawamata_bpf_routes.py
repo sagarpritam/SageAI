@@ -19,7 +19,9 @@ def list_divisors():
 
 @router.post("/evaluate-bpf")
 def evaluate_bpf(req: EvaluateBpfRequest):
-    return get_kawamata_bpf_firewall().evaluate_bpf(req.divisor_id, req.multiple_m, req.nef_and_big)
+    return get_kawamata_bpf_firewall().evaluate_bpf(
+        req.divisor_id, req.multiple_m, req.nef_and_big
+    )
 
 
 @router.get("/metrics")

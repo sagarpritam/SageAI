@@ -48,8 +48,17 @@ class PlanetaryGeomagneticSubstormElectrojetSupergridService:
         dispatch_duration_s: float = 60.0,
     ) -> Dict[str, Any]:
         self._harvest_events_total += 1
-        base = next((e for e in self._electrojets if e["electrojet_id"] == electrojet_id), self._electrojets[0])
-        harvested_gw = round(base["nominal_baseload_gw"] * substorm_multiplier * induction_efficiency * 2.8, 3)
+        base = next(
+            (e for e in self._electrojets if e["electrojet_id"] == electrojet_id),
+            self._electrojets[0],
+        )
+        harvested_gw = round(
+            base["nominal_baseload_gw"]
+            * substorm_multiplier
+            * induction_efficiency
+            * 2.8,
+            3,
+        )
         return {
             "electrojet_id": base["electrojet_id"],
             "status": "ELECTROJET_POWER_DISPATCHED",
@@ -66,7 +75,11 @@ class PlanetaryGeomagneticSubstormElectrojetSupergridService:
 
     def get_metrics(self) -> Dict[str, Any]:
         total_gw = round(sum(e["nominal_baseload_gw"] for e in self._electrojets), 3)
-        mean_eff = round(sum(e["induction_efficiency_pct"] for e in self._electrojets) / len(self._electrojets), 2)
+        mean_eff = round(
+            sum(e["induction_efficiency_pct"] for e in self._electrojets)
+            / len(self._electrojets),
+            2,
+        )
         return {
             "active_electrojets_count": len(self._electrojets),
             "harvest_events_total": self._harvest_events_total,
@@ -79,5 +92,7 @@ class PlanetaryGeomagneticSubstormElectrojetSupergridService:
 _service = PlanetaryGeomagneticSubstormElectrojetSupergridService()
 
 
-def get_planetary_geomagnetic_substorm_electrojet_supergrid_service() -> PlanetaryGeomagneticSubstormElectrojetSupergridService:
+def get_planetary_geomagnetic_substorm_electrojet_supergrid_service() -> (
+    PlanetaryGeomagneticSubstormElectrojetSupergridService
+):
     return _service

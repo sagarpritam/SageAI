@@ -55,10 +55,15 @@ class BridgelandStabilityWallCrossingBarrierService:
         barrier_gain: float = 1.25,
     ) -> Dict[str, Any]:
         self._evaluations_total += 1
-        base = next((m for m in self._manifolds if m["manifold_id"] == manifold_id), self._manifolds[0])
+        base = next(
+            (m for m in self._manifolds if m["manifold_id"] == manifold_id),
+            self._manifolds[0],
+        )
         strength = round(base["bridgeland_barrier_strength_pev"] * barrier_gain, 2)
         suppression = round(
-            base["bridgeland_suppression_db"] + 2.5 * math.log10(max(barrier_gain, 0.1) + 1.0) + 0.1 * filtration_length,
+            base["bridgeland_suppression_db"]
+            + 2.5 * math.log10(max(barrier_gain, 0.1) + 1.0)
+            + 0.1 * filtration_length,
             2,
         )
         return {
@@ -75,8 +80,12 @@ class BridgelandStabilityWallCrossingBarrierService:
         }
 
     def get_metrics(self) -> Dict[str, Any]:
-        mean_strength = sum(m["bridgeland_barrier_strength_pev"] for m in self._manifolds) / len(self._manifolds)
-        mean_supp = sum(m["bridgeland_suppression_db"] for m in self._manifolds) / len(self._manifolds)
+        mean_strength = sum(
+            m["bridgeland_barrier_strength_pev"] for m in self._manifolds
+        ) / len(self._manifolds)
+        mean_supp = sum(m["bridgeland_suppression_db"] for m in self._manifolds) / len(
+            self._manifolds
+        )
         return {
             "active_manifolds_count": len(self._manifolds),
             "evaluations_total": self._evaluations_total,
@@ -89,5 +98,7 @@ class BridgelandStabilityWallCrossingBarrierService:
 _service = BridgelandStabilityWallCrossingBarrierService()
 
 
-def get_bridgeland_stability_wall_crossing_barrier_service() -> BridgelandStabilityWallCrossingBarrierService:
+def get_bridgeland_stability_wall_crossing_barrier_service() -> (
+    BridgelandStabilityWallCrossingBarrierService
+):
     return _service

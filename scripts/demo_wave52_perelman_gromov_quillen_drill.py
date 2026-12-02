@@ -12,10 +12,18 @@ from pathlib import Path
 # Add project root to path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from app.services.perelman_ricci_flow_shield import get_perelman_ricci_flow_shield_service
-from app.services.gromov_witten_cohomology_barrier import get_gromov_witten_cohomology_barrier_service
-from app.services.quillen_determinant_firewall import get_quillen_determinant_firewall_service
-from app.services.core_mantle_seebeck_supergrid import get_core_mantle_seebeck_supergrid_service
+from app.services.core_mantle_seebeck_supergrid import (
+    get_core_mantle_seebeck_supergrid_service,
+)
+from app.services.gromov_witten_cohomology_barrier import (
+    get_gromov_witten_cohomology_barrier_service,
+)
+from app.services.perelman_ricci_flow_shield import (
+    get_perelman_ricci_flow_shield_service,
+)
+from app.services.quillen_determinant_firewall import (
+    get_quillen_determinant_firewall_service,
+)
 
 
 def run_wave52_drill() -> None:

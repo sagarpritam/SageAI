@@ -53,10 +53,15 @@ class KontsevichSoibelmanWallCrossingFirewallService:
         firewall_gain: float = 1.25,
     ) -> Dict[str, Any]:
         self._evaluations_total += 1
-        base = next((c for c in self._chambers if c["chamber_id"] == chamber_id), self._chambers[0])
+        base = next(
+            (c for c in self._chambers if c["chamber_id"] == chamber_id),
+            self._chambers[0],
+        )
         strength = round(base["kontsevich_firewall_strength_pev"] * firewall_gain, 2)
         suppression = round(
-            base["wall_crossing_suppression_db"] + 2.5 * math.log10(max(firewall_gain, 0.1) + 1.0) + 0.1 * bps_charge_rank,
+            base["wall_crossing_suppression_db"]
+            + 2.5 * math.log10(max(firewall_gain, 0.1) + 1.0)
+            + 0.1 * bps_charge_rank,
             2,
         )
         return {
@@ -73,8 +78,12 @@ class KontsevichSoibelmanWallCrossingFirewallService:
         }
 
     def get_metrics(self) -> Dict[str, Any]:
-        mean_strength = sum(c["kontsevich_firewall_strength_pev"] for c in self._chambers) / len(self._chambers)
-        mean_supp = sum(c["wall_crossing_suppression_db"] for c in self._chambers) / len(self._chambers)
+        mean_strength = sum(
+            c["kontsevich_firewall_strength_pev"] for c in self._chambers
+        ) / len(self._chambers)
+        mean_supp = sum(
+            c["wall_crossing_suppression_db"] for c in self._chambers
+        ) / len(self._chambers)
         return {
             "active_chambers_count": len(self._chambers),
             "evaluations_total": self._evaluations_total,
@@ -87,5 +96,7 @@ class KontsevichSoibelmanWallCrossingFirewallService:
 _service = KontsevichSoibelmanWallCrossingFirewallService()
 
 
-def get_kontsevich_soibelman_wall_crossing_firewall_service() -> KontsevichSoibelmanWallCrossingFirewallService:
+def get_kontsevich_soibelman_wall_crossing_firewall_service() -> (
+    KontsevichSoibelmanWallCrossingFirewallService
+):
     return _service

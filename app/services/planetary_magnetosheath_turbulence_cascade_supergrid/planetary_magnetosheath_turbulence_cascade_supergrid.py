@@ -14,9 +14,15 @@ class MagnetosheathNode:
 class PlanetaryMagnetosheathTurbulenceCascadeSupergrid:
     def __init__(self) -> None:
         self._nodes: Dict[str, MagnetosheathNode] = {
-            "sheath-subsolar-01": MagnetosheathNode("sheath-subsolar-01", "subsolar_nose", 4.8, 4.55, True),
-            "sheath-dawn-flank-02": MagnetosheathNode("sheath-dawn-flank-02", "dawn_flank", 6.1, 4.35, True),
-            "sheath-dusk-flank-03": MagnetosheathNode("sheath-dusk-flank-03", "dusk_flank", 5.7, 4.20, True),
+            "sheath-subsolar-01": MagnetosheathNode(
+                "sheath-subsolar-01", "subsolar_nose", 4.8, 4.55, True
+            ),
+            "sheath-dawn-flank-02": MagnetosheathNode(
+                "sheath-dawn-flank-02", "dawn_flank", 6.1, 4.35, True
+            ),
+            "sheath-dusk-flank-03": MagnetosheathNode(
+                "sheath-dusk-flank-03", "dusk_flank", 5.7, 4.20, True
+            ),
         }
         self._harvest_events = 0
         self._nominal_baseload_gw = 13.100
@@ -58,5 +64,7 @@ class PlanetaryMagnetosheathTurbulenceCascadeSupergrid:
 _instance = PlanetaryMagnetosheathTurbulenceCascadeSupergrid()
 
 
-def get_planetary_magnetosheath_supergrid() -> PlanetaryMagnetosheathTurbulenceCascadeSupergrid:
+def get_planetary_magnetosheath_supergrid() -> (
+    PlanetaryMagnetosheathTurbulenceCascadeSupergrid
+):
     return _instance

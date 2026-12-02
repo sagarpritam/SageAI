@@ -52,10 +52,14 @@ class BenZviNadlerSpectralLanglandsBarrierService:
         barrier_gain: float = 1.25,
     ) -> Dict[str, Any]:
         self._evaluations_total += 1
-        base = next((s for s in self._stacks if s["stack_id"] == stack_id), self._stacks[0])
+        base = next(
+            (s for s in self._stacks if s["stack_id"] == stack_id), self._stacks[0]
+        )
         strength = round(base["bzn_barrier_strength_pev"] * barrier_gain, 2)
         suppression = round(
-            base["betti_langlands_suppression_db"] + 2.5 * math.log10(max(barrier_gain, 0.1) + 1.0) + 0.1 * nilpotent_rank,
+            base["betti_langlands_suppression_db"]
+            + 2.5 * math.log10(max(barrier_gain, 0.1) + 1.0)
+            + 0.1 * nilpotent_rank,
             2,
         )
         return {
@@ -72,8 +76,12 @@ class BenZviNadlerSpectralLanglandsBarrierService:
         }
 
     def get_metrics(self) -> Dict[str, Any]:
-        mean_strength = sum(s["bzn_barrier_strength_pev"] for s in self._stacks) / len(self._stacks)
-        mean_supp = sum(s["betti_langlands_suppression_db"] for s in self._stacks) / len(self._stacks)
+        mean_strength = sum(s["bzn_barrier_strength_pev"] for s in self._stacks) / len(
+            self._stacks
+        )
+        mean_supp = sum(
+            s["betti_langlands_suppression_db"] for s in self._stacks
+        ) / len(self._stacks)
         return {
             "active_stacks_count": len(self._stacks),
             "evaluations_total": self._evaluations_total,
@@ -86,5 +94,7 @@ class BenZviNadlerSpectralLanglandsBarrierService:
 _service = BenZviNadlerSpectralLanglandsBarrierService()
 
 
-def get_ben_zvi_nadler_spectral_langlands_barrier_service() -> BenZviNadlerSpectralLanglandsBarrierService:
+def get_ben_zvi_nadler_spectral_langlands_barrier_service() -> (
+    BenZviNadlerSpectralLanglandsBarrierService
+):
     return _service

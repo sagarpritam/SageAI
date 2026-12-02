@@ -52,10 +52,15 @@ class GaitsgoryRozenblyumDgIndcoherentFirewallService:
         firewall_gain: float = 1.25,
     ) -> Dict[str, Any]:
         self._evaluations_total += 1
-        base = next((c for c in self._crystals if c["crystal_id"] == crystal_id), self._crystals[0])
+        base = next(
+            (c for c in self._crystals if c["crystal_id"] == crystal_id),
+            self._crystals[0],
+        )
         strength = round(base["gr_firewall_strength_pev"] * firewall_gain, 2)
         suppression = round(
-            base["dag_crystal_suppression_db"] + 2.5 * math.log10(max(firewall_gain, 0.1) + 1.0) + 0.1 * algebroid_rank,
+            base["dag_crystal_suppression_db"]
+            + 2.5 * math.log10(max(firewall_gain, 0.1) + 1.0)
+            + 0.1 * algebroid_rank,
             2,
         )
         return {
@@ -72,8 +77,12 @@ class GaitsgoryRozenblyumDgIndcoherentFirewallService:
         }
 
     def get_metrics(self) -> Dict[str, Any]:
-        mean_strength = sum(c["gr_firewall_strength_pev"] for c in self._crystals) / len(self._crystals)
-        mean_supp = sum(c["dag_crystal_suppression_db"] for c in self._crystals) / len(self._crystals)
+        mean_strength = sum(
+            c["gr_firewall_strength_pev"] for c in self._crystals
+        ) / len(self._crystals)
+        mean_supp = sum(c["dag_crystal_suppression_db"] for c in self._crystals) / len(
+            self._crystals
+        )
         return {
             "active_crystals_count": len(self._crystals),
             "evaluations_total": self._evaluations_total,
@@ -86,5 +95,7 @@ class GaitsgoryRozenblyumDgIndcoherentFirewallService:
 _service = GaitsgoryRozenblyumDgIndcoherentFirewallService()
 
 
-def get_gaitsgory_rozenblyum_dg_indcoherent_firewall_service() -> GaitsgoryRozenblyumDgIndcoherentFirewallService:
+def get_gaitsgory_rozenblyum_dg_indcoherent_firewall_service() -> (
+    GaitsgoryRozenblyumDgIndcoherentFirewallService
+):
     return _service

@@ -48,8 +48,17 @@ class PlanetaryMagnetosphericPlasmapauseWhistlerSupergridService:
         dispatch_duration_s: float = 60.0,
     ) -> Dict[str, Any]:
         self._harvest_events_total += 1
-        base = next((w for w in self._waveguides if w["waveguide_id"] == waveguide_id), self._waveguides[0])
-        harvested_gw = round(base["nominal_baseload_gw"] * whistler_multiplier * waveguide_efficiency * 2.8, 3)
+        base = next(
+            (w for w in self._waveguides if w["waveguide_id"] == waveguide_id),
+            self._waveguides[0],
+        )
+        harvested_gw = round(
+            base["nominal_baseload_gw"]
+            * whistler_multiplier
+            * waveguide_efficiency
+            * 2.8,
+            3,
+        )
         return {
             "waveguide_id": base["waveguide_id"],
             "status": "PLASMAPAUSE_POWER_DISPATCHED",
@@ -66,7 +75,11 @@ class PlanetaryMagnetosphericPlasmapauseWhistlerSupergridService:
 
     def get_metrics(self) -> Dict[str, Any]:
         total_gw = round(sum(w["nominal_baseload_gw"] for w in self._waveguides), 3)
-        mean_eff = round(sum(w["waveguide_efficiency_pct"] for w in self._waveguides) / len(self._waveguides), 2)
+        mean_eff = round(
+            sum(w["waveguide_efficiency_pct"] for w in self._waveguides)
+            / len(self._waveguides),
+            2,
+        )
         return {
             "active_waveguides_count": len(self._waveguides),
             "harvest_events_total": self._harvest_events_total,
@@ -79,5 +92,7 @@ class PlanetaryMagnetosphericPlasmapauseWhistlerSupergridService:
 _service = PlanetaryMagnetosphericPlasmapauseWhistlerSupergridService()
 
 
-def get_planetary_magnetospheric_plasmapause_whistler_supergrid_service() -> PlanetaryMagnetosphericPlasmapauseWhistlerSupergridService:
+def get_planetary_magnetospheric_plasmapause_whistler_supergrid_service() -> (
+    PlanetaryMagnetosphericPlasmapauseWhistlerSupergridService
+):
     return _service

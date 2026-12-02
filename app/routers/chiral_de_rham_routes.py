@@ -4,7 +4,9 @@ from fastapi import APIRouter
 
 from app.services.chiral_de_rham_sheaf_shield import chiral_de_rham_sheaf_shield
 
-router = APIRouter(prefix="/api/chiral-de-rham", tags=["Wave 78 - Chiral de Rham Sheaf"])
+router = APIRouter(
+    prefix="/api/chiral-de-rham", tags=["Wave 78 - Chiral de Rham Sheaf"]
+)
 
 
 @router.get("/sheaves")

@@ -44,7 +44,9 @@ INITIAL_PAIRS: List[Dict[str, Any]] = [
 
 class KazhdanLusztigHeckeFirewallService:
     def __init__(self) -> None:
-        self._pairs: Dict[str, Dict[str, Any]] = {p["pair_id"]: dict(p) for p in INITIAL_PAIRS}
+        self._pairs: Dict[str, Dict[str, Any]] = {
+            p["pair_id"]: dict(p) for p in INITIAL_PAIRS
+        }
         self._evaluations_total: int = 0
 
     def get_pairs(self) -> List[Dict[str, Any]]:
@@ -69,11 +71,14 @@ class KazhdanLusztigHeckeFirewallService:
 
         # KL polynomial coefficient norm and positivity
         kl_poly_coefficient_norm = round(
-            1.0 + (length_diff * 0.15 * math.sqrt(hecke_q_parameter)) / (1.0 + q_deg * 0.1),
+            1.0
+            + (length_diff * 0.15 * math.sqrt(hecke_q_parameter)) / (1.0 + q_deg * 0.1),
             4,
         )
         canonical_basis_defect = round(
-            abs(math.cos(kazhdan_inversion_order * 0.42)) * math.exp(-length_diff / 20.0) * 0.1,
+            abs(math.cos(kazhdan_inversion_order * 0.42))
+            * math.exp(-length_diff / 20.0)
+            * 0.1,
             6,
         )
 
@@ -82,7 +87,9 @@ class KazhdanLusztigHeckeFirewallService:
             2,
         )
         perverse_suppression_db = round(
-            198.5 + (2.8 * math.log10(max(1.0, kazhdan_inversion_order))) + (firewall_gain * 3.4),
+            198.5
+            + (2.8 * math.log10(max(1.0, kazhdan_inversion_order)))
+            + (firewall_gain * 3.4),
             2,
         )
 

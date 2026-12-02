@@ -5,7 +5,9 @@ from app.services.planetary_geomagnetic_substorm_electrojet_supergrid import (
     get_planetary_geomagnetic_substorm_electrojet_supergrid_service,
 )
 
-router = APIRouter(prefix="/api/planetary-electrojet", tags=["Wave 76 Planetary Electrojet"])
+router = APIRouter(
+    prefix="/api/planetary-electrojet", tags=["Wave 76 Planetary Electrojet"]
+)
 
 
 class ElectrojetHarvestRequest(BaseModel):
@@ -32,4 +34,6 @@ async def harvest_electrojet_power(req: ElectrojetHarvestRequest):
 
 @router.get("/metrics")
 async def get_metrics():
-    return get_planetary_geomagnetic_substorm_electrojet_supergrid_service().get_metrics()
+    return (
+        get_planetary_geomagnetic_substorm_electrojet_supergrid_service().get_metrics()
+    )

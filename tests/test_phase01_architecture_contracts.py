@@ -56,7 +56,9 @@ def test_core_routes_enforce_authentication():
     ]
     for method, path in protected_probes:
         res = client.request(method, path)
-        assert res.status_code in (401, 403), f"{method} {path} returned {res.status_code}"
+        assert res.status_code in (401, 403), (
+            f"{method} {path} returned {res.status_code}"
+        )
 
 
 def test_labs_gating_core_and_full_modes():

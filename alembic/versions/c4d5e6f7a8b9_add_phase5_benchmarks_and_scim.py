@@ -40,8 +40,16 @@ def upgrade() -> None:
             sa.Column("executed_at", sa.DateTime(timezone=True), nullable=False),
             sa.PrimaryKeyConstraint("id"),
         )
-        op.create_index("ix_benchmark_runs_suite", "benchmark_runs", ["suite_name"])
-        op.create_index("ix_benchmark_runs_executed", "benchmark_runs", ["executed_at"])
+        op.create_index(
+            "ix_benchmark_runs_suite_name",
+            "benchmark_runs",
+            ["suite_name"],
+        )
+        op.create_index(
+            "ix_benchmark_runs_executed_at",
+            "benchmark_runs",
+            ["executed_at"],
+        )
 
     if not _has_table("scim_identities"):
         op.create_table(
@@ -57,9 +65,27 @@ def upgrade() -> None:
             sa.Column("updated_at", sa.DateTime(timezone=True), nullable=False),
             sa.PrimaryKeyConstraint("id"),
         )
-        op.create_index("ix_scim_org", "scim_identities", ["organization_id"])
-        op.create_index("ix_scim_user", "scim_identities", ["user_id"], unique=True)
-        op.create_index("ix_scim_external", "scim_identities", ["external_id"])
+        op.create_index(
+            "ix_scim_identities_organization_id",
+            "scim_identities",
+            ["organization_id"],
+        )
+        op.create_index(
+            "ix_scim_identities_user_id",
+            "scim_identities",
+            ["user_id"],
+            unique=True,
+        )
+        op.create_index(
+            "ix_scim_identities_external_id",
+            "scim_identities",
+            ["external_id"],
+        )
+        op.create_index(
+            "ix_scim_identities_user_name",
+            "scim_identities",
+            ["user_name"],
+        )
 
 
 def downgrade() -> None:

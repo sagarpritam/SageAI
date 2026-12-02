@@ -39,7 +39,9 @@ class AddingtonThomasCubicFourfoldBarrier:
     def get_metrics(self) -> Dict:
         return {
             "total_fourfolds": len(self._fourfolds),
-            "k3_associated_count": sum(1 for f in self._fourfolds.values() if f.k3_associated),
+            "k3_associated_count": sum(
+                1 for f in self._fourfolds.values() if f.k3_associated
+            ),
             "evaluations": self._evaluations,
         }
 

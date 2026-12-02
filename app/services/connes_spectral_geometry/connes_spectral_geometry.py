@@ -70,9 +70,9 @@ class ConnesSpectralGeometryService:
         # a_2 ~ Einstein-Hilbert scalar curvature term
         # a_4 ~ Yang-Mills + Higgs potential + Weyl curvature
         lambda_norm = math.log10(max(10.0, energy_cutoff_gev)) / 16.0
-        f4 = 1.0 / (16.0 * (math.pi ** 2))
-        f2 = 1.0 / (96.0 * (math.pi ** 2))
-        f0 = 1.0 / (180.0 * (math.pi ** 2))
+        f4 = 1.0 / (16.0 * (math.pi**2))
+        f2 = 1.0 / (96.0 * (math.pi**2))
+        f0 = 1.0 / (180.0 * (math.pi**2))
 
         a0 = round(f4 * math.pow(lambda_norm, 4.0) * 12.566, 6)
         a2 = round(f2 * math.pow(lambda_norm, 2.0) * 4.188, 6)
@@ -87,10 +87,19 @@ class ConnesSpectralGeometryService:
             energy_cutoff_gev * (0.85 + 0.15 * gauge_coupling_unification), 2
         )
         spectral_suppression_db = round(
-            195.4 + 4.2 * math.log10(max(1.0, float(heat_kernel_order))) * dixmier_trace_scale, 2
+            195.4
+            + 4.2
+            * math.log10(max(1.0, float(heat_kernel_order)))
+            * dixmier_trace_scale,
+            2,
         )
         unification_fidelity_pct = round(
-            min(99.9999, triple["base_unification_fidelity_pct"] + 0.0001 * gauge_coupling_unification), 4
+            min(
+                99.9999,
+                triple["base_unification_fidelity_pct"]
+                + 0.0001 * gauge_coupling_unification,
+            ),
+            4,
         )
 
         record = {

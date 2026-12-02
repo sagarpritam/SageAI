@@ -5,7 +5,9 @@ from app.services.planetary_magnetosheath_turbulence_cascade_supergrid import (
     get_planetary_magnetosheath_supergrid,
 )
 
-router = APIRouter(prefix="/api/planetary-magnetosheath", tags=["planetary-magnetosheath"])
+router = APIRouter(
+    prefix="/api/planetary-magnetosheath", tags=["planetary-magnetosheath"]
+)
 
 
 class HarvestCascadeRequest(BaseModel):

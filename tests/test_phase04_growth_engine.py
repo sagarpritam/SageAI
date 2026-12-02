@@ -179,7 +179,9 @@ async def test_four_tier_plans_aligned(client):
 async def test_telemetry_flywheel_captures_triage_and_guides_routing(client):
     """Verify finding triage & SagePatch feedback feed adaptive provider routing."""
     headers, _, user_id = await _create_tenant_headers(client, "flywheel")
-    org_id = (await client.get("/metrics/finops", headers=headers)).json()["organization_id"]
+    org_id = (await client.get("/metrics/finops", headers=headers)).json()[
+        "organization_id"
+    ]
 
     # Unauthenticated access must fail
     assert (await client.get("/growth/flywheel")).status_code in (401, 403)

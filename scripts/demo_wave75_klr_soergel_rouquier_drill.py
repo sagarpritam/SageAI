@@ -26,7 +26,9 @@ def main() -> None:
     assert r1.status_code == 200, r1.text
     d1 = r1.json()
     assert d1["status"] == "WEBSTER_KLR_LOCKED"
-    print(f"[1/4] Cap 245 Webster KLR Shield: {d1['status']} | Shield={d1['klr_shield_strength_pev']:.1f} PeV")
+    print(
+        f"[1/4] Cap 245 Webster KLR Shield: {d1['status']} | Shield={d1['klr_shield_strength_pev']:.1f} PeV"
+    )
 
     # 2. Capability 246: Elias-Williamson Soergel Bimodules & Kazhdan-Lusztig Positivity Barrier
     r2 = client.post(
@@ -41,7 +43,9 @@ def main() -> None:
     assert r2.status_code == 200, r2.text
     d2 = r2.json()
     assert d2["status"] == "ELIAS_WILLIAMSON_SOERGEL_LOCKED"
-    print(f"[2/4] Cap 246 Elias-Williamson Soergel Barrier: {d2['status']} | Barrier={d2['soergel_barrier_strength_pev']:.1f} PeV")
+    print(
+        f"[2/4] Cap 246 Elias-Williamson Soergel Barrier: {d2['status']} | Barrier={d2['soergel_barrier_strength_pev']:.1f} PeV"
+    )
 
     # 3. Capability 247: Chuang-Rouquier Derived Equivalences & sl_2 Categorification Firewall
     r3 = client.post(
@@ -56,7 +60,9 @@ def main() -> None:
     assert r3.status_code == 200, r3.text
     d3 = r3.json()
     assert d3["status"] == "CHUANG_ROUQUIER_SL2_LOCKED"
-    print(f"[3/4] Cap 247 Chuang-Rouquier sl2 Firewall: {d3['status']} | Firewall={d3['cr_firewall_strength_pev']:.1f} PeV")
+    print(
+        f"[3/4] Cap 247 Chuang-Rouquier sl2 Firewall: {d3['status']} | Firewall={d3['cr_firewall_strength_pev']:.1f} PeV"
+    )
 
     # 4. Option B Wave 75: Planetary Auroral Kilometric Radiation Maser Supergrid
     r4 = client.post(

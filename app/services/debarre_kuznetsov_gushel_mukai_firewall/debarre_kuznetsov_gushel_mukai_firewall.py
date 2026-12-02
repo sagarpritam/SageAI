@@ -39,7 +39,9 @@ class DebarreKuznetsovGushelMukaiFirewall:
     def get_metrics(self) -> Dict:
         return {
             "total_varieties": len(self._varieties),
-            "sealed_varieties": sum(1 for v in self._varieties.values() if v.epw_sextic_dual),
+            "sealed_varieties": sum(
+                1 for v in self._varieties.values() if v.epw_sextic_dual
+            ),
             "evaluations": self._evaluations,
         }
 

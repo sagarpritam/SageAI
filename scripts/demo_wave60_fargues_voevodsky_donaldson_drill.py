@@ -12,17 +12,17 @@ import sys
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from app.services.fargues_fontaine_curve_shield import (
-    get_fargues_fontaine_curve_shield_service,
-)
-from app.services.voevodsky_bloch_kato_barrier import (
-    get_voevodsky_bloch_kato_barrier_service,
-)
 from app.services.donaldson_gauge_moduli_firewall import (
     get_donaldson_gauge_moduli_firewall_service,
 )
+from app.services.fargues_fontaine_curve_shield import (
+    get_fargues_fontaine_curve_shield_service,
+)
 from app.services.planetary_coupled_dynasphere_resonance_supergrid import (
     get_planetary_coupled_dynasphere_resonance_supergrid_service,
+)
+from app.services.voevodsky_bloch_kato_barrier import (
+    get_voevodsky_bloch_kato_barrier_service,
 )
 
 CYAN = "\033[96m"
@@ -34,11 +34,15 @@ BOLD = "\033[1m"
 
 def run_wave60_drill():
     print(f"\n{CYAN}{BOLD}{'=' * 75}{RESET}")
-    print(f"{CYAN}{BOLD} SAGEAI WAVE 60 BICENTENNIAL MILESTONE VERIFICATION DRILL (v10.0.0){RESET}")
+    print(
+        f"{CYAN}{BOLD} SAGEAI WAVE 60 BICENTENNIAL MILESTONE VERIFICATION DRILL (v10.0.0){RESET}"
+    )
     print(f"{CYAN}{BOLD}{'=' * 75}{RESET}\n")
 
     # [1/4] Fargues-Fontaine Curve Vector Bundle Shield (Cap 200)
-    print(f"{YELLOW}[1/4] Enforcing Fargues-Fontaine Curve Vector Bundle Semistability (Cap 200)...{RESET}")
+    print(
+        f"{YELLOW}[1/4] Enforcing Fargues-Fontaine Curve Vector Bundle Semistability (Cap 200)...{RESET}"
+    )
     fargues_svc = get_fargues_fontaine_curve_shield_service()
     fargues_res = fargues_svc.evaluate_vector_bundle_slope(
         bundle_id="FF-CURVE-RANK2-SLOPE0-01",
@@ -54,7 +58,9 @@ def run_wave60_drill():
     )
 
     # [2/4] Voevodsky Bloch-Kato Motivic Barrier (Cap 201)
-    print(f"{YELLOW}[2/4] Enforcing Voevodsky Bloch-Kato Norm Residue Isomorphism (Cap 201)...{RESET}")
+    print(
+        f"{YELLOW}[2/4] Enforcing Voevodsky Bloch-Kato Norm Residue Isomorphism (Cap 201)...{RESET}"
+    )
     voevodsky_svc = get_voevodsky_bloch_kato_barrier_service()
     voevodsky_res = voevodsky_svc.evaluate_norm_residue_isomorphism(
         complex_id="VOEVODSKY-MILNOR-K3-01",
@@ -70,7 +76,9 @@ def run_wave60_drill():
     )
 
     # [3/4] Donaldson Gauge Moduli Firewall (Cap 202)
-    print(f"{YELLOW}[3/4] Evaluating Donaldson Gauge Moduli ASD Instanton Invariants (Cap 202)...{RESET}")
+    print(
+        f"{YELLOW}[3/4] Evaluating Donaldson Gauge Moduli ASD Instanton Invariants (Cap 202)...{RESET}"
+    )
     donaldson_svc = get_donaldson_gauge_moduli_firewall_service()
     donaldson_res = donaldson_svc.evaluate_donaldson_invariants(
         manifold_id="DONALDSON-K3-SURFACE-01",
@@ -86,7 +94,9 @@ def run_wave60_drill():
     )
 
     # [4/4] Planetary Coupled Dynasphere Resonance Supergrid (Option B Wave 60)
-    print(f"{YELLOW}[4/4] Harvesting Planetary Coupled Dynasphere Resonance Power (Option B Wave 60)...{RESET}")
+    print(
+        f"{YELLOW}[4/4] Harvesting Planetary Coupled Dynasphere Resonance Power (Option B Wave 60)...{RESET}"
+    )
     dynasphere_svc = get_planetary_coupled_dynasphere_resonance_supergrid_service()
     dynasphere_res = dynasphere_svc.harvest_dynasphere_resonance_power(
         node_id="DYNASPHERE-WHOLE-EARTH-RESONATOR-01",
@@ -103,7 +113,9 @@ def run_wave60_drill():
     )
 
     print(f"{CYAN}{BOLD}{'=' * 75}{RESET}")
-    print(f"{GREEN}{BOLD} ALL 4/4 WAVE 60 SOVEREIGN MODULES DRILL PASSED SUCCESSFULLY (v10.0.0){RESET}")
+    print(
+        f"{GREEN}{BOLD} ALL 4/4 WAVE 60 SOVEREIGN MODULES DRILL PASSED SUCCESSFULLY (v10.0.0){RESET}"
+    )
     print(f"{CYAN}{BOLD}{'=' * 75}{RESET}\n")
 
 

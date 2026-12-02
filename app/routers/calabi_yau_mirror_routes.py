@@ -16,16 +16,28 @@ router = APIRouter(
 class SolvePicardFuchsRequest(BaseModel):
     pair_id: str = Field(..., description="ID of the Calabi-Yau mirror pair")
     deformation_psi: float = Field(
-        default=0.5, ge=0.1, le=10.0, description="Complex structure deformation parameter psi"
+        default=0.5,
+        ge=0.1,
+        le=10.0,
+        description="Complex structure deformation parameter psi",
     )
     instanton_degree: int = Field(
-        default=4, ge=1, le=5, description="Maximum degree d for instanton invariant extraction"
+        default=4,
+        ge=1,
+        le=5,
+        description="Maximum degree d for instanton invariant extraction",
     )
     monodromy_damping: float = Field(
-        default=1.25, ge=0.5, le=3.0, description="Picard-Lefschetz monodromy damping gain"
+        default=1.25,
+        ge=0.5,
+        le=3.0,
+        description="Picard-Lefschetz monodromy damping gain",
     )
     frobenius_precision: float = Field(
-        default=1e-6, ge=1e-12, le=1e-2, description="Frobenius solution series precision"
+        default=1e-6,
+        ge=1e-12,
+        le=1e-2,
+        description="Frobenius solution series precision",
     )
 
 

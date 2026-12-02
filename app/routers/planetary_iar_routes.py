@@ -6,7 +6,9 @@ from app.services.planetary_ionospheric_alfven_resonator_supergrid import (
     planetary_ionospheric_alfven_resonator_supergrid,
 )
 
-router = APIRouter(prefix="/api/planetary-iar", tags=["Wave 79 - Planetary IAR Supergrid"])
+router = APIRouter(
+    prefix="/api/planetary-iar", tags=["Wave 79 - Planetary IAR Supergrid"]
+)
 
 
 @router.get("/resonators")

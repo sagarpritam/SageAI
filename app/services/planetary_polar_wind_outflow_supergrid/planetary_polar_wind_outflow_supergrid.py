@@ -35,7 +35,9 @@ class PlanetaryPolarWindOutflowSupergrid:
             "nominal_baseload_gw": 12.040,
         }
 
-    def harvest_polar_wind_power(self, payload: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    def harvest_polar_wind_power(
+        self, payload: Dict[str, Any] | None = None
+    ) -> Dict[str, Any]:
         self._dispatches += 1
         req = payload or {}
         boost = float(req.get("ambipolar_gain", 1.04))

@@ -14,9 +14,15 @@ class BowWaveNode:
 class PlanetaryInterstellarBowWavePlasmaSupergrid:
     def __init__(self) -> None:
         self._nodes: Dict[str, BowWaveNode] = {
-            "bowwave-lism-apex-01": BowWaveNode("bowwave-lism-apex-01", "lism_apex", 0.45, 4.75, True),
-            "bowwave-draping-02": BowWaveNode("bowwave-draping-02", "magnetic_draping", 0.38, 4.50, True),
-            "bowwave-wake-03": BowWaveNode("bowwave-wake-03", "interstellar_wake", 0.35, 4.35, True),
+            "bowwave-lism-apex-01": BowWaveNode(
+                "bowwave-lism-apex-01", "lism_apex", 0.45, 4.75, True
+            ),
+            "bowwave-draping-02": BowWaveNode(
+                "bowwave-draping-02", "magnetic_draping", 0.38, 4.50, True
+            ),
+            "bowwave-wake-03": BowWaveNode(
+                "bowwave-wake-03", "interstellar_wake", 0.35, 4.35, True
+            ),
         }
         self._harvest_events = 0
         self._nominal_baseload_gw = 13.600

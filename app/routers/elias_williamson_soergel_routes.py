@@ -5,7 +5,9 @@ from app.services.elias_williamson_soergel_bimodule_barrier import (
     get_elias_williamson_soergel_bimodule_barrier_service,
 )
 
-router = APIRouter(prefix="/api/elias-williamson-soergel", tags=["Wave 75 Elias-Williamson Soergel"])
+router = APIRouter(
+    prefix="/api/elias-williamson-soergel", tags=["Wave 75 Elias-Williamson Soergel"]
+)
 
 
 class SoergelHodgeRequest(BaseModel):
@@ -22,11 +24,13 @@ async def list_bimodules():
 
 @router.post("/evaluate-soergel-hodge")
 async def evaluate_soergel_hodge(req: SoergelHodgeRequest):
-    return get_elias_williamson_soergel_bimodule_barrier_service().evaluate_soergel_hodge(
-        bimodule_id=req.bimodule_id,
-        hodge_rank=req.hodge_rank,
-        bott_samelson_length=req.bott_samelson_length,
-        barrier_gain=req.barrier_gain,
+    return (
+        get_elias_williamson_soergel_bimodule_barrier_service().evaluate_soergel_hodge(
+            bimodule_id=req.bimodule_id,
+            hodge_rank=req.hodge_rank,
+            bott_samelson_length=req.bott_samelson_length,
+            barrier_gain=req.barrier_gain,
+        )
     )
 
 

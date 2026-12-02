@@ -136,7 +136,9 @@ async def get_finops_quota_metrics(
         "scan_quota": {
             "scans_this_month": monthly_scans,
             "max_scans_per_month": max_scans,
-            "remaining_scans": -1 if max_scans == -1 else max(max_scans - monthly_scans, 0),
+            "remaining_scans": -1
+            if max_scans == -1
+            else max(max_scans - monthly_scans, 0),
         },
     }
 

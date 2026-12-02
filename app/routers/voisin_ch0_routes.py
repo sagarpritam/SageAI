@@ -19,7 +19,9 @@ def list_varieties():
 
 @router.post("/evaluate-ch0")
 def evaluate_ch0(req: EvaluateCh0Request):
-    return get_voisin_ch0_barrier().evaluate_ch0(req.variety_id, req.dimension, req.ch0_trivial)
+    return get_voisin_ch0_barrier().evaluate_ch0(
+        req.variety_id, req.dimension, req.ch0_trivial
+    )
 
 
 @router.get("/metrics")

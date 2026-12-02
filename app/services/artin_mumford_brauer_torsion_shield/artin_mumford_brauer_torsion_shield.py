@@ -13,9 +13,15 @@ class BrauerTorsionRecord:
 class ArtinMumfordBrauerTorsionShield:
     def __init__(self) -> None:
         self._bundles: Dict[str, BrauerTorsionRecord] = {
-            "artin-mumford-conic": BrauerTorsionRecord("artin-mumford-conic", 2, 1, True),
-            "double-solid-torsion": BrauerTorsionRecord("double-solid-torsion", 2, 2, True),
-            "quartic-double-plane": BrauerTorsionRecord("quartic-double-plane", 2, 1, True),
+            "artin-mumford-conic": BrauerTorsionRecord(
+                "artin-mumford-conic", 2, 1, True
+            ),
+            "double-solid-torsion": BrauerTorsionRecord(
+                "double-solid-torsion", 2, 2, True
+            ),
+            "quartic-double-plane": BrauerTorsionRecord(
+                "quartic-double-plane", 2, 1, True
+            ),
         }
         self._evaluations = 0
 
@@ -42,7 +48,9 @@ class ArtinMumfordBrauerTorsionShield:
     def get_metrics(self) -> Dict:
         return {
             "total_bundles": len(self._bundles),
-            "sealed_bundles": sum(1 for b in self._bundles.values() if b.non_rational_unirational),
+            "sealed_bundles": sum(
+                1 for b in self._bundles.values() if b.non_rational_unirational
+            ),
             "evaluations": self._evaluations,
         }
 

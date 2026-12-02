@@ -100,16 +100,33 @@ async def compute_flywheel_metrics(
     precision = round(1.0 - fp_rate, 4) if total_exp else 1.0
 
     total_patches = len(patch_rows)
-    clean_merges = sum(1 for p in patch_rows if p.merged_without_edits and not p.rejected)
+    clean_merges = sum(
+        1 for p in patch_rows if p.merged_without_edits and not p.rejected
+    )
     ci_passes = sum(1 for p in patch_rows if p.ci_passed)
     rejected_count = sum(1 for p in patch_rows if p.rejected)
-    decided = clean_merges + rejected_count + sum(
-        1 for p in patch_rows if p.edited_before_merge and not p.merged_without_edits
+    decided = (
+        clean_merges
+        + rejected_count
+        + sum(
+            1
+            for p in patch_rows
+            if p.edited_before_merge and not p.merged_without_edits
+        )
     )
-    clean_merge_rate = round(clean_merges / decided, 4) if decided else (1.0 if total_patches else 0.0)
+    clean_merge_rate = (
+        round(clean_merges / decided, 4) if decided else (1.0 if total_patches else 0.0)
+    )
 
     by_provider: Dict[str, Dict[str, int]] = defaultdict(
-        lambda: {"exp_total": 0, "fp": 0, "poc": 0, "patch_total": 0, "clean_merge": 0, "rejected": 0}
+        lambda: {
+            "exp_total": 0,
+            "fp": 0,
+            "poc": 0,
+            "patch_total": 0,
+            "clean_merge": 0,
+            "rejected": 0,
+        }
     )
     for r in exp_rows:
         p = by_provider[r.provider]

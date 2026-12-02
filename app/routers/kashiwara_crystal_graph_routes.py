@@ -5,7 +5,9 @@ from app.services.kashiwara_crystal_graph_barrier import (
     get_kashiwara_crystal_graph_barrier_service,
 )
 
-router = APIRouter(prefix="/api/kashiwara-crystal-graph", tags=["Wave 76 Kashiwara Crystal Graph"])
+router = APIRouter(
+    prefix="/api/kashiwara-crystal-graph", tags=["Wave 76 Kashiwara Crystal Graph"]
+)
 
 
 class CrystalGraphRequest(BaseModel):

@@ -57,7 +57,9 @@ class PlanetaryPiezoelectricTectonicSubductionSupergridService:
         return self.list_slabs()
 
     def get_slab(self, slab_id: str) -> Dict[str, Any]:
-        return self._slabs.get(slab_id, self._slabs["SUBDUCTION-CASCADIA-MEGATHRUST-01"])
+        return self._slabs.get(
+            slab_id, self._slabs["SUBDUCTION-CASCADIA-MEGATHRUST-01"]
+        )
 
     def harvest_tectonic_piezo_power(
         self,
@@ -104,7 +106,9 @@ class PlanetaryPiezoelectricTectonicSubductionSupergridService:
 _instance = None
 
 
-def get_planetary_piezoelectric_tectonic_subduction_supergrid_service() -> PlanetaryPiezoelectricTectonicSubductionSupergridService:
+def get_planetary_piezoelectric_tectonic_subduction_supergrid_service() -> (
+    PlanetaryPiezoelectricTectonicSubductionSupergridService
+):
     global _instance
     if _instance is None:
         _instance = PlanetaryPiezoelectricTectonicSubductionSupergridService()

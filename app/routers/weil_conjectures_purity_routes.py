@@ -19,8 +19,12 @@ router = APIRouter(
 
 class EvaluateFrobeniusPurityRequest(BaseModel):
     variety_id: str = Field(..., description="ID of algebraic variety over F_q")
-    finite_field_q: Optional[int] = Field(7, description="Cardinality q of finite field F_q")
-    cohomology_weight_w: Optional[int] = Field(1, description="Weight w of etale cohomology")
+    finite_field_q: Optional[int] = Field(
+        7, description="Cardinality q of finite field F_q"
+    )
+    cohomology_weight_w: Optional[int] = Field(
+        1, description="Weight w of etale cohomology"
+    )
     barrier_gain: Optional[float] = Field(1.25, description="Barrier gain multiplier")
 
 
@@ -37,7 +41,9 @@ async def evaluate_frobenius_purity(request: EvaluateFrobeniusPurityRequest):
         return service.evaluate_frobenius_purity(
             variety_id=request.variety_id,
             finite_field_q=request.finite_field_q or 7,
-            cohomology_weight_w=request.cohomology_weight_w if request.cohomology_weight_w is not None else 1,
+            cohomology_weight_w=request.cohomology_weight_w
+            if request.cohomology_weight_w is not None
+            else 1,
             barrier_gain=request.barrier_gain or 1.25,
         )
     except Exception as e:

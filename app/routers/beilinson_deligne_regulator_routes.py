@@ -5,7 +5,9 @@ from app.services.beilinson_deligne_regulator_motive_barrier import (
     get_beilinson_deligne_regulator_motive_barrier_service,
 )
 
-router = APIRouter(prefix="/api/beilinson-deligne-regulator", tags=["Wave 69 Beilinson Regulator"])
+router = APIRouter(
+    prefix="/api/beilinson-deligne-regulator", tags=["Wave 69 Beilinson Regulator"]
+)
 
 
 class BeilinsonRegulatorRequest(BaseModel):

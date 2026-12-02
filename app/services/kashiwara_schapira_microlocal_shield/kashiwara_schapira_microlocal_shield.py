@@ -76,7 +76,9 @@ class KashiwaraSchapiraMicrolocalShieldService:
             2,
         )
         cotangent_suppression_db = round(
-            199.2 + (2.6 * math.log10(max(1.0, cotangent_order))) + (contact_gain * 3.1),
+            199.2
+            + (2.6 * math.log10(max(1.0, cotangent_order)))
+            + (contact_gain * 3.1),
             2,
         )
 
@@ -110,7 +112,9 @@ class KashiwaraSchapiraMicrolocalShieldService:
 _instance: KashiwaraSchapiraMicrolocalShieldService | None = None
 
 
-def get_kashiwara_schapira_microlocal_shield_service() -> KashiwaraSchapiraMicrolocalShieldService:
+def get_kashiwara_schapira_microlocal_shield_service() -> (
+    KashiwaraSchapiraMicrolocalShieldService
+):
     global _instance
     if _instance is None:
         _instance = KashiwaraSchapiraMicrolocalShieldService()

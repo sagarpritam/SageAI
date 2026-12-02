@@ -14,10 +14,18 @@ from pathlib import Path
 # Add project root to path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from app.services.simpson_nonabelian_hodge_shield import get_simpson_nonabelian_hodge_shield_service
-from app.services.cannon_thurston_hyperbolic_barrier import get_cannon_thurston_hyperbolic_barrier_service
-from app.services.waldhausen_algebraic_k_firewall import get_waldhausen_algebraic_k_firewall_service
-from app.services.ulvz_magneto_thermal_waveguide_supergrid import get_ulvz_magneto_thermal_waveguide_supergrid_service
+from app.services.cannon_thurston_hyperbolic_barrier import (
+    get_cannon_thurston_hyperbolic_barrier_service,
+)
+from app.services.simpson_nonabelian_hodge_shield import (
+    get_simpson_nonabelian_hodge_shield_service,
+)
+from app.services.ulvz_magneto_thermal_waveguide_supergrid import (
+    get_ulvz_magneto_thermal_waveguide_supergrid_service,
+)
+from app.services.waldhausen_algebraic_k_firewall import (
+    get_waldhausen_algebraic_k_firewall_service,
+)
 
 GREEN = "\033[92m"
 CYAN = "\033[96m"
@@ -26,12 +34,20 @@ RESET = "\033[0m"
 
 
 def run_wave55_drill():
-    print(f"\n{CYAN}{BOLD}======================================================================{RESET}")
-    print(f"{CYAN}{BOLD} SAGEAI WAVE 55 DEDICATED SOVEREIGN VERIFICATION DRILL (v9.5.0){RESET}")
-    print(f"{CYAN}{BOLD}======================================================================{RESET}\n")
+    print(
+        f"\n{CYAN}{BOLD}======================================================================{RESET}"
+    )
+    print(
+        f"{CYAN}{BOLD} SAGEAI WAVE 55 DEDICATED SOVEREIGN VERIFICATION DRILL (v9.5.0){RESET}"
+    )
+    print(
+        f"{CYAN}{BOLD}======================================================================{RESET}\n"
+    )
 
     # 1. Capability 185: Simpson Nonabelian Hodge Shield
-    print(f"{BOLD}[1/4] Solving Hitchin-Simpson Equations & Nonabelian Hodge Metric (Cap 185)...{RESET}")
+    print(
+        f"{BOLD}[1/4] Solving Hitchin-Simpson Equations & Nonabelian Hodge Metric (Cap 185)...{RESET}"
+    )
     hodge_svc = get_simpson_nonabelian_hodge_shield_service()
     hodge_res = hodge_svc.solve_hitchin_simpson(
         bundle_id="HODGE-HIGGS-SL2-01",
@@ -51,7 +67,9 @@ def run_wave55_drill():
     )
 
     # 2. Capability 186: Cannon-Thurston Hyperbolic Barrier
-    print(f"\n{BOLD}[2/4] Verifying Cannon-Thurston Boundary Rigidity & Peano Map (Cap 186)...{RESET}")
+    print(
+        f"\n{BOLD}[2/4] Verifying Cannon-Thurston Boundary Rigidity & Peano Map (Cap 186)...{RESET}"
+    )
     ct_svc = get_cannon_thurston_hyperbolic_barrier_service()
     ct_res = ct_svc.verify_boundary_rigidity(
         group_id="CT-FIBERED-SURFACE-01",
@@ -70,7 +88,9 @@ def run_wave55_drill():
     )
 
     # 3. Capability 187: Waldhausen Algebraic K-Firewall
-    print(f"\n{BOLD}[3/4] Evaluating Goodwillie Cyclotomic Trace & Waldhausen K-Theory (Cap 187)...{RESET}")
+    print(
+        f"\n{BOLD}[3/4] Evaluating Goodwillie Cyclotomic Trace & Waldhausen K-Theory (Cap 187)...{RESET}"
+    )
     wald_svc = get_waldhausen_algebraic_k_firewall_service()
     wald_res = wald_svc.evaluate_cyclotomic_trace(
         complex_id="WALDHAUSEN-S-DOT-SPHERE-01",
@@ -89,7 +109,9 @@ def run_wave55_drill():
     )
 
     # 4. Wave 55 Option B: Planetary D'' Layer ULVZ Waveguide Supergrid
-    print(f"\n{BOLD}[4/4] Harvesting D'' Layer ULVZ Magneto-Thermal Waveguide Supergrid (Wave 55 Option B)...{RESET}")
+    print(
+        f"\n{BOLD}[4/4] Harvesting D'' Layer ULVZ Magneto-Thermal Waveguide Supergrid (Wave 55 Option B)...{RESET}"
+    )
     ulvz_svc = get_ulvz_magneto_thermal_waveguide_supergrid_service()
     ulvz_res = ulvz_svc.harvest_waveguide_power(
         array_id="ULVZ-HAWAII-PLUME-ROOT-01",
@@ -108,7 +130,9 @@ def run_wave55_drill():
         f"Status={ulvz_res['status']}"
     )
 
-    print(f"\n{GREEN}{BOLD}✓ ALL WAVE 55 CAPABILITIES & SUPERGRID DRILLS VERIFIED SUCCESSFULLY!{RESET}\n")
+    print(
+        f"\n{GREEN}{BOLD}✓ ALL WAVE 55 CAPABILITIES & SUPERGRID DRILLS VERIFIED SUCCESSFULLY!{RESET}\n"
+    )
 
 
 if __name__ == "__main__":

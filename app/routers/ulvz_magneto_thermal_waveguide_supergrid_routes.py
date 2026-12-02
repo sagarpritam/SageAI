@@ -18,13 +18,22 @@ router = APIRouter(
 class HarvestWaveguidePowerRequest(BaseModel):
     array_id: str = Field(..., description="ID of the ULVZ waveguide array")
     iron_enrichment_override_x_fe: float = Field(
-        default=0.18, ge=0.10, le=0.35, description="Basal post-perovskite iron enrichment fraction x_Fe"
+        default=0.18,
+        ge=0.10,
+        le=0.35,
+        description="Basal post-perovskite iron enrichment fraction x_Fe",
     )
     waveguide_efficiency: float = Field(
-        default=0.95, ge=0.5, le=1.0, description="Magneto-thermal waveguide coupling efficiency"
+        default=0.95,
+        ge=0.5,
+        le=1.0,
+        description="Magneto-thermal waveguide coupling efficiency",
     )
     dispatch_duration_s: float = Field(
-        default=60.0, ge=1.0, le=3600.0, description="Continuous baseload dispatch duration in seconds"
+        default=60.0,
+        ge=1.0,
+        le=3600.0,
+        description="Continuous baseload dispatch duration in seconds",
     )
 
 

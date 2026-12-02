@@ -43,11 +43,15 @@ class CostelloRenormalizationBvFirewall:
             "total": len(self._renorm_flows),
         }
 
-    def evaluate_bv_renorm(self, payload: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    def evaluate_bv_renorm(
+        self, payload: Dict[str, Any] | None = None
+    ) -> Dict[str, Any]:
         self._evaluations += 1
         req = payload or {}
         flow_id = str(req.get("flow_id") or "costello-bv-ym-4d")
-        selected = next((f for f in self._renorm_flows if f["id"] == flow_id), self._renorm_flows[0])
+        selected = next(
+            (f for f in self._renorm_flows if f["id"] == flow_id), self._renorm_flows[0]
+        )
         return {
             "status": "COSTELLO_BV_RENORM_LOCKED",
             "capability": "256",

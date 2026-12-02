@@ -58,7 +58,9 @@ def _to_scim_resource(identity: SCIMIdentity, user: Optional[User]) -> Dict[str,
         "meta": {
             "resourceType": "User",
             "created": identity.created_at.isoformat() if identity.created_at else None,
-            "lastModified": identity.updated_at.isoformat() if identity.updated_at else None,
+            "lastModified": identity.updated_at.isoformat()
+            if identity.updated_at
+            else None,
         },
     }
 
@@ -133,12 +135,18 @@ async def create_scim_user(
     """Idempotently provision a user in the caller's organization via SCIM v2.0."""
     org_id = resolve_org_id(current_user)
     email = payload.userName.strip().lower()
-    display = payload.displayName or (payload.name.formatted if payload.name else None) or email
+    display = (
+        payload.displayName
+        or (payload.name.formatted if payload.name else None)
+        or email
+    )
     ext_id = payload.externalId or f"scim-{generate_uuid()[:12]}"
 
     valid_roles = {r.value for r in RoleEnum}
     assigned_role = (
-        payload.role.lower() if payload.role and payload.role.lower() in valid_roles else RoleEnum.MEMBER.value
+        payload.role.lower()
+        if payload.role and payload.role.lower() in valid_roles
+        else RoleEnum.MEMBER.value
     )
 
     existing_user = (

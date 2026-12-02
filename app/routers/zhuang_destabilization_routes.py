@@ -6,7 +6,9 @@ from app.services.zhuang_optimal_destabilization_shield import (
     zhuang_optimal_destabilization_shield,
 )
 
-router = APIRouter(prefix="/api/zhuang-destabilization", tags=["Wave 90 - Zhuang Destabilization"])
+router = APIRouter(
+    prefix="/api/zhuang-destabilization", tags=["Wave 90 - Zhuang Destabilization"]
+)
 
 
 @router.get("/valuations")
@@ -15,7 +17,9 @@ def list_valuations() -> Dict[str, Any]:
 
 
 @router.post("/evaluate-destabilization")
-def evaluate_destabilization(payload: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+def evaluate_destabilization(
+    payload: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
     return zhuang_optimal_destabilization_shield.evaluate_destabilization(payload)
 
 

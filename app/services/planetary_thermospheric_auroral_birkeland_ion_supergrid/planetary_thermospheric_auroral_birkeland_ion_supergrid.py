@@ -53,7 +53,9 @@ class PlanetaryThermosphericAuroralBirkelandIonSupergridService:
     ) -> Dict[str, Any]:
         self._harvest_events_total += 1
         base = next((z for z in self._zones if z["zone_id"] == zone_id), self._zones[0])
-        harvested_gw = round(base["nominal_baseload_gw"] * dynamo_multiplier * dynamo_efficiency * 2.8, 3)
+        harvested_gw = round(
+            base["nominal_baseload_gw"] * dynamo_multiplier * dynamo_efficiency * 2.8, 3
+        )
         return {
             "zone_id": base["zone_id"],
             "status": "THERMOSPHERIC_POWER_DISPATCHED",
@@ -70,7 +72,9 @@ class PlanetaryThermosphericAuroralBirkelandIonSupergridService:
 
     def get_metrics(self) -> Dict[str, Any]:
         total_gw = round(sum(z["nominal_baseload_gw"] for z in self._zones), 3)
-        mean_eff = round(sum(z["dynamo_efficiency_pct"] for z in self._zones) / len(self._zones), 2)
+        mean_eff = round(
+            sum(z["dynamo_efficiency_pct"] for z in self._zones) / len(self._zones), 2
+        )
         return {
             "active_zones_count": len(self._zones),
             "harvest_events_total": self._harvest_events_total,
@@ -83,5 +87,7 @@ class PlanetaryThermosphericAuroralBirkelandIonSupergridService:
 _service = PlanetaryThermosphericAuroralBirkelandIonSupergridService()
 
 
-def get_planetary_thermospheric_auroral_birkeland_ion_supergrid_service() -> PlanetaryThermosphericAuroralBirkelandIonSupergridService:
+def get_planetary_thermospheric_auroral_birkeland_ion_supergrid_service() -> (
+    PlanetaryThermosphericAuroralBirkelandIonSupergridService
+):
     return _service

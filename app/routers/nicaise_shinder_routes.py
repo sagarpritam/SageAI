@@ -20,7 +20,9 @@ def list_degenerations():
 
 @router.post("/evaluate-volume")
 def evaluate_volume(req: EvaluateVolumeRequest):
-    return get_nicaise_shinder_firewall().evaluate_volume(req.degeneration_id, req.tropical_dim)
+    return get_nicaise_shinder_firewall().evaluate_volume(
+        req.degeneration_id, req.tropical_dim
+    )
 
 
 @router.get("/metrics")

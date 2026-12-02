@@ -18,8 +18,12 @@ def list_rotors() -> Dict[str, Any]:
 
 
 @router.post("/harvest-superrotation-power")
-def harvest_superrotation_power(payload: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
-    return planetary_inner_core_differential_superrotation_supergrid.harvest_superrotation_power(payload)
+def harvest_superrotation_power(
+    payload: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    return planetary_inner_core_differential_superrotation_supergrid.harvest_superrotation_power(
+        payload
+    )
 
 
 @router.get("/metrics")

@@ -22,7 +22,10 @@ class ComputeQuantumProductRequest(BaseModel):
         default=0.05, ge=1e-4, le=1.0, description="Novikov ring formal variable q"
     )
     deformation_gain: float = Field(
-        default=1.25, ge=0.5, le=3.0, description="Quantum cohomology ring deformation gain"
+        default=1.25,
+        ge=0.5,
+        le=3.0,
+        description="Quantum cohomology ring deformation gain",
     )
 
 

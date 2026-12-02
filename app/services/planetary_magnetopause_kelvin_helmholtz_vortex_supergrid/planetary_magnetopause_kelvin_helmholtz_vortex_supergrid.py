@@ -48,8 +48,13 @@ class PlanetaryMagnetopauseKelvinHelmholtzVortexSupergridService:
         dispatch_duration_s: float = 60.0,
     ) -> Dict[str, Any]:
         self._harvest_events_total += 1
-        base = next((v for v in self._vortices if v["vortex_id"] == vortex_id), self._vortices[0])
-        harvested_gw = round(base["nominal_baseload_gw"] * vortex_multiplier * kh_efficiency * 2.8, 3)
+        base = next(
+            (v for v in self._vortices if v["vortex_id"] == vortex_id),
+            self._vortices[0],
+        )
+        harvested_gw = round(
+            base["nominal_baseload_gw"] * vortex_multiplier * kh_efficiency * 2.8, 3
+        )
         return {
             "vortex_id": base["vortex_id"],
             "status": "MAGNETOPAUSE_POWER_DISPATCHED",
@@ -66,7 +71,11 @@ class PlanetaryMagnetopauseKelvinHelmholtzVortexSupergridService:
 
     def get_metrics(self) -> Dict[str, Any]:
         total_gw = round(sum(v["nominal_baseload_gw"] for v in self._vortices), 3)
-        mean_eff = round(sum(v["kh_coupling_efficiency_pct"] for v in self._vortices) / len(self._vortices), 2)
+        mean_eff = round(
+            sum(v["kh_coupling_efficiency_pct"] for v in self._vortices)
+            / len(self._vortices),
+            2,
+        )
         return {
             "active_vortices_count": len(self._vortices),
             "harvest_events_total": self._harvest_events_total,
@@ -79,5 +88,7 @@ class PlanetaryMagnetopauseKelvinHelmholtzVortexSupergridService:
 _service = PlanetaryMagnetopauseKelvinHelmholtzVortexSupergridService()
 
 
-def get_planetary_magnetopause_kelvin_helmholtz_vortex_supergrid_service() -> PlanetaryMagnetopauseKelvinHelmholtzVortexSupergridService:
+def get_planetary_magnetopause_kelvin_helmholtz_vortex_supergrid_service() -> (
+    PlanetaryMagnetopauseKelvinHelmholtzVortexSupergridService
+):
     return _service

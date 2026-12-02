@@ -26,7 +26,9 @@ def main() -> None:
     assert r1.status_code == 200, r1.text
     d1 = r1.json()
     assert d1["status"] == "LUSZTIG_CANONICAL_LOCKED"
-    print(f"[1/4] Cap 248 Lusztig Canonical Shield: {d1['status']} | Shield={d1['lusztig_shield_strength_pev']:.1f} PeV")
+    print(
+        f"[1/4] Cap 248 Lusztig Canonical Shield: {d1['status']} | Shield={d1['lusztig_shield_strength_pev']:.1f} PeV"
+    )
 
     # 2. Capability 249: Kashiwara Crystal Graph & Global Basis Barrier
     r2 = client.post(
@@ -41,7 +43,9 @@ def main() -> None:
     assert r2.status_code == 200, r2.text
     d2 = r2.json()
     assert d2["status"] == "KASHIWARA_CRYSTAL_LOCKED"
-    print(f"[2/4] Cap 249 Kashiwara Crystal Barrier: {d2['status']} | Barrier={d2['kashiwara_barrier_strength_pev']:.1f} PeV")
+    print(
+        f"[2/4] Cap 249 Kashiwara Crystal Barrier: {d2['status']} | Barrier={d2['kashiwara_barrier_strength_pev']:.1f} PeV"
+    )
 
     # 3. Capability 250: Fomin-Zelevinsky Cluster Algebra & Laurent Phenomenon Firewall
     r3 = client.post(
@@ -56,7 +60,9 @@ def main() -> None:
     assert r3.status_code == 200, r3.text
     d3 = r3.json()
     assert d3["status"] == "FOMIN_ZELEVINSKY_CLUSTER_LOCKED"
-    print(f"[3/4] Cap 250 Fomin-Zelevinsky Cluster Firewall: {d3['status']} | Firewall={d3['fz_firewall_strength_pev']:.1f} PeV")
+    print(
+        f"[3/4] Cap 250 Fomin-Zelevinsky Cluster Firewall: {d3['status']} | Firewall={d3['fz_firewall_strength_pev']:.1f} PeV"
+    )
 
     # 4. Option B Wave 76: Planetary Geomagnetic Substorm & Auroral Electrojet Supergrid
     r4 = client.post(

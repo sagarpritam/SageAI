@@ -6,7 +6,9 @@ from app.services.chen_donaldson_sun_kahler_shield import (
     chen_donaldson_sun_kahler_shield,
 )
 
-router = APIRouter(prefix="/api/chen-donaldson-sun", tags=["Wave 87 - Chen-Donaldson-Sun KE"])
+router = APIRouter(
+    prefix="/api/chen-donaldson-sun", tags=["Wave 87 - Chen-Donaldson-Sun KE"]
+)
 
 
 @router.get("/ke-metrics")

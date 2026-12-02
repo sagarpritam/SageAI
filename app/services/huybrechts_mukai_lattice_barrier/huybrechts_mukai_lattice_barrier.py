@@ -13,7 +13,9 @@ class HuybrechtsMukaiLatticeBarrier:
     def __init__(self) -> None:
         self._surfaces: Dict[str, MukaiLatticeRecord] = {
             "mukai-k3-quartic": MukaiLatticeRecord("mukai-k3-quartic", 24, True),
-            "mukai-k3-double-plane": MukaiLatticeRecord("mukai-k3-double-plane", 24, True),
+            "mukai-k3-double-plane": MukaiLatticeRecord(
+                "mukai-k3-double-plane", 24, True
+            ),
             "mukai-k3-twisted": MukaiLatticeRecord("mukai-k3-twisted", 24, True),
         }
         self._evaluations = 0
@@ -39,7 +41,9 @@ class HuybrechtsMukaiLatticeBarrier:
     def get_metrics(self) -> Dict:
         return {
             "total_surfaces": len(self._surfaces),
-            "isometry_verified": sum(1 for s in self._surfaces.values() if s.hodge_isometry),
+            "isometry_verified": sum(
+                1 for s in self._surfaces.values() if s.hodge_isometry
+            ),
             "evaluations": self._evaluations,
         }
 

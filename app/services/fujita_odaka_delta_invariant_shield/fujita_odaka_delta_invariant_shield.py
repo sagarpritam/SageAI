@@ -37,7 +37,9 @@ class FujitaOdakaDeltaInvariantShield:
         self._evaluations += 1
         req = payload or {}
         vid = str(req.get("valuation_id") or "fo-delta-divisorial-val")
-        selected = next((v for v in self._valuations if v["id"] == vid), self._valuations[0])
+        selected = next(
+            (v for v in self._valuations if v["id"] == vid), self._valuations[0]
+        )
         return {
             "status": "FUJITA_ODAKA_DELTA_LOCKED",
             "capability": "278",

@@ -5,7 +5,9 @@ from app.services.jacquet_langlands_quaternion_shimura_shield import (
     get_jacquet_langlands_quaternion_shimura_shield_service,
 )
 
-router = APIRouter(prefix="/api/jacquet-langlands-quaternion", tags=["Wave 69 Jacquet-Langlands"])
+router = APIRouter(
+    prefix="/api/jacquet-langlands-quaternion", tags=["Wave 69 Jacquet-Langlands"]
+)
 
 
 class QuaternionTransferRequest(BaseModel):
@@ -17,7 +19,9 @@ class QuaternionTransferRequest(BaseModel):
 
 @router.get("/correspondences")
 async def list_correspondences():
-    return get_jacquet_langlands_quaternion_shimura_shield_service().list_correspondences()
+    return (
+        get_jacquet_langlands_quaternion_shimura_shield_service().list_correspondences()
+    )
 
 
 @router.post("/evaluate-quaternion-transfer")

@@ -57,7 +57,9 @@ class PlanetaryTelluricSchumannCavityWaveguideSupergridService:
         return self.list_cavities()
 
     def get_cavity(self, cavity_id: str) -> Dict[str, Any]:
-        return self._cavities.get(cavity_id, self._cavities["SCHUMANN-FUNDAMENTAL-783HZ-01"])
+        return self._cavities.get(
+            cavity_id, self._cavities["SCHUMANN-FUNDAMENTAL-783HZ-01"]
+        )
 
     def harvest_schumann_cavity_power(
         self,
@@ -70,7 +72,9 @@ class PlanetaryTelluricSchumannCavityWaveguideSupergridService:
         self._harvest_events_count += 1
 
         mult = q_factor_multiplier if q_factor_multiplier > 0 else 1.05
-        harvested_gw = round(cav["nominal_capacity_gw"] * mult * waveguide_efficiency, 3)
+        harvested_gw = round(
+            cav["nominal_capacity_gw"] * mult * waveguide_efficiency, 3
+        )
         self._total_baseload_gw += harvested_gw
 
         cavity_flux_mw = round(harvested_gw * 87.4, 2)
@@ -104,7 +108,9 @@ class PlanetaryTelluricSchumannCavityWaveguideSupergridService:
 _instance = None
 
 
-def get_planetary_telluric_schumann_cavity_waveguide_supergrid_service() -> PlanetaryTelluricSchumannCavityWaveguideSupergridService:
+def get_planetary_telluric_schumann_cavity_waveguide_supergrid_service() -> (
+    PlanetaryTelluricSchumannCavityWaveguideSupergridService
+):
     global _instance
     if _instance is None:
         _instance = PlanetaryTelluricSchumannCavityWaveguideSupergridService()

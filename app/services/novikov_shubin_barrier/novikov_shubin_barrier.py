@@ -71,7 +71,9 @@ class NovikovShubinBarrierService:
 
         # Spectral density function F(lambda) = Tr_Gamma(E_{Delta}(lambda^2)) ~ lambda^alpha
         # If alpha is inf, there is a positive spectral gap lambda_0 > 0 (hyperbolic case)
-        has_spectral_gap = (alpha == "inf") or (isinstance(alpha, (int, float)) and math.isinf(alpha))
+        has_spectral_gap = (alpha == "inf") or (
+            isinstance(alpha, (int, float)) and math.isinf(alpha)
+        )
         spectral_gap_lambda0 = 0.25 if has_spectral_gap else 0.0
 
         # L^2-Betti vector b^(2) = [b_0, b_1, ..., b_dim]
@@ -87,12 +89,12 @@ class NovikovShubinBarrierService:
 
         # Atiyah L^2-index: sum (-1)^p b_p^(2) == chi(M)
         l2_euler_sum = sum((-1) ** p * l2_betti_numbers[p] for p in range(dim + 1))
-        index_verified = (l2_euler_sum == cov["euler_characteristic"]) or (abs(l2_euler_sum - cov["euler_characteristic"]) < 1e-5)
+        index_verified = (l2_euler_sum == cov["euler_characteristic"]) or (
+            abs(l2_euler_sum - cov["euler_characteristic"]) < 1e-5
+        )
 
         alpha_val = 2.0 if has_spectral_gap else float(alpha)
-        l2_barrier_strength_pev = round(
-            (dim + alpha_val) * 56.4 * barrier_gain, 3
-        )
+        l2_barrier_strength_pev = round((dim + alpha_val) * 56.4 * barrier_gain, 3)
         spectral_suppression_db = round(
             198.2 + 3.6 * math.log10(max(1.0, float(spectral_order))) * barrier_gain, 2
         )

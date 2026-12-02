@@ -20,7 +20,9 @@ def list_families():
 
 @router.post("/evaluate-unramified")
 def evaluate_unramified(req: EvaluateUnramifiedRequest):
-    return get_ct_pirutka_firewall().evaluate_unramified(req.family_id, req.cohomology_degree)
+    return get_ct_pirutka_firewall().evaluate_unramified(
+        req.family_id, req.cohomology_degree
+    )
 
 
 @router.get("/metrics")

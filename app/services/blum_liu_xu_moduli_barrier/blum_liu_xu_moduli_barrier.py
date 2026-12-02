@@ -33,7 +33,9 @@ class BlumLiuXuModuliBarrier:
             "total": len(self._stacks),
         }
 
-    def evaluate_k_moduli(self, payload: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    def evaluate_k_moduli(
+        self, payload: Dict[str, Any] | None = None
+    ) -> Dict[str, Any]:
         self._evaluations += 1
         req = payload or {}
         sid = str(req.get("stack_id") or "blx-k-moduli-proper")

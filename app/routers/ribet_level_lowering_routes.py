@@ -5,7 +5,9 @@ from app.services.ribet_level_lowering_serre_barrier import (
     get_ribet_level_lowering_serre_barrier_service,
 )
 
-router = APIRouter(prefix="/api/ribet-level-lowering", tags=["Wave 66 Ribet Level-Lowering"])
+router = APIRouter(
+    prefix="/api/ribet-level-lowering", tags=["Wave 66 Ribet Level-Lowering"]
+)
 
 
 class LevelLoweringRequest(BaseModel):

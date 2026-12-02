@@ -33,7 +33,9 @@ class PlanetaryMesosphericNoctilucentIceCapacitorSupergrid:
             "nominal_baseload_gw": 12.760,
         }
 
-    def harvest_noctilucent_power(self, payload: Dict[str, Any] | None = None) -> Dict[str, Any]:
+    def harvest_noctilucent_power(
+        self, payload: Dict[str, Any] | None = None
+    ) -> Dict[str, Any]:
         self._dispatches += 1
         req = payload or {}
         gain = float(req.get("dielectric_gain", 1.04))

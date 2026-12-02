@@ -53,10 +53,15 @@ class AndreOortShimuraSpecialPointsBarrierService:
         barrier_gain: float = 1.25,
     ) -> Dict[str, Any]:
         self._evaluations_total += 1
-        base = next((v for v in self._varieties if v["variety_id"] == variety_id), self._varieties[0])
+        base = next(
+            (v for v in self._varieties if v["variety_id"] == variety_id),
+            self._varieties[0],
+        )
         strength = round(base["andre_oort_barrier_strength_pev"] * barrier_gain, 2)
         suppression = round(
-            base["special_points_suppression_db"] + 2.5 * math.log10(max(barrier_gain, 0.1) + 1.0) + 0.04 * cm_discriminant,
+            base["special_points_suppression_db"]
+            + 2.5 * math.log10(max(barrier_gain, 0.1) + 1.0)
+            + 0.04 * cm_discriminant,
             2,
         )
         return {
@@ -73,8 +78,12 @@ class AndreOortShimuraSpecialPointsBarrierService:
         }
 
     def get_metrics(self) -> Dict[str, Any]:
-        mean_strength = sum(v["andre_oort_barrier_strength_pev"] for v in self._varieties) / len(self._varieties)
-        mean_supp = sum(v["special_points_suppression_db"] for v in self._varieties) / len(self._varieties)
+        mean_strength = sum(
+            v["andre_oort_barrier_strength_pev"] for v in self._varieties
+        ) / len(self._varieties)
+        mean_supp = sum(
+            v["special_points_suppression_db"] for v in self._varieties
+        ) / len(self._varieties)
         return {
             "active_varieties_count": len(self._varieties),
             "evaluations_total": self._evaluations_total,
@@ -87,5 +96,7 @@ class AndreOortShimuraSpecialPointsBarrierService:
 _service = AndreOortShimuraSpecialPointsBarrierService()
 
 
-def get_andre_oort_shimura_special_points_barrier_service() -> AndreOortShimuraSpecialPointsBarrierService:
+def get_andre_oort_shimura_special_points_barrier_service() -> (
+    AndreOortShimuraSpecialPointsBarrierService
+):
     return _service

@@ -69,10 +69,13 @@ class ULVZMagnetoThermalWaveguideSupergridService:
 
         x_fe = max(0.10, min(0.35, iron_enrichment_override_x_fe))
         harvested_power_gw = round(
-            (thick * 0.14 + (x_fe / 0.2) * 2.8 + (temp / 3800.0) * 1.8) * waveguide_efficiency,
+            (thick * 0.14 + (x_fe / 0.2) * 2.8 + (temp / 3800.0) * 1.8)
+            * waveguide_efficiency,
             3,
         )
-        magneto_acoustic_flux_mw = round((thick * 18.5 + x_fe * 420.0) * waveguide_efficiency, 2)
+        magneto_acoustic_flux_mw = round(
+            (thick * 18.5 + x_fe * 420.0) * waveguide_efficiency, 2
+        )
         grid_stability_pct = round(
             min(99.99, 99.60 + 0.25 * (x_fe / 0.2) + 0.12 * waveguide_efficiency), 2
         )
@@ -108,7 +111,9 @@ class ULVZMagnetoThermalWaveguideSupergridService:
 _INSTANCE: Optional[ULVZMagnetoThermalWaveguideSupergridService] = None
 
 
-def get_ulvz_magneto_thermal_waveguide_supergrid_service() -> ULVZMagnetoThermalWaveguideSupergridService:
+def get_ulvz_magneto_thermal_waveguide_supergrid_service() -> (
+    ULVZMagnetoThermalWaveguideSupergridService
+):
     """Return singleton instance of ULVZ waveguide supergrid service."""
     global _INSTANCE
     if _INSTANCE is None:

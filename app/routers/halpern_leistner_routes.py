@@ -6,7 +6,9 @@ from app.services.halpern_leistner_theta_stratification_firewall import (
     halpern_leistner_theta_stratification_firewall,
 )
 
-router = APIRouter(prefix="/api/halpern-leistner", tags=["Wave 90 - Halpern-Leistner Theta"])
+router = APIRouter(
+    prefix="/api/halpern-leistner", tags=["Wave 90 - Halpern-Leistner Theta"]
+)
 
 
 @router.get("/strata")

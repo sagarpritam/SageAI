@@ -75,14 +75,23 @@ class UhlenbeckGaugeCompactnessShieldService:
 
         # Uhlenbeck epsilon-regularity:
         # If int_{B_r} |F_A|^2 dV <= epsilon_0, then sup_{B_{r/2}} |F_A| <= C/r^2 int_{B_r} |F_A|
-        uhlenbeck_epsilon_val = round(0.048 * math.exp(-curvature_threshold * 1000.0), 6)
-        removable_singularities_count = max(1, int(round(k * (1.0 + bubbling_radius_delta * 10.0))))
+        uhlenbeck_epsilon_val = round(
+            0.048 * math.exp(-curvature_threshold * 1000.0), 6
+        )
+        removable_singularities_count = max(
+            1, int(round(k * (1.0 + bubbling_radius_delta * 10.0)))
+        )
 
         uhlenbeck_shield_strength_pev = round(
             (f_norm * 16.5 + w2p * 12.8) * sobolev_gain * (1.0 + k * 0.25) + 140.0, 3
         )
         bubbling_suppression_db = round(
-            198.8 + 4.2 * math.log10(max(1.0, 1.0 / max(1e-5, bubbling_radius_delta))) * sobolev_gain * 0.5, 2
+            198.8
+            + 4.2
+            * math.log10(max(1.0, 1.0 / max(1e-5, bubbling_radius_delta)))
+            * sobolev_gain
+            * 0.5,
+            2,
         )
         effective_fidelity_pct = round(
             min(99.9999, cfg["base_compactness_fidelity_pct"] + 0.0001), 4
@@ -117,7 +126,9 @@ class UhlenbeckGaugeCompactnessShieldService:
 _INSTANCE: UhlenbeckGaugeCompactnessShieldService = None
 
 
-def get_uhlenbeck_gauge_compactness_shield_service() -> UhlenbeckGaugeCompactnessShieldService:
+def get_uhlenbeck_gauge_compactness_shield_service() -> (
+    UhlenbeckGaugeCompactnessShieldService
+):
     """Return singleton instance of Uhlenbeck gauge compactness shield service."""
     global _INSTANCE
     if _INSTANCE is None:

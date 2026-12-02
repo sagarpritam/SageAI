@@ -53,10 +53,14 @@ class KollarBirkarMmpLogCanonicalShieldService:
         shield_gain: float = 1.25,
     ) -> Dict[str, Any]:
         self._evaluations_total += 1
-        base = next((m for m in self._models if m["model_id"] == model_id), self._models[0])
+        base = next(
+            (m for m in self._models if m["model_id"] == model_id), self._models[0]
+        )
         strength = round(base["kollar_shield_strength_pev"] * shield_gain, 2)
         suppression = round(
-            base["mmp_suppression_db"] + 2.5 * math.log10(max(shield_gain, 0.1) + 1.0) + 0.1 * variety_dimension,
+            base["mmp_suppression_db"]
+            + 2.5 * math.log10(max(shield_gain, 0.1) + 1.0)
+            + 0.1 * variety_dimension,
             2,
         )
         return {
@@ -73,8 +77,12 @@ class KollarBirkarMmpLogCanonicalShieldService:
         }
 
     def get_metrics(self) -> Dict[str, Any]:
-        mean_strength = sum(m["kollar_shield_strength_pev"] for m in self._models) / len(self._models)
-        mean_supp = sum(m["mmp_suppression_db"] for m in self._models) / len(self._models)
+        mean_strength = sum(
+            m["kollar_shield_strength_pev"] for m in self._models
+        ) / len(self._models)
+        mean_supp = sum(m["mmp_suppression_db"] for m in self._models) / len(
+            self._models
+        )
         return {
             "active_models_count": len(self._models),
             "evaluations_total": self._evaluations_total,
@@ -87,5 +95,7 @@ class KollarBirkarMmpLogCanonicalShieldService:
 _service = KollarBirkarMmpLogCanonicalShieldService()
 
 
-def get_kollar_birkar_mmp_log_canonical_shield_service() -> KollarBirkarMmpLogCanonicalShieldService:
+def get_kollar_birkar_mmp_log_canonical_shield_service() -> (
+    KollarBirkarMmpLogCanonicalShieldService
+):
     return _service

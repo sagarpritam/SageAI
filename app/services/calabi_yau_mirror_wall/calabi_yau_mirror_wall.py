@@ -86,30 +86,49 @@ class CalabiYauMirrorWallService:
         z = 1.0 / math.pow(5.0 * safe_psi, 5.0)
 
         # Frobenius series solution varpi_0(z) = sum_{n=0}^N (5n)! / (n!)^5 * z^n
-        varpi_0 = 1.0 + 120.0 * z + 113400.0 * (z ** 2)
+        varpi_0 = 1.0 + 120.0 * z + 113400.0 * (z**2)
         # Logarithmic solution varpi_1(z) ~ (1 / 2*pi*i) * [ varpi_0 * log(z) + 770*z + ... ]
         _ = math.exp(-2.0 * math.pi * (1.0 + 770.0 * z) / max(0.1, varpi_0))
 
         instanton_invariants: Dict[int, int] = {}
         for d in range(1, instanton_degree + 1):
-            if d in self.KNOWN_INSTANTONS_QUINTIC and pair["euler_characteristic"] == -200:
+            if (
+                d in self.KNOWN_INSTANTONS_QUINTIC
+                and pair["euler_characteristic"] == -200
+            ):
                 nd = self.KNOWN_INSTANTONS_QUINTIC[d]
             else:
                 # Modulated Gromov-Witten invariant approximation based on degree & Euler char
-                base = 2875 if d == 1 else int(2875 * math.pow(d, 3.8) * abs(pair["euler_characteristic"]) / 200.0)
+                base = (
+                    2875
+                    if d == 1
+                    else int(
+                        2875
+                        * math.pow(d, 3.8)
+                        * abs(pair["euler_characteristic"])
+                        / 200.0
+                    )
+                )
                 nd = base
             instanton_invariants[d] = nd
 
         # Picard-Lefschetz monodromy unipotence (T - I)^4 = 0
         monodromy_purity_pct = round(
-            min(99.9999, 99.9990 + 0.0008 * math.cos(safe_psi * math.pi) * monodromy_damping), 4
+            min(
+                99.9999,
+                99.9990 + 0.0008 * math.cos(safe_psi * math.pi) * monodromy_damping,
+            ),
+            4,
         )
 
         mirror_shield_strength_pev = round(
-            (h11 + h21) * 3.42 * monodromy_damping * (1.0 + frobenius_precision * 1e4), 3
+            (h11 + h21) * 3.42 * monodromy_damping * (1.0 + frobenius_precision * 1e4),
+            3,
         )
         mirror_suppression_db = round(
-            194.2 + 3.9 * math.log10(max(1.0, float(instanton_degree))) * monodromy_damping, 2
+            194.2
+            + 3.9 * math.log10(max(1.0, float(instanton_degree))) * monodromy_damping,
+            2,
         )
         effective_fidelity_pct = round(
             min(99.9999, pair["base_mirror_fidelity_pct"] + 0.0001), 4

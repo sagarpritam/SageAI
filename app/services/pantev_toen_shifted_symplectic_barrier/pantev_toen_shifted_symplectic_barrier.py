@@ -52,10 +52,14 @@ class PantevToenShiftedSymplecticBarrierService:
         barrier_gain: float = 1.25,
     ) -> Dict[str, Any]:
         self._evaluations_total += 1
-        base = next((s for s in self._stacks if s["stack_id"] == stack_id), self._stacks[0])
+        base = next(
+            (s for s in self._stacks if s["stack_id"] == stack_id), self._stacks[0]
+        )
         strength = round(base["ptvv_barrier_strength_pev"] * barrier_gain, 2)
         suppression = round(
-            base["shifted_symplectic_suppression_db"] + 2.5 * math.log10(max(barrier_gain, 0.1) + 1.0) + 0.1 * lagrangian_rank,
+            base["shifted_symplectic_suppression_db"]
+            + 2.5 * math.log10(max(barrier_gain, 0.1) + 1.0)
+            + 0.1 * lagrangian_rank,
             2,
         )
         return {
@@ -72,8 +76,12 @@ class PantevToenShiftedSymplecticBarrierService:
         }
 
     def get_metrics(self) -> Dict[str, Any]:
-        mean_strength = sum(s["ptvv_barrier_strength_pev"] for s in self._stacks) / len(self._stacks)
-        mean_supp = sum(s["shifted_symplectic_suppression_db"] for s in self._stacks) / len(self._stacks)
+        mean_strength = sum(s["ptvv_barrier_strength_pev"] for s in self._stacks) / len(
+            self._stacks
+        )
+        mean_supp = sum(
+            s["shifted_symplectic_suppression_db"] for s in self._stacks
+        ) / len(self._stacks)
         return {
             "active_stacks_count": len(self._stacks),
             "evaluations_total": self._evaluations_total,
@@ -86,5 +94,7 @@ class PantevToenShiftedSymplecticBarrierService:
 _service = PantevToenShiftedSymplecticBarrierService()
 
 
-def get_pantev_toen_shifted_symplectic_barrier_service() -> PantevToenShiftedSymplecticBarrierService:
+def get_pantev_toen_shifted_symplectic_barrier_service() -> (
+    PantevToenShiftedSymplecticBarrierService
+):
     return _service

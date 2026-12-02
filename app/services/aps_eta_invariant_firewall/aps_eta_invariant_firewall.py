@@ -77,7 +77,9 @@ class ApsEtaInvariantFirewallService:
             dim * 64.2 * boundary_damping * (1.0 + abs(eta_base)), 3
         )
         anomaly_suppression_db = round(
-            197.2 + 3.8 * math.log10(max(1.0, float(eigenvalue_cutoff))) * boundary_damping, 2
+            197.2
+            + 3.8 * math.log10(max(1.0, float(eigenvalue_cutoff))) * boundary_damping,
+            2,
         )
         effective_fidelity_pct = round(
             min(99.9999, man["base_firewall_fidelity_pct"] + 0.0001), 4

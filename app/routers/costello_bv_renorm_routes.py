@@ -6,7 +6,9 @@ from app.services.costello_renormalization_bv_firewall import (
     costello_renormalization_bv_firewall,
 )
 
-router = APIRouter(prefix="/api/costello-bv-renorm", tags=["Wave 78 - Costello BV Renormalization"])
+router = APIRouter(
+    prefix="/api/costello-bv-renorm", tags=["Wave 78 - Costello BV Renormalization"]
+)
 
 
 @router.get("/flows")
