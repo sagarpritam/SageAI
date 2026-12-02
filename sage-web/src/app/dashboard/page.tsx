@@ -478,6 +478,10 @@ import BayerMacriStudio from "@/components/BayerMacriStudio";
 import PpzK3Studio from "@/components/PpzK3Studio";
 import DebarreGmStudio from "@/components/DebarreGmStudio";
 import InterstellarDustLorentzStudio from "@/components/InterstellarDustLorentzStudio";
+import OgradyHkStudio from "@/components/OgradyHkStudio";
+import BbfFormStudio from "@/components/BbfFormStudio";
+import MarkmanTorelliStudio from "@/components/MarkmanTorelliStudio";
+import CosmicRayModulationStudio from "@/components/CosmicRayModulationStudio";
 import PerelmanRicciFlowStudio from "@/components/PerelmanRicciFlowStudio";
 import GromovWittenStudio from "@/components/GromovWittenStudio";
 import QuillenDeterminantStudio from "@/components/QuillenDeterminantStudio";
@@ -688,6 +692,10 @@ const tabs = [
   { id: "ppz-k3", label: "PPZ K3 Cat (Cap 315)", icon: Cpu },
   { id: "debarre-gm", label: "Debarre GM (Cap 316)", icon: Flame },
   { id: "planetary-dust-lorentz", label: "Dust Lorentz (Option B W98)", icon: Atom },
+  { id: "ogrady-hk", label: "O'Grady HK (Cap 317)", icon: ShieldCheck },
+  { id: "bbf-form", label: "BBF Form (Cap 318)", icon: Cpu },
+  { id: "markman-torelli", label: "Markman Torelli (Cap 319)", icon: Flame },
+  { id: "planetary-cosmic-ray", label: "Cosmic Ray GCR (Option B W99)", icon: Atom },
   { id: "lurie-higher-topos-spectral", label: "Lurie Spectral (Cap 188)", icon: Layers },
   { id: "grr-baum-fulton-macpherson", label: "GRR Baum-Fulton (Cap 189)", icon: Shield },
   { id: "kazhdan-lusztig-hecke", label: "Kazhdan-Lusztig (Cap 190)", icon: Compass },
@@ -1334,6 +1342,10 @@ export default function DashboardPage() {
           {activeTab === "ppz-k3" && <PpzK3Studio />}
           {activeTab === "debarre-gm" && <DebarreGmStudio />}
           {activeTab === "planetary-dust-lorentz" && <InterstellarDustLorentzStudio />}
+          {activeTab === "ogrady-hk" && <OgradyHkStudio />}
+          {activeTab === "bbf-form" && <BbfFormStudio />}
+          {activeTab === "markman-torelli" && <MarkmanTorelliStudio />}
+          {activeTab === "planetary-cosmic-ray" && <CosmicRayModulationStudio />}
           {activeTab === "lurie-higher-topos-spectral" && <LurieToposStudio />}
           {activeTab === "grr-baum-fulton-macpherson" && <GRRBaumFultonStudio />}
           {activeTab === "kazhdan-lusztig-hecke" && <KazhdanLusztigStudio />}
