@@ -321,7 +321,7 @@ const BeilinsonBernsteinStudio = dynamic(() => import("@/components/BeilinsonBer
 const ConnesKreimerStudio = dynamic(() => import("@/components/ConnesKreimerStudio").then((m) => m.ConnesKreimerStudio), { ssr: false });
 const TangentCylinderJetStudio = dynamic(() => import("@/components/TangentCylinderJetStudio").then((m) => m.TangentCylinderJetStudio), { ssr: false });
 const ScholzePerfectoidStudio = dynamic(() => import("@/components/ScholzePerfectoidStudio").then((m) => m.ScholzePerfectoidStudio), { ssr: false });
-const BorcherdsMonsterMoonshineStudio = dynamic(() => import("@/components/BorcherdsMoonshineStudio").then((m) => m.BorcherdsMoonshineStudio), { ssr: false });
+const BorcherdsMonsterMoonshineStudio = dynamic(() => import("@/components/BorcherdsKacMoodyMoonshineStudio").then((m) => m.BorcherdsMoonshineStudio), { ssr: false });
 const KontsevichMotivesStudio = dynamic(() => import("@/components/KontsevichMotivesStudio").then((m) => m.KontsevichMotivesStudio), { ssr: false });
 const InnermostInnerCoreStudio = dynamic(() => import("@/components/InnermostInnerCoreStudio").then((m) => m.InnermostInnerCoreStudio), { ssr: false });
 const FarguesFontaineStudio = dynamic(() => import("@/components/FarguesFontaineStudio").then((m) => m.FarguesFontaineStudio), { ssr: false });
@@ -1005,6 +1005,15 @@ const CLOUD_TAB_IDS = new Set([
   "cloud-forensics",
   "regulatory-commander",
   "anti-ransomware",
+  "enterprise-platform-suite",
+  "ebpf-soc2-studio",
+  "board-dossier",
+  "soc-playbooks",
+  "war-drill-arena",
+  "revops-pipeline",
+  "series-a-scale",
+  "global-scale-syndicate",
+  "multicloud-cluster-ops",
 ]);
 
 const OFFENSIVE_TAB_IDS = new Set([
@@ -1032,7 +1041,9 @@ const ENABLE_LABS = process.env.NEXT_PUBLIC_ENABLE_LABS !== "false";
 
 export default function DashboardPage() {
   const [activeTab, setActiveTab] = useState<TabId>("overview");
-  const [selectedCategory, setSelectedCategory] = useState<"all" | "core" | "cloud" | "offensive" | "frontier">("core");
+  const [selectedCategory, setSelectedCategory] = useState<"all" | "core" | "cloud" | "offensive" | "frontier">(
+    ENABLE_LABS ? "all" : "core"
+  );
   const [searchQuery, setSearchQuery] = useState("");
 
   const visibleTabs = ENABLE_LABS
@@ -1205,7 +1216,7 @@ export default function DashboardPage() {
           {activeTab === "connes-kreimer-hopf" && <ConnesKreimerStudio />}
           {activeTab === "planetary-outer-core-tangent-cylinder-jet" && <TangentCylinderJetStudio />}
           {activeTab === "scholze-perfectoid-spaces" && <ScholzePerfectoidStudio />}
-          {activeTab === "borcherds-kac-moody-moonshine" && <Wave77BorcherdsMoonshineStudio />}
+          {activeTab === "borcherds-kac-moody-moonshine" && <BorcherdsMonsterMoonshineStudio />}
           {activeTab === "kontsevich-noncommutative-motives" && <KontsevichMotivesStudio />}
           {activeTab === "planetary-innermost-inner-core-anisotropy" && <InnermostInnerCoreStudio />}
           {activeTab === "fargues-fontaine-curve" && <FarguesFontaineStudio />}

@@ -62,6 +62,9 @@ test.describe('SagePatch AutoFix Review Flow E2E Tests', () => {
   };
 
   test.beforeEach(async ({ context, page }) => {
+    await page.addInitScript(() => {
+      window.localStorage.setItem('sageai_onboarding_done', 'true');
+    });
     // Set authenticated session cookie to access /dashboard
     await context.addCookies([
       {
@@ -287,6 +290,64 @@ test.describe('SagePatch AutoFix Review Flow E2E Tests', () => {
     const queueTabBtn = page.locator('button:has-text("SagePatch Review Queue")');
     await queueTabBtn.click();
     await expect(page.locator('text=Human-in-the-Loop Patch Approvals')).toBeVisible();
+  });
+
+  test('Phase 5 Tested & Green badge and Mark Merged Cleanly telemetry feedback work end-to-end', async ({
+    page,
+  }) => {
+    let outcomePayload: Record<string, unknown> | null = null;
+    await page.route('/api/autofix/patches', async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify([
+          {
+            ...MOCK_APPROVED_PATCH,
+            sandbox_details: {
+              safe: true,
+              syntax_valid: true,
+              security_valid: true,
+              tested_and_green: true,
+              sandbox_execution: {
+                sandbox_mode: 'ephemeral_subprocess',
+                network_isolated: true,
+                compile_passed: true,
+                tests_executed: true,
+                tests_passed: true,
+                exit_code: 0,
+                duration_ms: 42,
+              },
+            },
+          },
+        ]),
+      });
+    });
+
+    await page.route('/api/growth/flywheel/patch-outcome', async (route) => {
+      outcomePayload = JSON.parse(route.request().postData() || '{}');
+      await route.fulfill({
+        status: 201,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          status: 'recorded',
+          feedback_id: 'fb-e2e-01',
+          patch_status: 'applied',
+        }),
+      });
+    });
+
+    await page.goto('/dashboard');
+    await page.locator('button:has-text("Auto-Fix")').click();
+
+    await expect(page.locator('text=Tested & Green (Tests Passed)')).toBeVisible();
+    await expect(page.locator('text=Ephemeral Sandbox (ephemeral_subprocess)')).toBeVisible();
+
+    const mergeBtn = page.locator('button:has-text("Mark Merged Cleanly")');
+    await expect(mergeBtn).toBeVisible();
+    await mergeBtn.click();
+
+    await expect.poll(() => outcomePayload?.patch_id).toBe(MOCK_APPROVED_PATCH.id);
+    await expect.poll(() => outcomePayload?.merged_without_edits).toBe(true);
   });
 
 });
