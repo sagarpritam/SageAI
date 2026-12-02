@@ -14,6 +14,8 @@ COPY . .
 # Set production environment for build optimizations
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_ENV=production
+ARG NEXT_PUBLIC_ENABLE_LABS=false
+ENV NEXT_PUBLIC_ENABLE_LABS=${NEXT_PUBLIC_ENABLE_LABS}
 
 RUN npm run build
 

@@ -56,7 +56,7 @@ services:
       - SAGEAI_ENABLE_LABS=${SAGEAI_ENABLE_LABS:-false}
       - RATE_LIMIT=60/minute
       - REDIS_URL=redis://redis:6379/1
-      - OTLP_HTTP_ENDPOINT=${OTLP_HTTP_ENDPOINT:-}
+      - OTEL_EXPORTER_OTLP_ENDPOINT=${OTEL_EXPORTER_OTLP_ENDPOINT:-}
       - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost,http://localhost:3000}
       - FRONTEND_URL=${FRONTEND_URL:-http://localhost}
       - SENTRY_DSN=${SENTRY_DSN:-}

@@ -28,6 +28,8 @@ spec:
               value: {{ .Values.env.SAGEAI_ENABLE_LABS | quote }}
             - name: SAGEAI_SANDBOX_RUNTIME
               value: {{ .Values.env.SAGEAI_SANDBOX_RUNTIME | quote }}
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: {{ .Values.env.OTEL_EXPORTER_OTLP_ENDPOINT | default "" | quote }}
           envFrom:
             - secretRef:
                 name: {{ .Values.secrets.existingSecretName }}

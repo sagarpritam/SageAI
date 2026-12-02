@@ -324,7 +324,11 @@ async def _post_otlp_span(endpoint: str, span_dict: Dict[str, Any]) -> None:
 
 
 def _schedule_otlp_export(span: TraceSpan) -> None:
-    endpoint = os.getenv("OTEL_EXPORTER_OTLP_ENDPOINT", "").strip()
+    endpoint = (
+        os.getenv("OTEL_EXPORTER_OTLP_ENDPOINT")
+        or os.getenv("OTLP_HTTP_ENDPOINT")
+        or ""
+    ).strip()
     if not endpoint:
         return
     try:
