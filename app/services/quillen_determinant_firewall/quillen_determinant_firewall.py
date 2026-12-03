@@ -120,7 +120,7 @@ class QuillenDeterminantFirewallService:
         }
 
 
-_INSTANCE: QuillenDeterminantFirewallService = None
+_INSTANCE: QuillenDeterminantFirewallService | None = None
 
 
 def get_quillen_determinant_firewall_service() -> QuillenDeterminantFirewallService:

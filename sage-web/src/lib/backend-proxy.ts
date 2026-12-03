@@ -7,6 +7,21 @@ import {
 } from "@/lib/proxy-utils";
 import { getBackendAuthToken } from "@/lib/service-token";
 
+export interface ProxyToBackendOptions {
+  method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
+  body?: unknown;
+  timeoutMs?: number;
+  requireAuth?: boolean;
+  allowBearerHeader?: boolean;
+  req?: Request;
+  unauthorizedMessage?: string;
+  offlineMessage?: string;
+  invalidResponseMessage?: string;
+  okFallback?: unknown;
+  errorFallbackMessage?: string;
+  normalizeErrorDetail?: boolean;
+}
+
 /**
  * Resolve the upstream FastAPI backend base URL across Cloud Run, Vercel, Docker, and local dev.
  */
@@ -19,31 +34,103 @@ export function resolveBackendUrl(): string {
 }
 
 /**
+ * Extract the authenticated session JWT from `sageai_jwt` cookie (or optional Bearer header),
+ * returning a standardized 401 NextResponse when missing.
+ */
+export async function requireUserToken(
+  req?: Request,
+  options: { allowBearerHeader?: boolean; errorMessage?: string } = {}
+): Promise<{ ok: true; token: string } | { ok: false; response: NextResponse }> {
+  const { allowBearerHeader = false, errorMessage = "Unauthorized" } = options;
+  let token: string | undefined;
+
+  try {
+    const cookieStore = await cookies();
+    token = cookieStore.get("sageai_jwt")?.value;
+  } catch {
+    token = undefined;
+  }
+
+  if (!token && allowBearerHeader && req) {
+    const authHeader = req.headers.get("authorization");
+    if (authHeader?.startsWith("Bearer ")) {
+      token = authHeader.slice(7).trim() || undefined;
+    }
+  }
+
+  if (!token) {
+    return {
+      ok: false,
+      response: NextResponse.json({ error: errorMessage }, { status: 401 }),
+    };
+  }
+
+  return { ok: true, token };
+}
+
+/**
+ * Build upstream request headers carrying a short-lived scoped service JWT (when configured)
+ * plus any caller-specified headers such as Content-Type.
+ */
+export async function buildBackendAuthHeaders(
+  userJwt?: string,
+  extraHeaders: Record<string, string> = {}
+): Promise<Record<string, string>> {
+  const headers: Record<string, string> = { ...extraHeaders };
+  if (userJwt) {
+    const authToken = await getBackendAuthToken(userJwt);
+    headers["Authorization"] = `Bearer ${authToken}`;
+  }
+  return headers;
+}
+
+/**
  * Proxy a Next.js App Router API request to the FastAPI backend with auth forwarding,
  * timeout protection, and graceful offline/502 handling.
  */
 export async function proxyToBackend(
   backendPath: string,
-  options: { method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE"; body?: unknown; timeoutMs?: number } = {}
+  options: ProxyToBackendOptions = {}
 ): Promise<NextResponse> {
-  const { method = "GET", body, timeoutMs = 10000 } = options;
-  const headers: Record<string, string> = {};
+  const {
+    method = "GET",
+    body,
+    timeoutMs = 10000,
+    requireAuth = false,
+    allowBearerHeader = false,
+    req,
+    unauthorizedMessage = "Unauthorized",
+    offlineMessage,
+    invalidResponseMessage,
+    okFallback,
+    errorFallbackMessage,
+    normalizeErrorDetail = false,
+  } = options;
 
-  if (body !== undefined) {
-    headers["Content-Type"] = "application/json";
-  }
-
-  try {
-    const cookieStore = await cookies();
-    const userJwt = cookieStore.get("sageai_jwt")?.value;
-    if (userJwt) {
-      const authToken = await getBackendAuthToken(userJwt);
-      headers["Authorization"] = `Bearer ${authToken}`;
+  let userJwt: string | undefined;
+  if (requireAuth) {
+    const auth = await requireUserToken(req, {
+      allowBearerHeader,
+      errorMessage: unauthorizedMessage,
+    });
+    if (!auth.ok) {
+      return auth.response;
     }
-  } catch {
-    // Allow non-request contexts without cookies when calling public/telemetry routes
+    userJwt = auth.token;
+  } else {
+    try {
+      const cookieStore = await cookies();
+      userJwt = cookieStore.get("sageai_jwt")?.value;
+    } catch {
+      // Allow non-request contexts without cookies when calling public/telemetry routes
+    }
   }
 
+  const extraHeaders: Record<string, string> = {};
+  if (body !== undefined) {
+    extraHeaders["Content-Type"] = "application/json";
+  }
+  const headers = await buildBackendAuthHeaders(userJwt, extraHeaders);
   const normalizedPath = backendPath.startsWith("/") ? backendPath : `/${backendPath}`;
 
   try {
@@ -57,11 +144,33 @@ export async function proxyToBackend(
       },
       timeoutMs
     );
-    const data = await safeUpstreamJson(res, {
-      error: `Invalid upstream response from ${normalizedPath}`,
-    });
+
+    if (!res.ok) {
+      const fallbackErr = {
+        error: errorFallbackMessage || invalidResponseMessage || `Invalid upstream response from ${normalizedPath}`,
+      };
+      const rawData = await safeUpstreamJson<Record<string, unknown>>(res, fallbackErr);
+      if (normalizeErrorDetail && typeof rawData === "object" && rawData !== null && !("error" in rawData)) {
+        const detail = typeof rawData.detail === "string" ? rawData.detail : undefined;
+        return NextResponse.json(
+          {
+            ...rawData,
+            error: detail || errorFallbackMessage || "Upstream request failed",
+          },
+          { status: res.status }
+        );
+      }
+      return NextResponse.json(rawData, { status: res.status });
+    }
+
+    const data = await safeUpstreamJson(
+      res,
+      okFallback !== undefined
+        ? okFallback
+        : { error: invalidResponseMessage || `Invalid upstream response from ${normalizedPath}` }
+    );
     return NextResponse.json(data, { status: res.status });
   } catch {
-    return offlineBackendResponse();
+    return offlineBackendResponse(offlineMessage);
   }
 }

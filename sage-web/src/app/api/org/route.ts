@@ -1,25 +1,12 @@
 import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
+import { proxyToBackend, requireUserToken } from "@/lib/backend-proxy";
 import {
   ALLOWED_ORG_ROLES,
-  isStandaloneOfflineMode,
   isValidResourceId,
-  offlineBackendResponse,
   safeJsonBody,
-  safeUpstreamJson,
 } from "@/lib/proxy-utils";
 
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
-
 export async function GET(req: Request) {
-  const cookieStore = await cookies();
-  const token = cookieStore.get("sageai_jwt")?.value;
-  if (!token) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-
-  if (isStandaloneOfflineMode()) {
-    return offlineBackendResponse("Organization service not configured (set BACKEND_URL)");
-  }
-
   const { searchParams } = new URL(req.url);
   const action = searchParams.get("action") || "plan";
 
@@ -30,27 +17,20 @@ export async function GET(req: Request) {
     plans: "/org/plans",
   };
 
-  try {
-    const res = await fetch(`${BACKEND}${endpoints[action] || "/org/plan"}`, {
-      headers: { Authorization: `Bearer ${token}` },
-      signal: AbortSignal.timeout(8000),
-    });
-    const data = await safeUpstreamJson(res, {
-      error: "Invalid response from organization service",
-    });
-    return NextResponse.json(data, { status: res.status });
-  } catch {
-    return NextResponse.json(
-      { error: "Failed to connect to organization service" },
-      { status: 502 }
-    );
-  }
+  return proxyToBackend(endpoints[action] || "/org/plan", {
+    method: "GET",
+    timeoutMs: 8000,
+    requireAuth: true,
+    offlineMessage: "Failed to connect to organization service",
+    invalidResponseMessage: "Invalid response from organization service",
+  });
 }
 
 export async function PATCH(req: Request) {
-  const cookieStore = await cookies();
-  const token = cookieStore.get("sageai_jwt")?.value;
-  if (!token) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const auth = await requireUserToken();
+  if (!auth.ok) {
+    return auth.response;
+  }
 
   const parsed = await safeJsonBody<{ user_id?: unknown; role?: unknown }>(req);
   if (!parsed.ok) {
@@ -68,30 +48,15 @@ export async function PATCH(req: Request) {
     );
   }
 
-  if (isStandaloneOfflineMode()) {
-    return offlineBackendResponse("Organization service not configured (set BACKEND_URL)");
-  }
-
-  try {
-    const res = await fetch(
-      `${BACKEND}/org/users/${encodeURIComponent(user_id)}/role?role=${encodeURIComponent(role)}`,
-      {
-        method: "PATCH",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-        },
-        signal: AbortSignal.timeout(8000),
-      }
-    );
-    const data = await safeUpstreamJson(res, {
-      error: "Invalid response from organization service",
-    });
-    return NextResponse.json(data, { status: res.status });
-  } catch {
-    return NextResponse.json(
-      { error: "Failed to connect to organization service" },
-      { status: 502 }
-    );
-  }
+  return proxyToBackend(
+    `/org/users/${encodeURIComponent(user_id)}/role?role=${encodeURIComponent(role)}`,
+    {
+      method: "PATCH",
+      body: {},
+      timeoutMs: 8000,
+      requireAuth: true,
+      offlineMessage: "Failed to connect to organization service",
+      invalidResponseMessage: "Invalid response from organization service",
+    }
+  );
 }

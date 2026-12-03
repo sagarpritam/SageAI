@@ -1,35 +1,20 @@
 import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
-import { fetchBackend, isValidResourceId, safeUpstreamJson } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+import { proxyToBackend } from "@/lib/backend-proxy";
+import { isValidResourceId } from "@/lib/proxy-utils";
 
 export async function GET(
   _req: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const cookieStore = await cookies();
-  const token = cookieStore.get("sageai_jwt")?.value;
-  if (!token) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-
   const { id } = await params;
   if (!isValidResourceId(id)) {
     return NextResponse.json({ error: "Invalid patch ID" }, { status: 400 });
   }
 
-  try {
-    const res = await fetchBackend(`${BACKEND}/autofix/patches/${encodeURIComponent(id)}`, {
-      headers: { Authorization: `Bearer ${token}` },
-      cache: "no-store",
-    });
-    const data = await safeUpstreamJson(res, {
-      error: "Invalid response from autofix service",
-    });
-    return NextResponse.json(data, { status: res.status });
-  } catch {
-    return NextResponse.json(
-      { error: "Failed to fetch remediation patch" },
-      { status: 502 }
-    );
-  }
+  return proxyToBackend(`/autofix/patches/${encodeURIComponent(id)}`, {
+    method: "GET",
+    requireAuth: true,
+    offlineMessage: "Failed to fetch remediation patch",
+    invalidResponseMessage: "Invalid response from autofix service",
+  });
 }

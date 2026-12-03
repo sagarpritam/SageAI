@@ -28,5 +28,8 @@ async def get_channels():
 @router.post("/synthesize-gate")
 async def synthesize_gate(req: SynthesizeGateRequest):
     return berry_holonomic_bus.synthesize_gate(
-        channel_id=req.channel_id, solid_angle_sr=req.solid_angle_sr
+        channel_id=req.channel_id
+        if req.channel_id is not None
+        else "BERRY-PHASE-ALPHA",
+        solid_angle_sr=req.solid_angle_sr if req.solid_angle_sr is not None else 1.25,
     )

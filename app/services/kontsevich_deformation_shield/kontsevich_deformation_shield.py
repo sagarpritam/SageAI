@@ -119,7 +119,7 @@ class KontsevichDeformationShieldService:
         }
 
 
-_INSTANCE: KontsevichDeformationShieldService = None
+_INSTANCE: KontsevichDeformationShieldService | None = None
 
 
 def get_kontsevich_deformation_shield_service() -> KontsevichDeformationShieldService:

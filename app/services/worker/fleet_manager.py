@@ -71,7 +71,11 @@ class FleetManager:
             self._execute_scan_worker(scan_id, target, org_id, deep_scan)
         )
         self._local_tasks[scan_id] = task
-        task.add_done_callback(lambda _t, sid=scan_id: self._local_tasks.pop(sid, None))
+
+        def _cleanup(_task: asyncio.Task[Any]) -> None:
+            self._local_tasks.pop(scan_id, None)
+
+        task.add_done_callback(_cleanup)
 
     async def check_idempotency(
         self,

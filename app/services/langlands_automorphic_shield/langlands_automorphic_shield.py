@@ -167,7 +167,7 @@ class LanglandsAutomorphicShieldService:
         }
 
 
-_INSTANCE: LanglandsAutomorphicShieldService = None
+_INSTANCE: LanglandsAutomorphicShieldService | None = None
 
 
 def get_langlands_automorphic_shield_service() -> LanglandsAutomorphicShieldService:

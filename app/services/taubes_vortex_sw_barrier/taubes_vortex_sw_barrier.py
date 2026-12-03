@@ -117,7 +117,7 @@ class TaubesVortexSWBarrierService:
         }
 
 
-_INSTANCE: TaubesVortexSWBarrierService = None
+_INSTANCE: TaubesVortexSWBarrierService | None = None
 
 
 def get_taubes_vortex_sw_barrier_service() -> TaubesVortexSWBarrierService:

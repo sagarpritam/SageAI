@@ -30,5 +30,10 @@ async def get_channels():
 @router.post("/accelerate-indexing")
 async def accelerate_indexing(req: AccelerateIndexingRequest):
     return grover_oracle_accelerator.accelerate_indexing(
-        channel_id=req.channel_id, target_queries=req.target_queries
+        channel_id=req.channel_id
+        if req.channel_id is not None
+        else "GROVER-ORACLE-ALPHA",
+        target_queries=req.target_queries
+        if req.target_queries is not None
+        else 1000000,
     )

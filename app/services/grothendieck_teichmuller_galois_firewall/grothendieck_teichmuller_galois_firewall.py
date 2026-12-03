@@ -120,7 +120,7 @@ class GrothendieckTeichmullerGaloisFirewallService:
         }
 
 
-_INSTANCE: GrothendieckTeichmullerGaloisFirewallService = None
+_INSTANCE: GrothendieckTeichmullerGaloisFirewallService | None = None
 
 
 def get_grothendieck_teichmuller_galois_firewall_service() -> (

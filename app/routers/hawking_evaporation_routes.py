@@ -28,6 +28,10 @@ async def get_vaults():
 @router.post("/stake")
 async def stake(req: StakeRequest):
     return hawking_evaporation_dao.stake(
-        vault_id=req.vault_id,
-        stake_volume_quadrillion_usd=req.stake_volume_quadrillion_usd,
+        vault_id=req.vault_id
+        if req.vault_id is not None
+        else "HAWKING-TEMPERATURE-CORE",
+        stake_volume_quadrillion_usd=req.stake_volume_quadrillion_usd
+        if req.stake_volume_quadrillion_usd is not None
+        else 65.0,
     )

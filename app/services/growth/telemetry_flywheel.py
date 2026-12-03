@@ -128,20 +128,20 @@ async def compute_flywheel_metrics(
             "rejected": 0,
         }
     )
-    for r in exp_rows:
-        p = by_provider[r.provider]
+    for exp_row in exp_rows:
+        p = by_provider[exp_row.provider]
         p["exp_total"] += 1
-        if r.is_false_positive:
+        if exp_row.is_false_positive:
             p["fp"] += 1
-        elif r.poc_verified:
+        elif exp_row.poc_verified:
             p["poc"] += 1
 
-    for r in patch_rows:
-        p = by_provider[r.provider]
+    for patch_row in patch_rows:
+        p = by_provider[patch_row.provider]
         p["patch_total"] += 1
-        if r.merged_without_edits and not r.rejected:
+        if patch_row.merged_without_edits and not patch_row.rejected:
             p["clean_merge"] += 1
-        if r.rejected:
+        if patch_row.rejected:
             p["rejected"] += 1
 
     leaderboard = []

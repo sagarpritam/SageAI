@@ -1,17 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
-import { cookies } from "next/headers";
+import {
+  buildBackendAuthHeaders,
+  requireUserToken,
+  resolveBackendUrl,
+} from "@/lib/backend-proxy";
 import { fetchBackend, safeJsonBody, safeUpstreamJson } from "@/lib/proxy-utils";
 
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
-
 export async function POST(req: NextRequest) {
-  const cookieStore = await cookies();
-  const token =
-    cookieStore.get("sageai_jwt")?.value ||
-    req.headers.get("authorization")?.replace("Bearer ", "");
-
-  if (!token) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const auth = await requireUserToken(req, { allowBearerHeader: true });
+  if (!auth.ok) {
+    return auth.response;
   }
 
   const parsed = await safeJsonBody<{ stream?: unknown }>(req);
@@ -22,6 +20,9 @@ export async function POST(req: NextRequest) {
   try {
     const body = parsed.data;
     const isStream = body.stream !== false; // Default to streaming if not explicitly false
+    const headers = await buildBackendAuthHeaders(auth.token, {
+      "Content-Type": "application/json",
+    });
 
     // Bound only initial connection/header handshake so long-running SSE streams complete uninterrupted.
     const connectController = new AbortController();
@@ -29,13 +30,10 @@ export async function POST(req: NextRequest) {
     let backendRes: Response;
     try {
       backendRes = await fetchBackend(
-        `${BACKEND}/copilot/chat`,
+        `${resolveBackendUrl()}/copilot/chat`,
         {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
+          headers,
           body: JSON.stringify({
             ...body,
             stream: isStream,

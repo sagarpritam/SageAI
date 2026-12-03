@@ -108,7 +108,7 @@ class GeodynamoHelicalTurbulentSupergridService:
         }
 
 
-_INSTANCE: GeodynamoHelicalTurbulentSupergridService = None
+_INSTANCE: GeodynamoHelicalTurbulentSupergridService | None = None
 
 
 def get_geodynamo_helical_turbulent_supergrid_service() -> (

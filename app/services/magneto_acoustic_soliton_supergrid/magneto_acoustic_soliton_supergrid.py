@@ -108,7 +108,7 @@ class MagnetoAcousticSolitonSupergridService:
         }
 
 
-_INSTANCE: MagnetoAcousticSolitonSupergridService = None
+_INSTANCE: MagnetoAcousticSolitonSupergridService | None = None
 
 
 def get_magneto_acoustic_soliton_supergrid_service() -> (

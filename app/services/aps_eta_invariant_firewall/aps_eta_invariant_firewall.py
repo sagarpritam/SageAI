@@ -113,7 +113,7 @@ class ApsEtaInvariantFirewallService:
         }
 
 
-_INSTANCE: ApsEtaInvariantFirewallService = None
+_INSTANCE: ApsEtaInvariantFirewallService | None = None
 
 
 def get_aps_eta_invariant_firewall_service() -> ApsEtaInvariantFirewallService:

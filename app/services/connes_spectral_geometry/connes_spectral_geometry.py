@@ -130,7 +130,7 @@ class ConnesSpectralGeometryService:
         }
 
 
-_INSTANCE: ConnesSpectralGeometryService = None
+_INSTANCE: ConnesSpectralGeometryService | None = None
 
 
 def get_connes_spectral_geometry_service() -> ConnesSpectralGeometryService:

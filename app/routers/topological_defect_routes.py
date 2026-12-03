@@ -28,5 +28,8 @@ async def get_channels():
 @router.post("/quench-flux")
 async def quench_flux(req: QuenchFluxRequest):
     return topological_defect_bus.quench_flux(
-        channel_id=req.channel_id, quench_time_ns=req.quench_time_ns
+        channel_id=req.channel_id
+        if req.channel_id is not None
+        else "KIBBLE-ZUREK-QUENCH-ALPHA",
+        quench_time_ns=req.quench_time_ns if req.quench_time_ns is not None else 1.25,
     )

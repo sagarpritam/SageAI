@@ -162,7 +162,7 @@ class CalabiYauMirrorWallService:
         }
 
 
-_INSTANCE: CalabiYauMirrorWallService = None
+_INSTANCE: CalabiYauMirrorWallService | None = None
 
 
 def get_calabi_yau_mirror_wall_service() -> CalabiYauMirrorWallService:

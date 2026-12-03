@@ -120,7 +120,7 @@ class PerelmanRicciFlowShieldService:
         }
 
 
-_INSTANCE: PerelmanRicciFlowShieldService = None
+_INSTANCE: PerelmanRicciFlowShieldService | None = None
 
 
 def get_perelman_ricci_flow_shield_service() -> PerelmanRicciFlowShieldService:

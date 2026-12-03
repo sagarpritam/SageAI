@@ -1,5 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { cookies } from "next/headers";
+import {
+  buildBackendAuthHeaders,
+  requireUserToken,
+  resolveBackendUrl,
+} from "@/lib/backend-proxy";
 import {
   fetchBackend,
   isValidResourceId,
@@ -7,16 +11,13 @@ import {
   safeUpstreamJson,
 } from "@/lib/proxy-utils";
 
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
-
 export async function GET(
   _req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const cookieStore = await cookies();
-  const token = cookieStore.get("sageai_jwt")?.value;
-  if (!token) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const auth = await requireUserToken();
+  if (!auth.ok) {
+    return auth.response;
   }
 
   const { id } = await params;
@@ -25,9 +26,11 @@ export async function GET(
   }
 
   try {
-    const res = await fetchBackend(`${BACKEND}/reports/${encodeURIComponent(id)}/sarif`, {
-      headers: { Authorization: `Bearer ${token}` },
-    });
+    const headers = await buildBackendAuthHeaders(auth.token);
+    const res = await fetchBackend(
+      `${resolveBackendUrl()}/reports/${encodeURIComponent(id)}/sarif`,
+      { headers }
+    );
 
     if (!res.ok) {
       const data = await safeUpstreamJson<{ detail?: string }>(res, {

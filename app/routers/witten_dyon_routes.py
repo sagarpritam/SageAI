@@ -28,5 +28,10 @@ async def get_sectors():
 @router.post("/clamp-dyon")
 async def clamp_dyon(req: ClampDyonRequest):
     return witten_dyon_sentinel.clamp_dyon(
-        sector_id=req.sector_id, axion_angle_rad=req.axion_angle_rad
+        sector_id=req.sector_id
+        if req.sector_id is not None
+        else "WITTEN-DYON-POLARIZATION-ALPHA",
+        axion_angle_rad=req.axion_angle_rad
+        if req.axion_angle_rad is not None
+        else 3.14159,
     )

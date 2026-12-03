@@ -29,5 +29,8 @@ async def get_channels():
 @router.post("/braid-fusion")
 async def braid_fusion(req: BraidFusionRequest):
     return anyon_topological_bus.braid_fusion(
-        channel_id=req.channel_id, braid_steps=req.braid_steps
+        channel_id=req.channel_id
+        if req.channel_id is not None
+        else "FIBONACCI-FUSION-ALPHA",
+        braid_steps=req.braid_steps if req.braid_steps is not None else 12,
     )

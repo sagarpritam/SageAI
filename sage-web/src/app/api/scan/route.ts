@@ -1,9 +1,13 @@
 import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
 import { Redis } from "@upstash/redis";
 import {
+  buildBackendAuthHeaders,
+  requireUserToken,
+  resolveBackendUrl,
+} from "@/lib/backend-proxy";
+import {
   decodeJwtPayload,
-  isStandaloneOfflineMode,
+  fetchBackend,
   offlineBackendResponse,
   safeJsonBody,
   safeUpstreamJson,
@@ -20,16 +24,13 @@ try {
 }
 
 export async function POST(req: Request) {
-  const backendUrl = process.env.BACKEND_URL || "http://localhost:8000";
-  const cookieStore = await cookies();
-  const token = cookieStore.get("sageai_jwt")?.value;
-
-  if (!token) {
-    return NextResponse.json(
-      { error: "Unauthorized. Please sign in to scan." },
-      { status: 401 }
-    );
+  const auth = await requireUserToken(req, {
+    errorMessage: "Unauthorized. Please sign in to scan.",
+  });
+  if (!auth.ok) {
+    return auth.response;
   }
+  const token = auth.token;
 
   const claims = decodeJwtPayload(token);
   const userId = typeof claims?.sub === "string" && claims.sub ? claims.sub : "unknown";
@@ -63,22 +64,19 @@ export async function POST(req: Request) {
     }
   }
 
-  if (isStandaloneOfflineMode()) {
-    return offlineBackendResponse(
-      "Scan engine backend not configured (set BACKEND_URL on Vercel)"
-    );
-  }
-
   try {
-    const backendRes = await fetch(`${backendUrl}/scan`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify({ target: cleanTarget }),
-      signal: AbortSignal.timeout(10000),
+    const headers = await buildBackendAuthHeaders(token, {
+      "Content-Type": "application/json",
     });
+    const backendRes = await fetchBackend(
+      `${resolveBackendUrl()}/scan`,
+      {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ target: cleanTarget }),
+      },
+      10000
+    );
 
     // Relay 402 Payment Required from backend
     if (backendRes.status === 402) {

@@ -33,15 +33,17 @@ jobs:
         run: |
           pip install bandit
           mkdir -p artifacts
-          bandit -r app/ -f json -o artifacts/sast_findings.json -ll || true
+          bandit -r app/ -f json -o artifacts/sast_findings.json -ll
 
       - name: Run Frontend Lint & Security Audit
         run: |
           cd sage-web
           npm ci --legacy-peer-deps || npm install --legacy-peer-deps
           npm run lint
+          npx tsc --noEmit
 
       - name: Upload SAST Artifacts
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: sast-findings

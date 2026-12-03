@@ -130,7 +130,7 @@ class NovikovShubinBarrierService:
         }
 
 
-_INSTANCE: NovikovShubinBarrierService = None
+_INSTANCE: NovikovShubinBarrierService | None = None
 
 
 def get_novikov_shubin_barrier_service() -> NovikovShubinBarrierService:

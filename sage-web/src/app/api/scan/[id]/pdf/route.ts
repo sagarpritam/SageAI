@@ -1,5 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { cookies } from "next/headers";
+import {
+  buildBackendAuthHeaders,
+  requireUserToken,
+  resolveBackendUrl,
+} from "@/lib/backend-proxy";
 import {
   fetchBackend,
   isValidResourceId,
@@ -11,12 +15,9 @@ export async function GET(
   _req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const backendUrl = process.env.BACKEND_URL || "http://localhost:8000";
-  const cookieStore = await cookies();
-  const token = cookieStore.get("sageai_jwt")?.value;
-
-  if (!token) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const auth = await requireUserToken();
+  if (!auth.ok) {
+    return auth.response;
   }
 
   const { id } = await params;
@@ -25,13 +26,10 @@ export async function GET(
   }
 
   try {
+    const headers = await buildBackendAuthHeaders(auth.token);
     const res = await fetchBackend(
-      `${backendUrl}/reports/${encodeURIComponent(id)}/pdf`,
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      },
+      `${resolveBackendUrl()}/reports/${encodeURIComponent(id)}/pdf`,
+      { headers },
       45000
     );
 

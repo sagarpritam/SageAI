@@ -28,5 +28,10 @@ async def get_sectors():
 @router.post("/audit-anyonic-braid")
 async def audit_anyonic_braid(req: AuditAnyonicBraidRequest):
     return fqhe_anyonic_sentinel.audit_anyonic_braid(
-        sector_id=req.sector_id, braid_operations=req.braid_operations
+        sector_id=req.sector_id
+        if req.sector_id is not None
+        else "LAUGHLIN-QUASIPARTICLE-CORE",
+        braid_operations=req.braid_operations
+        if req.braid_operations is not None
+        else 16,
     )

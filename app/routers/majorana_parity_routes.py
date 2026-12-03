@@ -28,5 +28,8 @@ async def get_sectors():
 @router.post("/verify-parity")
 async def verify_parity(req: VerifyParityRequest):
     return majorana_parity_sentinel.verify_parity(
-        sector_id=req.sector_id, test_cycles=req.test_cycles
+        sector_id=req.sector_id
+        if req.sector_id is not None
+        else "KITAEV-CHAIN-ZERO-MODE-ALPHA",
+        test_cycles=req.test_cycles if req.test_cycles is not None else 1000,
     )

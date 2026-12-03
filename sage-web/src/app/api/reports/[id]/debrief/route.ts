@@ -1,18 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
-import { cookies } from "next/headers";
-import { fetchBackend, isValidResourceId, safeUpstreamJson } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+import { proxyToBackend, requireUserToken } from "@/lib/backend-proxy";
+import { isValidResourceId } from "@/lib/proxy-utils";
 
 export async function GET(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const cookieStore = await cookies();
-  const token = cookieStore.get("sageai_jwt")?.value;
-
-  if (!token) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const auth = await requireUserToken();
+  if (!auth.ok) {
+    return auth.response;
   }
 
   const { id } = await params;
@@ -20,31 +16,19 @@ export async function GET(
     return NextResponse.json({ error: "Invalid scan ID" }, { status: 400 });
   }
 
-  const { searchParams } = new URL(req.url);
-  const lang = searchParams.get("lang") || "en";
+  const lang = new URL(req.url).searchParams.get("lang") || "en";
   if (!isValidResourceId(lang)) {
     return NextResponse.json({ error: "Invalid language code" }, { status: 400 });
   }
 
-  try {
-    const res = await fetchBackend(
-      `${BACKEND}/reports/${encodeURIComponent(id)}/debrief?lang=${encodeURIComponent(lang)}`,
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      },
-      45000
-    );
-
-    const data = await safeUpstreamJson(res, {
-      detail: "Failed to parse multilingual debrief",
-    });
-    return NextResponse.json(data, { status: res.status });
-  } catch {
-    return NextResponse.json(
-      { error: "Failed to generate multilingual debrief" },
-      { status: 502 }
-    );
-  }
+  return proxyToBackend(
+    `/reports/${encodeURIComponent(id)}/debrief?lang=${encodeURIComponent(lang)}`,
+    {
+      method: "GET",
+      timeoutMs: 45000,
+      requireAuth: true,
+      offlineMessage: "Failed to generate multilingual debrief",
+      invalidResponseMessage: "Failed to parse multilingual debrief",
+    }
+  );
 }

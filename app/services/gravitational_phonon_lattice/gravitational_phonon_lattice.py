@@ -122,7 +122,7 @@ class GravitationalPhononLatticeService:
         }
 
 
-_INSTANCE: GravitationalPhononLatticeService = None
+_INSTANCE: GravitationalPhononLatticeService | None = None
 
 
 def get_gravitational_phonon_lattice_service() -> GravitationalPhononLatticeService:

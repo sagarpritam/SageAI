@@ -115,7 +115,7 @@ class CoreMantleSeebeckSupergridService:
         }
 
 
-_INSTANCE: CoreMantleSeebeckSupergridService = None
+_INSTANCE: CoreMantleSeebeckSupergridService | None = None
 
 
 def get_core_mantle_seebeck_supergrid_service() -> CoreMantleSeebeckSupergridService:

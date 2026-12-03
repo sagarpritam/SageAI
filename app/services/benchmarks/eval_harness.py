@@ -26,7 +26,7 @@ from app.services.sagepatch.sandbox_runner import run_ephemeral_test_sandbox
 from app.utils.helpers import generate_uuid, utc_now
 from sageai_cli.main import scan_local_directory
 
-OWASP_BENCHMARK_CASES = [
+OWASP_BENCHMARK_CASES: List[Dict[str, Any]] = [
     {
         "id": "OWASP-BM-001",
         "vulnerable": True,
@@ -54,7 +54,7 @@ OWASP_BENCHMARK_CASES = [
     },
 ]
 
-JUICE_SHOP_CASES = [
+JUICE_SHOP_CASES: List[Dict[str, Any]] = [
     {
         "id": "JUICE-001",
         "vulnerable": True,

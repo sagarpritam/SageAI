@@ -120,7 +120,7 @@ class GromovWittenCohomologyBarrierService:
         }
 
 
-_INSTANCE: GromovWittenCohomologyBarrierService = None
+_INSTANCE: GromovWittenCohomologyBarrierService | None = None
 
 
 def get_gromov_witten_cohomology_barrier_service() -> (

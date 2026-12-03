@@ -123,7 +123,7 @@ class UhlenbeckGaugeCompactnessShieldService:
         }
 
 
-_INSTANCE: UhlenbeckGaugeCompactnessShieldService = None
+_INSTANCE: UhlenbeckGaugeCompactnessShieldService | None = None
 
 
 def get_uhlenbeck_gauge_compactness_shield_service() -> (

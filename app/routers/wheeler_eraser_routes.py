@@ -28,5 +28,10 @@ async def get_sectors():
 @router.post("/erase-which-way")
 async def erase_which_way(req: EraseWhichWayRequest):
     return wheeler_eraser_sentinel.erase_which_way(
-        sector_id=req.sector_id, optical_delay_ns=req.optical_delay_ns
+        sector_id=req.sector_id
+        if req.sector_id is not None
+        else "WHEELER-DELAYED-CHOICE-CORE",
+        optical_delay_ns=req.optical_delay_ns
+        if req.optical_delay_ns is not None
+        else 0.5,
     )
