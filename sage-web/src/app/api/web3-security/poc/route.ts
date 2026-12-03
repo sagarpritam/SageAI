@@ -1,32 +1,13 @@
-import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
-import { fetchBackend } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+import { proxyWithFallback } from "@/lib/backend-proxy";
 
 export async function POST(req: Request) {
-  const cookieStore = await cookies();
-  const token = cookieStore.get("sageai_jwt")?.value;
-
-  try {
-    const body = await req.json().catch(() => ({}));
-    const headers: Record<string, string> = { "Content-Type": "application/json" };
-    if (token) headers["Authorization"] = `Bearer ${token}`;
-
-    const res = await fetchBackend(`${BACKEND}/web3-security/foundry-poc`, {
-      method: "POST",
-      headers,
-      body: JSON.stringify(body),
-    }, 5000);
-
-    if (res.ok) {
-      const data = await res.json();
-      return NextResponse.json(data);
-    }
-    return NextResponse.json(getFallbackPoC());
-  } catch {
-    return NextResponse.json(getFallbackPoC());
-  }
+  const body = await req.json().catch(() => ({}));
+  return proxyWithFallback("/web3-security/foundry-poc", getFallbackPoC, {
+    method: "POST",
+    body,
+    timeoutMs: 5000,
+    req,
+  });
 }
 
 function getFallbackPoC() {

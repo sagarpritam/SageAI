@@ -1,7 +1,6 @@
-import { NextRequest, NextResponse } from "next/server";
-import { fetchBackend, safeOptionalJsonBody, safeUpstreamJson } from "@/lib/proxy-utils";
-
-const BACKEND_URL = process.env.BACKEND_URL || "http://localhost:8000";
+import { NextRequest } from "next/server";
+import { proxyToBackend } from "@/lib/backend-proxy";
+import { safeOptionalJsonBody } from "@/lib/proxy-utils";
 
 export async function POST(req: NextRequest) {
   const parsed = await safeOptionalJsonBody(req);
@@ -9,24 +8,12 @@ export async function POST(req: NextRequest) {
     return parsed.response;
   }
 
-  try {
-    const res = await fetchBackend(`${BACKEND_URL}/auth/sso/saml/login`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(parsed.data),
-    });
-
-    const data = await safeUpstreamJson(res, {
-      error: "Invalid response from SAML service",
-    });
-    return NextResponse.json(data, { status: res.status });
-  } catch {
-    return NextResponse.json(
-      { error: "Failed to initiate SAML login flow" },
-      { status: 502 }
-    );
-  }
+  return proxyToBackend("/auth/sso/saml/login", {
+    method: "POST",
+    body: parsed.data,
+    req,
+    offlineMessage: "Failed to initiate SAML login flow",
+    invalidResponseMessage: "Invalid response from SAML service",
+  });
 }
 

@@ -1,33 +1,9 @@
-import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
-import { fetchBackend } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+import { proxyWithFallback } from "@/lib/backend-proxy";
 
 export async function GET() {
-  const cookieStore = await cookies();
-  const token = cookieStore.get("sageai_jwt")?.value;
-
-  try {
-    const headers: Record<string, string> = { "Content-Type": "application/json" };
-    if (token) {
-      headers["Authorization"] = `Bearer ${token}`;
-    }
-
-    const res = await fetchBackend(`${BACKEND}/threat-modeling/templates`, {
-      headers,
-      cache: "no-store",
-    }, 5000);
-
-    if (res.ok) {
-      const data = await res.json();
-      return NextResponse.json(data);
-    }
-
-    return NextResponse.json(getFallbackTemplates());
-  } catch {
-    return NextResponse.json(getFallbackTemplates());
-  }
+  return proxyWithFallback("/threat-modeling/templates", getFallbackTemplates, {
+    timeoutMs: 5000,
+  });
 }
 
 function getFallbackTemplates() {

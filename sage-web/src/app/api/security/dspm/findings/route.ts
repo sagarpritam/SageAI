@@ -1,7 +1,5 @@
-import { NextRequest, NextResponse } from "next/server";
-import { fetchBackend, safeUpstreamJson } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+import { NextRequest } from "next/server";
+import { proxyWithFallback } from "@/lib/backend-proxy";
 
 const FALLBACK_FINDINGS = [
   {
@@ -58,21 +56,9 @@ export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const status = searchParams.get("status");
   const query = status ? `?status=${encodeURIComponent(status)}` : "";
+  const fallback = status
+    ? FALLBACK_FINDINGS.filter((f) => f.status.toUpperCase() === status.toUpperCase())
+    : FALLBACK_FINDINGS;
 
-  try {
-    const res = await fetchBackend(`${BACKEND}/api/security/dspm/findings${query}`);
-    if (res.ok) {
-      const data = await safeUpstreamJson<typeof FALLBACK_FINDINGS>(res, FALLBACK_FINDINGS);
-      return NextResponse.json(data);
-    }
-  } catch (e) {
-    console.warn("Using fallback DSPM findings:", e);
-  }
-
-  if (status) {
-    return NextResponse.json(
-      FALLBACK_FINDINGS.filter((f) => f.status.toUpperCase() === status.toUpperCase())
-    );
-  }
-  return NextResponse.json(FALLBACK_FINDINGS);
+  return proxyWithFallback(`/api/security/dspm/findings${query}`, fallback, { req });
 }

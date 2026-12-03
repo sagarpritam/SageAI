@@ -1,7 +1,4 @@
-import { NextResponse } from "next/server";
-import { fetchBackend, safeUpstreamJson } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+import { proxyWithFallback } from "@/lib/backend-proxy";
 
 const FALLBACK_TUNING = {
   xdp_mode: "NATIVE_DRIVER",
@@ -22,16 +19,5 @@ const FALLBACK_TUNING = {
 };
 
 export async function GET() {
-  try {
-    const res = await fetchBackend(`${BACKEND}/api/soc/playbooks/ebpf/tuning`, {
-      cache: "no-store",
-    });
-    if (!res.ok) {
-      return NextResponse.json(FALLBACK_TUNING);
-    }
-    const data = await safeUpstreamJson(res, FALLBACK_TUNING);
-    return NextResponse.json(data);
-  } catch {
-    return NextResponse.json(FALLBACK_TUNING);
-  }
+  return proxyWithFallback("/api/soc/playbooks/ebpf/tuning", FALLBACK_TUNING);
 }

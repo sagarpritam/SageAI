@@ -1,7 +1,4 @@
-import { NextResponse } from "next/server";
-import { fetchBackend, safeUpstreamJson } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+import { proxyWithFallback } from "@/lib/backend-proxy";
 
 const FALLBACK_HISTORY = {
   history: [
@@ -28,16 +25,5 @@ const FALLBACK_HISTORY = {
 };
 
 export async function GET() {
-  try {
-    const res = await fetchBackend(`${BACKEND}/api/soc/playbooks/history`, {
-      cache: "no-store",
-    });
-    if (!res.ok) {
-      return NextResponse.json(FALLBACK_HISTORY);
-    }
-    const data = await safeUpstreamJson(res, FALLBACK_HISTORY);
-    return NextResponse.json(data);
-  } catch {
-    return NextResponse.json(FALLBACK_HISTORY);
-  }
+  return proxyWithFallback("/api/soc/playbooks/history", FALLBACK_HISTORY);
 }

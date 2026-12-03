@@ -427,12 +427,33 @@ export async function safeUpstreamJson<T = unknown>(
 }
 
 /**
+ * Validates that a configured upstream backend URL is a concrete HTTP(S) URL
+ * rather than an empty string or template placeholder (e.g. `<your-render-url>`).
+ */
+export function sanitizeBackendUrlCandidate(raw?: string): string | null {
+  if (!raw) return null;
+  const trimmed = raw.trim().replace(/\/+$/, "");
+  if (!trimmed || trimmed.includes("<") || trimmed.includes(">")) {
+    return null;
+  }
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+      return null;
+    }
+    return trimmed;
+  } catch {
+    return null;
+  }
+}
+
+/**
  * Returns true when running in Vercel/CI without a configured BACKEND_URL
  * so proxy handlers fail fast instead of dialing localhost:8000.
  */
 export function isStandaloneOfflineMode(): boolean {
   return (
-    !process.env.BACKEND_URL &&
+    !sanitizeBackendUrlCandidate(process.env.BACKEND_URL) &&
     (process.env.VERCEL === "1" || process.env.CI === "true")
   );
 }
@@ -451,15 +472,15 @@ export class StandaloneOfflineError extends Error {
 }
 
 /**
- * Fetches an upstream backend endpoint with an automatic abort timeout and
- * standalone Vercel/CI fast-fail when BACKEND_URL is not configured.
+ * Fetches an upstream backend endpoint with an automatic abort timeout,
+ * URL sanity verification, and standalone Vercel/CI fast-fail when unconfigured.
  */
 export async function fetchBackend(
   url: string,
   init: RequestInit = {},
   timeoutMs: number = 10000
 ): Promise<Response> {
-  if (isStandaloneOfflineMode()) {
+  if (isStandaloneOfflineMode() || !sanitizeBackendUrlCandidate(url)) {
     throw new StandaloneOfflineError();
   }
   const signal = init.signal ?? AbortSignal.timeout(timeoutMs);

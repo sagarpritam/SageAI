@@ -1,9 +1,13 @@
+import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import fs from "node:fs";
 import path from "node:path";
-import { fetchBackend } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+import { buildBackendAuthHeaders, resolveBackendUrl } from "@/lib/backend-proxy";
+import {
+  fetchBackend,
+  isValidResourceId,
+  sanitizeFilenamePrefix,
+} from "@/lib/proxy-utils";
 
 const FALLBACK_CONFIGS: Record<string, { filename: string; content: string }> = {
   "LEAD-APEX-01": {
@@ -25,18 +29,27 @@ const FALLBACK_CONFIGS: Record<string, { filename: string; content: string }> = 
 };
 
 export async function GET(
-  req: Request,
+  _req: Request,
   { params }: { params: Promise<{ leadId: string }> }
 ) {
   const { leadId } = await params;
+  if (!isValidResourceId(leadId)) {
+    return NextResponse.json({ error: "Invalid lead ID" }, { status: 400 });
+  }
+  const safePrefix = sanitizeFilenamePrefix(leadId, "pilot");
 
   try {
-    const res = await fetchBackend(`${BACKEND}/api/deployment/pilot-kits/${leadId}/download`, {
-      cache: "no-store",
-    });
+    const cookieStore = await cookies();
+    const headers = await buildBackendAuthHeaders(cookieStore.get("sageai_jwt")?.value);
+    const res = await fetchBackend(
+      `${resolveBackendUrl()}/api/deployment/pilot-kits/${encodeURIComponent(leadId)}/download`,
+      { headers, cache: "no-store" }
+    );
     if (res.ok) {
       const text = await res.text();
-      const disposition = res.headers.get("content-disposition") || `attachment; filename="${leadId}-config.yaml"`;
+      const disposition =
+        res.headers.get("content-disposition") ||
+        `attachment; filename="${safePrefix}-config.yaml"`;
       return new NextResponse(text, {
         status: 200,
         headers: {
@@ -50,8 +63,8 @@ export async function GET(
   }
 
   const fallback = FALLBACK_CONFIGS[leadId] || {
-    filename: `${leadId}-config.yaml`,
-    content: `# SageAI Config for ${leadId}\n`,
+    filename: `${safePrefix}-config.yaml`,
+    content: `# SageAI Config for ${safePrefix}\n`,
   };
 
   const localCandidates = [

@@ -1,7 +1,4 @@
-import { NextResponse } from "next/server";
-import { fetchBackend, safeUpstreamJson } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+import { proxyWithFallback } from "@/lib/backend-proxy";
 
 const FALLBACK_KILLSWITCHES = {
   killswitches: [
@@ -53,17 +50,8 @@ const FALLBACK_KILLSWITCHES = {
 };
 
 export async function GET() {
-  try {
-    const res = await fetchBackend(
-      `${BACKEND}/api/soc/playbooks/killswitch/status`,
-      { cache: "no-store" }
-    );
-    if (!res.ok) {
-      return NextResponse.json(FALLBACK_KILLSWITCHES);
-    }
-    const data = await safeUpstreamJson(res, FALLBACK_KILLSWITCHES);
-    return NextResponse.json(data);
-  } catch {
-    return NextResponse.json(FALLBACK_KILLSWITCHES);
-  }
+  return proxyWithFallback(
+    "/api/soc/playbooks/killswitch/status",
+    FALLBACK_KILLSWITCHES
+  );
 }

@@ -1,7 +1,4 @@
-import { NextResponse } from "next/server";
-import { fetchBackend, safeUpstreamJson } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+import { proxyWithFallback } from "@/lib/backend-proxy";
 
 const FALLBACK_RULES = [
   {
@@ -57,14 +54,5 @@ const FALLBACK_RULES = [
 ];
 
 export async function GET() {
-  try {
-    const res = await fetchBackend(`${BACKEND}/api/security/edge-waf/rules`);
-    if (res.ok) {
-      const data = await safeUpstreamJson(res, FALLBACK_RULES);
-      return NextResponse.json(data);
-    }
-  } catch (e) {
-    console.warn("Using fallback WAF rules:", e);
-  }
-  return NextResponse.json(FALLBACK_RULES);
+  return proxyWithFallback("/api/security/edge-waf/rules", FALLBACK_RULES);
 }

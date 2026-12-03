@@ -1,12 +1,15 @@
 import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
 import {
+  buildBackendAuthHeaders,
+  requireUserToken,
+  resolveBackendUrl,
+} from "@/lib/backend-proxy";
+import {
+  fetchBackend,
   isStandaloneOfflineMode,
   offlineBackendResponse,
   safeUpstreamJson,
 } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
 
 interface ScanRecord {
   created_at?: string;
@@ -16,25 +19,21 @@ interface ScanRecord {
 }
 
 export async function GET() {
-  const cookieStore = await cookies();
-  const token = cookieStore.get("sageai_jwt")?.value;
-  if (!token) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const auth = await requireUserToken();
+  if (!auth.ok) {
+    return auth.response;
+  }
 
   if (isStandaloneOfflineMode()) {
     return offlineBackendResponse("Analytics backend not configured (set BACKEND_URL)");
   }
 
   try {
-    // Fetch org stats and recent scans in parallel
+    const backendUrl = resolveBackendUrl();
+    const headers = await buildBackendAuthHeaders(auth.token);
     const [statsRes, scansRes] = await Promise.all([
-      fetch(`${BACKEND}/org/stats`, {
-        headers: { Authorization: `Bearer ${token}` },
-        signal: AbortSignal.timeout(8000),
-      }),
-      fetch(`${BACKEND}/scans`, {
-        headers: { Authorization: `Bearer ${token}` },
-        signal: AbortSignal.timeout(8000),
-      }),
+      fetchBackend(`${backendUrl}/org/stats`, { headers }, 8000),
+      fetchBackend(`${backendUrl}/scans`, { headers }, 8000),
     ]);
 
     const stats = statsRes.ok ? await safeUpstreamJson<Record<string, unknown>>(statsRes, {}) : {};

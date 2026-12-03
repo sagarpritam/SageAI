@@ -1,7 +1,5 @@
-import { NextRequest, NextResponse } from "next/server";
-import { fetchBackend, safeUpstreamJson } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+import { NextRequest } from "next/server";
+import { proxyWithFallback } from "@/lib/backend-proxy";
 
 const FALLBACK_TUNED_RESULT = {
   xdp_mode: "NATIVE_DRIVER",
@@ -22,20 +20,10 @@ const FALLBACK_TUNED_RESULT = {
 };
 
 export async function POST(req: NextRequest) {
-  try {
-    const body = await req.json().catch(() => ({}));
-    const res = await fetchBackend(`${BACKEND}/api/soc/playbooks/ebpf/tune`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-      cache: "no-store",
-    });
-    if (!res.ok) {
-      return NextResponse.json(FALLBACK_TUNED_RESULT);
-    }
-    const data = await safeUpstreamJson(res, FALLBACK_TUNED_RESULT);
-    return NextResponse.json(data);
-  } catch {
-    return NextResponse.json(FALLBACK_TUNED_RESULT);
-  }
+  const body = await req.json().catch(() => ({}));
+  return proxyWithFallback("/api/soc/playbooks/ebpf/tune", FALLBACK_TUNED_RESULT, {
+    method: "POST",
+    body,
+    req,
+  });
 }

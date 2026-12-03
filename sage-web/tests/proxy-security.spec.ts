@@ -8,7 +8,7 @@ const AUTH_HEADERS = {
 };
 
 type ProxyEndpointCase = {
-  method: 'GET' | 'POST' | 'PATCH';
+  method: 'GET' | 'POST' | 'PATCH' | 'DELETE';
   path: string;
   data?: Record<string, unknown>;
 };
@@ -41,6 +41,23 @@ const PROTECTED_ENDPOINTS: ProxyEndpointCase[] = [
   { method: 'GET', path: '/api/telemetry/traces' },
   { method: 'GET', path: '/api/telemetry/traces/t1' },
   { method: 'POST', path: '/api/auth/change-password', data: { current_password: 'a', new_password: 'b' } },
+  { method: 'GET', path: '/api/api-keys' },
+  { method: 'POST', path: '/api/api-keys', data: { name: 'ci-key' } },
+  { method: 'DELETE', path: '/api/api-keys?id=k1' },
+  { method: 'GET', path: '/api/analytics' },
+  { method: 'GET', path: '/api/webhooks' },
+  { method: 'POST', path: '/api/webhooks', data: { url: 'https://example.com/hook' } },
+  { method: 'DELETE', path: '/api/webhooks?id=w1' },
+  { method: 'GET', path: '/api/integrations/github' },
+  { method: 'POST', path: '/api/integrations/github', data: { pat: 'ghp_test' } },
+  { method: 'DELETE', path: '/api/integrations/github' },
+  { method: 'GET', path: '/api/integrations/status' },
+  { method: 'POST', path: '/api/integrations/save', data: { provider: 'slack' } },
+  { method: 'POST', path: '/api/integrations/verify', data: { provider: 'slack' } },
+  { method: 'POST', path: '/api/ai/chat', data: { message: 'hello' } },
+  { method: 'POST', path: '/api/dast/scan', data: { target: 'https://example.com' } },
+  { method: 'GET', path: '/api/warroom' },
+  { method: 'POST', path: '/api/warroom', data: { event: 'ping' } },
 ];
 
 test.describe('API Proxy Authentication, Path-Traversal & SSRF Security Suite', () => {
@@ -63,7 +80,7 @@ test.describe('API Proxy Authentication, Path-Traversal & SSRF Security Suite', 
     request,
   }) => {
     const traversalEndpoints: Array<{
-      method: 'GET' | 'POST';
+      method: 'GET' | 'POST' | 'DELETE';
       path: string;
       data?: Record<string, unknown>;
     }> = [
@@ -88,6 +105,17 @@ test.describe('API Proxy Authentication, Path-Traversal & SSRF Security Suite', 
       { method: 'GET', path: '/api/revops/contract/bad..id' },
       { method: 'GET', path: '/api/revops/contract/foo%2Fbar' },
       { method: 'POST', path: '/api/revops/contract/bad..id/sign', data: {} },
+      { method: 'GET', path: '/api/deployment/pilot-kits/bad..id/download' },
+      { method: 'GET', path: '/api/deployment/pilot-kits/%252e%252e/download' },
+      { method: 'POST', path: '/api/deployment/pilot-kits/bad..id/verify-ping' },
+      { method: 'POST', path: '/api/security/tenants/bad..id/rotate-keys' },
+      { method: 'POST', path: '/api/security/tenants/%252e%252e/verify-token', data: {} },
+      { method: 'GET', path: '/api/soc/escalation/report/bad..id' },
+      { method: 'GET', path: '/api/soc/escalation/report/foo%2Fbar' },
+      { method: 'DELETE', path: '/api/api-keys?id=bad..id' },
+      { method: 'DELETE', path: '/api/webhooks?id=bad..id' },
+      { method: 'DELETE', path: '/api/api-keys' },
+      { method: 'DELETE', path: '/api/webhooks' },
     ];
 
     for (const endpoint of traversalEndpoints) {
@@ -167,12 +195,24 @@ test.describe('API Proxy Authentication, Path-Traversal & SSRF Security Suite', 
     request,
   }) => {
     const malformedJsonEndpoints: Array<{ method: 'POST' | 'PATCH'; path: string }> = [
+      { method: 'POST', path: '/api/auth/login' },
+      { method: 'POST', path: '/api/auth/register' },
+      { method: 'POST', path: '/api/auth/sso/saml/acs' },
+      { method: 'POST', path: '/api/auth/sso/saml/login' },
+      { method: 'POST', path: '/api/auth/change-password' },
+      { method: 'POST', path: '/api/api-keys' },
+      { method: 'POST', path: '/api/webhooks' },
+      { method: 'POST', path: '/api/integrations/github' },
+      { method: 'POST', path: '/api/integrations/save' },
+      { method: 'POST', path: '/api/integrations/verify' },
+      { method: 'POST', path: '/api/ai/chat' },
+      { method: 'POST', path: '/api/dast/scan' },
+      { method: 'POST', path: '/api/warroom' },
       { method: 'POST', path: '/api/autofix' },
       { method: 'POST', path: '/api/autofix/patches' },
       { method: 'POST', path: '/api/autofix/patches/p1/reject' },
       { method: 'PATCH', path: '/api/org' },
       { method: 'POST', path: '/api/scan' },
-      { method: 'POST', path: '/api/auth/change-password' },
       { method: 'POST', path: '/api/revops/drip-touch' },
     ];
 
@@ -197,9 +237,15 @@ test.describe('API Proxy Authentication, Path-Traversal & SSRF Security Suite', 
     expect(badDripTouch.status()).toBe(400);
   });
 
-  test('preserves offline demo fallbacks on RevOps, SOC 2, Sensor Mesh, and CSPM routes', async ({
+  test('preserves health and offline demo fallbacks across RevOps, SOC 2, CSPM, Board, SOC, and Security routes', async ({
     request,
   }) => {
+    const healthRes = await request.get('/api/health');
+    expect(healthRes.status()).toBe(200);
+    const healthJson = (await healthRes.json()) as { version?: string; api?: string };
+    expect(typeof healthJson.version).toBe('string');
+    expect(typeof healthJson.api).toBe('string');
+
     const fallbackRoutes: Array<{
       method: 'GET' | 'POST';
       path: string;
@@ -213,6 +259,15 @@ test.describe('API Proxy Authentication, Path-Traversal & SSRF Security Suite', 
       { method: 'GET', path: '/api/telemetry/sensor-mesh/nodes' },
       { method: 'POST', path: '/api/cspm/audit', data: { provider: 'aws' } },
       { method: 'POST', path: '/api/cspm/remediation', data: { finding_type: 'S3_PUBLIC' } },
+      { method: 'GET', path: '/api/board/dossier' },
+      { method: 'GET', path: '/api/deployment/pilot-kits' },
+      { method: 'GET', path: '/api/network/ebpf-policies/list' },
+      { method: 'POST', path: '/api/ztna/evaluate', data: { device_managed: true } },
+      { method: 'POST', path: '/api/threat-hunting/hunt', data: { hypothesis: 'Lateral movement' } },
+      { method: 'POST', path: '/api/threat-modeling/analyze', data: { components: [] } },
+      { method: 'GET', path: '/api/security/tenants' },
+      { method: 'GET', path: '/api/soc/escalation/incidents' },
+      { method: 'GET', path: '/api/soc/playbooks/list' },
     ];
 
     for (const route of fallbackRoutes) {

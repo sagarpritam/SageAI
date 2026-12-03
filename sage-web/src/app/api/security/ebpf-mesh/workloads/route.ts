@@ -1,7 +1,4 @@
-import { NextResponse } from "next/server";
-import { fetchBackend, safeUpstreamJson } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+import { proxyWithFallback } from "@/lib/backend-proxy";
 
 const FALLBACK_WORKLOADS = [
   {
@@ -67,14 +64,5 @@ const FALLBACK_WORKLOADS = [
 ];
 
 export async function GET() {
-  try {
-    const res = await fetchBackend(`${BACKEND}/api/security/ebpf-mesh/workloads`);
-    if (res.ok) {
-      const data = await safeUpstreamJson<typeof FALLBACK_WORKLOADS>(res, FALLBACK_WORKLOADS);
-      return NextResponse.json(data);
-    }
-  } catch (e) {
-    console.warn("Using fallback eBPF workloads:", e);
-  }
-  return NextResponse.json(FALLBACK_WORKLOADS);
+  return proxyWithFallback("/api/security/ebpf-mesh/workloads", FALLBACK_WORKLOADS);
 }

@@ -1,36 +1,17 @@
-import { NextRequest, NextResponse } from "next/server";
-import { cookies } from "next/headers";
-import { fetchBackend } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+import { NextRequest } from "next/server";
+import { proxyWithFallback } from "@/lib/backend-proxy";
 
 export async function POST(req: NextRequest) {
-  const cookieStore = await cookies();
-  const token = cookieStore.get("sageai_jwt")?.value;
+  const body = (await req.json().catch(() => ({}))) as {
+    scenario_name?: string;
+    attacker_ip?: string;
+  };
 
-  try {
-    const body = await req.json().catch(() => ({}));
-    const headers: Record<string, string> = { "Content-Type": "application/json" };
-    if (token) {
-      headers["Authorization"] = `Bearer ${token}`;
-    }
-
-    const res = await fetchBackend(`${BACKEND}/security/enterprise-audit-drill`, {
-      method: "POST",
-      headers,
-      body: JSON.stringify(body),
-    }, 5000);
-
-    if (res.ok) {
-      const data = await res.json();
-      return NextResponse.json(data);
-    }
-
-    // If unauthorized or backend down, return simulated drill result for seamless evaluation
-    return NextResponse.json(getSimulatedDrillResult(body.scenario_name, body.attacker_ip));
-  } catch {
-    return NextResponse.json(getSimulatedDrillResult());
-  }
+  return proxyWithFallback(
+    "/security/enterprise-audit-drill",
+    () => getSimulatedDrillResult(body.scenario_name, body.attacker_ip),
+    { method: "POST", body, timeoutMs: 5000, req }
+  );
 }
 
 function getSimulatedDrillResult(

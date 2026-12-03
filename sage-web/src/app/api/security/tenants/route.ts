@@ -1,7 +1,4 @@
-import { NextResponse } from "next/server";
-import { fetchBackend, safeUpstreamJson } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+import { proxyWithFallback } from "@/lib/backend-proxy";
 
 const FALLBACK_TENANTS = {
   total_tenants: 4,
@@ -112,16 +109,5 @@ const FALLBACK_TENANTS = {
 };
 
 export async function GET() {
-  try {
-    const res = await fetchBackend(`${BACKEND}/api/security/tenants`, {
-      cache: "no-store",
-    });
-    if (!res.ok) {
-      return NextResponse.json(FALLBACK_TENANTS);
-    }
-    const data = await safeUpstreamJson(res, FALLBACK_TENANTS);
-    return NextResponse.json(data);
-  } catch {
-    return NextResponse.json(FALLBACK_TENANTS);
-  }
+  return proxyWithFallback("/api/security/tenants", FALLBACK_TENANTS);
 }

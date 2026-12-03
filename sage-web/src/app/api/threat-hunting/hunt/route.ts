@@ -1,35 +1,17 @@
-import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
-import { fetchBackend } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+import { proxyWithFallback } from "@/lib/backend-proxy";
 
 export async function POST(req: Request) {
-  const cookieStore = await cookies();
-  const token = cookieStore.get("sageai_jwt")?.value;
+  const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
+  const hypothesis =
+    typeof body.hypothesis === "string" && body.hypothesis.trim()
+      ? body.hypothesis
+      : "Living-off-the-Land";
 
-  try {
-    const body = await req.json();
-    const headers: Record<string, string> = { "Content-Type": "application/json" };
-    if (token) {
-      headers["Authorization"] = `Bearer ${token}`;
-    }
-
-    const res = await fetchBackend(`${BACKEND}/threat-hunting/hunt`, {
-      method: "POST",
-      headers,
-      body: JSON.stringify(body),
-    }, 5000);
-
-    if (res.ok) {
-      const data = await res.json();
-      return NextResponse.json(data);
-    }
-
-    return NextResponse.json(getFallbackHunt(body.hypothesis || "Living-off-the-Land"));
-  } catch {
-    return NextResponse.json(getFallbackHunt("Living-off-the-Land"));
-  }
+  return proxyWithFallback(
+    "/threat-hunting/hunt",
+    () => getFallbackHunt(hypothesis),
+    { method: "POST", body, timeoutMs: 5000, req }
+  );
 }
 
 function getFallbackHunt(hypothesis: string) {

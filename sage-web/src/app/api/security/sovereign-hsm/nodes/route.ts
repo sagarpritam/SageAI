@@ -1,7 +1,4 @@
-import { NextResponse } from "next/server";
-import { fetchBackend, safeUpstreamJson } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+import { proxyWithFallback } from "@/lib/backend-proxy";
 
 const FALLBACK_NODES = [
   {
@@ -57,14 +54,5 @@ const FALLBACK_NODES = [
 ];
 
 export async function GET() {
-  try {
-    const res = await fetchBackend(`${BACKEND}/api/security/sovereign-hsm/nodes`);
-    if (res.ok) {
-      const data = await safeUpstreamJson(res, FALLBACK_NODES);
-      return NextResponse.json(data);
-    }
-  } catch (e) {
-    console.warn("Using fallback sovereign HSM nodes:", e);
-  }
-  return NextResponse.json(FALLBACK_NODES);
+  return proxyWithFallback("/api/security/sovereign-hsm/nodes", FALLBACK_NODES);
 }

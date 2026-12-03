@@ -1,7 +1,5 @@
-import { NextRequest, NextResponse } from "next/server";
-import { fetchBackend, safeUpstreamJson } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+import { NextRequest } from "next/server";
+import { proxyWithFallback } from "@/lib/backend-proxy";
 
 const FALLBACK_SYNTHESIZE = {
   status: "SYNTHESIZED",
@@ -27,20 +25,10 @@ const FALLBACK_SYNTHESIZE = {
 };
 
 export async function POST(req: NextRequest) {
-  try {
-    const body = await req.json();
-    const res = await fetchBackend(`${BACKEND}/api/network/ebpf-policies/synthesize`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-      cache: "no-store",
-    });
-    if (!res.ok) {
-      return NextResponse.json(FALLBACK_SYNTHESIZE);
-    }
-    const data = await safeUpstreamJson(res, FALLBACK_SYNTHESIZE);
-    return NextResponse.json(data);
-  } catch {
-    return NextResponse.json(FALLBACK_SYNTHESIZE);
-  }
+  const body = await req.json().catch(() => ({}));
+  return proxyWithFallback(
+    "/api/network/ebpf-policies/synthesize",
+    FALLBACK_SYNTHESIZE,
+    { method: "POST", body, req }
+  );
 }

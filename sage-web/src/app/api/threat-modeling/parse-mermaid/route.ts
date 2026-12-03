@@ -1,50 +1,22 @@
-import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
-import { fetchBackend } from "@/lib/proxy-utils";
+import { proxyWithFallback } from "@/lib/backend-proxy";
 
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+const FALLBACK_MERMAID = {
+  format: "Mermaid Architecture Diagram",
+  components: [
+    { id: "c-gw", name: "Edge Gateway", type: "API_GATEWAY", exposure: "PUBLIC" },
+    { id: "c-app", name: "Core Service", type: "CORE_SERVICE", exposure: "PRIVATE" },
+  ],
+  data_flows: [],
+  trust_boundaries: [],
+};
 
 export async function POST(req: Request) {
-  const cookieStore = await cookies();
-  const token = cookieStore.get("sageai_jwt")?.value;
-
-  try {
-    const body = await req.json();
-    const headers: Record<string, string> = { "Content-Type": "application/json" };
-    if (token) {
-      headers["Authorization"] = `Bearer ${token}`;
-    }
-
-    const res = await fetchBackend(`${BACKEND}/threat-modeling/parse-mermaid`, {
-      method: "POST",
-      headers,
-      body: JSON.stringify(body),
-    }, 5000);
-
-    if (res.ok) {
-      const data = await res.json();
-      return NextResponse.json(data);
-    }
-
-    return NextResponse.json({
-      format: "Mermaid Architecture Diagram",
-      components: [
-        { id: "c-gw", name: "Edge Gateway", type: "API_GATEWAY", exposure: "PUBLIC" },
-        { id: "c-app", name: "Core Service", type: "CORE_SERVICE", exposure: "PRIVATE" },
-      ],
-      data_flows: [],
-      trust_boundaries: [],
-    });
-  } catch {
-    return NextResponse.json({
-      format: "Mermaid Architecture Diagram",
-      components: [
-        { id: "c-gw", name: "Edge Gateway", type: "API_GATEWAY", exposure: "PUBLIC" },
-        { id: "c-app", name: "Core Service", type: "CORE_SERVICE", exposure: "PRIVATE" },
-      ],
-      data_flows: [],
-      trust_boundaries: [],
-    });
-  }
+  const body = await req.json().catch(() => ({}));
+  return proxyWithFallback("/threat-modeling/parse-mermaid", FALLBACK_MERMAID, {
+    method: "POST",
+    body,
+    timeoutMs: 5000,
+    req,
+  });
 }
 

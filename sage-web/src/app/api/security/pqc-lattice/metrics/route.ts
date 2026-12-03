@@ -1,7 +1,4 @@
-import { NextResponse } from "next/server";
-import { fetchBackend, safeUpstreamJson } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+import { proxyWithFallback } from "@/lib/backend-proxy";
 
 const FALLBACK_METRICS = {
   total_active_pqc_sessions: 8420,
@@ -21,14 +18,5 @@ const FALLBACK_METRICS = {
 };
 
 export async function GET() {
-  try {
-    const res = await fetchBackend(`${BACKEND}/api/security/pqc-lattice/metrics`);
-    if (res.ok) {
-      const data = await safeUpstreamJson(res, FALLBACK_METRICS);
-      return NextResponse.json(data);
-    }
-  } catch (e) {
-    console.warn("Using fallback PQC lattice metrics:", e);
-  }
-  return NextResponse.json(FALLBACK_METRICS);
+  return proxyWithFallback("/api/security/pqc-lattice/metrics", FALLBACK_METRICS);
 }

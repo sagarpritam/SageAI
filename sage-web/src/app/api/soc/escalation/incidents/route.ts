@@ -1,7 +1,4 @@
-import { NextResponse } from "next/server";
-import { fetchBackend, safeUpstreamJson } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+import { proxyWithFallback } from "@/lib/backend-proxy";
 
 const FALLBACK_INCIDENTS = [
   {
@@ -63,14 +60,5 @@ const FALLBACK_INCIDENTS = [
 ];
 
 export async function GET() {
-  try {
-    const res = await fetchBackend(`${BACKEND}/api/soc/escalation/incidents`);
-    if (res.ok) {
-      const data = await safeUpstreamJson(res, FALLBACK_INCIDENTS);
-      return NextResponse.json(data);
-    }
-  } catch (e) {
-    console.warn("Using fallback SOC incidents:", e);
-  }
-  return NextResponse.json(FALLBACK_INCIDENTS);
+  return proxyWithFallback("/api/soc/escalation/incidents", FALLBACK_INCIDENTS);
 }

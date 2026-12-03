@@ -1,13 +1,16 @@
+import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import fs from "node:fs";
 import path from "node:path";
+import { buildBackendAuthHeaders, resolveBackendUrl } from "@/lib/backend-proxy";
 import { fetchBackend } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
 
 export async function GET() {
   try {
-    const res = await fetchBackend(`${BACKEND}/api/board/dossier/pdf`, {
+    const cookieStore = await cookies();
+    const headers = await buildBackendAuthHeaders(cookieStore.get("sageai_jwt")?.value);
+    const res = await fetchBackend(`${resolveBackendUrl()}/api/board/dossier/pdf`, {
+      headers,
       cache: "no-store",
     });
     if (res.ok) {

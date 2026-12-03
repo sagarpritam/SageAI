@@ -1,7 +1,4 @@
-import { NextResponse } from "next/server";
-import { fetchBackend, safeUpstreamJson } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+import { proxyWithFallback } from "@/lib/backend-proxy";
 
 const FALLBACK_EBPF_POLICIES = {
   total_policies: 2,
@@ -46,16 +43,8 @@ const FALLBACK_EBPF_POLICIES = {
 };
 
 export async function GET() {
-  try {
-    const res = await fetchBackend(`${BACKEND}/api/network/ebpf-policies/list`, {
-      cache: "no-store",
-    });
-    if (!res.ok) {
-      return NextResponse.json(FALLBACK_EBPF_POLICIES);
-    }
-    const data = await safeUpstreamJson(res, FALLBACK_EBPF_POLICIES);
-    return NextResponse.json(data);
-  } catch {
-    return NextResponse.json(FALLBACK_EBPF_POLICIES);
-  }
+  return proxyWithFallback(
+    "/api/network/ebpf-policies/list",
+    FALLBACK_EBPF_POLICIES
+  );
 }

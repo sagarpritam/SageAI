@@ -1,8 +1,5 @@
-import { NextRequest, NextResponse } from "next/server";
-import { cookies } from "next/headers";
-import { fetchBackend } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+import { NextRequest } from "next/server";
+import { proxyWithFallback } from "@/lib/backend-proxy";
 
 const TRANSLATIONS: Record<string, { title: string; overall_posture: string; executive_summary: string; key_metrics: string; mitigation_roadmap: string; compliance_attestation: string; tamper_proof: string; autonomous_defense: string; summary_text: string; name: string }> = {
   en: {
@@ -92,40 +89,31 @@ const TRANSLATIONS: Record<string, { title: string; overall_posture: string; exe
 };
 
 export async function POST(req: NextRequest) {
-  const cookieStore = await cookies();
-  const token = cookieStore.get("sageai_jwt")?.value;
-
-  const body = await req.json().catch(() => ({}));
+  const body = (await req.json().catch(() => ({}))) as {
+    lang?: string;
+    target?: string;
+    risk_score?: number;
+    findings?: { severity?: unknown }[];
+  };
   const lang = (body.lang || "en").toLowerCase();
 
-  try {
-    const headers: Record<string, string> = { "Content-Type": "application/json" };
-    if (token) {
-      headers["Authorization"] = `Bearer ${token}`;
-    }
-
-    const res = await fetchBackend(`${BACKEND}/reports/executive-debrief`, {
+  return proxyWithFallback(
+    "/reports/executive-debrief",
+    () => getFallbackDebrief(body.target, body.risk_score, lang, body.findings),
+    {
       method: "POST",
-      headers,
-      body: JSON.stringify(body),
-    }, 45000);
-
-    if (res.ok) {
-      const data = await res.json();
-      return NextResponse.json(data);
+      body,
+      timeoutMs: 45000,
+      req,
     }
-
-    return NextResponse.json(getFallbackDebrief(body.target, body.risk_score, lang, body.findings));
-  } catch {
-    return NextResponse.json(getFallbackDebrief(body.target, body.risk_score, lang, body.findings));
-  }
+  );
 }
 
 function getFallbackDebrief(
   target = "api.enterprise-mesh.internal",
   riskScore = 78.5,
   lang = "en",
-  findings: any[] = []
+  findings: { severity?: unknown }[] = []
 ) {
   const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
   const critical = findings.filter((f) => String(f.severity).toUpperCase() === "CRITICAL").length || 2;

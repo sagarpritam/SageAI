@@ -1,7 +1,4 @@
-import { NextResponse } from "next/server";
-import { fetchBackend, safeUpstreamJson } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+import { proxyWithFallback } from "@/lib/backend-proxy";
 
 const FALLBACK_METRICS = {
   total_prompts_scanned: 1428590,
@@ -18,14 +15,5 @@ const FALLBACK_METRICS = {
 };
 
 export async function GET() {
-  try {
-    const res = await fetchBackend(`${BACKEND}/api/security/dspm/metrics`);
-    if (res.ok) {
-      const data = await safeUpstreamJson<typeof FALLBACK_METRICS>(res, FALLBACK_METRICS);
-      return NextResponse.json(data);
-    }
-  } catch (e) {
-    console.warn("Using fallback DSPM metrics:", e);
-  }
-  return NextResponse.json(FALLBACK_METRICS);
+  return proxyWithFallback("/api/security/dspm/metrics", FALLBACK_METRICS);
 }

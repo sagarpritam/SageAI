@@ -1,8 +1,12 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
+import { apiError } from "@/lib/api-response";
 import {
   fetchBackend,
+  isStandaloneOfflineMode,
   offlineBackendResponse,
+  safeJsonBody,
+  sanitizeBackendUrlCandidate,
   safeUpstreamJson,
 } from "@/lib/proxy-utils";
 import { getBackendAuthToken } from "@/lib/service-token";
@@ -26,11 +30,15 @@ export interface ProxyToBackendOptions {
  * Resolve the upstream FastAPI backend base URL across Cloud Run, Vercel, Docker, and local dev.
  */
 export function resolveBackendUrl(): string {
-  return (
-    process.env.BACKEND_URL ||
-    process.env.NEXT_PUBLIC_API_URL ||
-    "http://127.0.0.1:8000"
-  ).replace(/\/+$/, "");
+  const rawBackend = process.env.BACKEND_URL?.trim();
+  if (rawBackend) {
+    return sanitizeBackendUrlCandidate(rawBackend) || "";
+  }
+  const rawPublic = process.env.NEXT_PUBLIC_API_URL?.trim();
+  if (rawPublic) {
+    return sanitizeBackendUrlCandidate(rawPublic) || "";
+  }
+  return "http://127.0.0.1:8000";
 }
 
 /**
@@ -163,6 +171,10 @@ export async function proxyToBackend(
       return NextResponse.json(rawData, { status: res.status });
     }
 
+    if (res.status === 204 || res.status === 205) {
+      return new NextResponse(null, { status: res.status });
+    }
+
     const data = await safeUpstreamJson(
       res,
       okFallback !== undefined
@@ -237,5 +249,85 @@ export async function proxyWithFallback<T>(
     return NextResponse.json(data);
   } catch {
     return NextResponse.json(resolveFallback());
+  }
+}
+
+/**
+ * Exchange user credentials or SAML assertions for a backend session JWT,
+ * setting the `sageai_jwt` HttpOnly cookie on success while enforcing offline/timeout guards.
+ */
+export async function proxyAuthTokenExchange(
+  req: Request,
+  backendPath: string,
+  options: {
+    failureMessage: string;
+    offlineMessage: string;
+    invalidResponseMessage?: string;
+    unconfiguredMessage?: string;
+  }
+): Promise<NextResponse> {
+  const parsed = await safeJsonBody(req);
+  if (!parsed.ok) {
+    return parsed.response;
+  }
+
+  if (isStandaloneOfflineMode()) {
+    return offlineBackendResponse(
+      options.unconfiguredMessage ||
+        "Authentication backend not configured (set BACKEND_URL on Vercel)"
+    );
+  }
+
+  const normalizedPath = backendPath.startsWith("/") ? backendPath : `/${backendPath}`;
+
+  try {
+    const clientIp = req.headers.get("x-forwarded-for") || req.headers.get("x-real-ip");
+    const headers: Record<string, string> = { "Content-Type": "application/json" };
+    if (clientIp) {
+      headers["X-Forwarded-For"] = clientIp;
+    }
+
+    const backendRes = await fetchBackend(
+      `${resolveBackendUrl()}${normalizedPath}`,
+      {
+        method: "POST",
+        headers,
+        body: JSON.stringify(parsed.data),
+      },
+      8000
+    );
+
+    const data = await safeUpstreamJson<{ detail?: string; access_token?: unknown }>(
+      backendRes,
+      {}
+    );
+    if (!backendRes.ok) {
+      return apiError(data.detail || options.failureMessage, backendRes.status);
+    }
+
+    if (typeof data.access_token !== "string" || !data.access_token) {
+      return NextResponse.json(
+        {
+          error:
+            options.invalidResponseMessage ||
+            "Invalid response from authentication service",
+        },
+        { status: 502 }
+      );
+    }
+
+    const access_token = data.access_token;
+    const response = NextResponse.json({ success: true, access_token });
+    response.cookies.set("sageai_jwt", access_token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      maxAge: 60 * 60 * 24 * 7,
+      path: "/",
+    });
+
+    return response;
+  } catch {
+    return NextResponse.json({ error: options.offlineMessage }, { status: 502 });
   }
 }

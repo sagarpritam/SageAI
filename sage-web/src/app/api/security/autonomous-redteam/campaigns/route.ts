@@ -1,7 +1,4 @@
-import { NextResponse } from "next/server";
-import { fetchBackend, safeUpstreamJson } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+import { proxyWithFallback } from "@/lib/backend-proxy";
 
 const FALLBACK_CAMPAIGNS = [
   {
@@ -55,14 +52,8 @@ const FALLBACK_CAMPAIGNS = [
 ];
 
 export async function GET() {
-  try {
-    const res = await fetchBackend(`${BACKEND}/api/security/autonomous-redteam/campaigns`);
-    if (res.ok) {
-      const data = await safeUpstreamJson<typeof FALLBACK_CAMPAIGNS>(res, FALLBACK_CAMPAIGNS);
-      return NextResponse.json(data);
-    }
-  } catch (e) {
-    console.warn("Using fallback redteam campaigns:", e);
-  }
-  return NextResponse.json(FALLBACK_CAMPAIGNS);
+  return proxyWithFallback(
+    "/api/security/autonomous-redteam/campaigns",
+    FALLBACK_CAMPAIGNS
+  );
 }
