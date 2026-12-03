@@ -79,13 +79,32 @@ def collect_deps(dep, out=None):
         collect_deps(sub, out)
     return out
 
+def walk_routes(routes, prefix="", router_deps=()):
+    for r in routes:
+        if isinstance(r, APIRoute):
+            yield prefix + r.path, r, router_deps
+        elif hasattr(r, "original_router"):
+            ctx = getattr(r, "include_context", None)
+            ctx_prefix = getattr(ctx, "prefix", "") or ""
+            ctx_deps = tuple(getattr(ctx, "dependencies", ()) or ())
+            yield from walk_routes(
+                r.original_router.routes, prefix + ctx_prefix, router_deps + ctx_deps
+            )
+        elif hasattr(r, "routes"):
+            yield from walk_routes(r.routes, prefix, router_deps)
+
 no_auth_paths = []
-for r in app.routes:
-    if isinstance(r, APIRoute):
-        deps = collect_deps(r.dependant)
-        has_auth = bool(deps & AUTH_DEPS) or any("role" in d.lower() or "auth" in d.lower() or "user" in d.lower() for d in deps)
-        if not has_auth:
-            no_auth_paths.append(r.path)
+total_ops = 0
+for full_path, r, router_deps in walk_routes(app.routes):
+    total_ops += len([m for m in (r.methods or ()) if m not in ("HEAD", "OPTIONS")])
+    deps = collect_deps(r.dependant)
+    for rdep in router_deps:
+        call = getattr(rdep, "dependency", None)
+        if call is not None:
+            deps.add(getattr(call, "__name__", str(call)))
+    has_auth = bool(deps & AUTH_DEPS) or any("role" in d.lower() or "auth" in d.lower() or "user" in d.lower() for d in deps)
+    if not has_auth:
+        no_auth_paths.append(full_path)
 
 c = TestClient(app)
 warroom_get = c.get("/warroom/events").status_code
@@ -93,6 +112,7 @@ warroom_post = c.post("/warroom/events", json={"type": "telemetry"}).status_code
 dlq_get = c.get("/ops/dlq").status_code
 finops_get = c.get("/metrics/finops").status_code
 print(json.dumps({
+    "total_ops": total_ops,
     "no_auth_paths": sorted(set(no_auth_paths)),
     "warroom_get": warroom_get,
     "warroom_post": warroom_post,

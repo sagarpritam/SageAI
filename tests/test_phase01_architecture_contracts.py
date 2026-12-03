@@ -29,17 +29,30 @@ def test_version_consistency_with_pyproject():
 
 
 def test_no_duplicate_api_method_paths():
+    def _iter_api_routes(routes, prefix=""):
+        for route in routes:
+            if isinstance(route, APIRoute):
+                yield prefix + route.path, route
+            elif hasattr(route, "original_router"):
+                ctx = getattr(route, "include_context", None)
+                ctx_prefix = getattr(ctx, "prefix", "") or ""
+                yield from _iter_api_routes(
+                    route.original_router.routes, prefix + ctx_prefix
+                )
+            elif hasattr(route, "routes"):
+                yield from _iter_api_routes(route.routes, prefix)
+
     seen = set()
     duplicates = []
-    for route in app.routes:
-        if isinstance(route, APIRoute):
-            for method in route.methods or ():
-                if method in ("HEAD", "OPTIONS"):
-                    continue
-                key = (method, route.path)
-                if key in seen:
-                    duplicates.append(key)
-                seen.add(key)
+    for full_path, route in _iter_api_routes(app.routes):
+        for method in route.methods or ():
+            if method in ("HEAD", "OPTIONS"):
+                continue
+            key = (method, full_path)
+            if key in seen:
+                duplicates.append(key)
+            seen.add(key)
+    assert len(seen) > 0
     assert duplicates == [], f"Duplicate routes detected: {duplicates}"
 
 
