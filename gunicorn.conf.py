@@ -33,3 +33,13 @@ limit_request_field_size = 8190
 
 # Process naming
 proc_name = "SageAI"
+
+# Disable Gunicorn's UNIX control socket when supported (Gunicorn 27+ defaults it to
+# $HOME/.gunicorn/gunicorn.ctl, which fails when container `--system` users use /nonexistent).
+try:
+    from gunicorn.config import KNOWN_SETTINGS as _GUNICORN_SETTINGS
+
+    if any(setting.name == "control_socket_disable" for setting in _GUNICORN_SETTINGS):
+        control_socket_disable = True
+except ImportError:
+    pass
