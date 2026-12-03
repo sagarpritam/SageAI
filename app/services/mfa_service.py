@@ -9,6 +9,7 @@ import secrets
 
 import pyotp
 import qrcode
+from qrcode.image.pil import PilImage
 
 
 def generate_totp_secret() -> str:
@@ -26,7 +27,7 @@ def generate_qr_code(uri: str) -> str:
     qr = qrcode.QRCode(version=1, box_size=8, border=2)
     qr.add_data(uri)
     qr.make(fit=True)
-    img = qr.make_image(fill_color="black", back_color="white")
+    img = qr.make_image(image_factory=PilImage, fill_color="black", back_color="white")
 
     buffer = io.BytesIO()
     img.save(buffer, format="PNG")

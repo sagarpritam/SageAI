@@ -12,6 +12,7 @@ from fastapi import WebSocket
 from app.core.config import settings
 
 _SsEventBus: Any
+_SsEventHandler: Any
 EventType: Any
 EventPriority: Any
 Event: Any
@@ -70,6 +71,9 @@ try:
         EventBus as _LoadedEventBus,
     )
     from sagestrike.event_bus import (
+        EventHandler as _LoadedEventHandler,
+    )
+    from sagestrike.event_bus import (
         EventPriority as _SsEventPriority,
     )
     from sagestrike.event_bus import (
@@ -80,12 +84,14 @@ try:
     EventPriority = _SsEventPriority
     EventType = _SsEventType
     _SsEventBus = _LoadedEventBus
+    _SsEventHandler = _LoadedEventHandler
     _SAGESTRIKE_AVAILABLE = True
 except ImportError:
     Event = _FallbackEvent
     EventPriority = _FallbackEventPriority
     EventType = _FallbackEventType
     _SsEventBus = None
+    _SsEventHandler = None
     _SAGESTRIKE_AVAILABLE = False
 
 
@@ -206,9 +212,16 @@ class WarRoomManager:
                 redis_url=settings.REDIS_URL,
                 service_name="warroom-manager",
             )
-            _sub = self.bus.subscribe("*", self.handle_bus_event)
-            if _sub is not None:
-                await _sub
+            if _SsEventHandler is not None:
+
+                class _WarRoomBusHandler(_SsEventHandler):
+                    def __init__(self, callback: Any) -> None:
+                        self._callback = callback
+
+                    async def handle(self, event: Any) -> None:
+                        await self._callback(event)
+
+                self.bus.subscribe_all(_WarRoomBusHandler(self.handle_bus_event))
             logger.info("📡 WarRoomManager connected to SageStrike EventBus")
         except Exception as e:
             logger.info(f"WarRoomManager running in autonomous standalone mode: {e}")

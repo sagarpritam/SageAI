@@ -1,3 +1,4 @@
+import importlib
 import logging
 import os
 
@@ -20,7 +21,7 @@ def _fetch_vault_secret(key: str) -> str | None:
     aws_secret_name = os.getenv("AWS_SECRET_NAME")
     if aws_secret_name:
         try:
-            import boto3
+            boto3 = importlib.import_module("boto3")
 
             client = boto3.client(
                 "secretsmanager", region_name=os.getenv("AWS_REGION", "us-east-1")
@@ -37,11 +38,12 @@ def _fetch_vault_secret(key: str) -> str | None:
     azure_vault_url = os.getenv("AZURE_VAULT_URL")
     if azure_vault_url:
         try:
-            from azure.identity import DefaultAzureCredential
-            from azure.keyvault.secrets import SecretClient
+            azure_identity = importlib.import_module("azure.identity")
+            azure_secrets = importlib.import_module("azure.keyvault.secrets")
 
-            client = SecretClient(
-                vault_url=azure_vault_url, credential=DefaultAzureCredential()
+            client = azure_secrets.SecretClient(
+                vault_url=azure_vault_url,
+                credential=azure_identity.DefaultAzureCredential(),
             )
             return client.get_secret(key).value
         except Exception as e:

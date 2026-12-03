@@ -250,7 +250,7 @@ class EBPFAgentService:
         3. Isolates container cgroup.
         4. Anchors forensic record into cryptographic Merkle audit chain.
         """
-        quarantine_record = {
+        quarantine_record: Dict[str, Any] = {
             "pid": pid,
             "reason": reason,
             "quarantined_at": datetime.now(timezone.utc).isoformat(),

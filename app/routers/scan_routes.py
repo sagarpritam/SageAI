@@ -1,6 +1,7 @@
 import logging
 import time
 from datetime import datetime, timezone
+from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from pydantic import BaseModel, Field
@@ -119,7 +120,11 @@ async def create_scan(
                 findings=[Vulnerability(**f) for f in findings_data]
                 if findings_data
                 else [],
-                risk_summary=RiskSummary(**risk),
+                risk_summary=RiskSummary(
+                    risk_score=int(risk["risk_score"]),
+                    risk_level=str(risk["risk_level"]),
+                    total_findings=int(risk["total_findings"]),
+                ),
                 is_authorized=bool(existing_scan.is_authorized),
             )
 
@@ -248,7 +253,11 @@ async def create_scan(
         findings=[Vulnerability(**f) for f in formatted_findings]
         if formatted_findings
         else [],
-        risk_summary=RiskSummary(**risk),
+        risk_summary=RiskSummary(
+            risk_score=int(risk["risk_score"]),
+            risk_level=str(risk["risk_level"]),
+            total_findings=int(risk["total_findings"]),
+        ),
         is_authorized=bool(scan.is_authorized),
     )
 
@@ -351,7 +360,7 @@ async def get_scan(
                 "recommendations": [],
             }
 
-        nodes = [
+        nodes: list[dict[str, Any]] = [
             {
                 "id": "target",
                 "name": scan.target,
@@ -415,7 +424,11 @@ async def get_scan(
         timestamp=scan.created_at,
         findings=[Vulnerability(**f) for f in findings],
         analyzed_findings=list(findings),
-        risk_summary=RiskSummary(**risk),
+        risk_summary=RiskSummary(
+            risk_score=int(risk["risk_score"]),
+            risk_level=str(risk["risk_level"]),
+            total_findings=int(risk["total_findings"]),
+        ),
         report=report_data,
         graph=graph_data,
     )

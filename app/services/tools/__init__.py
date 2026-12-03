@@ -10,7 +10,7 @@ from .sast_scanner import SASTScanner
 from .ssl_scanner_tool import SslScannerTool
 
 # Instantiate tools
-TOOLS = [
+TOOLS: list[BaseTool] = [
     NmapScannerTool(),
     SslScannerTool(),
     DnsScannerTool(),

@@ -97,9 +97,17 @@ class MultiAgentOrchestrator:
         t0 = datetime.now(timezone.utc)
         logger.info("[MultiAgent] Phase 2: ScannerAgent starting")
         # Scan the primary target + top interesting hosts from recon
-        interesting = recon_result.get("ai_summary", {}).get("interesting_hosts", [])[
-            :3
-        ]
+        ai_summary = recon_result.get("ai_summary")
+        raw_interesting = (
+            ai_summary.get("interesting_hosts", [])
+            if isinstance(ai_summary, dict)
+            else []
+        )
+        interesting = (
+            [str(h) for h in raw_interesting[:3]]
+            if isinstance(raw_interesting, list)
+            else []
+        )
         primary_targets = list(
             dict.fromkeys([target] + interesting)
         )  # dedupe, preserve order

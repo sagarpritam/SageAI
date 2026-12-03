@@ -8,13 +8,14 @@ import json
 import logging
 import sys
 from datetime import datetime, timezone
+from typing import Any
 
 
 class JSONFormatter(logging.Formatter):
     """Format log records as JSON lines."""
 
     def format(self, record: logging.LogRecord) -> str:
-        log_entry = {
+        log_entry: dict[str, Any] = {
             "timestamp": datetime.now(timezone.utc).isoformat(),
             "level": record.levelname,
             "logger": record.name,

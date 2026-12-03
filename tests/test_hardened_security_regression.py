@@ -9,9 +9,9 @@ Validates the security controls implemented across SageAI:
 """
 
 import pytest
-from fastapi import HTTPException
+from fastapi import HTTPException, Request
 from httpx import ASGITransport, AsyncClient
-from passlib.hash import pbkdf2_sha256
+from passlib.context import CryptContext
 
 from app.core.rate_limit import limiter
 from app.core.security import (
@@ -46,7 +46,10 @@ class TestPasswordSecurityRegression:
         assert needs_rehash(modern_hash) is False
 
         # Legacy 29,000-round PBKDF2 hash -> MUST trigger rehash
-        legacy_hash = pbkdf2_sha256.using(rounds=29000).hash(raw_password)
+        legacy_ctx = CryptContext(
+            schemes=["pbkdf2_sha256"], pbkdf2_sha256__default_rounds=29000
+        )
+        legacy_hash = legacy_ctx.hash(raw_password)
         assert "$29000$" in legacy_hash
         assert verify_password(raw_password, legacy_hash) is True
         assert needs_rehash(legacy_hash) is True
@@ -99,23 +102,24 @@ class TestRoleAuthorizationRegression:
     async def test_admin_role_requirement_enforcement(self):
         """Verify require_role strictly blocks non-admin users with HTTP 403 Forbidden."""
         admin_guard = require_role("admin")
+        dummy_request = Request({"type": "http", "headers": []})
 
         # 1. Admin user -> Allowed
         admin_user = {"sub": "usr-admin", "role": "admin", "org": "org-1"}
-        result = await admin_guard(request=None, current_user=admin_user)
+        result = await admin_guard(request=dummy_request, current_user=admin_user)
         assert result["role"] == "admin"
 
         # 2. Regular member user -> Blocked with 403
         member_user = {"sub": "usr-member", "role": "member", "org": "org-1"}
         with pytest.raises(HTTPException) as exc:
-            await admin_guard(request=None, current_user=member_user)
+            await admin_guard(request=dummy_request, current_user=member_user)
         assert exc.value.status_code == 403
         assert "Requires" in exc.value.detail or "Forbidden" in exc.value.detail
 
         # 3. Readonly analyst user -> Blocked with 403
         analyst_user = {"sub": "usr-analyst", "role": "analyst", "org": "org-1"}
         with pytest.raises(HTTPException) as exc:
-            await admin_guard(request=None, current_user=analyst_user)
+            await admin_guard(request=dummy_request, current_user=analyst_user)
         assert exc.value.status_code == 403
 
 

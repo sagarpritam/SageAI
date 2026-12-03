@@ -126,9 +126,9 @@ class LabyrinthDeceptionEngine:
 
         now = time.time()
         # Initialize or retrieve adversary session
-        session = self._adversary_sessions.get(adversary_ip)
-        if not session:
-            session = {
+        session: Optional[Dict[str, Any]] = self._adversary_sessions.get(adversary_ip)
+        if session is None:
+            new_session: Dict[str, Any] = {
                 "adversary_ip": adversary_ip,
                 "labyrinth_id": labyrinth_id,
                 "first_seen": now,
@@ -138,6 +138,7 @@ class LabyrinthDeceptionEngine:
                 "canary_tokens_touched": [],
                 "total_delay_injected_sec": 0.0,
             }
+            session = new_session
             self._adversary_sessions[adversary_ip] = session
             maze["adversaries_trapped"] += 1
 

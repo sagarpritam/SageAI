@@ -3,6 +3,7 @@ SageStrike Event Bus - Distributed event processing with Kafka and Redis
 """
 
 import asyncio
+import importlib
 import inspect
 import json
 import logging
@@ -13,8 +14,13 @@ from enum import Enum
 from typing import Any, Callable, Dict, List, Optional
 
 import redis.asyncio as redis
-from kafka import KafkaConsumer, KafkaProducer
-from kafka.admin import KafkaAdminClient, NewTopic
+
+_kafka = importlib.import_module("kafka")
+_kafka_admin = importlib.import_module("kafka.admin")
+KafkaConsumer: Any = _kafka.KafkaConsumer
+KafkaProducer: Any = _kafka.KafkaProducer
+KafkaAdminClient: Any = _kafka_admin.KafkaAdminClient
+NewTopic: Any = _kafka_admin.NewTopic
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("sagestrike.events")
@@ -106,9 +112,9 @@ class EventBus:
         self.redis_url = redis_url
 
         # Kafka setup
-        self.kafka_producer: Optional[KafkaProducer] = None
-        self.kafka_consumer: Optional[KafkaConsumer] = None
-        self.kafka_admin: Optional[KafkaAdminClient] = None
+        self.kafka_producer: Any = None
+        self.kafka_consumer: Any = None
+        self.kafka_admin: Any = None
 
         # Redis setup
         self.redis_client: Optional[redis.Redis] = None
@@ -129,7 +135,7 @@ class EventBus:
         self.kafka_producer = KafkaProducer(
             bootstrap_servers=self.kafka_brokers,
             value_serializer=lambda v: json.dumps(v).encode("utf-8"),
-            key_serializer=lambda v: v.encode("utf-8") if v else None,
+            key_serializer=lambda v: str(v).encode("utf-8") if v is not None else None,
             acks="all",
             retries=3,
             compression_type="gzip",
@@ -253,7 +259,7 @@ class EventBus:
         # Create consumer
         self.kafka_consumer = KafkaConsumer(
             bootstrap_servers=self.kafka_brokers,
-            value_deserializer=lambda v: json.loads(v.decode("utf-8")),
+            value_deserializer=lambda v: json.loads(v.decode("utf-8")) if v else None,
             group_id=f"{self.service_name}-consumers",
             auto_offset_reset="latest",
             enable_auto_commit=True,

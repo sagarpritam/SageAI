@@ -95,6 +95,7 @@ class DeveloperAgent:
 
         # 3. Generate patch with retries
         patched_code = None
+        guardrail_result: Optional[Dict[str, Any]] = None
         for attempt in range(1, self.MAX_RETRIES + 1):
             logger.info(f"  Attempt {attempt}/{self.MAX_RETRIES} to generate patch...")
 

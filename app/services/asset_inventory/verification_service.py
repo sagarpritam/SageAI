@@ -179,6 +179,8 @@ async def verify_asset_ownership(
             domain = domain[len(prefix) :]
     domain = domain.split("/")[0].split(":")[0]
     token = asset.verification_token
+    if not token:
+        return False, "Missing verification token."
 
     # 1. DNS method
     if method in ("dns", "dns_txt", None):

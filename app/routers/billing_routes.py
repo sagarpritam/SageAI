@@ -1,6 +1,7 @@
 """Stripe billing service — subscriptions and checkout."""
 
 import logging
+from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from sqlalchemy import select
@@ -64,7 +65,7 @@ async def create_checkout_session(
     customer_id = org.stripe_customer_id
 
     try:
-        session_params = {
+        session_params: dict[str, Any] = {
             "payment_method_types": ["card"],
             "line_items": [{"price": PLAN_PRICES[plan], "quantity": 1}],
             "mode": "subscription",
