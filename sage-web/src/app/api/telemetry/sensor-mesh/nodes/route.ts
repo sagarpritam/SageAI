@@ -1,7 +1,4 @@
-import { NextResponse } from "next/server";
-import { fetchBackend, safeUpstreamJson } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+import { proxyWithFallback } from "@/lib/backend-proxy";
 
 const FALLBACK_SENSOR_NODES = {
   total_nodes_returned: 112,
@@ -64,16 +61,5 @@ const FALLBACK_SENSOR_NODES = {
 };
 
 export async function GET() {
-  try {
-    const res = await fetchBackend(`${BACKEND}/api/telemetry/sensor-mesh/nodes`, {
-      cache: "no-store",
-    });
-    if (!res.ok) {
-      return NextResponse.json(FALLBACK_SENSOR_NODES);
-    }
-    const data = await safeUpstreamJson(res, FALLBACK_SENSOR_NODES);
-    return NextResponse.json(data);
-  } catch {
-    return NextResponse.json(FALLBACK_SENSOR_NODES);
-  }
+  return proxyWithFallback("/api/telemetry/sensor-mesh/nodes", FALLBACK_SENSOR_NODES);
 }

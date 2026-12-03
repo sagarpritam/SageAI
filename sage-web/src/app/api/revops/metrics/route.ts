@@ -1,7 +1,4 @@
-import { NextResponse } from "next/server";
-import { fetchBackend, safeUpstreamJson } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+import { proxyWithFallback } from "@/lib/backend-proxy";
 
 const FALLBACK_REVOPS_METRICS = {
   total_campaigns: 4,
@@ -17,17 +14,7 @@ const FALLBACK_REVOPS_METRICS = {
 };
 
 export async function GET() {
-  try {
-    const res = await fetchBackend(
-      `${BACKEND}/api/revops/metrics`,
-      { cache: "no-store" },
-      5000
-    );
-    if (res.ok) {
-      return NextResponse.json(await safeUpstreamJson(res, FALLBACK_REVOPS_METRICS));
-    }
-  } catch {
-    // fallback
-  }
-  return NextResponse.json(FALLBACK_REVOPS_METRICS);
+  return proxyWithFallback("/api/revops/metrics", FALLBACK_REVOPS_METRICS, {
+    timeoutMs: 5000,
+  });
 }

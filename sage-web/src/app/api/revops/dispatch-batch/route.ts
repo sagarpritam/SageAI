@@ -1,7 +1,5 @@
-import { NextRequest, NextResponse } from "next/server";
-import { fetchBackend, safeUpstreamJson } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+import { NextRequest } from "next/server";
+import { proxyWithFallback } from "@/lib/backend-proxy";
 
 const FALLBACK_BATCH_DISPATCH = {
   batch_dispatch_status: "SUCCESSFULLY_TRANSMITTED",
@@ -18,22 +16,10 @@ const FALLBACK_BATCH_DISPATCH = {
 };
 
 export async function POST(req: NextRequest) {
-  try {
-    const body = await req.json().catch(() => ({}));
-    const res = await fetchBackend(
-      `${BACKEND}/api/revops/dispatch-batch`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-      },
-      5000
-    );
-    if (res.ok) {
-      return NextResponse.json(await safeUpstreamJson(res, FALLBACK_BATCH_DISPATCH));
-    }
-  } catch {
-    // fallback
-  }
-  return NextResponse.json(FALLBACK_BATCH_DISPATCH);
+  const body = await req.json().catch(() => ({}));
+  return proxyWithFallback(
+    "/api/revops/dispatch-batch",
+    FALLBACK_BATCH_DISPATCH,
+    { method: "POST", body, timeoutMs: 5000, req }
+  );
 }

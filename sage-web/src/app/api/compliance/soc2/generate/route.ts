@@ -1,7 +1,4 @@
-import { NextResponse } from "next/server";
-import { fetchBackend, safeUpstreamJson } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+import { proxyWithFallback } from "@/lib/backend-proxy";
 
 const FALLBACK_GENERATE = {
   status: "BUNDLE_GENERATED",
@@ -35,17 +32,7 @@ const FALLBACK_GENERATE = {
 };
 
 export async function POST() {
-  try {
-    const res = await fetchBackend(`${BACKEND}/api/compliance/soc2/generate`, {
-      method: "POST",
-      cache: "no-store",
-    });
-    if (!res.ok) {
-      return NextResponse.json(FALLBACK_GENERATE);
-    }
-    const data = await safeUpstreamJson(res, FALLBACK_GENERATE);
-    return NextResponse.json(data);
-  } catch {
-    return NextResponse.json(FALLBACK_GENERATE);
-  }
+  return proxyWithFallback("/api/compliance/soc2/generate", FALLBACK_GENERATE, {
+    method: "POST",
+  });
 }

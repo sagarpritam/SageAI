@@ -1,7 +1,4 @@
-import { NextResponse } from "next/server";
-import { fetchBackend, safeUpstreamJson } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+import { proxyWithFallback } from "@/lib/backend-proxy";
 
 const LEADS_MAP: Record<
   string,
@@ -79,23 +76,14 @@ export async function POST(req: Request) {
 
   const leadId = typeof body.lead_id === "string" ? body.lead_id : "LEAD-APEX-01";
 
-  try {
-    const res = await fetchBackend(
-      `${BACKEND}/api/revops/generate-invite`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ lead_id: leadId }),
-        cache: "no-store",
-      },
-      5000
-    );
-    if (res.ok) {
-      return NextResponse.json(await safeUpstreamJson(res, buildFallbackInvite(leadId)));
+  return proxyWithFallback(
+    "/api/revops/generate-invite",
+    () => buildFallbackInvite(leadId),
+    {
+      method: "POST",
+      body: { lead_id: leadId },
+      timeoutMs: 5000,
+      req,
     }
-  } catch {
-    // fallback
-  }
-
-  return NextResponse.json(buildFallbackInvite(leadId));
+  );
 }

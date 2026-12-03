@@ -1,7 +1,4 @@
-import { NextResponse } from "next/server";
-import { fetchBackend, safeUpstreamJson } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+import { proxyWithFallback } from "@/lib/backend-proxy";
 
 const FALLBACK_DRIP_RUN = {
   campaign_run_status: "COMPLETED_SUCCESSFULLY",
@@ -40,22 +37,10 @@ const FALLBACK_DRIP_RUN = {
 };
 
 export async function POST() {
-  try {
-    const res = await fetchBackend(
-      `${BACKEND}/api/revops/run-drip`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-      },
-      5000
-    );
-    if (res.ok) {
-      return NextResponse.json(await safeUpstreamJson(res, FALLBACK_DRIP_RUN));
-    }
-  } catch {
-    // fallback
-  }
-
-  return NextResponse.json(FALLBACK_DRIP_RUN);
+  return proxyWithFallback("/api/revops/run-drip", FALLBACK_DRIP_RUN, {
+    method: "POST",
+    body: {},
+    timeoutMs: 5000,
+  });
 }
 

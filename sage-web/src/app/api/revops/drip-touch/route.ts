@@ -1,7 +1,5 @@
 import { NextResponse } from "next/server";
-import { fetchBackend, safeUpstreamJson } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+import { proxyWithFallback } from "@/lib/backend-proxy";
 
 interface DripTouchPayload {
   lead_id?: string;
@@ -45,23 +43,15 @@ export async function POST(req: Request) {
     timestamp: Date.now() / 1000,
   };
 
-  try {
-    const res = await fetchBackend(
-      `${BACKEND}/api/revops/drip-touch`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ lead_id, touch_number }),
-      },
-      5000
-    );
-    if (res.ok) {
-      return NextResponse.json(await safeUpstreamJson(res, fallback));
+  return proxyWithFallback(
+    "/api/revops/drip-touch",
+    fallback,
+    {
+      method: "POST",
+      body: { lead_id, touch_number },
+      timeoutMs: 5000,
+      req,
     }
-  } catch {
-    // fallback
-  }
-
-  return NextResponse.json(fallback);
+  );
 }
 

@@ -1,7 +1,4 @@
-import { NextResponse } from "next/server";
-import { fetchBackend, safeUpstreamJson } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+import { proxyWithFallback } from "@/lib/backend-proxy";
 
 const FALLBACK_SOC2_EVIDENCE = {
   status: "EVIDENCE_COLLECTED",
@@ -66,16 +63,5 @@ const FALLBACK_SOC2_EVIDENCE = {
 };
 
 export async function GET() {
-  try {
-    const res = await fetchBackend(`${BACKEND}/api/compliance/soc2/evidence`, {
-      cache: "no-store",
-    });
-    if (!res.ok) {
-      return NextResponse.json(FALLBACK_SOC2_EVIDENCE);
-    }
-    const data = await safeUpstreamJson(res, FALLBACK_SOC2_EVIDENCE);
-    return NextResponse.json(data);
-  } catch {
-    return NextResponse.json(FALLBACK_SOC2_EVIDENCE);
-  }
+  return proxyWithFallback("/api/compliance/soc2/evidence", FALLBACK_SOC2_EVIDENCE);
 }

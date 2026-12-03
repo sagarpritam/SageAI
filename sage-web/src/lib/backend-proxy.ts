@@ -174,3 +174,68 @@ export async function proxyToBackend(
     return offlineBackendResponse(offlineMessage);
   }
 }
+
+/**
+ * Proxy a Next.js API route to the FastAPI backend with service-JWT forwarding,
+ * returning the provided fallback JSON payload when offline or non-OK.
+ */
+export async function proxyWithFallback<T>(
+  backendPath: string,
+  fallback: T | (() => T),
+  options: Omit<
+    ProxyToBackendOptions,
+    "requireAuth" | "invalidResponseMessage" | "offlineMessage" | "errorFallbackMessage" | "okFallback"
+  > = {}
+): Promise<NextResponse> {
+  const resolveFallback = (): T =>
+    typeof fallback === "function" ? (fallback as () => T)() : fallback;
+
+  const {
+    method = "GET",
+    body,
+    timeoutMs = 10000,
+    allowBearerHeader = false,
+    req,
+  } = options;
+
+  let userJwt: string | undefined;
+  try {
+    const cookieStore = await cookies();
+    userJwt = cookieStore.get("sageai_jwt")?.value;
+  } catch {
+    userJwt = undefined;
+  }
+  if (!userJwt && allowBearerHeader && req) {
+    const authHeader = req.headers.get("authorization");
+    if (authHeader?.startsWith("Bearer ")) {
+      userJwt = authHeader.slice(7).trim() || undefined;
+    }
+  }
+
+  const extraHeaders: Record<string, string> = {};
+  if (body !== undefined) {
+    extraHeaders["Content-Type"] = "application/json";
+  }
+  const headers = await buildBackendAuthHeaders(userJwt, extraHeaders);
+  const normalizedPath = backendPath.startsWith("/") ? backendPath : `/${backendPath}`;
+
+  try {
+    const res = await fetchBackend(
+      `${resolveBackendUrl()}${normalizedPath}`,
+      {
+        method,
+        headers,
+        cache: "no-store",
+        ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
+      },
+      timeoutMs
+    );
+    if (!res.ok) {
+      return NextResponse.json(resolveFallback());
+    }
+    const data = await safeUpstreamJson<T>(res, resolveFallback());
+    return NextResponse.json(data);
+  } catch {
+    return NextResponse.json(resolveFallback());
+  }
+}

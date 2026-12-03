@@ -1,7 +1,4 @@
-import { NextResponse } from "next/server";
-import { fetchBackend, safeUpstreamJson } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+import { proxyWithFallback } from "@/lib/backend-proxy";
 
 const FALLBACK_LEADS = {
   leads: [
@@ -103,17 +100,8 @@ export async function GET(req: Request) {
       : FALLBACK_LEADS.leads,
   };
 
-  try {
-    const res = await fetchBackend(
-      `${BACKEND}/api/revops/leads${query}`,
-      { cache: "no-store" },
-      5000
-    );
-    if (res.ok) {
-      return NextResponse.json(await safeUpstreamJson(res, filteredFallback));
-    }
-  } catch {
-    // fallback
-  }
-  return NextResponse.json(filteredFallback);
+  return proxyWithFallback(`/api/revops/leads${query}`, filteredFallback, {
+    timeoutMs: 5000,
+    req,
+  });
 }

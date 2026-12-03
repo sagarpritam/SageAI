@@ -1,7 +1,4 @@
-import { NextResponse } from "next/server";
-import { fetchBackend, safeUpstreamJson } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+import { proxyWithFallback } from "@/lib/backend-proxy";
 
 const FALLBACK_CONTROLS = [
   {
@@ -87,14 +84,5 @@ const FALLBACK_CONTROLS = [
 ];
 
 export async function GET() {
-  try {
-    const res = await fetchBackend(`${BACKEND}/api/compliance/soc2-auditor/controls`);
-    if (res.ok) {
-      const data = await safeUpstreamJson(res, FALLBACK_CONTROLS);
-      return NextResponse.json(data);
-    }
-  } catch (e: unknown) {
-    console.warn("Using fallback SOC 2 controls:", e);
-  }
-  return NextResponse.json(FALLBACK_CONTROLS);
+  return proxyWithFallback("/api/compliance/soc2-auditor/controls", FALLBACK_CONTROLS);
 }

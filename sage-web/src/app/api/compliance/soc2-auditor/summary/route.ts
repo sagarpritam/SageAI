@@ -1,7 +1,4 @@
-import { NextResponse } from "next/server";
-import { fetchBackend, safeUpstreamJson } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+import { proxyWithFallback } from "@/lib/backend-proxy";
 
 const FALLBACK_SUMMARY = {
   room_id: "ROOM-SOC2-AICPA-LIVE-2026",
@@ -18,14 +15,5 @@ const FALLBACK_SUMMARY = {
 };
 
 export async function GET() {
-  try {
-    const res = await fetchBackend(`${BACKEND}/api/compliance/soc2-auditor/summary`);
-    if (res.ok) {
-      const data = await safeUpstreamJson(res, FALLBACK_SUMMARY);
-      return NextResponse.json(data);
-    }
-  } catch (e: unknown) {
-    console.warn("Using fallback SOC 2 auditor summary:", e);
-  }
-  return NextResponse.json(FALLBACK_SUMMARY);
+  return proxyWithFallback("/api/compliance/soc2-auditor/summary", FALLBACK_SUMMARY);
 }

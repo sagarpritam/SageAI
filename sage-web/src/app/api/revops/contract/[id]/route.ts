@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { fetchBackend, safeUpstreamJson } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+import { proxyWithFallback } from "@/lib/backend-proxy";
+import { isValidResourceId } from "@/lib/proxy-utils";
 
 const FALLBACK_CONTRACT = {
   contract_id: "SLA-LEAD-APEX-01-AFE9A0E2",
@@ -38,17 +37,12 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
-  try {
-    const res = await fetchBackend(
-      `${BACKEND}/api/revops/contract/${id}`,
-      { cache: "no-store" },
-      5000
-    );
-    if (res.ok) {
-      return NextResponse.json(await safeUpstreamJson(res, FALLBACK_CONTRACT));
-    }
-  } catch {
-    // fallback
+  if (!isValidResourceId(id)) {
+    return NextResponse.json({ error: "Invalid contract ID" }, { status: 400 });
   }
-  return NextResponse.json({ ...FALLBACK_CONTRACT, lead_id: id });
+  return proxyWithFallback(
+    `/api/revops/contract/${encodeURIComponent(id)}`,
+    () => ({ ...FALLBACK_CONTRACT, lead_id: id }),
+    { timeoutMs: 5000 }
+  );
 }

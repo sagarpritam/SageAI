@@ -1,7 +1,5 @@
-import { NextRequest, NextResponse } from "next/server";
-import { fetchBackend, safeUpstreamJson } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+import { NextRequest } from "next/server";
+import { proxyWithFallback } from "@/lib/backend-proxy";
 
 const FALLBACK_INGEST = {
   status: "EVENT_INGESTED",
@@ -21,20 +19,10 @@ const FALLBACK_INGEST = {
 };
 
 export async function POST(req: NextRequest) {
-  try {
-    const body = await req.json();
-    const res = await fetchBackend(`${BACKEND}/api/telemetry/sensor-mesh/ingest`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-      cache: "no-store",
-    });
-    if (!res.ok) {
-      return NextResponse.json(FALLBACK_INGEST);
-    }
-    const data = await safeUpstreamJson(res, FALLBACK_INGEST);
-    return NextResponse.json(data);
-  } catch {
-    return NextResponse.json(FALLBACK_INGEST);
-  }
+  const body = await req.json().catch(() => ({}));
+  return proxyWithFallback("/api/telemetry/sensor-mesh/ingest", FALLBACK_INGEST, {
+    method: "POST",
+    body,
+    req,
+  });
 }

@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { fetchBackend, safeUpstreamJson } from "@/lib/proxy-utils";
-
-const BACKEND = process.env.BACKEND_URL || "http://localhost:8000";
+import { proxyWithFallback } from "@/lib/backend-proxy";
+import { isValidResourceId } from "@/lib/proxy-utils";
 
 const FALLBACK_SIGN_RESULT = {
   contract_id: "SLA-LEAD-APEX-01-AFE9A0E2",
@@ -21,22 +20,13 @@ export async function POST(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
-  try {
-    const body = await req.json().catch(() => ({}));
-    const res = await fetchBackend(
-      `${BACKEND}/api/revops/contract/${id}/sign`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-      },
-      5000
-    );
-    if (res.ok) {
-      return NextResponse.json(await safeUpstreamJson(res, FALLBACK_SIGN_RESULT));
-    }
-  } catch {
-    // fallback
+  if (!isValidResourceId(id)) {
+    return NextResponse.json({ error: "Invalid contract ID" }, { status: 400 });
   }
-  return NextResponse.json({ ...FALLBACK_SIGN_RESULT, lead_id: id });
+  const body = await req.json().catch(() => ({}));
+  return proxyWithFallback(
+    `/api/revops/contract/${encodeURIComponent(id)}/sign`,
+    () => ({ ...FALLBACK_SIGN_RESULT, lead_id: id }),
+    { method: "POST", body, timeoutMs: 5000, req }
+  );
 }
