@@ -16,7 +16,6 @@ build/
 !.env.example
 !.env.production.example
 !.env*.example
-!frontend/.env.production
 
 # Database
 *.db
@@ -35,9 +34,8 @@ Thumbs.db
 
 # Node / Frontend
 node_modules/
-frontend/dist/
-frontend/.env
 sage-web/.next/
+sage-web/openapi.json
 sage-web/build*.txt
 sage-web/build*.log
 sage-web/err*.txt
