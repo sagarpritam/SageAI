@@ -24,10 +24,19 @@ export function ScheduleManager() {
 
   const fetchSchedules = () => {
     setLoading(true);
+    setErrorMsg(null);
     axios
       .get("/api/schedules")
       .then((r) => setSchedules(Array.isArray(r.data) ? r.data : []))
-      .catch(() => setSchedules([]))
+      .catch((e: unknown) => {
+        setSchedules([]);
+        const msg = axios.isAxiosError(e)
+          ? e.response?.data?.detail || e.response?.data?.error || e.message
+          : e instanceof Error
+          ? e.message
+          : "Failed to load schedules";
+        setErrorMsg(msg || "Failed to load schedules");
+      })
       .finally(() => setLoading(false));
   };
 
@@ -129,8 +138,14 @@ export function ScheduleManager() {
           <h3 className="text-sm font-bold text-zinc-400 flex items-center gap-2">
             <Clock className="w-4 h-4" /> Active Schedules
           </h3>
-          <button onClick={fetchSchedules} className="text-zinc-500 hover:text-emerald-400 transition-colors" aria-label="Refresh schedules">
-            <RefreshCw className="w-4 h-4" />
+          <button
+            type="button"
+            onClick={fetchSchedules}
+            disabled={loading}
+            className="text-zinc-500 hover:text-emerald-400 transition-colors disabled:opacity-50"
+            aria-label="Refresh schedules"
+          >
+            <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} />
           </button>
         </div>
         {loading ? (

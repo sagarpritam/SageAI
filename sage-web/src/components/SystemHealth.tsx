@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Activity, Server, Database, Clock, Loader2, Wifi, WifiOff } from "lucide-react";
+import { Activity, Server, Database, Clock, Loader2, Wifi, WifiOff, RefreshCw } from "lucide-react";
 import axios from "axios";
 
 interface HealthData {
@@ -39,9 +39,11 @@ const formatUptime = (seconds: number) => {
 export function SystemHealth() {
   const [health, setHealth] = useState<HealthData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const [lastCheck, setLastCheck] = useState<Date | null>(null);
 
-  const fetchHealth = async () => {
+  const fetchHealth = async (manual = false) => {
+    if (manual) setRefreshing(true);
     try {
       const { data } = await axios.get("/api/health");
       setHealth(data);
@@ -51,6 +53,7 @@ export function SystemHealth() {
       setLastCheck(new Date());
     } finally {
       setLoading(false);
+      if (manual) setRefreshing(false);
     }
   };
 
@@ -147,11 +150,22 @@ export function SystemHealth() {
             </p>
           </div>
         </div>
-        {(health?.platform_version || health?.version) && (
-          <span className="text-xs font-mono px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 text-emerald-400">
-            v{health?.platform_version || health?.version}
-          </span>
-        )}
+        <div className="flex items-center gap-2">
+          {(health?.platform_version || health?.version) && (
+            <span className="text-xs font-mono px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 text-emerald-400">
+              v{health?.platform_version || health?.version}
+            </span>
+          )}
+          <button
+            type="button"
+            onClick={() => fetchHealth(true)}
+            disabled={refreshing}
+            aria-label="Refresh system health"
+            className="p-1.5 rounded-lg border border-zinc-700 hover:bg-zinc-800 text-zinc-300 disabled:opacity-50 transition-colors"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? "animate-spin" : ""}`} />
+          </button>
+        </div>
       </div>
 
       {/* Service Cards */}
