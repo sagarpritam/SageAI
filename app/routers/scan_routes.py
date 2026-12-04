@@ -37,6 +37,32 @@ router = APIRouter(prefix="/scan", tags=["Scanning"])
 logger = logging.getLogger("SageAI.scan")
 
 
+def _to_risk_summary(risk: dict[str, Any]) -> RiskSummary:
+    """Build a typed RiskSummary from an untyped risk engine dictionary."""
+    return RiskSummary(
+        risk_score=int(risk["risk_score"]),
+        risk_level=str(risk["risk_level"]),
+        total_findings=int(risk["total_findings"]),
+    )
+
+
+def _build_scan_response(
+    scan: Scan,
+    findings_data: list[dict[str, Any]],
+    risk: dict[str, Any],
+) -> ScanResponse:
+    """Construct a ScanResponse consistently across sync and idempotent returns."""
+    return ScanResponse(
+        id=scan.id,
+        target=scan.target,
+        status=scan.status,
+        timestamp=scan.created_at,
+        findings=[Vulnerability(**f) for f in findings_data] if findings_data else [],
+        risk_summary=_to_risk_summary(risk),
+        is_authorized=scan.is_authorized,
+    )
+
+
 @router.post("", response_model=ScanResponse, status_code=status.HTTP_201_CREATED)
 @limiter.limit(settings.RATE_LIMIT_SCAN)
 async def create_scan(
@@ -112,21 +138,7 @@ async def create_scan(
             )
             findings_data = existing_scan.get_findings()
             risk = calculate_risk(findings_data)
-            return ScanResponse(
-                id=existing_scan.id,
-                target=existing_scan.target,
-                status=existing_scan.status,
-                timestamp=existing_scan.created_at,
-                findings=[Vulnerability(**f) for f in findings_data]
-                if findings_data
-                else [],
-                risk_summary=RiskSummary(
-                    risk_score=int(risk["risk_score"]),
-                    risk_level=str(risk["risk_level"]),
-                    total_findings=int(risk["total_findings"]),
-                ),
-                is_authorized=bool(existing_scan.is_authorized),
-            )
+            return _build_scan_response(existing_scan, findings_data, risk)
 
     # Create scan record
     scan = Scan(
@@ -245,21 +257,7 @@ async def create_scan(
         except Exception as alert_err:
             logger.warning(f"Failed to dispatch alerts for scan {scan.id}: {alert_err}")
 
-    return ScanResponse(
-        id=scan.id,
-        target=scan.target,
-        status=scan.status,
-        timestamp=scan.created_at,
-        findings=[Vulnerability(**f) for f in formatted_findings]
-        if formatted_findings
-        else [],
-        risk_summary=RiskSummary(
-            risk_score=int(risk["risk_score"]),
-            risk_level=str(risk["risk_level"]),
-            total_findings=int(risk["total_findings"]),
-        ),
-        is_authorized=bool(scan.is_authorized),
-    )
+    return _build_scan_response(scan, formatted_findings, risk)
 
 
 @router.get("/fleet/status")
@@ -424,11 +422,7 @@ async def get_scan(
         timestamp=scan.created_at,
         findings=[Vulnerability(**f) for f in findings],
         analyzed_findings=list(findings),
-        risk_summary=RiskSummary(
-            risk_score=int(risk["risk_score"]),
-            risk_level=str(risk["risk_level"]),
-            total_findings=int(risk["total_findings"]),
-        ),
+        risk_summary=_to_risk_summary(risk),
         report=report_data,
         graph=graph_data,
     )

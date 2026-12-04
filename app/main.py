@@ -1097,7 +1097,7 @@ async def worker_fleet_readiness_probe():
                 DeadLetterJob.status == "pending"
             )
         )
-        pending_dlq = int(dlq_res.scalar() or 0)
+        pending_dlq = dlq_res.scalar() or 0
 
     return {
         **fleet_stat,

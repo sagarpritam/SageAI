@@ -1,4 +1,5 @@
 import logging
+import time
 from typing import Any
 from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
 
@@ -209,10 +210,6 @@ def get_db_pool_status() -> dict[str, Any]:
 
 async def check_db_connectivity() -> dict[str, Any]:
     """Execute a low-overhead probe against the database and measure round-trip latency in ms."""
-    import time
-
-    from sqlalchemy import text
-
     start_time = time.perf_counter()
     ok = True
     error_msg = None

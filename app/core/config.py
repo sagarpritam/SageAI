@@ -93,7 +93,7 @@ class Settings(BaseSettings):
         raw = os.getenv("SAGEAI_ENABLE_LABS")
         if raw is not None:
             return raw.strip().lower() in ("true", "1", "yes", "on")
-        return bool(self.SAGEAI_ENABLE_LABS)
+        return self.SAGEAI_ENABLE_LABS
 
     @field_validator("DEBUG", mode="before")
     @classmethod

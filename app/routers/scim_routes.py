@@ -109,7 +109,7 @@ async def list_scim_users(
         query = query.where(SCIMIdentity.user_name == quoted.lower())
 
     count_stmt = select(func.count()).select_from(query.subquery())
-    total_results = int((await db.execute(count_stmt)).scalar() or 0)
+    total_results = (await db.execute(count_stmt)).scalar() or 0
 
     page_query = (
         query.order_by(SCIMIdentity.created_at.desc())

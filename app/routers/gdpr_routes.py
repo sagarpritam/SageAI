@@ -37,7 +37,7 @@ async def export_data(
 
     export_payload: Dict[str, Any] = {
         "user": {
-            "id": str(user.id),
+            "id": user.id,
             "email": user.email,
             "created_at": user.created_at.isoformat() if user.created_at else None,
         },
@@ -53,7 +53,7 @@ async def export_data(
         org = org_result.scalar_one_or_none()
         if org:
             export_payload["organization"] = {
-                "id": str(org.id),
+                "id": org.id,
                 "name": org.name,
                 "plan": org.plan,
             }
@@ -62,7 +62,7 @@ async def export_data(
         scans = scans_result.scalars().all()
         export_payload["scans"] = [
             {
-                "id": str(scan.id),
+                "id": scan.id,
                 "target": scan.target,
                 "status": scan.status,
                 "created_at": scan.created_at.isoformat() if scan.created_at else None,
