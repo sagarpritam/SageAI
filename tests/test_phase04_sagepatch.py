@@ -390,11 +390,16 @@ async def test_sagepatch_cross_tenant_isolation(client, db_session):
     view_b = await client.get(f"/autofix/patches/{patch_a_id}", headers=headers_b)
     assert view_b.status_code == 404
 
-    # Tenant B tries to approve Tenant A's patch -> 400/404
+    # Tenant B tries to approve Tenant A's patch -> 400 (no token) or 404 (with simulate)
     approve_b = await client.post(
         f"/autofix/patches/{patch_a_id}/approve", headers=headers_b
     )
     assert approve_b.status_code in (400, 404)
+
+    approve_b_sim = await client.post(
+        f"/autofix/patches/{patch_a_id}/approve?simulate=true", headers=headers_b
+    )
+    assert approve_b_sim.status_code == 404
 
     # Tenant B tries to reject Tenant A's patch -> 404
     reject_b = await client.post(

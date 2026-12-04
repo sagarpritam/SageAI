@@ -98,6 +98,41 @@ async def autofix_status(
 # ─────────────────────────────────────────────────────────────
 
 
+def _serialize_patch(p: RemediationPatch, *, include_code: bool = False) -> dict:
+    """Serialize a RemediationPatch ORM row into an API response dict."""
+    payload: dict = {
+        "id": p.id,
+        "repository": p.repository,
+        "base_branch": p.base_branch,
+        "patch_branch": p.patch_branch,
+        "file_path": p.file_path,
+        "vulnerability_type": p.vulnerability_type,
+        "severity": p.severity,
+        "diff": p.diff,
+        "lines_changed": p.lines_changed,
+        "status": p.status.value if hasattr(p.status, "value") else str(p.status),
+        "sandbox_passed": p.sandbox_passed,
+        "sandbox_details": json.loads(p.sandbox_details or "{}"),
+        "requested_by": p.requested_by,
+        "approved_by": p.approved_by,
+        "approved_at": p.approved_at.isoformat() if p.approved_at else None,
+        "rejection_reason": p.rejection_reason,
+        "pr_number": p.pr_number,
+        "pr_url": p.pr_url,
+        "created_at": p.created_at.isoformat() if p.created_at else None,
+    }
+    if include_code:
+        payload.update(
+            {
+                "organization_id": p.organization_id,
+                "finding_id": p.finding_id,
+                "original_code": p.original_code,
+                "patched_code": p.patched_code,
+            }
+        )
+    return payload
+
+
 @router.get("/patches")
 async def list_remediation_patches(
     status_filter: Optional[str] = Query(None, alias="status"),
@@ -119,30 +154,7 @@ async def list_remediation_patches(
     res = await db.execute(query)
     patches = res.scalars().all()
 
-    return [
-        {
-            "id": p.id,
-            "repository": p.repository,
-            "base_branch": p.base_branch,
-            "patch_branch": p.patch_branch,
-            "file_path": p.file_path,
-            "vulnerability_type": p.vulnerability_type,
-            "severity": p.severity,
-            "diff": p.diff,
-            "lines_changed": p.lines_changed,
-            "status": p.status.value if hasattr(p.status, "value") else str(p.status),
-            "sandbox_passed": p.sandbox_passed,
-            "sandbox_details": json.loads(p.sandbox_details or "{}"),
-            "requested_by": p.requested_by,
-            "approved_by": p.approved_by,
-            "approved_at": p.approved_at.isoformat() if p.approved_at else None,
-            "rejection_reason": p.rejection_reason,
-            "pr_number": p.pr_number,
-            "pr_url": p.pr_url,
-            "created_at": p.created_at.isoformat() if p.created_at else None,
-        }
-        for p in patches
-    ]
+    return [_serialize_patch(p) for p in patches]
 
 
 @router.get("/patches/{patch_id}")
@@ -166,31 +178,7 @@ async def get_remediation_patch(
             detail="Remediation patch not found or unauthorized.",
         )
 
-    return {
-        "id": p.id,
-        "organization_id": p.organization_id,
-        "finding_id": p.finding_id,
-        "repository": p.repository,
-        "base_branch": p.base_branch,
-        "patch_branch": p.patch_branch,
-        "file_path": p.file_path,
-        "vulnerability_type": p.vulnerability_type,
-        "severity": p.severity,
-        "original_code": p.original_code,
-        "patched_code": p.patched_code,
-        "diff": p.diff,
-        "lines_changed": p.lines_changed,
-        "status": p.status.value if hasattr(p.status, "value") else str(p.status),
-        "sandbox_passed": p.sandbox_passed,
-        "sandbox_details": json.loads(p.sandbox_details or "{}"),
-        "requested_by": p.requested_by,
-        "approved_by": p.approved_by,
-        "approved_at": p.approved_at.isoformat() if p.approved_at else None,
-        "rejection_reason": p.rejection_reason,
-        "pr_number": p.pr_number,
-        "pr_url": p.pr_url,
-        "created_at": p.created_at.isoformat() if p.created_at else None,
-    }
+    return _serialize_patch(p, include_code=True)
 
 
 @router.post("/propose", status_code=status.HTTP_201_CREATED)
@@ -298,9 +286,15 @@ async def approve_patch(
             detail=str(are),
         )
     except SagePatchError as spe:
+        msg = str(spe)
+        code = (
+            status.HTTP_404_NOT_FOUND
+            if "not found" in msg.lower()
+            else status.HTTP_400_BAD_REQUEST
+        )
         raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail=str(spe),
+            status_code=code,
+            detail=msg,
         )
 
 

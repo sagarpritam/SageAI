@@ -160,14 +160,31 @@ export function AutoFixPanel() {
   const [queueError, setQueueError] = useState<string | null>(null);
   const [rejectError, setRejectError] = useState<string | null>(null);
   const [simConfirmPatchId, setSimConfirmPatchId] = useState<string | null>(null);
+  const [statusFilter, setStatusFilter] = useState<
+    "all" | "proposed" | "approved" | "rejected" | "failed"
+  >("all");
 
   const fetchPatches = async () => {
     setLoadingPatches(true);
+    setQueueError(null);
     try {
       const res = await axios.get("/api/autofix/patches");
       setPatches(Array.isArray(res.data) ? res.data : []);
-    } catch {
+    } catch (err: unknown) {
       setPatches([]);
+      if (axios.isAxiosError(err)) {
+        const data = err.response?.data as
+          | { detail?: string; error?: string }
+          | undefined;
+        setQueueError(
+          data?.detail ||
+            data?.error ||
+            err.message ||
+            "Failed to load remediation patches.",
+        );
+      } else {
+        setQueueError("Failed to load remediation patches.");
+      }
     } finally {
       setLoadingPatches(false);
     }
@@ -365,6 +382,24 @@ export function AutoFixPanel() {
     }
   };
 
+  const statusCounts = {
+    all: patches.length,
+    proposed: patches.filter((p) => p.status === "proposed").length,
+    approved: patches.filter(
+      (p) => p.status === "approved" || p.status === "applied",
+    ).length,
+    rejected: patches.filter((p) => p.status === "rejected").length,
+    failed: patches.filter((p) => p.status === "failed").length,
+  };
+  const filteredPatches =
+    statusFilter === "all"
+      ? patches
+      : statusFilter === "approved"
+        ? patches.filter(
+            (p) => p.status === "approved" || p.status === "applied",
+          )
+        : patches.filter((p) => p.status === statusFilter);
+
   return (
     <div className="space-y-6">
       {/* Status Banner */}
@@ -446,19 +481,43 @@ export function AutoFixPanel() {
       {/* TAB 1: SagePatch Review Queue */}
       {activeTab === "queue" && (
         <div className="space-y-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <h3 className="text-sm font-bold text-white flex items-center gap-2">
               <Shield className="w-4 h-4 text-emerald-400" />
               Human-in-the-Loop Patch Approvals
             </h3>
-            <button
-              type="button"
-              onClick={fetchPatches}
-              disabled={loadingPatches}
-              className="text-xs text-zinc-400 hover:text-white transition-colors"
-            >
-              {loadingPatches ? "Refreshing..." : "↻ Refresh List"}
-            </button>
+            <div className="flex items-center gap-2 flex-wrap">
+              {(
+                [
+                  { id: "all", label: "All" },
+                  { id: "proposed", label: "Proposed" },
+                  { id: "approved", label: "Approved" },
+                  { id: "rejected", label: "Rejected" },
+                  { id: "failed", label: "Failed" },
+                ] as const
+              ).map((pill) => (
+                <button
+                  key={pill.id}
+                  type="button"
+                  onClick={() => setStatusFilter(pill.id)}
+                  className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors ${
+                    statusFilter === pill.id
+                      ? "bg-emerald-600 text-white"
+                      : "bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800"
+                  }`}
+                >
+                  {pill.label} ({statusCounts[pill.id]})
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={fetchPatches}
+                disabled={loadingPatches}
+                className="text-xs text-zinc-400 hover:text-white transition-colors ml-1"
+              >
+                {loadingPatches ? "Refreshing..." : "↻ Refresh List"}
+              </button>
+            </div>
           </div>
 
           {queueError && (
@@ -493,15 +552,29 @@ export function AutoFixPanel() {
                 All proposed remediation patches have been reviewed or merged.
               </p>
             </div>
+          ) : filteredPatches.length === 0 ? (
+            <div className="p-8 text-center bg-zinc-900/30 rounded-xl border border-zinc-800/60 text-zinc-400 space-y-2">
+              <p className="text-sm font-semibold text-white">
+                No {statusFilter} patches
+              </p>
+              <button
+                type="button"
+                onClick={() => setStatusFilter("all")}
+                className="text-xs text-emerald-400 hover:text-emerald-300 font-semibold"
+              >
+                Show all patches
+              </button>
+            </div>
           ) : (
             <div className="space-y-3">
-              {patches.map((patch) => {
+              {filteredPatches.map((patch) => {
                 const isExpanded = expandedDiffId === patch.id;
                 const isActionLoading = actionLoadingId === patch.id;
                 const isProposed = patch.status === "proposed";
                 const isApproved = patch.status === "approved";
                 const isApplied = patch.status === "applied";
                 const isRejected = patch.status === "rejected";
+                const isFailed = patch.status === "failed";
                 const isTestedAndGreen = Boolean(patch.sandbox_details?.tested_and_green);
                 const sandboxExec = patch.sandbox_details?.sandbox_execution;
 
@@ -560,6 +633,11 @@ export function AutoFixPanel() {
                         {isRejected && (
                           <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-zinc-800 border border-zinc-700 text-zinc-400 flex items-center gap-1.5">
                             <X className="w-3.5 h-3.5" /> Rejected
+                          </span>
+                        )}
+                        {isFailed && (
+                          <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-red-950/60 border border-red-700/60 text-red-300 flex items-center gap-1.5">
+                            <XCircle className="w-3.5 h-3.5" /> Dispatch Failed
                           </span>
                         )}
                       </div>

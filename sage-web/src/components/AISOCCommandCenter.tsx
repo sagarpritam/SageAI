@@ -4,22 +4,56 @@ import React, { useState } from "react";
 import {
   ShieldAlert,
   ShieldCheck,
-  Activity,
   AlertTriangle,
-  Zap,
-  Filter,
   Layers,
   FileText,
   RefreshCw,
   TrendingDown,
-  Terminal,
 } from "lucide-react";
+
+interface TriageIncident {
+  incident_id: string;
+  triage_tier: string;
+  aggregated_alert_count: number;
+  source_ip: string;
+  target_asset: string;
+  root_cause_hypothesis: string;
+  mitre_tactics?: string[];
+  recommended_action: string;
+}
+
+interface TriageReport {
+  noise_reduction_ratio?: string;
+  correlated_incident_count?: number;
+  triage_summary?: {
+    tier_3_critical_escalation?: number;
+  };
+  incidents?: TriageIncident[];
+  merkle_seal?: {
+    ledger_index: number | string;
+    record_hash: string;
+  };
+}
+
+interface PlaybookStep {
+  phase: string;
+  action: string;
+  priority: string;
+}
+
+interface ExecutiveBriefing {
+  title: string;
+  prepared_for: string;
+  governance_status: string;
+  executive_summary: string;
+  recommended_playbook?: PlaybookStep[];
+}
 
 export function AISOCCommandCenter() {
   const [loading, setLoading] = useState(false);
   const [briefingLoading, setBriefingLoading] = useState(false);
-  const [triageReport, setTriageReport] = useState<any>(null);
-  const [briefing, setBriefing] = useState<any>(null);
+  const [triageReport, setTriageReport] = useState<TriageReport | null>(null);
+  const [briefing, setBriefing] = useState<ExecutiveBriefing | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const sampleAlerts = [
@@ -138,19 +172,19 @@ export function AISOCCommandCenter() {
             <span className="text-zinc-500 text-[10px] font-mono">NOISE REDUCTION GAIN</span>
             <div className="text-lg font-bold text-cyan-400 mt-1 flex items-center gap-1">
               <TrendingDown className="w-4 h-4" />
-              {triageReport?.noise_reduction_ratio || "90.0%"}
+              {triageReport?.noise_reduction_ratio ?? "—"}
             </div>
           </div>
           <div className="p-3 bg-black/40 border border-zinc-800 rounded-lg">
             <span className="text-zinc-500 text-[10px] font-mono">CORRELATED INCIDENTS</span>
             <div className="text-lg font-bold text-emerald-400 mt-1">
-              {triageReport?.correlated_incident_count || 3} Triaged
+              {triageReport ? `${triageReport.correlated_incident_count ?? 0} Triaged` : "—"}
             </div>
           </div>
           <div className="p-3 bg-black/40 border border-zinc-800 rounded-lg">
             <span className="text-zinc-500 text-[10px] font-mono">TIER-3 ESCALATIONS</span>
             <div className="text-lg font-bold text-rose-400 mt-1">
-              {triageReport?.triage_summary?.tier_3_critical_escalation || 1} Critical
+              {triageReport ? `${triageReport.triage_summary?.tier_3_critical_escalation ?? 0} Critical` : "—"}
             </div>
           </div>
         </div>
@@ -162,7 +196,7 @@ export function AISOCCommandCenter() {
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-bold text-white flex items-center gap-2">
               <Layers className="w-4 h-4 text-cyan-400" />
-              Correlated Attack Clusters ({triageReport.incidents.length})
+              Correlated Attack Clusters ({(triageReport.incidents ?? []).length})
             </h3>
             <button
               type="button"
@@ -176,7 +210,7 @@ export function AISOCCommandCenter() {
           </div>
 
           <div className="space-y-3 font-mono text-xs">
-            {triageReport.incidents.map((inc: any, idx: number) => (
+            {(triageReport.incidents ?? []).map((inc, idx) => (
               <div
                 key={idx}
                 className={`p-4 bg-zinc-950 border rounded-xl space-y-3 ${
@@ -218,7 +252,7 @@ export function AISOCCommandCenter() {
                 <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-400">
                   <div className="flex items-center gap-2">
                     <span className="text-zinc-500">MITRE Tactics:</span>
-                    {inc.mitre_tactics.map((tac: string, tIdx: number) => (
+                    {(inc.mitre_tactics ?? []).map((tac, tIdx) => (
                       <span key={tIdx} className="px-1.5 py-0.5 bg-zinc-900 border border-zinc-800 rounded text-cyan-300 text-[10px]">
                         {tac}
                       </span>
@@ -268,7 +302,7 @@ export function AISOCCommandCenter() {
           <div className="space-y-2">
             <div className="text-zinc-400 font-bold text-xs">Autonomous Containment Playbook:</div>
             <div className="space-y-2">
-              {briefing.recommended_playbook.map((pb: any, idx: number) => (
+              {(briefing.recommended_playbook ?? []).map((pb, idx) => (
                 <div key={idx} className="p-3 bg-zinc-900/60 border border-zinc-800 rounded-lg flex items-center justify-between gap-3 text-xs">
                   <div>
                     <span className="font-bold text-cyan-300">[{pb.phase}] </span>

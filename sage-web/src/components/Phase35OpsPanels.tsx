@@ -10,6 +10,7 @@ import {
   Loader2,
   ShieldAlert,
   CheckCircle2,
+  XCircle,
   Sparkles,
 } from "lucide-react";
 import axios from "axios";
@@ -86,11 +87,17 @@ export function Phase35OpsPanels() {
   const [dlqJobs, setDlqJobs] = useState<DlqJob[]>([]);
   const [dlqFilter, setDlqFilter] = useState<"" | "pending" | "replayed">("");
   const [dlqForbidden, setDlqForbidden] = useState(false);
+  const [dlqError, setDlqError] = useState<string | null>(null);
+  const [finopsError, setFinopsError] = useState<string | null>(null);
   const [replayingId, setReplayingId] = useState<string | null>(null);
   const [otelPayload, setOtelPayload] = useState<OtelPayload | null>(null);
-  const [opsMessage, setOpsMessage] = useState<string | null>(null);
+  const [opsMessage, setOpsMessage] = useState<{
+    text: string;
+    isError: boolean;
+  } | null>(null);
 
   const loadDlq = useCallback(async (statusFilter: "" | "pending" | "replayed") => {
+    setDlqError(null);
     try {
       const qs = statusFilter ? `?status=${encodeURIComponent(statusFilter)}` : "";
       const res = await axios.get(`/api/ops/dlq${qs}`);
@@ -102,6 +109,13 @@ export function Phase35OpsPanels() {
         setDlqJobs([]);
       } else {
         setDlqJobs([]);
+        const msg = axios.isAxiosError(err)
+          ? err.response?.data?.detail ||
+            err.response?.data?.error ||
+            err.message ||
+            "Failed to load dead-letter queue jobs."
+          : "Failed to load dead-letter queue jobs.";
+        setDlqError(msg);
       }
     }
   }, []);
@@ -109,11 +123,21 @@ export function Phase35OpsPanels() {
   const loadAll = useCallback(async () => {
     setLoading(true);
     setOpsMessage(null);
+    setFinopsError(null);
     await Promise.all([
       axios
         .get("/api/metrics/finops")
         .then((res) => setFinops(res.data))
-        .catch(() => setFinops(null)),
+        .catch((err: unknown) => {
+          setFinops(null);
+          const msg = axios.isAxiosError(err)
+            ? err.response?.data?.detail ||
+              err.response?.data?.error ||
+              err.message ||
+              "FinOps quota data unavailable."
+            : "FinOps quota data unavailable.";
+          setFinopsError(msg);
+        }),
       axios
         .get("/api/growth/flywheel")
         .then((res) => setFlywheel(res.data))
@@ -136,13 +160,22 @@ export function Phase35OpsPanels() {
     setOpsMessage(null);
     try {
       await axios.post(`/api/ops/dlq/${encodeURIComponent(jobId)}/replay`);
-      setOpsMessage(`Replayed DLQ job ${jobId} cleanly.`);
+      setOpsMessage({
+        text: `Replayed DLQ job ${jobId} cleanly.`,
+        isError: false,
+      });
       await loadDlq(dlqFilter);
     } catch (err: unknown) {
       if (axios.isAxiosError(err)) {
-        setOpsMessage(err.response?.data?.detail || err.response?.data?.error || "DLQ replay failed.");
+        setOpsMessage({
+          text:
+            err.response?.data?.detail ||
+            err.response?.data?.error ||
+            "DLQ replay failed.",
+          isError: true,
+        });
       } else {
-        setOpsMessage("DLQ replay failed.");
+        setOpsMessage({ text: "DLQ replay failed.", isError: true });
       }
     } finally {
       setReplayingId(null);
@@ -268,7 +301,9 @@ export function Phase35OpsPanels() {
             </div>
           ) : (
             <p className="text-xs font-mono text-zinc-500">
-              {loading ? "Loading FinOps usage..." : "FinOps quota data unavailable."}
+              {loading
+                ? "Loading FinOps usage..."
+                : finopsError || "FinOps quota data unavailable."}
             </p>
           )}
         </div>
@@ -387,9 +422,48 @@ export function Phase35OpsPanels() {
         </div>
 
         {opsMessage && (
-          <div className="text-xs font-mono text-emerald-300 bg-emerald-950/30 border border-emerald-800/40 rounded-lg px-3 py-2 flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-            <span>{opsMessage}</span>
+          <div
+            role={opsMessage.isError ? "alert" : "status"}
+            className={`text-xs font-mono rounded-lg px-3 py-2 flex items-center justify-between gap-2 border ${
+              opsMessage.isError
+                ? "text-red-300 bg-red-950/40 border-red-700/40"
+                : "text-emerald-300 bg-emerald-950/30 border-emerald-800/40"
+            }`}
+          >
+            <div className="flex items-center gap-2">
+              {opsMessage.isError ? (
+                <XCircle className="w-4 h-4 text-red-400 shrink-0" />
+              ) : (
+                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+              )}
+              <span>{opsMessage.text}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setOpsMessage(null)}
+              className="text-[11px] opacity-80 hover:opacity-100 shrink-0"
+            >
+              Dismiss
+            </button>
+          </div>
+        )}
+
+        {dlqError && (
+          <div
+            role="alert"
+            className="text-xs font-mono text-red-300 bg-red-950/40 border border-red-700/40 rounded-lg px-3 py-2 flex items-center justify-between gap-2"
+          >
+            <div className="flex items-center gap-2">
+              <XCircle className="w-4 h-4 text-red-400 shrink-0" />
+              <span>{dlqError}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setDlqError(null)}
+              className="text-[11px] opacity-80 hover:opacity-100 shrink-0"
+            >
+              Dismiss
+            </button>
           </div>
         )}
 
