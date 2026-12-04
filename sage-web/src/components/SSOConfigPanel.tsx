@@ -92,12 +92,36 @@ export function SSOConfigPanel() {
     setSaving(true);
     setSavedSuccess(false);
     setErrorMsg(null);
+    setStatusNote(null);
     try {
-      await new Promise((r) => setTimeout(r, 600));
+      const res = await axios.post("/api/auth/sso/config", {
+        enabled: config.enabled,
+        provider_type: config.provider_type,
+        idp_name: config.idp_name,
+        idp_entity_id: config.idp_entity_id,
+        idp_sso_url: config.idp_sso_url,
+        allowed_email_domains: config.allowed_email_domains
+          .map((d) => d.trim())
+          .filter(Boolean),
+        auto_provision_users: config.auto_provision_users,
+        default_role: config.default_role,
+      });
+      if (res.data?.sso) {
+        setConfig((prev) => ({ ...prev, ...res.data.sso }));
+      }
       setSavedSuccess(true);
       setTimeout(() => setSavedSuccess(false), 3000);
     } catch (err: unknown) {
-      setErrorMsg(err instanceof Error ? err.message : "Failed to save SSO configuration.");
+      const msg = axios.isAxiosError(err)
+        ? (err.response?.data as { detail?: string; error?: string } | undefined)
+            ?.detail ||
+          (err.response?.data as { detail?: string; error?: string } | undefined)
+            ?.error ||
+          err.message
+        : err instanceof Error
+        ? err.message
+        : "Failed to save SSO configuration.";
+      setErrorMsg(msg || "Failed to save SSO configuration.");
     } finally {
       setSaving(false);
     }
