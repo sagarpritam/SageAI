@@ -172,7 +172,7 @@ async def list_webhooks(
 ):
     """List all webhooks for the organization."""
     result = await db.execute(
-        select(Webhook).where(Webhook.organization_id == current_user["org"])
+        select(Webhook).where(Webhook.organization_id == current_user["org"]).limit(500)
     )
     hooks = result.scalars().all()
 

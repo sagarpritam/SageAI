@@ -5,7 +5,7 @@ from typing import Any, Dict, List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response, status
 from pydantic import BaseModel, Field
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
@@ -108,16 +108,32 @@ async def list_scim_users(
         quoted = filter_expr.split("userName eq", 1)[1].strip().strip('"').strip("'")
         query = query.where(SCIMIdentity.user_name == quoted.lower())
 
-    identities = (await db.execute(query)).scalars().all()
-    page = identities[startIndex - 1 : startIndex - 1 + count]
-    resources = []
-    for ident in page:
-        user = await db.get(User, ident.user_id)
-        resources.append(_to_scim_resource(ident, user))
+    count_stmt = select(func.count()).select_from(query.subquery())
+    total_results = int((await db.execute(count_stmt)).scalar() or 0)
+
+    page_query = (
+        query.order_by(SCIMIdentity.created_at.desc())
+        .offset(startIndex - 1)
+        .limit(count)
+    )
+    page = (await db.execute(page_query)).scalars().all()
+    user_ids = [ident.user_id for ident in page if ident.user_id]
+    users_by_id: Dict[str, User] = {}
+    if user_ids:
+        u_rows = (
+            (await db.execute(select(User).where(User.id.in_(user_ids))))
+            .scalars()
+            .all()
+        )
+        users_by_id = {u.id: u for u in u_rows}
+
+    resources = [
+        _to_scim_resource(ident, users_by_id.get(ident.user_id)) for ident in page
+    ]
 
     return {
         "schemas": ["urn:ietf:params:scim:api:messages:2.0:ListResponse"],
-        "totalResults": len(identities),
+        "totalResults": total_results,
         "startIndex": startIndex,
         "itemsPerPage": len(resources),
         "Resources": resources,

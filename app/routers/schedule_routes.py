@@ -47,7 +47,9 @@ async def list_schedules(
 ):
     """List all scheduled scans for the organization."""
     result = await db.execute(
-        select(ScanSchedule).where(ScanSchedule.organization_id == current_user["org"])
+        select(ScanSchedule)
+        .where(ScanSchedule.organization_id == current_user["org"])
+        .limit(500)
     )
     schedules = result.scalars().all()
     return [

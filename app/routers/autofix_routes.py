@@ -101,6 +101,8 @@ async def autofix_status(
 @router.get("/patches")
 async def list_remediation_patches(
     status_filter: Optional[str] = Query(None, alias="status"),
+    limit: int = Query(default=200, ge=1, le=500),
+    offset: int = Query(default=0, ge=0),
     current_user: dict = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
@@ -111,7 +113,9 @@ async def list_remediation_patches(
     if status_filter:
         query = query.where(RemediationPatch.status == status_filter.lower())
 
-    query = query.order_by(desc(RemediationPatch.created_at))
+    query = (
+        query.order_by(desc(RemediationPatch.created_at)).offset(offset).limit(limit)
+    )
     res = await db.execute(query)
     patches = res.scalars().all()
 

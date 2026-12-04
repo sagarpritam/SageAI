@@ -7,6 +7,24 @@ Implements HSTS, CSP, and other protective headers via pure ASGI.
 from starlette.datastructures import MutableHeaders
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
+_SECURITY_HEADERS: tuple[tuple[str, str], ...] = (
+    ("X-Frame-Options", "DENY"),
+    ("X-Content-Type-Options", "nosniff"),
+    ("X-XSS-Protection", "1; mode=block"),
+    ("Referrer-Policy", "strict-origin-when-cross-origin"),
+    ("Strict-Transport-Security", "max-age=31536000; includeSubDomains"),
+    (
+        "Content-Security-Policy",
+        "default-src 'self'; "
+        "script-src 'self' 'unsafe-inline'; "
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+        "font-src 'self' https://fonts.gstatic.com; "
+        "img-src 'self' data: https:; "
+        "connect-src 'self' https: wss: ws:;",
+    ),
+    ("Permissions-Policy", "geolocation=(), microphone=(), camera=(), payment=()"),
+)
+
 
 class SecurityHeadersMiddleware:
     """Add OWASP security headers to every HTTP response using pure ASGI."""
@@ -22,38 +40,8 @@ class SecurityHeadersMiddleware:
         async def send_wrapper(message: Message) -> None:
             if message["type"] == "http.response.start":
                 headers = MutableHeaders(scope=message)
-
-                # Prevent clickjacking
-                headers["X-Frame-Options"] = "DENY"
-
-                # Prevent MIME sniffing
-                headers["X-Content-Type-Options"] = "nosniff"
-
-                # XSS protection (legacy, but still useful)
-                headers["X-XSS-Protection"] = "1; mode=block"
-
-                # Referrer policy
-                headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
-
-                # Strict transport security (HTTPS only)
-                headers["Strict-Transport-Security"] = (
-                    "max-age=31536000; includeSubDomains"
-                )
-
-                # Content Security Policy
-                headers["Content-Security-Policy"] = (
-                    "default-src 'self'; "
-                    "script-src 'self' 'unsafe-inline'; "
-                    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-                    "font-src 'self' https://fonts.gstatic.com; "
-                    "img-src 'self' data: https:; "
-                    "connect-src 'self' https: wss: ws:;"
-                )
-
-                # Permissions policy
-                headers["Permissions-Policy"] = (
-                    "geolocation=(), microphone=(), camera=(), payment=()"
-                )
+                for key, value in _SECURITY_HEADERS:
+                    headers[key] = value
 
             await send(message)
 

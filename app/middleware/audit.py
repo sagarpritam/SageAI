@@ -5,12 +5,16 @@ Follows GDPR Article 30 requirements for processing records.
 Pure ASGI implementation for maximum performance.
 """
 
+import contextlib
 import logging
 import time
 import uuid
 
+import jwt
 from starlette.datastructures import Headers, MutableHeaders
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
+
+from app.core.config import settings
 
 logger = logging.getLogger("SageAI.audit")
 
@@ -35,7 +39,7 @@ class AuditLogMiddleware:
             return
 
         request_id = str(uuid.uuid4())[:8]
-        start_time = time.time()
+        start_time = time.perf_counter()
 
         # Extract user context from JWT (if present)
         user_id = "anonymous"
@@ -43,11 +47,7 @@ class AuditLogMiddleware:
         headers = Headers(scope=scope)
         auth_header = headers.get("authorization", "")
         if auth_header.startswith("Bearer "):
-            try:
-                import jwt
-
-                from app.core.config import settings
-
+            with contextlib.suppress(Exception):
                 token = auth_header.split(" ", 1)[1]
                 payload = None
                 try:
@@ -63,7 +63,7 @@ class AuditLogMiddleware:
                     )
                 except Exception:
                     if getattr(settings, "INTERNAL_SERVICE_KEY", None):
-                        try:
+                        with contextlib.suppress(Exception):
                             payload = jwt.decode(
                                 token,
                                 settings.INTERNAL_SERVICE_KEY,
@@ -74,14 +74,10 @@ class AuditLogMiddleware:
                                     "verify_exp": False,
                                 },
                             )
-                        except Exception:
-                            payload = None
 
                 if payload:
                     user_id = payload.get("sub", "unknown")
                     org_id = payload.get("org", "unknown")
-            except Exception:
-                pass
 
         status_code = 500
 
@@ -96,7 +92,7 @@ class AuditLogMiddleware:
         try:
             await self.app(scope, receive, send_wrapper)
         finally:
-            duration_ms = round((time.time() - start_time) * 1000, 2)
+            duration_ms = round((time.perf_counter() - start_time) * 1000, 2)
             client = scope.get("client")
             ip = client[0] if client else "unknown"
 

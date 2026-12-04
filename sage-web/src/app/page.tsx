@@ -5,9 +5,17 @@
  */
 
 import React, { useState, useEffect, useRef } from 'react';
+import dynamic from 'next/dynamic';
 import { motion, AnimatePresence, useScroll, useTransform, useInView } from 'framer-motion';
 import Link from 'next/link';
-import { SovereignArchitectureShowcase } from '@/components/SovereignArchitectureShowcase';
+
+const SovereignArchitectureShowcase = dynamic(
+  () =>
+    import('@/components/SovereignArchitectureShowcase').then(
+      (m) => m.SovereignArchitectureShowcase
+    ),
+  { ssr: false }
+);
 import {
   PLATFORM_VERSION,
   PLATFORM_MILESTONE,
@@ -132,13 +140,27 @@ const CustomCursor = () => {
   const [isPointer, setIsPointer] = useState(false);
 
   useEffect(() => {
+    let rafId = 0;
     const handleMouseMove = (e: MouseEvent) => {
-      setPosition({ x: e.clientX, y: e.clientY });
-      const target = e.target as HTMLElement;
-      setIsPointer(window.getComputedStyle(target).cursor === 'pointer');
+      const clientX = e.clientX;
+      const clientY = e.clientY;
+      const target = e.target as HTMLElement | null;
+      const pointerHover = Boolean(
+        target?.closest?.('a, button, [role="button"], input, select, textarea, .cursor-pointer')
+      );
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+      }
+      rafId = requestAnimationFrame(() => {
+        setPosition({ x: clientX, y: clientY });
+        setIsPointer(pointerHover);
+      });
     };
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('mousemove', handleMouseMove);
+    };
   }, []);
 
   return (

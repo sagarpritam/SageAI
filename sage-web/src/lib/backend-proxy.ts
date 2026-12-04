@@ -93,6 +93,70 @@ export async function buildBackendAuthHeaders(
 }
 
 /**
+ * Prepare normalized upstream URL and auth/JSON headers for proxy calls.
+ */
+async function prepareProxyRequest(
+  backendPath: string,
+  options: {
+    body?: unknown;
+    requireAuth?: boolean;
+    allowBearerHeader?: boolean;
+    req?: Request;
+    unauthorizedMessage?: string;
+  }
+): Promise<
+  | { ok: true; url: string; headers: Record<string, string>; normalizedPath: string }
+  | { ok: false; response: NextResponse }
+> {
+  const {
+    body,
+    requireAuth = false,
+    allowBearerHeader = false,
+    req,
+    unauthorizedMessage = "Unauthorized",
+  } = options;
+
+  let userJwt: string | undefined;
+  if (requireAuth) {
+    const auth = await requireUserToken(req, {
+      allowBearerHeader,
+      errorMessage: unauthorizedMessage,
+    });
+    if (!auth.ok) {
+      return auth;
+    }
+    userJwt = auth.token;
+  } else {
+    try {
+      const cookieStore = await cookies();
+      userJwt = cookieStore.get("sageai_jwt")?.value;
+    } catch {
+      userJwt = undefined;
+    }
+    if (!userJwt && allowBearerHeader && req) {
+      const authHeader = req.headers.get("authorization");
+      if (authHeader?.startsWith("Bearer ")) {
+        userJwt = authHeader.slice(7).trim() || undefined;
+      }
+    }
+  }
+
+  const extraHeaders: Record<string, string> = {};
+  if (body !== undefined) {
+    extraHeaders["Content-Type"] = "application/json";
+  }
+  const headers = await buildBackendAuthHeaders(userJwt, extraHeaders);
+  const normalizedPath = backendPath.startsWith("/") ? backendPath : `/${backendPath}`;
+
+  return {
+    ok: true,
+    url: `${resolveBackendUrl()}${normalizedPath}`,
+    headers,
+    normalizedPath,
+  };
+}
+
+/**
  * Proxy a Next.js App Router API request to the FastAPI backend with auth forwarding,
  * timeout protection, and graceful offline/502 handling.
  */
@@ -115,35 +179,21 @@ export async function proxyToBackend(
     normalizeErrorDetail = false,
   } = options;
 
-  let userJwt: string | undefined;
-  if (requireAuth) {
-    const auth = await requireUserToken(req, {
-      allowBearerHeader,
-      errorMessage: unauthorizedMessage,
-    });
-    if (!auth.ok) {
-      return auth.response;
-    }
-    userJwt = auth.token;
-  } else {
-    try {
-      const cookieStore = await cookies();
-      userJwt = cookieStore.get("sageai_jwt")?.value;
-    } catch {
-      // Allow non-request contexts without cookies when calling public/telemetry routes
-    }
+  const prepared = await prepareProxyRequest(backendPath, {
+    body,
+    requireAuth,
+    allowBearerHeader,
+    req,
+    unauthorizedMessage,
+  });
+  if (!prepared.ok) {
+    return prepared.response;
   }
-
-  const extraHeaders: Record<string, string> = {};
-  if (body !== undefined) {
-    extraHeaders["Content-Type"] = "application/json";
-  }
-  const headers = await buildBackendAuthHeaders(userJwt, extraHeaders);
-  const normalizedPath = backendPath.startsWith("/") ? backendPath : `/${backendPath}`;
+  const { url, headers, normalizedPath } = prepared;
 
   try {
     const res = await fetchBackend(
-      `${resolveBackendUrl()}${normalizedPath}`,
+      url,
       {
         method,
         headers,
@@ -210,33 +260,22 @@ export async function proxyWithFallback<T>(
     req,
   } = options;
 
-  let userJwt: string | undefined;
-  try {
-    const cookieStore = await cookies();
-    userJwt = cookieStore.get("sageai_jwt")?.value;
-  } catch {
-    userJwt = undefined;
+  const prepared = await prepareProxyRequest(backendPath, {
+    body,
+    requireAuth: false,
+    allowBearerHeader,
+    req,
+  });
+  if (!prepared.ok) {
+    return NextResponse.json(resolveFallback());
   }
-  if (!userJwt && allowBearerHeader && req) {
-    const authHeader = req.headers.get("authorization");
-    if (authHeader?.startsWith("Bearer ")) {
-      userJwt = authHeader.slice(7).trim() || undefined;
-    }
-  }
-
-  const extraHeaders: Record<string, string> = {};
-  if (body !== undefined) {
-    extraHeaders["Content-Type"] = "application/json";
-  }
-  const headers = await buildBackendAuthHeaders(userJwt, extraHeaders);
-  const normalizedPath = backendPath.startsWith("/") ? backendPath : `/${backendPath}`;
 
   try {
     const res = await fetchBackend(
-      `${resolveBackendUrl()}${normalizedPath}`,
+      prepared.url,
       {
         method,
-        headers,
+        headers: prepared.headers,
         cache: "no-store",
         ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
       },

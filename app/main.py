@@ -2,8 +2,9 @@ import asyncio
 from contextlib import asynccontextmanager
 from typing import Any, cast
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from slowapi.middleware import SlowAPIMiddleware
@@ -136,8 +137,11 @@ async def lifespan(app: FastAPI):
     await init_db()
     logger.info("✅ Database schema verified (v2.0)")
 
-    # Start War Room Manager
+    # Start War Room Manager and warm CVE index off the event loop
+    from app.services.threat_feed.cve_indexer import cve_indexer
+
     asyncio.create_task(warroom_manager.start())
+    asyncio.create_task(asyncio.to_thread(cve_indexer._ensure_loaded))
     logger.info("📡 War Room Manager started (background)")
 
     yield
@@ -174,6 +178,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Response compression for large scan/report payloads
+app.add_middleware(GZipMiddleware, minimum_size=1024)
+
 # Security headers (HSTS, CSP, X-Frame-Options)
 app.add_middleware(SecurityHeadersMiddleware)
 
@@ -200,15 +207,8 @@ except ImportError:
     )
 
 
-# ---------------------
-# Request Logging Middleware
-# ---------------------
-@app.middleware("http")
-async def log_requests(request: Request, call_next):
-    logger.info(f"➡️  {request.method} {request.url.path}")
-    response = await call_next(request)
-    logger.info(f"⬅️  {request.method} {request.url.path} → {response.status_code}")
-    return response
+# Request audit logging is handled via pure-ASGI AuditLogMiddleware above
+# (avoids Starlette BaseHTTPMiddleware per-request overhead).
 
 
 # ---------------------

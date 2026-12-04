@@ -3,7 +3,7 @@ import time
 from datetime import datetime, timezone
 from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from pydantic import BaseModel, Field
 from sqlalchemy import desc, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -514,6 +514,7 @@ async def get_scan_findings(
         select(Finding)
         .where(Finding.scan_id == str(scan_id))
         .order_by(desc(Finding.severity))
+        .limit(500)
     )
     findings = f_result.scalars().all()
 
@@ -672,6 +673,8 @@ async def update_finding_status(
 @limiter.limit("60/minute")
 async def list_scans(
     request: Request,
+    limit: int = Query(default=200, ge=1, le=500),
+    offset: int = Query(default=0, ge=0),
     current_user: dict = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
@@ -681,6 +684,8 @@ async def list_scans(
         select(Scan)
         .where(Scan.organization_id == current_user["org"])
         .order_by(Scan.created_at.desc())
+        .offset(offset)
+        .limit(limit)
     )
     scans = result.scalars().all()
 

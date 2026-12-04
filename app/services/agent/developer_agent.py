@@ -5,6 +5,7 @@ fetches the vulnerable code from GitHub, generates a secure patch using the LLM,
 verifies the patch with a re-scan, and triggers a Pull Request.
 """
 
+import asyncio
 import json
 import logging
 import os
@@ -162,6 +163,19 @@ class DeveloperAgent:
             "guardrail_result": guardrail_result,
         }
 
+    @staticmethod
+    def _write_and_bandit_sync(
+        full_path: str, patched_code: str
+    ) -> subprocess.CompletedProcess:
+        with open(full_path, "w", encoding="utf-8") as f:
+            f.write(patched_code)
+        return subprocess.run(
+            ["bandit", full_path, "-f", "json", "-ll"],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+
     async def _verify_patch(self, patched_code: str, file_path: str) -> bool:
         """
         Write the patched code to a temp file and re-run Bandit to verify
@@ -171,16 +185,11 @@ class DeveloperAgent:
         try:
             # Recreate the file structure
             full_path = os.path.join(tmp_dir, os.path.basename(file_path))
-            with open(full_path, "w", encoding="utf-8") as f:
-                f.write(patched_code)
 
-            # Run Bandit on just this file
+            # Run file write + Bandit off the event loop
             try:
-                result = subprocess.run(
-                    ["bandit", full_path, "-f", "json", "-ll"],
-                    capture_output=True,
-                    text=True,
-                    timeout=30,
+                result = await asyncio.to_thread(
+                    self._write_and_bandit_sync, full_path, patched_code
                 )
             except (FileNotFoundError, subprocess.TimeoutExpired):
                 # If bandit isn't available, assume the patch is fine

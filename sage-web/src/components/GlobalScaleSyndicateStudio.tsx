@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import {
   Activity,
   Anchor,
@@ -35,12 +36,31 @@ import {
   Zap,
 } from "lucide-react";
 import { useSyndicateState } from "./syndicate/useSyndicateState";
-import { PanelGroup1 } from "./syndicate/PanelGroup1";
-import { PanelGroup2 } from "./syndicate/PanelGroup2";
-import { PanelGroup3 } from "./syndicate/PanelGroup3";
-import { PanelGroup4 } from "./syndicate/PanelGroup4";
-import { PanelGroup5 } from "./syndicate/PanelGroup5";
-import { PanelGroup6 } from "./syndicate/PanelGroup6";
+
+const PanelGroup1 = dynamic(
+  () => import("./syndicate/PanelGroup1").then((m) => m.PanelGroup1),
+  { ssr: false }
+);
+const PanelGroup2 = dynamic(
+  () => import("./syndicate/PanelGroup2").then((m) => m.PanelGroup2),
+  { ssr: false }
+);
+const PanelGroup3 = dynamic(
+  () => import("./syndicate/PanelGroup3").then((m) => m.PanelGroup3),
+  { ssr: false }
+);
+const PanelGroup4 = dynamic(
+  () => import("./syndicate/PanelGroup4").then((m) => m.PanelGroup4),
+  { ssr: false }
+);
+const PanelGroup5 = dynamic(
+  () => import("./syndicate/PanelGroup5").then((m) => m.PanelGroup5),
+  { ssr: false }
+);
+const PanelGroup6 = dynamic(
+  () => import("./syndicate/PanelGroup6").then((m) => m.PanelGroup6),
+  { ssr: false }
+);
 
 export default function GlobalScaleSyndicateStudio() {
   const s = useSyndicateState();

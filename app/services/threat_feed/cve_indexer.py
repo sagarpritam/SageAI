@@ -39,20 +39,31 @@ class ThreatVulnerability(BaseModel):
 class CVEIndexer:
     """In-memory thread-safe threat intelligence indexer with persistent caching."""
 
-    def __init__(self, cache_path: Optional[Path] = None):
+    def __init__(self, cache_path: Optional[Path] = None, *, lazy: bool = False):
         self._index: Dict[str, ThreatVulnerability] = {}
         self._last_synced: Optional[datetime] = None
         self._cache_file = cache_path or CACHE_FILE_PATH
+        self._loaded = False
+        if not lazy:
+            self._ensure_loaded()
+
+    def _ensure_loaded(self) -> None:
+        """Load cached CVEs once on first access to keep module imports fast."""
+        if self._loaded:
+            return
+        self._loaded = True
         self._load_cache()
         if not self._index:
             self._seed_default_vulnerabilities()
 
     @property
     def last_synced_at(self) -> Optional[datetime]:
+        self._ensure_loaded()
         return self._last_synced
 
     def is_stale(self, max_age_hours: int = 24) -> bool:
         """Return True if feed was never synced or last sync exceeds max_age_hours."""
+        self._ensure_loaded()
         if not self._last_synced:
             return True
         age = datetime.now(timezone.utc) - self._last_synced
@@ -68,8 +79,9 @@ class CVEIndexer:
                     if meta.get("last_synced"):
                         self._last_synced = datetime.fromisoformat(meta["last_synced"])
                     items = data.get("vulnerabilities", [])
+                    validate = ThreatVulnerability.model_validate
                     for item in items:
-                        vuln = ThreatVulnerability(**item)
+                        vuln = validate(item)
                         self._index[vuln.id.upper()] = vuln
                 logger.info(f"Loaded {len(self._index)} cached CVE threat records.")
             except Exception as e:
@@ -217,6 +229,7 @@ class CVEIndexer:
 
     async def sync_cisa_kev(self, force: bool = False) -> int:
         """Fetch and index CISA KEV catalog with deduplication and stale detection."""
+        self._ensure_loaded()
         if not force and not self.is_stale(max_age_hours=12) and len(self._index) > 10:
             logger.info("Threat feed is fresh; skipping sync.")
             return len(self._index)
@@ -300,6 +313,7 @@ class CVEIndexer:
         severity: Optional[str] = None,
     ) -> List[ThreatVulnerability]:
         """Search threat index by CVE ID, vendor, product, title, or keywords."""
+        self._ensure_loaded()
         q = query.strip().lower()
         results: List[ThreatVulnerability] = []
 
@@ -311,17 +325,16 @@ class CVEIndexer:
 
             # Check matches
             match = False
-            if not q:
-                match = True
-            elif q in vuln.id.lower():
-                match = True
-            elif vuln.vendor_project and q in vuln.vendor_project.lower():
-                match = True
-            elif vuln.product and q in vuln.product.lower():
-                match = True
-            elif q in vuln.title.lower():
-                match = True
-            elif q in vuln.description.lower():
+            if (
+                not q
+                or q in vuln.id.lower()
+                or vuln.vendor_project
+                and q in vuln.vendor_project.lower()
+                or vuln.product
+                and q in vuln.product.lower()
+                or q in vuln.title.lower()
+                or q in vuln.description.lower()
+            ):
                 match = True
 
             if match:
@@ -340,10 +353,12 @@ class CVEIndexer:
 
     def get_by_id(self, cve_id: str) -> Optional[ThreatVulnerability]:
         """Synchronously retrieve a CVE entry from the in-memory index."""
+        self._ensure_loaded()
         return self._index.get(cve_id.strip().upper())
 
     async def get_cve(self, cve_id: str) -> Optional[ThreatVulnerability]:
         """Retrieve CVE details from index or fallback to live NVD query."""
+        self._ensure_loaded()
         normalized = cve_id.strip().upper()
         if normalized in self._index:
             return self._index[normalized]
@@ -381,6 +396,7 @@ class CVEIndexer:
 
     def synthesize_threat_patterns(self, limit: int = 10) -> List[Dict[str, Any]]:
         """Automatically synthesize YARA, Sigma, and Nuclei rules for indexed threats."""
+        self._ensure_loaded()
         from app.services.threat_feed.pattern_synthesizer import (
             ThreatPatternSynthesizer,
         )
@@ -398,6 +414,7 @@ class CVEIndexer:
 
     def stats(self) -> Dict[str, Any]:
         """Return indexer metrics and health state."""
+        self._ensure_loaded()
         return {
             "total_threats": len(self._index),
             "kev_threats": sum(1 for v in self._index.values() if v.is_kev),
@@ -406,5 +423,5 @@ class CVEIndexer:
         }
 
 
-# Global singleton indexer
-cve_indexer = CVEIndexer()
+# Global singleton indexer (lazy-loaded to avoid blocking app startup)
+cve_indexer = CVEIndexer(lazy=True)

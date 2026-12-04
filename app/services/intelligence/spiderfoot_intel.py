@@ -5,8 +5,10 @@ locally, it will invoke the CLI. Otherwise, it performs a multi-source
 OSINT sweep using free APIs to simulate SpiderFoot's 100+ module approach.
 """
 
+import asyncio
 import logging
 import socket
+import subprocess
 
 import httpx
 
@@ -23,15 +25,13 @@ async def spiderfoot_scan(target: str) -> list[dict]:
     findings = []
     hostname = target.replace("https://", "").replace("http://", "").split("/")[0]
 
-    # Resolve IP
+    # Resolve IP off the event loop
     try:
-        ip = socket.gethostbyname(hostname)
+        ip = await asyncio.to_thread(socket.gethostbyname, hostname)
     except socket.gaierror:
         ip = None
 
     # Run all sub-modules concurrently
-    import asyncio
-
     sub_results = await asyncio.gather(
         _ipinfo_lookup(ip) if ip else _empty(),
         _threatcrowd_lookup(hostname),
@@ -202,18 +202,18 @@ async def _whois_diy(hostname: str) -> list[dict]:
     findings = []
     try:
         # NS records
-        import subprocess
-
-        result = subprocess.run(
+        result = await asyncio.to_thread(
+            subprocess.run,
             ["nslookup", "-type=ns", hostname],
             capture_output=True,
             text=True,
             timeout=10,
         )
-        ns_servers = []
-        for line in result.stdout.split("\n"):
-            if "nameserver" in line.lower() or "ns" in line.lower():
-                ns_servers.append(line.strip())
+        ns_servers = [
+            line.strip()
+            for line in result.stdout.split("\n")
+            if "nameserver" in line.lower() or "ns" in line.lower()
+        ]
 
         if ns_servers:
             findings.append(
@@ -234,39 +234,39 @@ async def _whois_diy(hostname: str) -> list[dict]:
 
 async def _dns_enum(hostname: str) -> list[dict]:
     """DNS enumeration - A, MX, TXT records."""
-    findings = []
     record_types = {
         "A": "IP addresses",
         "MX": "Mail servers",
         "TXT": "TXT records (SPF, DKIM, etc.)",
     }
 
-    for rtype, desc in record_types.items():
+    async def _query_record(rtype: str, desc: str) -> dict | None:
         try:
-            import subprocess
-
-            result = subprocess.run(
+            result = await asyncio.to_thread(
+                subprocess.run,
                 ["nslookup", f"-type={rtype}", hostname],
                 capture_output=True,
                 text=True,
                 timeout=10,
             )
             if result.returncode == 0 and result.stdout.strip():
-                findings.append(
-                    {
-                        "module": "spiderfoot",
-                        "type": f"dns_{rtype.lower()}",
-                        "severity": "info",
-                        "title": f"SpiderFoot: DNS {rtype} Records — {desc}",
-                        "detail": result.stdout.strip()[:300],
-                        "data": {
-                            "record_type": rtype,
-                            "raw_output": result.stdout.strip()[:500],
-                        },
-                        "source": "DNS Enumeration (free)",
-                    }
-                )
+                return {
+                    "module": "spiderfoot",
+                    "type": f"dns_{rtype.lower()}",
+                    "severity": "info",
+                    "title": f"SpiderFoot: DNS {rtype} Records — {desc}",
+                    "detail": result.stdout.strip()[:300],
+                    "data": {
+                        "record_type": rtype,
+                        "raw_output": result.stdout.strip()[:500],
+                    },
+                    "source": "DNS Enumeration (free)",
+                }
         except Exception:
             pass
+        return None
 
-    return findings
+    results = await asyncio.gather(
+        *(_query_record(rtype, desc) for rtype, desc in record_types.items())
+    )
+    return [r for r in results if r is not None]

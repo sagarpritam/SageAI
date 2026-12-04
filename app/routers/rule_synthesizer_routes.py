@@ -128,9 +128,10 @@ async def export_rule_bundle(
     """
     Exports a defense bundle containing synthesized rules for all preloaded and recent CVEs.
     """
-    rules_bundle = []
-    for tpl in threat_pattern_synthesizer.PRELOADED_TEMPLATES:
-        rules_bundle.append(threat_pattern_synthesizer.process_threat_item(tpl))
+    rules_bundle = [
+        threat_pattern_synthesizer.process_threat_item(tpl)
+        for tpl in threat_pattern_synthesizer.PRELOADED_TEMPLATES
+    ]
 
     return {
         "status": "success",

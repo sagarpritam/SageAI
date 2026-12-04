@@ -2,7 +2,7 @@ import logging
 from typing import Any
 from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
 
-from sqlalchemy import text
+from sqlalchemy import event, text
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy.orm import DeclarativeBase
 from sqlalchemy.pool import NullPool
@@ -86,10 +86,29 @@ else:
     engine_kwargs["max_overflow"] = settings.DB_MAX_OVERFLOW
     engine_kwargs["pool_timeout"] = settings.DB_POOL_TIMEOUT
     engine_kwargs["pool_pre_ping"] = True  # detect stale connections
+    engine_kwargs["pool_recycle"] = 1800  # recycle idle Postgres sockets every 30m
     if _db_connect_args:
         engine_kwargs["connect_args"] = _db_connect_args
 
 engine = create_async_engine(clean_db_url, **engine_kwargs)
+
+if "sqlite" in clean_db_url:
+
+    @event.listens_for(engine.sync_engine, "connect")
+    def _configure_sqlite_pragmas(
+        dbapi_connection: Any, _connection_record: Any
+    ) -> None:
+        cursor = dbapi_connection.cursor()
+        try:
+            cursor.execute("PRAGMA journal_mode=WAL")
+            cursor.execute("PRAGMA synchronous=NORMAL")
+            cursor.execute("PRAGMA foreign_keys=ON")
+            cursor.execute("PRAGMA busy_timeout=30000")
+        except Exception:
+            pass
+        finally:
+            cursor.close()
+
 
 AsyncSessionLocal = async_sessionmaker(
     bind=engine,

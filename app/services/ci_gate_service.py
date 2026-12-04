@@ -49,9 +49,7 @@ def evaluate_gate_policy(
             counts["low"] += 1
 
         is_violation = False
-        if sev == "critical" and fail_on_critical:
-            is_violation = True
-        elif sev == "high" and fail_on_high:
+        if sev == "critical" and fail_on_critical or sev == "high" and fail_on_high:
             is_violation = True
 
         if is_violation:
@@ -157,8 +155,9 @@ async def run_parallel_security_matrix(
         else:
             clone_url = f"https://github.com/{owner_repo}.git"
 
-        # Clone repo
-        proc = subprocess.run(
+        # Clone repo off the event loop
+        proc = await asyncio.to_thread(
+            subprocess.run,
             ["git", "clone", "--depth", "1", "--branch", branch, clone_url, tmp_dir],
             capture_output=True,
             text=True,

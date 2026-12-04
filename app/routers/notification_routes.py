@@ -47,6 +47,7 @@ async def list_notification_channels(
         select(NotificationChannel)
         .where(NotificationChannel.organization_id == current_user["org"])
         .order_by(NotificationChannel.created_at.desc())
+        .limit(500)
     )
     result = await db.execute(stmt)
     return result.scalars().all()

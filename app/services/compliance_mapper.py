@@ -433,9 +433,7 @@ def calculate_framework_compliance(
                 ctrl_id = fw_mapping.get("req", "")
             elif framework == "soc2":
                 ctrl_id = fw_mapping.get("criteria", "")
-            elif framework == "nist":
-                ctrl_id = fw_mapping.get("control", "")
-            elif framework == "iso27001":
+            elif framework == "nist" or framework == "iso27001":
                 ctrl_id = fw_mapping.get("control", "")
             else:
                 ctrl_id = ""

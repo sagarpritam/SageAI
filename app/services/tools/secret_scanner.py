@@ -4,6 +4,7 @@ Inspects source code for exposed high-entropy secrets, API keys, tokens,
 and private cryptographic keys.
 """
 
+import asyncio
 import os
 import re
 from typing import Any, Dict, List, Pattern, TypedDict
@@ -90,9 +91,8 @@ class SecretScanner(BaseTool):
             "keys in repository files."
         )
 
-    async def run(self, target: str, **kwargs) -> Dict[str, Any]:
-        """Scan a local directory for secrets."""
-        target_dir = kwargs.get("target_dir") or target
+    def _scan_directory(self, target_dir: str) -> Dict[str, Any]:
+        """Synchronously walk and scan target_dir (executed off the event loop)."""
         findings: List[Dict[str, Any]] = []
 
         if not os.path.exists(target_dir):
@@ -145,3 +145,8 @@ class SecretScanner(BaseTool):
             "total_findings": len(findings),
             "findings": findings,
         }
+
+    async def run(self, target: str, **kwargs) -> Dict[str, Any]:
+        """Scan a local directory for secrets without blocking the event loop."""
+        target_dir = str(kwargs.get("target_dir") or target)
+        return await asyncio.to_thread(self._scan_directory, target_dir)

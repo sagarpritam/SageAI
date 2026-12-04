@@ -300,8 +300,14 @@ async def get_current_user(
         if not key_record:
             raise credentials_exception
 
-        key_record.last_used_at = datetime.now(timezone.utc)
-        await db.commit()
+        now = datetime.now(timezone.utc)
+        last_used = key_record.last_used_at
+        if last_used is not None and last_used.tzinfo is None:
+            last_used = last_used.replace(tzinfo=timezone.utc)
+        # Throttle last_used_at writes (every 5 minutes) to avoid committing on every read request
+        if last_used is None or (now - last_used).total_seconds() >= 300:
+            key_record.last_used_at = now
+            await db.commit()
         return {
             "sub": key_record.created_by,
             "org": key_record.organization_id,

@@ -105,8 +105,12 @@ async def get_asset_summary(
 ):
     """Returns aggregated counts for the organization's attack surface."""
     org_id = current_user["org"]
-    result = await db.execute(select(Asset).where(Asset.organization_id == org_id))
-    assets = result.scalars().all()
+    result = await db.execute(
+        select(
+            Asset.asset_type, Asset.risk_level, Asset.status, Asset.first_seen
+        ).where(Asset.organization_id == org_id)
+    )
+    assets = result.all()
 
     from datetime import timedelta, timezone
 
@@ -122,19 +126,17 @@ async def get_asset_summary(
 
     return {
         "total": len(assets),
-        "domains": sum(1 for a in assets if a.asset_type == AssetType.domain),
-        "subdomains": sum(1 for a in assets if a.asset_type == AssetType.subdomain),
-        "ips": sum(1 for a in assets if a.asset_type == AssetType.ip),
-        "servers": sum(1 for a in assets if a.asset_type == AssetType.server),
-        "apis": sum(1 for a in assets if a.asset_type == AssetType.api),
-        "cloud_resources": sum(
-            1 for a in assets if a.asset_type == AssetType.cloud_resource
-        ),
-        "high_risk": sum(1 for a in assets if a.risk_level in ("High", "Critical")),
-        "critical": sum(1 for a in assets if a.risk_level == "Critical"),
-        "active": sum(1 for a in assets if a.status == AssetStatus.active),
-        "stale": sum(1 for a in assets if a.status == AssetStatus.stale),
-        "new_last_24h": sum(1 for a in assets if _to_dt(a.first_seen) >= yesterday),
+        "domains": sum(1 for a in assets if a[0] == AssetType.domain),
+        "subdomains": sum(1 for a in assets if a[0] == AssetType.subdomain),
+        "ips": sum(1 for a in assets if a[0] == AssetType.ip),
+        "servers": sum(1 for a in assets if a[0] == AssetType.server),
+        "apis": sum(1 for a in assets if a[0] == AssetType.api),
+        "cloud_resources": sum(1 for a in assets if a[0] == AssetType.cloud_resource),
+        "high_risk": sum(1 for a in assets if a[1] in ("High", "Critical")),
+        "critical": sum(1 for a in assets if a[1] == "Critical"),
+        "active": sum(1 for a in assets if a[2] == AssetStatus.active),
+        "stale": sum(1 for a in assets if a[2] == AssetStatus.stale),
+        "new_last_24h": sum(1 for a in assets if _to_dt(a[3]) >= yesterday),
     }
 
 

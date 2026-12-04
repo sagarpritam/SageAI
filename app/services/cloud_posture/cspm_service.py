@@ -129,17 +129,17 @@ class CSPMService:
                     # Evaluate policy condition
                     is_violation = False
                     if (
-                        "S3" in rule["title"]
-                        and is_public
-                        and asset_type in ["S3_BUCKET", "STORAGE"]
-                    ):
-                        is_violation = True
-                    elif "Port 22" in rule["title"] and asset.get("open_ssh", False):
-                        is_violation = True
-                    elif "Administrative" in rule["title"] and has_admin_iam:
-                        is_violation = True
-                    elif "Privileged Execution" in rule["title"] and asset.get(
-                        "is_privileged_container", False
+                        (
+                            "S3" in rule["title"]
+                            and is_public
+                            and asset_type in ["S3_BUCKET", "STORAGE"]
+                        )
+                        or "Port 22" in rule["title"]
+                        and asset.get("open_ssh", False)
+                        or "Administrative" in rule["title"]
+                        and has_admin_iam
+                        or "Privileged Execution" in rule["title"]
+                        and asset.get("is_privileged_container", False)
                     ):
                         is_violation = True
 

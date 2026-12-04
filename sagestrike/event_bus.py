@@ -9,7 +9,7 @@ import json
 import logging
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timezone
 from enum import Enum
 from typing import Any, Callable, Dict, List, Optional
 
@@ -277,7 +277,7 @@ class EventBus:
                 # Poll for messages
                 message_batch = self.kafka_consumer.poll(timeout_ms=1000)
 
-                for _topic_partition, messages in message_batch.items():
+                for messages in message_batch.values():
                     for message in messages:
                         await self._process_message(message.value)
 
@@ -456,7 +456,7 @@ class ScanCoordinator:
             id=str(uuid.uuid4()),
             type=EventType.SCAN_STARTED,
             source="coordinator",
-            timestamp=datetime.utcnow(),
+            timestamp=datetime.now(timezone.utc),
             priority=EventPriority.NORMAL,
             payload={
                 "scan_type": scan_type,
@@ -471,7 +471,7 @@ class ScanCoordinator:
         self.active_scans[correlation_id] = {
             "target": target,
             "status": "running",
-            "started_at": datetime.utcnow(),
+            "started_at": datetime.now(timezone.utc),
         }
 
         return correlation_id
@@ -482,7 +482,9 @@ class ScanCoordinator:
             correlation_id = event.correlation_id
             if correlation_id in self.active_scans:
                 self.active_scans[correlation_id]["status"] = "completed"
-                self.active_scans[correlation_id]["completed_at"] = datetime.utcnow()
+                self.active_scans[correlation_id]["completed_at"] = datetime.now(
+                    timezone.utc
+                )
 
                 logger.info(f"Scan {correlation_id} completed")
 
@@ -525,7 +527,7 @@ async def main():
             id=str(uuid.uuid4()),
             type=EventType.FINDING_DISCOVERED,
             source="scanner-1",
-            timestamp=datetime.utcnow(),
+            timestamp=datetime.now(timezone.utc),
             priority=EventPriority.HIGH if i % 2 == 0 else EventPriority.NORMAL,
             payload={
                 "port": 80 + i,

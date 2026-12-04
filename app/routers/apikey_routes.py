@@ -51,7 +51,7 @@ async def list_api_keys(
 ):
     """List all API keys for the organization (admin only)."""
     result = await db.execute(
-        select(APIKey).where(APIKey.organization_id == current_user["org"])
+        select(APIKey).where(APIKey.organization_id == current_user["org"]).limit(500)
     )
     keys = result.scalars().all()
 

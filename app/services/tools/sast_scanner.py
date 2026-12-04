@@ -4,6 +4,7 @@ Analyzes source code from a GitHub repository for security vulnerabilities
 using Bandit (Python). Returns structured findings with exact file/line info.
 """
 
+import asyncio
 import json
 import logging
 import os
@@ -67,7 +68,8 @@ class SASTScanner(BaseTool):
                 clone_url = f"https://github.com/{owner_repo}.git"
 
             logger.info(f"Cloning {owner_repo} (branch: {branch}) for SAST scan...")
-            result = subprocess.run(
+            result = await asyncio.to_thread(
+                subprocess.run,
                 [
                     "git",
                     "clone",
@@ -108,7 +110,8 @@ class SASTScanner(BaseTool):
     async def _run_bandit(self, repo_path: str, repo_name: str) -> list:
         """Run Bandit on the cloned repository and parse JSON output."""
         try:
-            result = subprocess.run(
+            result = await asyncio.to_thread(
+                subprocess.run,
                 [
                     "bandit",
                     "-r",

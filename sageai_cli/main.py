@@ -20,8 +20,16 @@ from typing import Any, Dict, List, Optional, Tuple
 
 _SECRET_PATTERNS: List[Tuple[str, str, str]] = [
     ("Hardcoded AWS Access Key", r"AKIA[0-9A-Z]{16}", "CRITICAL"),
-    ("Hardcoded Private Key Block", r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----", "CRITICAL"),
-    ("Hardcoded Generic API Secret", r"""(?i)(api_key|secret_key|password)\s*=\s*['"][^'"]{8,}['"]""", "HIGH"),
+    (
+        "Hardcoded Private Key Block",
+        r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----",
+        "CRITICAL",
+    ),
+    (
+        "Hardcoded Generic API Secret",
+        r"""(?i)(api_key|secret_key|password)\s*=\s*['"][^'"]{8,}['"]""",
+        "HIGH",
+    ),
 ]
 
 _PY_DANGEROUS_CALLS = {
@@ -53,7 +61,19 @@ def scan_local_directory(target_dir: str) -> List[Dict[str, Any]]:
         for dirpath, dirnames, filenames in os.walk(root):
             dirnames[:] = [d for d in dirnames if d not in _SKIP_DIRS]
             for fn in filenames:
-                if fn.endswith((".py", ".js", ".jsx", ".ts", ".tsx", ".env", ".yml", ".yaml", ".json")):
+                if fn.endswith(
+                    (
+                        ".py",
+                        ".js",
+                        ".jsx",
+                        ".ts",
+                        ".tsx",
+                        ".env",
+                        ".yml",
+                        ".yaml",
+                        ".json",
+                    )
+                ):
                     files.append(Path(dirpath) / fn)
 
     for fp in files:
@@ -62,7 +82,9 @@ def scan_local_directory(target_dir: str) -> List[Dict[str, Any]]:
         except OSError:
             continue
 
-        rel_path = os.path.relpath(fp, root if root.is_dir() else fp.parent).replace("\\", "/")
+        rel_path = os.path.relpath(fp, root if root.is_dir() else fp.parent).replace(
+            "\\", "/"
+        )
 
         # 1. Secret pattern checks
         for idx, line in enumerate(content.splitlines(), start=1):
@@ -90,7 +112,10 @@ def scan_local_directory(target_dir: str) -> List[Dict[str, Any]]:
 
             for node in ast.walk(tree):
                 if isinstance(node, ast.Call):
-                    if isinstance(node.func, ast.Name) and node.func.id in ("eval", "exec"):
+                    if isinstance(node.func, ast.Name) and node.func.id in (
+                        "eval",
+                        "exec",
+                    ):
                         findings.append(
                             {
                                 "file": rel_path,
@@ -101,7 +126,9 @@ def scan_local_directory(target_dir: str) -> List[Dict[str, Any]]:
                                 "fixable": node.func.id == "eval",
                             }
                         )
-                    elif isinstance(node.func, ast.Attribute) and isinstance(node.func.value, ast.Name):
+                    elif isinstance(node.func, ast.Attribute) and isinstance(
+                        node.func.value, ast.Name
+                    ):
                         key = (node.func.value.id, node.func.attr)
                         if key in _PY_DANGEROUS_CALLS:
                             title, sev = _PY_DANGEROUS_CALLS[key]
@@ -115,7 +142,10 @@ def scan_local_directory(target_dir: str) -> List[Dict[str, Any]]:
                                     "fixable": True,
                                 }
                             )
-                        elif key == ("subprocess", "run") or key == ("subprocess", "Popen"):
+                        elif key == ("subprocess", "run") or key == (
+                            "subprocess",
+                            "Popen",
+                        ):
                             for kw in node.keywords:
                                 if (
                                     kw.arg == "shell"
@@ -136,7 +166,9 @@ def scan_local_directory(target_dir: str) -> List[Dict[str, Any]]:
     return findings
 
 
-def generate_local_patch_suggestions(target_dir: str, findings: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+def generate_local_patch_suggestions(
+    target_dir: str, findings: List[Dict[str, Any]]
+) -> List[Dict[str, Any]]:
     """Synthesize safe AST-checked patch previews for fixable local Python findings."""
     root = Path(target_dir).resolve()
     patches: List[Dict[str, Any]] = []
@@ -144,13 +176,20 @@ def generate_local_patch_suggestions(target_dir: str, findings: List[Dict[str, A
 
     for f in findings:
         rel = f.get("file", "")
-        if not rel or rel in seen_files or not rel.endswith(".py") or not f.get("fixable"):
+        if (
+            not rel
+            or rel in seen_files
+            or not rel.endswith(".py")
+            or not f.get("fixable")
+        ):
             continue
         fp = root if root.is_file() else root / rel
         if not fp.is_file():
             continue
         orig = fp.read_text(encoding="utf-8", errors="ignore")
-        patched = orig.replace("shell=True", "shell=False").replace("eval(", "ast.literal_eval(")
+        patched = orig.replace("shell=True", "shell=False").replace(
+            "eval(", "ast.literal_eval("
+        )
         if "ast.literal_eval(" in patched and "import ast" not in orig:
             patched = "import ast\n" + patched
         if "os.system(" in patched:
@@ -196,22 +235,35 @@ def format_github_annotations(findings: List[Dict[str, Any]]) -> List[str]:
         file_path = f.get("file", "repo")
         line_no = int(f.get("line") or 1)
         title = f.get("type", "SageAI Finding").replace("%", "%25").replace("\n", " ")
-        msg = str(f.get("issue_text", title)).replace("%", "%25").replace("\r", "").replace("\n", " ")
+        msg = (
+            str(f.get("issue_text", title))
+            .replace("%", "%25")
+            .replace("\r", "")
+            .replace("\n", " ")
+        )
         lines.append(f"::{level} file={file_path},line={line_no},title={title}::{msg}")
     return lines
 
 
-def build_sarif_payload(findings: List[Dict[str, Any]], tool_version: str = "14.0.0") -> Dict[str, Any]:
+def build_sarif_payload(
+    findings: List[Dict[str, Any]], tool_version: str = "14.0.0"
+) -> Dict[str, Any]:
     """Convert CLI findings into SARIF v2.1.0 format for GitHub Code Scanning."""
     results = []
     for idx, f in enumerate(findings, start=1):
         sev = str(f.get("severity", "MEDIUM")).upper()
-        level = "error" if sev in ("CRITICAL", "HIGH") else ("warning" if sev == "MEDIUM" else "note")
+        level = (
+            "error"
+            if sev in ("CRITICAL", "HIGH")
+            else ("warning" if sev == "MEDIUM" else "note")
+        )
         results.append(
             {
                 "ruleId": f"SAGE-{idx:03d}",
                 "level": level,
-                "message": {"text": f.get("issue_text") or f.get("type", "Security finding")},
+                "message": {
+                    "text": f.get("issue_text") or f.get("type", "Security finding")
+                },
                 "locations": [
                     {
                         "physicalLocation": {
@@ -292,36 +344,66 @@ def submit_ci_gate(
 
 
 def main(argv: Optional[List[str]] = None) -> int:
-    parser = argparse.ArgumentParser(prog="sageai", description="SageAI Autonomous AppSec CLI")
+    parser = argparse.ArgumentParser(
+        prog="sageai", description="SageAI Autonomous AppSec CLI"
+    )
     sub = parser.add_subparsers(dest="command", required=True)
 
     scan_cmd = sub.add_parser("scan", help="Scan a local directory or file")
-    scan_cmd.add_argument("target", nargs="?", default=".", help="Path to repository or file")
-    scan_cmd.add_argument("--fix", action="store_true", help="Generate verified SagePatch previews")
+    scan_cmd.add_argument(
+        "target", nargs="?", default=".", help="Path to repository or file"
+    )
+    scan_cmd.add_argument(
+        "--fix", action="store_true", help="Generate verified SagePatch previews"
+    )
     scan_cmd.add_argument(
         "--format",
         choices=("text", "json", "github"),
         default="text",
         help="Output format",
     )
-    scan_cmd.add_argument("--sarif", default=None, help="Write SARIF v2.1.0 report to file")
-    scan_cmd.add_argument("--fail-on-high", action="store_true", help="Exit 1 on CRITICAL/HIGH findings")
-    scan_cmd.add_argument("--api-url", default=os.getenv("SAGEAI_API_URL", ""), help="Optional SageAI backend URL")
-    scan_cmd.add_argument("--api-key", default=os.getenv("SAGEAI_API_KEY", ""), help="Optional SageAI API Key")
-    scan_cmd.add_argument("--repo", default=os.getenv("GITHUB_REPOSITORY", "local/repo"), help="owner/repo")
-    scan_cmd.add_argument("--branch", default=os.getenv("GITHUB_REF_NAME", "main"), help="Git branch")
-    scan_cmd.add_argument("--sha", default=os.getenv("GITHUB_SHA", "0" * 40), help="Commit SHA")
+    scan_cmd.add_argument(
+        "--sarif", default=None, help="Write SARIF v2.1.0 report to file"
+    )
+    scan_cmd.add_argument(
+        "--fail-on-high", action="store_true", help="Exit 1 on CRITICAL/HIGH findings"
+    )
+    scan_cmd.add_argument(
+        "--api-url",
+        default=os.getenv("SAGEAI_API_URL", ""),
+        help="Optional SageAI backend URL",
+    )
+    scan_cmd.add_argument(
+        "--api-key",
+        default=os.getenv("SAGEAI_API_KEY", ""),
+        help="Optional SageAI API Key",
+    )
+    scan_cmd.add_argument(
+        "--repo",
+        default=os.getenv("GITHUB_REPOSITORY", "local/repo"),
+        help="owner/repo",
+    )
+    scan_cmd.add_argument(
+        "--branch", default=os.getenv("GITHUB_REF_NAME", "main"), help="Git branch"
+    )
+    scan_cmd.add_argument(
+        "--sha", default=os.getenv("GITHUB_SHA", "0" * 40), help="Commit SHA"
+    )
     scan_cmd.add_argument("--pr", type=int, default=None, help="PR number")
 
     args = parser.parse_args(argv)
 
     if args.command == "scan":
         findings = scan_local_directory(args.target)
-        patches = generate_local_patch_suggestions(args.target, findings) if args.fix else []
+        patches = (
+            generate_local_patch_suggestions(args.target, findings) if args.fix else []
+        )
 
         if args.sarif:
             sarif_data = build_sarif_payload(findings)
-            Path(args.sarif).write_text(json.dumps(sarif_data, indent=2), encoding="utf-8")
+            Path(args.sarif).write_text(
+                json.dumps(sarif_data, indent=2), encoding="utf-8"
+            )
 
         remote_gate = None
         if args.api_url and args.api_key:
@@ -353,18 +435,26 @@ def main(argv: Optional[List[str]] = None) -> int:
             for line in format_github_annotations(findings):
                 print(line)
             if patches:
-                print(f"::notice::SagePatch synthesized {len(patches)} AST-validated fix preview(s).")
+                print(
+                    f"::notice::SagePatch synthesized {len(patches)} AST-validated fix preview(s)."
+                )
         else:
-            print(f"SageAI CLI scan complete: {len(findings)} finding(s) in {args.target}")
+            print(
+                f"SageAI CLI scan complete: {len(findings)} finding(s) in {args.target}"
+            )
             for f in findings:
-                print(f"  [{f['severity']}] {f['file']}:{f['line']} - {f['issue_text']}")
+                print(
+                    f"  [{f['severity']}] {f['file']}:{f['line']} - {f['issue_text']}"
+                )
             if patches:
                 print(f"\nSagePatch previews ({len(patches)}):")
                 for p in patches:
                     print(f"--- Patch for {p['file']} ({p['vulnerability_type']}) ---")
                     print(p["diff"])
 
-        has_high = any(str(f.get("severity", "")).upper() in ("CRITICAL", "HIGH") for f in findings)
+        has_high = any(
+            str(f.get("severity", "")).upper() in ("CRITICAL", "HIGH") for f in findings
+        )
         if args.fail_on_high and has_high:
             return 1
         return 0
