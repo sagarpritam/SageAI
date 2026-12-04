@@ -168,7 +168,9 @@ export default function Home() {
         if (data.status === "failed" || data.status === "error") {
           ws.close();
           setScanState("idle");
-          setLogs(prev => [...prev, `[-] Scan execution error: ${data.message || data.error || "Process failed"}`]);
+          const msg = data.message || data.error || "Scan execution failed.";
+          setScanError(msg);
+          setLogs(prev => [...prev, `[-] Scan execution error: ${msg}`]);
           return;
         }
         
@@ -211,19 +213,34 @@ export default function Home() {
     };
   };
 
+  const applyCompletedScan = (data: {
+    analyzed_findings?: Vulnerability[];
+    report?: ScanReport | null;
+    graph?: GraphData | null;
+    risk?: RiskData | null;
+  }) => {
+    setVulnerabilities(data.analyzed_findings || []);
+    setReport(data.report || null);
+    setGraphData(data.graph || null);
+    setRiskData(data.risk || null);
+    setScanState("completed");
+    setLogs(prev => [...prev, "[!] Finalizing OSINT Aggregation...", "[+] Scan Completed Successfully!"]);
+  };
+
   const fetchFinalResults = async (id: string) => {
     try {
       const res = await axios.get(`/api/scan/${id}`);
       if (res.data.status === "completed") {
-        setVulnerabilities(res.data.analyzed_findings || []);
-        setReport(res.data.report || null);
-        setGraphData(res.data.graph || null);
-        setRiskData(res.data.risk || null);
-        setScanState("completed");
-        setLogs(prev => [...prev, "[!] Finalizing OSINT Aggregation...", "[+] Scan Completed Successfully!"]);
+        applyCompletedScan(res.data);
       }
     } catch (e: unknown) {
       console.error("Failed to fetch final results via proxy", e);
+      const msg = axios.isAxiosError(e)
+        ? (e.response?.data as { error?: string; detail?: string } | undefined)?.error ||
+          (e.response?.data as { error?: string; detail?: string } | undefined)?.detail ||
+          e.message
+        : "Failed to fetch scan results.";
+      setScanError(msg || "Failed to fetch scan results.");
       setScanState("idle");
     }
   };
@@ -251,12 +268,7 @@ export default function Home() {
         if (data.status === "completed") {
           isCompletedRef.current = true;
           isPollingRef.current = false;
-          setVulnerabilities(data.analyzed_findings || []);
-          setReport(data.report || null);
-          setGraphData(data.graph || null);
-          setRiskData(data.risk || null);
-          setScanState("completed");
-          setLogs(prev => [...prev, "[!] Finalizing OSINT Aggregation...", "[+] Scan Completed Successfully!"]);
+          applyCompletedScan(data);
           return;
         }
 

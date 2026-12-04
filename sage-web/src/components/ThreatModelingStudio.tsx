@@ -55,11 +55,33 @@ interface RemediationTicket {
   patch_type?: string;
 }
 
+interface ArchitectureComponent {
+  id: string;
+  name: string;
+  type: string;
+  exposure: string;
+}
+
+interface ThreatModelData {
+  threats?: ThreatItem[];
+  stride_summary?: Record<string, number>;
+  remediation_tickets?: RemediationTicket[];
+  merkle_seal?: {
+    ledger_index: number | string;
+    record_hash: string;
+  };
+}
+
+interface GeneratedPatch {
+  filename: string;
+  diff: string;
+}
+
 export function ThreatModelingStudio() {
   const [activeTab, setActiveTab] = useState<"matrix" | "ingest" | "dread-calc" | "tickets" | "report">("matrix");
   const [selectedTemplate, setSelectedTemplate] = useState<string>("cloud_microservices");
   const [loading, setLoading] = useState<boolean>(false);
-  const [threatData, setThreatData] = useState<any>(null);
+  const [threatData, setThreatData] = useState<ThreatModelData | null>(null);
 
   // Ingestion studio state
   const [ingestMode, setIngestMode] = useState<"template" | "mermaid" | "openapi" | "iac">("template");
@@ -92,7 +114,7 @@ export function ThreatModelingStudio() {
   });
 
   // Patch viewer modal state
-  const [activePatch, setActivePatch] = useState<any>(null);
+  const [activePatch, setActivePatch] = useState<GeneratedPatch | null>(null);
   const [copiedReport, setCopiedReport] = useState<boolean>(false);
   const [generatedReport, setGeneratedReport] = useState<string>("");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -155,16 +177,22 @@ export function ThreatModelingStudio() {
     setLoading(true);
     setErrorMsg(null);
     try {
-      let components: any[] = [];
+      let components: ArchitectureComponent[] = [];
       if (ingestMode === "mermaid") {
         const res = await fetch("/api/threat-modeling/parse-mermaid", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ mermaid_text: customInputText }),
         });
-        if (res.ok) {
-          const data = await res.json();
-          components = data.components || [];
+        if (!res.ok) {
+          setErrorMsg(`Mermaid diagram parsing failed (HTTP ${res.status}).`);
+          return;
+        }
+        const data = await res.json();
+        components = Array.isArray(data.components) ? data.components : [];
+        if (components.length === 0) {
+          setErrorMsg("No architecture components were extracted from the Mermaid diagram.");
+          return;
         }
       } else if (ingestMode === "openapi") {
         components = [
