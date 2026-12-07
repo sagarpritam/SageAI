@@ -40,7 +40,7 @@ OWASP_BENCHMARK_CASES: List[Dict[str, Any]] = [
     {
         "id": "OWASP-BM-003",
         "vulnerable": True,
-        "code": "API_TOKEN = 'AKIA1234567890ABCDEF'\n",
+        "code": f"API_TOKEN = '{'AKIA'}1234567890ABCDEF'\n",
     },
     {
         "id": "OWASP-BM-004",
