@@ -31,7 +31,7 @@ stages:
 lint:
   stage: lint
   script:
-    - pip install "ruff>=0.15.9" mypy
+    - pip install "ruff>=0.15.9" mypy alembic
     - ruff check app/ tests/ scripts/ sagestrike/ alembic/
     - ruff format --check app/ tests/ scripts/ sagestrike/ alembic/
     - mypy app/ sagestrike/ scripts/ tests/ alembic/ --ignore-missing-imports --check-untyped-defs
