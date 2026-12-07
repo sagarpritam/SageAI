@@ -169,7 +169,9 @@ async def test_org_invite_create_accept_and_revoke(client, auth_headers):
     # List invites shows the pending invite
     list_res = await client.get("/org/invites", headers=auth_headers)
     assert list_res.status_code == 200
-    assert any(i["id"] == inv_data["id"] and i["status"] == "pending" for i in list_res.json())
+    assert any(
+        i["id"] == inv_data["id"] and i["status"] == "pending" for i in list_res.json()
+    )
 
     # Accept the invite
     accept_res = await client.post(

@@ -421,7 +421,9 @@ async def revoke_org_invite(
         raise HTTPException(status_code=404, detail="Invite not found")
 
     if invite.status != "pending":
-        raise HTTPException(status_code=400, detail="Only pending invites can be revoked")
+        raise HTTPException(
+            status_code=400, detail="Only pending invites can be revoked"
+        )
 
     invite.status = "revoked"
     await db.commit()
@@ -440,7 +442,9 @@ async def revoke_org_invite(
     return {"status": "revoked", "invite_id": invite.id}
 
 
-@router.post("/invites/accept", response_model=TokenResponse, status_code=status.HTTP_201_CREATED)
+@router.post(
+    "/invites/accept", response_model=TokenResponse, status_code=status.HTTP_201_CREATED
+)
 @limiter.limit("20/minute")
 async def accept_org_invite(
     request: Request,
@@ -458,7 +462,9 @@ async def accept_org_invite(
 
     now = utc_now()
     if invite.status != "pending":
-        raise HTTPException(status_code=400, detail=f"Invite is already {invite.status}")
+        raise HTTPException(
+            status_code=400, detail=f"Invite is already {invite.status}"
+        )
     if _as_utc(invite.expires_at) <= now:
         invite.status = "expired"
         await db.commit()
@@ -468,7 +474,9 @@ async def accept_org_invite(
         select(User).where(func.lower(User.email) == invite.email.lower())
     )
     if existing_user.scalar_one_or_none():
-        raise HTTPException(status_code=409, detail="A user with this email already exists")
+        raise HTTPException(
+            status_code=409, detail="A user with this email already exists"
+        )
 
     user = User(
         email=invite.email,
