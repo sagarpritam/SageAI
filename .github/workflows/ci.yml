@@ -39,7 +39,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Trivy — scan Python dependencies
-        uses: aquasecurity/trivy-action@master
+        uses: aquasecurity/trivy-action@v0.35.0
         with:
           scan-type: "fs"
           scan-ref: "."
@@ -129,7 +129,7 @@ jobs:
         run: docker compose build
 
       - name: Trivy — scan backend image
-        uses: aquasecurity/trivy-action@master
+        uses: aquasecurity/trivy-action@v0.35.0
         with:
           image-ref: "sageai-backend"
           severity: "CRITICAL,HIGH"
@@ -137,7 +137,7 @@ jobs:
           format: "table"
 
       - name: Trivy — scan frontend image
-        uses: aquasecurity/trivy-action@master
+        uses: aquasecurity/trivy-action@v0.35.0
         with:
           image-ref: "sageai-frontend"
           severity: "CRITICAL,HIGH"
