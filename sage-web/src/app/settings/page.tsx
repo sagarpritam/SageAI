@@ -8,6 +8,7 @@ import { APIKeyManager } from "@/components/APIKeyManager";
 import { SecuritySettings } from "@/components/SecuritySettings";
 import { IntegrationManager } from "@/components/IntegrationManager";
 import { WebhookManager } from "@/components/WebhookManager";
+import { AlertChannelManager } from "@/components/AlertChannelManager";
 import { ScimDirectoryPanel } from "@/components/ScimDirectoryPanel";
 import { AuditLog } from "@/components/AuditLog";
 import { DataExport } from "@/components/DataExport";
@@ -69,6 +70,7 @@ export default function SettingsPage() {
           {activeTab === "enterprise" && (
             <div className="space-y-6">
               <IntegrationManager />
+              <AlertChannelManager />
               <WebhookManager />
               <ScimDirectoryPanel />
             </div>
