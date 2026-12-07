@@ -93,8 +93,12 @@ async def update_user_role(
     db: AsyncSession = Depends(get_db),
 ):
     """Update a user's role (admin only)."""
-    if role not in ("admin", "member"):
-        raise HTTPException(status_code=400, detail="Role must be 'admin' or 'member'")
+    allowed_roles = ("admin", "reviewer", "lead", "member")
+    if role not in allowed_roles:
+        raise HTTPException(
+            status_code=400,
+            detail="Role must be one of 'admin', 'reviewer', 'lead', or 'member'",
+        )
 
     result = await db.execute(
         select(User).where(

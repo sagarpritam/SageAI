@@ -219,6 +219,60 @@ async def delete_webhook(
     return {"message": "Webhook deleted"}
 
 
+@router.post("/{webhook_id}/test")
+async def test_webhook(
+    webhook_id: str,
+    current_user: dict = Depends(require_role("admin")),
+    db: AsyncSession = Depends(get_db),
+):
+    """Send a signed test payload to a registered webhook endpoint (admin only)."""
+    result = await db.execute(
+        select(Webhook).where(
+            Webhook.id == webhook_id, Webhook.organization_id == current_user["org"]
+        )
+    )
+    hook = result.scalar_one_or_none()
+    if not hook:
+        raise HTTPException(status_code=404, detail="Webhook not found")
+
+    ok, err = await deliver_single_webhook(
+        url=hook.url,
+        secret=hook.secret,
+        event=hook.event,
+        payload={
+            "event": hook.event,
+            "test": True,
+            "webhook_id": hook.id,
+            "organization_id": current_user["org"],
+            "message": "SageAI test webhook delivery",
+        },
+        max_attempts=1,
+    )
+
+    await log_audit_event(
+        db=db,
+        organization_id=current_user["org"],
+        user_id=current_user.get("sub"),
+        action="WEBHOOK_TESTED",
+        resource_type="webhook",
+        resource_id=webhook_id,
+        details={"event": hook.event, "delivered": ok, "error": err or None},
+    )
+
+    if not ok:
+        raise HTTPException(
+            status_code=502,
+            detail=f"Webhook test delivery failed: {err}",
+        )
+
+    return {
+        "status": "delivered",
+        "webhook_id": hook.id,
+        "event": hook.event,
+        "message": "Test webhook payload delivered cleanly.",
+    }
+
+
 async def deliver_single_webhook(
     url: str,
     secret: str,

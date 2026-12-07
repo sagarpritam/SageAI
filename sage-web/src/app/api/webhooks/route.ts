@@ -23,14 +23,28 @@ export async function POST(req: Request) {
     return parsed.response;
   }
 
-  return proxyToBackend("/webhooks", {
-    method: "POST",
-    body: parsed.data,
-    timeoutMs: 8000,
-    requireAuth: true,
-    offlineMessage: "Failed to connect to webhook service",
-    invalidResponseMessage: "Invalid response from webhook service",
-  });
+  const body = parsed.data as { url?: unknown; event?: unknown; events?: unknown };
+  const targetUrl = typeof body.url === "string" ? body.url.trim() : "";
+  if (!targetUrl) {
+    return NextResponse.json({ error: "Webhook URL is required" }, { status: 400 });
+  }
+  const resolvedEvent =
+    typeof body.event === "string" && body.event.trim()
+      ? body.event.trim()
+      : Array.isArray(body.events) && typeof body.events[0] === "string"
+        ? body.events[0].trim()
+        : "scan.completed";
+
+  return proxyToBackend(
+    `/webhooks?url=${encodeURIComponent(targetUrl)}&event=${encodeURIComponent(resolvedEvent)}`,
+    {
+      method: "POST",
+      timeoutMs: 8000,
+      requireAuth: true,
+      offlineMessage: "Failed to connect to webhook service",
+      invalidResponseMessage: "Invalid response from webhook service",
+    },
+  );
 }
 
 export async function DELETE(req: Request) {

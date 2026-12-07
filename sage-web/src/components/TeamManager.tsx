@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { Users, Shield, UserCog, Lock, AlertTriangle } from "lucide-react";
+import { Users, Shield, UserCog, Lock, AlertTriangle, RefreshCw, CheckCircle2 } from "lucide-react";
 import axios from "axios";
 
 interface TeamUser {
@@ -16,13 +16,22 @@ export function TeamManager() {
   const [loading, setLoading] = useState(true);
   const [plan, setPlan] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [statusMsg, setStatusMsg] = useState<string | null>(null);
+  const [updatingUserId, setUpdatingUserId] = useState<string | null>(null);
 
   const fetchUsers = useCallback(() => {
     setLoading(true);
+    setErrorMsg(null);
     axios
       .get("/api/org?action=users")
       .then((r) => setUsers(Array.isArray(r.data) ? r.data : []))
-      .catch(() => setUsers([]))
+      .catch((err: unknown) => {
+        const msg = axios.isAxiosError(err)
+          ? err.response?.data?.error || err.response?.data?.detail || "Failed to load team members"
+          : "Failed to load team members";
+        setErrorMsg(String(msg));
+        setUsers([]);
+      })
       .finally(() => setLoading(false));
   }, []);
 
@@ -42,15 +51,20 @@ export function TeamManager() {
   }, [fetchUsers]);
 
   const updateRole = async (userId: string, newRole: string) => {
+    setUpdatingUserId(userId);
     setErrorMsg(null);
+    setStatusMsg(null);
     try {
       await axios.patch("/api/org", { user_id: userId, role: newRole });
+      setStatusMsg(`Updated member role to '${newRole}'.`);
       fetchUsers();
     } catch (err: unknown) {
       const msg = axios.isAxiosError(err)
         ? err.response?.data?.error || err.response?.data?.detail || "Failed to update member role"
         : "Failed to update member role";
       setErrorMsg(String(msg));
+    } finally {
+      setUpdatingUserId(null);
     }
   };
 
@@ -77,9 +91,29 @@ export function TeamManager() {
 
   return (
     <div className="space-y-4">
-      <h3 className="text-sm font-bold text-zinc-400 flex items-center gap-2">
-        <Users className="w-4 h-4 text-emerald-400" /> Team Members
-      </h3>
+      <div className="flex items-center justify-between">
+        <h3 className="text-sm font-bold text-zinc-400 flex items-center gap-2">
+          <Users className="w-4 h-4 text-emerald-400" /> Team Members
+        </h3>
+        <button
+          type="button"
+          onClick={fetchUsers}
+          disabled={loading}
+          aria-label="Refresh team members"
+          className="text-zinc-500 hover:text-emerald-400 transition-colors disabled:opacity-50"
+        >
+          <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} />
+        </button>
+      </div>
+      {statusMsg && (
+        <div
+          role="status"
+          className="bg-emerald-950/30 border border-emerald-700/50 rounded-lg px-4 py-3 text-xs font-mono text-emerald-300 flex items-center gap-2"
+        >
+          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+          <span>{statusMsg}</span>
+        </div>
+      )}
       {errorMsg && (
         <div
           role="alert"
@@ -118,10 +152,13 @@ export function TeamManager() {
               <select
                 aria-label={`Role for ${u.email}`}
                 value={u.role}
+                disabled={updatingUserId === u.id}
                 onChange={(e) => updateRole(u.id, e.target.value)}
-                className="bg-black/50 border border-zinc-700 rounded px-2 py-1 text-xs text-white font-mono focus:outline-none focus:border-emerald-500"
+                className="bg-black/50 border border-zinc-700 rounded px-2 py-1 text-xs text-white font-mono focus:outline-none focus:border-emerald-500 disabled:opacity-50"
               >
                 <option value="admin">Admin</option>
+                <option value="lead">Lead</option>
+                <option value="reviewer">Reviewer</option>
                 <option value="member">Member</option>
               </select>
             </div>
