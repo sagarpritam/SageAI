@@ -133,3 +133,86 @@ async def test_security_headers(client):
     assert r.headers.get("x-frame-options") == "DENY"
     assert r.headers.get("x-content-type-options") == "nosniff"
     assert "max-age" in r.headers.get("strict-transport-security", "")
+
+
+@pytest.mark.asyncio
+async def test_org_invite_create_accept_and_revoke(client, auth_headers):
+    # Create invite for reviewer
+    create_res = await client.post(
+        "/org/invites",
+        json={"email": "Reviewer.New@example.com", "role": "reviewer"},
+        headers=auth_headers,
+    )
+    assert create_res.status_code == 201
+    inv_data = create_res.json()
+    assert inv_data["email"] == "reviewer.new@example.com"
+    assert inv_data["role"] == "reviewer"
+    assert inv_data["status"] == "pending"
+    assert inv_data["invite_token"].startswith("sageinv_")
+
+    # Duplicate pending invite is rejected with 409
+    dup_res = await client.post(
+        "/org/invites",
+        json={"email": "reviewer.new@example.com", "role": "member"},
+        headers=auth_headers,
+    )
+    assert dup_res.status_code == 409
+
+    # Free plan max_users=2 (1 existing admin + 1 pending invite = 2) blocks a 3rd seat
+    limit_res = await client.post(
+        "/org/invites",
+        json={"email": "third.seat@example.com", "role": "member"},
+        headers=auth_headers,
+    )
+    assert limit_res.status_code == 403
+
+    # List invites shows the pending invite
+    list_res = await client.get("/org/invites", headers=auth_headers)
+    assert list_res.status_code == 200
+    assert any(i["id"] == inv_data["id"] and i["status"] == "pending" for i in list_res.json())
+
+    # Accept the invite
+    accept_res = await client.post(
+        "/org/invites/accept",
+        json={"token": inv_data["invite_token"], "password": "Str0ng!InvitePassword"},
+    )
+    assert accept_res.status_code == 201
+    tokens = accept_res.json()
+    assert "access_token" in tokens
+    assert "refresh_token" in tokens
+
+    # Re-accepting the same invite fails
+    reuse_res = await client.post(
+        "/org/invites/accept",
+        json={"token": inv_data["invite_token"], "password": "Str0ng!InvitePassword"},
+    )
+    assert reuse_res.status_code == 400
+
+    # New user appears in /org/users with assigned role
+    users_res = await client.get("/org/users", headers=auth_headers)
+    assert users_res.status_code == 200
+    assert any(
+        u["email"] == "reviewer.new@example.com" and u["role"] == "reviewer"
+        for u in users_res.json()
+    )
+
+
+@pytest.mark.asyncio
+async def test_org_invite_revoke(client, auth_headers):
+    create_res = await client.post(
+        "/org/invites",
+        json={"email": "revoke.target@example.com", "role": "lead"},
+        headers=auth_headers,
+    )
+    assert create_res.status_code == 201
+    inv = create_res.json()
+
+    del_res = await client.delete(f"/org/invites/{inv['id']}", headers=auth_headers)
+    assert del_res.status_code == 200
+    assert del_res.json()["status"] == "revoked"
+
+    accept_revoked = await client.post(
+        "/org/invites/accept",
+        json={"token": inv["invite_token"], "password": "Str0ng!InvitePassword"},
+    )
+    assert accept_revoked.status_code == 400

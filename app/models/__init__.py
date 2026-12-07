@@ -20,6 +20,7 @@ from app.models.operations import (
     OrgLLMUsage,
     SecurityIncident,
 )
+from app.models.org_invite import OrgInvite
 from app.models.organization import Organization
 from app.models.remediation_patch import PatchStatus, RemediationPatch
 from app.models.role import RoleEnum
@@ -30,6 +31,7 @@ from app.models.webhook import Webhook
 
 __all__ = [
     "Organization",
+    "OrgInvite",
     "User",
     "Scan",
     "RoleEnum",

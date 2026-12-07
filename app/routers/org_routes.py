@@ -1,21 +1,33 @@
+import hashlib
 import json
+import secrets
+from datetime import datetime, timedelta, timezone
 from typing import Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request
-from pydantic import BaseModel, Field
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
+from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy import desc, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
 from app.core.rate_limit import limiter
-from app.core.security import get_current_user, require_role
+from app.core.security import (
+    create_access_token,
+    create_refresh_token,
+    get_current_user,
+    hash_password,
+    require_role,
+)
 from app.models.audit_log import AuditLog
+from app.models.org_invite import OrgInvite
 from app.models.organization import Organization
 from app.models.scan import Scan
 from app.models.user import User
+from app.schemas.auth import TokenResponse
 from app.schemas.user import UserOut
 from app.services.audit_service import log_audit_event
 from app.services.subscription import PLAN_LIMITS, get_plan
+from app.utils.helpers import utc_now
 
 router = APIRouter(prefix="/org", tags=["Organization & SaaS"])
 
@@ -233,3 +245,261 @@ async def list_audit_logs(
         }
         for log in entries
     ]
+
+
+ALLOWED_ORG_ROLES = ("admin", "reviewer", "lead", "member")
+
+
+class OrgInviteCreate(BaseModel):
+    email: EmailStr
+    role: str = Field("member", description="Role assigned to the invited user")
+
+
+class OrgInviteAccept(BaseModel):
+    token: str = Field(..., min_length=12)
+    password: str = Field(..., min_length=8, max_length=128)
+
+
+def _hash_invite_token(raw_token: str) -> str:
+    return hashlib.sha256(raw_token.encode("utf-8")).hexdigest()
+
+
+def _as_utc(dt: datetime) -> datetime:
+    return dt if dt.tzinfo is not None else dt.replace(tzinfo=timezone.utc)
+
+
+@router.get("/invites")
+@limiter.limit("60/minute")
+async def list_org_invites(
+    request: Request,
+    current_user: dict = Depends(require_role("admin")),
+    db: AsyncSession = Depends(get_db),
+):
+    """List team invitations for the organization (admin only)."""
+    result = await db.execute(
+        select(OrgInvite)
+        .where(OrgInvite.organization_id == current_user["org"])
+        .order_by(desc(OrgInvite.created_at))
+    )
+    invites = result.scalars().all()
+    now = utc_now()
+    return [
+        {
+            "id": inv.id,
+            "email": inv.email,
+            "role": inv.role,
+            "status": (
+                "expired"
+                if inv.status == "pending" and _as_utc(inv.expires_at) <= now
+                else inv.status
+            ),
+            "expires_at": inv.expires_at.isoformat() if inv.expires_at else None,
+            "created_at": inv.created_at.isoformat() if inv.created_at else None,
+        }
+        for inv in invites
+    ]
+
+
+@router.post("/invites", status_code=status.HTTP_201_CREATED)
+@limiter.limit("20/minute")
+async def create_org_invite(
+    request: Request,
+    payload: OrgInviteCreate,
+    current_user: dict = Depends(require_role("admin")),
+    db: AsyncSession = Depends(get_db),
+):
+    """Create a new team invitation (admin only)."""
+    if payload.role not in ALLOWED_ORG_ROLES:
+        raise HTTPException(
+            status_code=400,
+            detail="Role must be one of 'admin', 'reviewer', 'lead', or 'member'",
+        )
+
+    normalized_email = payload.email.strip().lower()
+    org_id = current_user["org"]
+
+    org_res = await db.execute(select(Organization).where(Organization.id == org_id))
+    org = org_res.scalar_one_or_none()
+    if not org:
+        raise HTTPException(status_code=404, detail="Organization not found")
+
+    existing_user = await db.execute(
+        select(User).where(func.lower(User.email) == normalized_email)
+    )
+    if existing_user.scalar_one_or_none():
+        raise HTTPException(
+            status_code=409,
+            detail="A user with this email already exists",
+        )
+
+    now = utc_now()
+    existing_invite = await db.execute(
+        select(OrgInvite).where(
+            OrgInvite.organization_id == org_id,
+            func.lower(OrgInvite.email) == normalized_email,
+            OrgInvite.status == "pending",
+        )
+    )
+    pending_inv = existing_invite.scalar_one_or_none()
+    if pending_inv and _as_utc(pending_inv.expires_at) > now:
+        raise HTTPException(
+            status_code=409,
+            detail="A pending invite already exists for this email",
+        )
+
+    user_count_res = await db.execute(
+        select(func.count(User.id)).where(User.organization_id == org_id)
+    )
+    pending_count_res = await db.execute(
+        select(func.count(OrgInvite.id)).where(
+            OrgInvite.organization_id == org_id,
+            OrgInvite.status == "pending",
+            OrgInvite.expires_at > now,
+        )
+    )
+    plan = get_plan(org.plan)
+    max_users = plan.get("max_users", 2)
+    if (user_count_res.scalar() or 0) + (pending_count_res.scalar() or 0) >= max_users:
+        raise HTTPException(
+            status_code=403,
+            detail=f"Organization user limit ({max_users}) reached for current plan",
+        )
+
+    raw_token = f"sageinv_{secrets.token_urlsafe(24)}"
+    invite = OrgInvite(
+        organization_id=org_id,
+        email=normalized_email,
+        role=payload.role,
+        token_hash=_hash_invite_token(raw_token),
+        invited_by=current_user.get("sub"),
+        status="pending",
+        expires_at=now + timedelta(days=7),
+    )
+    db.add(invite)
+    await db.commit()
+    await db.refresh(invite)
+
+    await log_audit_event(
+        db=db,
+        organization_id=org_id,
+        user_id=current_user.get("sub"),
+        action="ORG_INVITE_CREATED",
+        resource_type="org_invite",
+        resource_id=invite.id,
+        details={"email": normalized_email, "role": payload.role},
+        ip_address=request.client.host if request.client else None,
+    )
+
+    return {
+        "id": invite.id,
+        "email": invite.email,
+        "role": invite.role,
+        "status": invite.status,
+        "expires_at": invite.expires_at.isoformat(),
+        "created_at": invite.created_at.isoformat() if invite.created_at else None,
+        "invite_token": raw_token,
+    }
+
+
+@router.delete("/invites/{invite_id}")
+@limiter.limit("30/minute")
+async def revoke_org_invite(
+    request: Request,
+    invite_id: str,
+    current_user: dict = Depends(require_role("admin")),
+    db: AsyncSession = Depends(get_db),
+):
+    """Revoke a pending organization invite (admin only)."""
+    result = await db.execute(
+        select(OrgInvite).where(
+            OrgInvite.id == invite_id,
+            OrgInvite.organization_id == current_user["org"],
+        )
+    )
+    invite = result.scalar_one_or_none()
+    if not invite:
+        raise HTTPException(status_code=404, detail="Invite not found")
+
+    if invite.status != "pending":
+        raise HTTPException(status_code=400, detail="Only pending invites can be revoked")
+
+    invite.status = "revoked"
+    await db.commit()
+
+    await log_audit_event(
+        db=db,
+        organization_id=current_user["org"],
+        user_id=current_user.get("sub"),
+        action="ORG_INVITE_REVOKED",
+        resource_type="org_invite",
+        resource_id=invite.id,
+        details={"email": invite.email},
+        ip_address=request.client.host if request.client else None,
+    )
+
+    return {"status": "revoked", "invite_id": invite.id}
+
+
+@router.post("/invites/accept", response_model=TokenResponse, status_code=status.HTTP_201_CREATED)
+@limiter.limit("20/minute")
+async def accept_org_invite(
+    request: Request,
+    payload: OrgInviteAccept,
+    db: AsyncSession = Depends(get_db),
+):
+    """Accept an organization invite token and create the user account."""
+    token_hash = _hash_invite_token(payload.token.strip())
+    result = await db.execute(
+        select(OrgInvite).where(OrgInvite.token_hash == token_hash)
+    )
+    invite = result.scalar_one_or_none()
+    if not invite:
+        raise HTTPException(status_code=404, detail="Invalid or unknown invite token")
+
+    now = utc_now()
+    if invite.status != "pending":
+        raise HTTPException(status_code=400, detail=f"Invite is already {invite.status}")
+    if _as_utc(invite.expires_at) <= now:
+        invite.status = "expired"
+        await db.commit()
+        raise HTTPException(status_code=400, detail="Invite token has expired")
+
+    existing_user = await db.execute(
+        select(User).where(func.lower(User.email) == invite.email.lower())
+    )
+    if existing_user.scalar_one_or_none():
+        raise HTTPException(status_code=409, detail="A user with this email already exists")
+
+    user = User(
+        email=invite.email,
+        password_hash=hash_password(payload.password),
+        organization_id=invite.organization_id,
+        role=invite.role,
+    )
+    db.add(user)
+    invite.status = "accepted"
+    invite.accepted_at = now
+    await db.commit()
+    await db.refresh(user)
+
+    await log_audit_event(
+        db=db,
+        organization_id=invite.organization_id,
+        user_id=user.id,
+        action="ORG_INVITE_ACCEPTED",
+        resource_type="org_invite",
+        resource_id=invite.id,
+        details={"email": user.email, "role": user.role},
+        ip_address=request.client.host if request.client else None,
+    )
+
+    claims = {
+        "sub": user.id,
+        "email": user.email,
+        "org": user.organization_id,
+        "role": user.role,
+    }
+    return TokenResponse(
+        access_token=create_access_token(claims),
+        refresh_token=create_refresh_token(claims),
+    )
