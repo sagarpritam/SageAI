@@ -93,9 +93,13 @@ else:
 
 engine = create_async_engine(clean_db_url, **engine_kwargs)
 
-if "sqlite" in clean_db_url:
 
-    @event.listens_for(engine.sync_engine, "connect")
+def configure_sqlite_engine(
+    target_engine: Any, *, enforce_foreign_keys: bool = True
+) -> None:
+    """Attach WAL + busy_timeout pragmas to a SQLite sync engine."""
+
+    @event.listens_for(target_engine, "connect")
     def _configure_sqlite_pragmas(
         dbapi_connection: Any, _connection_record: Any
     ) -> None:
@@ -103,12 +107,17 @@ if "sqlite" in clean_db_url:
         try:
             cursor.execute("PRAGMA journal_mode=WAL")
             cursor.execute("PRAGMA synchronous=NORMAL")
-            cursor.execute("PRAGMA foreign_keys=ON")
+            if enforce_foreign_keys:
+                cursor.execute("PRAGMA foreign_keys=ON")
             cursor.execute("PRAGMA busy_timeout=30000")
         except Exception:
             pass
         finally:
             cursor.close()
+
+
+if "sqlite" in clean_db_url:
+    configure_sqlite_engine(engine.sync_engine)
 
 
 AsyncSessionLocal = async_sessionmaker(

@@ -10,7 +10,7 @@ import pytest_asyncio
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from app.core.database import Base, get_db
+from app.core.database import Base, configure_sqlite_engine, get_db
 from app.main import app
 
 TEST_DB_URL = "sqlite+aiosqlite:///./test_sageai.db"
@@ -23,6 +23,7 @@ async def engine():
         echo=False,
         connect_args={"timeout": 30},
     )
+    configure_sqlite_engine(engine.sync_engine, enforce_foreign_keys=False)
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
 
