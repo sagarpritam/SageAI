@@ -17,7 +17,8 @@
     "openai": "^6.29.0"
   },
   "overrides": {
-    "d3-color": "3.1.0"
+    "d3-color": "3.1.0",
+    "cross-spawn": "^7.1.0"
   },
   "devDependencies": {
     "prisma": "^8.0.0-rc.35"
