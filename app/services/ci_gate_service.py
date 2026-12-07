@@ -10,6 +10,7 @@ Orchestrates:
 
 import asyncio
 import logging
+import os
 import shutil
 import subprocess
 import tempfile
@@ -145,6 +146,9 @@ async def run_parallel_security_matrix(
 ) -> List[Dict[str, Any]]:
     """Clone repository once and execute SAST and Secret scanners in parallel."""
     owner_repo = repo_target.strip("/")
+    if not owner_repo or owner_repo.startswith("-") or branch.startswith("-"):
+        logger.warning("Rejected invalid repository or branch for CI matrix scan.")
+        return []
     tmp_dir = tempfile.mkdtemp(prefix="sageai_ci_matrix_")
 
     try:
@@ -155,16 +159,33 @@ async def run_parallel_security_matrix(
         else:
             clone_url = f"https://github.com/{owner_repo}.git"
 
-        # Clone repo off the event loop
+        # Clone repo off the event loop (non-interactive, option-injection safe)
+        git_env = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
         proc = await asyncio.to_thread(
             subprocess.run,
-            ["git", "clone", "--depth", "1", "--branch", branch, clone_url, tmp_dir],
+            [
+                "git",
+                "clone",
+                "--depth",
+                "1",
+                "--branch",
+                branch,
+                "--",
+                clone_url,
+                tmp_dir,
+            ],
             capture_output=True,
             text=True,
             timeout=60,
+            env=git_env,
         )
         if proc.returncode != 0:
-            logger.warning(f"Failed to clone {owner_repo}: {proc.stderr}")
+            stderr_safe = (
+                proc.stderr.replace(github_token, "***")
+                if github_token and proc.stderr
+                else proc.stderr
+            )
+            logger.warning(f"Failed to clone {owner_repo}: {stderr_safe}")
             return []
 
         # Run scanners concurrently via asyncio.gather
