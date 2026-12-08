@@ -253,3 +253,19 @@ async def test_org_audit_logs_enrichment_and_filtering(client, auth_headers):
     filtered_entries = filtered.json()
     assert len(filtered_entries) >= 1
     assert all(e["action"] == "ORG_POLICY_UPDATED" for e in filtered_entries)
+
+
+@pytest.mark.asyncio
+async def test_api_key_emits_audit_events(client, auth_headers):
+    create_res = await client.post("/api-keys?name=audit-cli-key", headers=auth_headers)
+    assert create_res.status_code == 200
+    key_id = create_res.json()["id"]
+
+    del_res = await client.delete(f"/api-keys/{key_id}", headers=auth_headers)
+    assert del_res.status_code == 200
+
+    logs_res = await client.get("/org/audit-logs?limit=20", headers=auth_headers)
+    assert logs_res.status_code == 200
+    actions = {entry["action"] for entry in logs_res.json()}
+    assert "API_KEY_CREATED" in actions
+    assert "API_KEY_REVOKED" in actions

@@ -10,6 +10,7 @@ from app.core.database import get_db
 from app.core.rate_limit import limiter
 from app.core.security import require_role
 from app.models.api_key import APIKey
+from app.services.audit_service import log_audit_event
 
 router = APIRouter(prefix="/api-keys", tags=["API Keys"])
 
@@ -33,6 +34,17 @@ async def create_api_key(
     )
     db.add(api_key)
     await db.commit()
+
+    await log_audit_event(
+        db=db,
+        organization_id=current_user["org"],
+        user_id=current_user.get("sub"),
+        action="API_KEY_CREATED",
+        resource_type="api_key",
+        resource_id=api_key.id,
+        details={"name": name, "key_preview": raw_key[:10] + "..."},
+        ip_address=request.client.host if request.client else None,
+    )
 
     return {
         "id": api_key.id,
@@ -88,5 +100,16 @@ async def revoke_api_key(
 
     key.is_active = False
     await db.commit()
+
+    await log_audit_event(
+        db=db,
+        organization_id=current_user["org"],
+        user_id=current_user.get("sub"),
+        action="API_KEY_REVOKED",
+        resource_type="api_key",
+        resource_id=key.id,
+        details={"name": key.name},
+        ip_address=request.client.host if request.client else None,
+    )
 
     return {"message": "API key revoked", "id": key_id}

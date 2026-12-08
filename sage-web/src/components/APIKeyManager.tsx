@@ -151,6 +151,9 @@ export function APIKeyManager() {
               {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
             </button>
           </div>
+          <p className="text-[11px] font-mono text-zinc-400 pt-1">
+            CLI usage: <code className="text-zinc-200">sageai scan https://app.example.com --api-key {newKey.slice(0, 12)}...</code>
+          </p>
         </div>
       )}
 
@@ -174,6 +177,8 @@ export function APIKeyManager() {
                   <p className="text-sm text-white font-mono">{k.name}</p>
                   <p className="text-xs text-zinc-500">
                     {k.key_preview} · {k.is_active ? "Active" : "Revoked"}
+                    {k.created_at ? ` · Created ${new Date(k.created_at).toLocaleDateString()}` : ""}
+                    {k.last_used_at ? ` · Last used ${new Date(k.last_used_at).toLocaleDateString()}` : " · Never used"}
                   </p>
                 </div>
                 {k.is_active &&
