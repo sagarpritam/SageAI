@@ -128,17 +128,9 @@ jobs:
           BACKEND_URL=$(gcloud run services describe sageai-backend --region ${{ env.REGION }} --format 'value(status.url)')
           FRONTEND_URL=$(gcloud run services describe sageai-frontend --region ${{ env.REGION }} --format 'value(status.url)')
           echo "Verifying Backend endpoint: $BACKEND_URL"
-          curl --fail --retry 5 --retry-delay 3 "$BACKEND_URL/health"
-          echo ""
-          echo "Verifying Backend DB readiness: $BACKEND_URL/health/ready"
-          curl --fail --retry 3 --retry-delay 2 "$BACKEND_URL/health/ready"
-          echo ""
           echo "Verifying Frontend endpoint: $FRONTEND_URL"
-          STATUS=$(curl --fail --retry 5 --retry-delay 3 -s -o /dev/null -w "%{http_code}" "$FRONTEND_URL")
-          echo "Frontend HTTP status: $STATUS"
-          test "$STATUS" -ge 200 -a "$STATUS" -lt 400
-          echo "Verifying Frontend->Backend proxy health: $FRONTEND_URL/api/health"
-          curl --fail --retry 3 --retry-delay 2 -sS "$FRONTEND_URL/api/health" | python3 -c "import json, sys; d = json.load(sys.stdin); print(json.dumps(d)); assert d.get('mode') == 'connected' and d.get('api') == 'healthy', f'Frontend proxy degraded: {d}'"
+          python3 -m pip install -q httpx
+          python3 scripts/verify_live_deploy.py --backend-url "$BACKEND_URL" --frontend-url "$FRONTEND_URL"
 
       - name: Deployment Summary & Live URLs
         if: always()

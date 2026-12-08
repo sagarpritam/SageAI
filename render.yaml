@@ -34,6 +34,10 @@ services:
         value: production
       - key: DEBUG
         value: "false"
+      - key: SAGEAI_ENABLE_LABS
+        value: "false"
+      - key: REDIS_URL
+        sync: false
       - key: RATE_LIMIT
         value: 60/minute
       - key: CORS_ORIGINS
@@ -49,9 +53,9 @@ services:
     runtime: node
     region: oregon
     plan: free
-    buildCommand: cd sage-web && npm install --legacy-peer-deps && npm run build && cp -r .next/static .next/standalone/.next/static && cp -r public .next/standalone/public
+    buildCommand: cd sage-web && npm install --legacy-peer-deps && NEXT_PUBLIC_ENABLE_LABS=false npm run build && cp -r .next/static .next/standalone/.next/static && cp -r public .next/standalone/public
     startCommand: cd sage-web && HOSTNAME=0.0.0.0 PORT=${PORT:-10000} node .next/standalone/server.js
-    healthCheckPath: /
+    healthCheckPath: /api/health
     envVars:
       - key: BACKEND_URL
         value: https://sageai-api.onrender.com
