@@ -232,6 +232,17 @@ async def list_audit_logs(
     res = await db.execute(stmt)
     entries = res.scalars().all()
 
+    user_ids = {str(log.user_id) for log in entries if log.user_id is not None}
+    email_map: dict[str, str] = {}
+    if user_ids:
+        user_res = await db.execute(
+            select(User.id, User.email).where(
+                User.id.in_(user_ids),
+                User.organization_id == current_user["org"],
+            )
+        )
+        email_map = {str(row[0]): str(row[1]) for row in user_res.all()}
+
     return [
         {
             "id": log.id,
@@ -239,6 +250,9 @@ async def list_audit_logs(
             "resource_type": log.resource_type,
             "resource_id": log.resource_id,
             "user_id": log.user_id,
+            "actor_email": (
+                email_map.get(str(log.user_id)) if log.user_id is not None else None
+            ),
             "details": json.loads(str(log.details)) if log.details else {},
             "ip_address": log.ip_address,
             "created_at": log.created_at.isoformat() if log.created_at else None,

@@ -218,3 +218,38 @@ async def test_org_invite_revoke(client, auth_headers):
         json={"token": inv["invite_token"], "password": "Str0ng!InvitePassword"},
     )
     assert accept_revoked.status_code == 400
+
+
+@pytest.mark.asyncio
+async def test_org_audit_logs_enrichment_and_filtering(client, auth_headers):
+    # Trigger a policy update + invite creation to generate audit logs
+    policy_res = await client.patch(
+        "/org/policy",
+        json={"require_verified_domains": True},
+        headers=auth_headers,
+    )
+    assert policy_res.status_code == 200
+
+    inv_res = await client.post(
+        "/org/invites",
+        json={"email": "audit.check@example.com", "role": "member"},
+        headers=auth_headers,
+    )
+    assert inv_res.status_code == 201
+
+    all_logs = await client.get(
+        "/org/audit-logs?limit=10&offset=0", headers=auth_headers
+    )
+    assert all_logs.status_code == 200
+    entries = all_logs.json()
+    assert len(entries) >= 2
+    assert any(e.get("actor_email") for e in entries)
+
+    filtered = await client.get(
+        "/org/audit-logs?action=org_policy_updated",
+        headers=auth_headers,
+    )
+    assert filtered.status_code == 200
+    filtered_entries = filtered.json()
+    assert len(filtered_entries) >= 1
+    assert all(e["action"] == "ORG_POLICY_UPDATED" for e in filtered_entries)
