@@ -10,8 +10,8 @@ Security updates and patches are actively applied to the following versions:
 
 | Version | Supported | Security Policy |
 | :--- | :--- | :--- |
-| **2.4.x / 2.0.0 (Current)** | :white_check_mark: | Active security patches, automated DevSecOps CI matrix |
-| **< 2.0.0** | :x: | Deprecated. Please upgrade to latest `main`. |
+| **14.0.0 (Current `main`)** | :white_check_mark: | Active security patches, automated CI lint/SAST/contract gates |
+| **< 14.0.0** | :x: | Deprecated. Please upgrade to latest `main`. |
 
 ---
 
@@ -38,18 +38,19 @@ If you discover a potential security vulnerability within SageAI, **please do no
 SageAI enforces rigorous defense-in-depth across the entire full-stack architecture:
 
 ### Authentication & Authorization
-- **Cryptographic Password Storage**: PBKDF2-SHA256 with 600,000 iterations (OWASP Password Storage benchmark). Automatic hash re-upgrades on login.
-- **Role-Based Access Control (RBAC)**: Strict role separation (`admin`, `analyst`, `user`). High-impact operations (adversarial red-teaming, asset deletion, integration credentials, and automated patch approvals) require verified `admin` role authorization.
-- **Tenant Isolation**: Multi-tenant database querying strictly filters all data by `organization_id` derived from verified JWT tokens.
+- **Cryptographic Password Storage**: PBKDF2-SHA256 with 600,000 iterations (`min_rounds=600000`) and automatic hash upgrade detection (`needs_rehash`) on login.
+- **Role-Based Access Control (RBAC)**: Organization roles (`admin`, `lead`, `reviewer`, `member`). Organization management (invites, API keys, policies) requires `admin`; SagePatch patch approval and rejection accept `admin`, `lead`, or `reviewer`.
+- **Tenant Isolation**: Multi-tenant database querying filters tenant resources by `organization_id` derived from verified JWT tokens or scoped API keys.
 
 ### Data Protection & Secrets Handling
-- **Zero Raw Secrets in Source**: No credentials, private keys, or API tokens committed. Git history audited across all branches.
-- **At-Rest Token Encryption**: Third-party integration tokens (GitHub, VirusTotal, Shodan, Censys) are encrypted using Fernet AES-128-CBC before database persistence.
-- **Dynamic Key Auto-Rotation**: Default or placeholder development keys are auto-rotated to ephemeral high-entropy cryptographic strings when deployed in production mode.
+- **Zero Raw Secrets in Source**: Credentials and private keys are supplied via environment variables or secret vaults; Trivy secret scanning runs in CI.
+- **At-Rest Token Encryption**: Third-party integration tokens (GitHub, Shodan, Censys, NVIDIA) are encrypted using Fernet (`AES-128-CBC + HMAC-SHA256`) before database persistence when an encryption key is configured.
+- **Dynamic Key Handling**: Production validation (`settings.validate_production()`) checks `SECRET_KEY` and critical configuration at startup.
 
 ### API & Endpoint Defense
-- **Global & Route-Level Rate Limiting**: SlowAPI token-bucket rate limiters guard against brute-force and DoS attacks across authentication (5–10/min), AI reasoning, and OSINT sweeping endpoints.
-- **SSRF Prevention**: All external scanner requests and webhook triggers validate against RFC1918 private IP ranges, loopback addresses (`127.0.0.0/8`), and cloud metadata IP (`169.254.169.254`).
+- **Route-Level Rate Limiting**: SlowAPI token-bucket limiters guard authentication (`/auth/register` 60/min, `/auth/login` 30/min), scan endpoints, and organization APIs.
+- **SSRF Validation (Core Scanner & Webhooks)**: `is_safe_webhook_url` rejects RFC 1918 private IPs, loopback (`127.0.0.0/8`), link-local / cloud metadata (`169.254.169.254`), and unsafe schemes on initial target/webhook validation. *(Hardening roadmap — Phase 1: enforce DNS resolution pinning and redirect-target IP validation across all outbound `httpx` scanner clients, and make domain ownership verification the default for active scans.)*
+- **Experimental Modules Feature Gate**: Speculative/research endpoints are disabled in default production configuration (`SAGEAI_ENABLE_LABS=false`), enforced by automated CI route-security contract tests.
 - **Production Information Shielding**: OpenAPI / Swagger documentation (`/docs`, `/redoc`, `/openapi.json`) is disabled in production environments (`ENV=production`).
 
 ### Frontend & XSS Protections

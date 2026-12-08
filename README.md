@@ -1,13 +1,13 @@
 # 🛡️ SageAI — Sovereign Autonomous Enterprise Cybersecurity & OSINT Intelligence Platform
 
-> **SageAI** is a production-grade, enterprise sovereign AI cybersecurity and defense ecosystem designed for **Autonomous Vulnerability Assessment**, **Dynamic Binary Reverse Engineering**, **Deception Technology (Honeypots)**, **Web/Network Intrusion Detection (WAF/NIDS)**, **Continuous Threat Intelligence**, and **Automated Incident Response (SOAR)** with zero-trust safety safeguards.
-> Powered by **FastAPI**, **Next.js (Turbopack)**, **PostgreSQL (Supabase RLS)**, and a **Multi-Model AI Consensus Engine** (GPT-4o, Claude 3.7 Sonnet, DeepSeek R1, Nemotron 70B, Gemini 2.5 Pro).
+> **SageAI** is a multi-tenant AI-assisted security scanner, attack surface inventory, OSINT enrichment, and human-reviewed patch remediation platform built with **FastAPI**, **Next.js (Turbopack)**, and **PostgreSQL / SQLite**.
+> In default production configuration (`SAGEAI_ENABLE_LABS=false`), SageAI exposes **413 core commercial API routes** (`1,574` total routes only when experimental lab modules are explicitly enabled via `SAGEAI_ENABLE_LABS=true`).
 
-[![Tests](https://img.shields.io/badge/tests-995%20passing-brightgreen?style=for-the-badge&logo=pytest)](tests/)
-[![Next.js](https://img.shields.io/badge/Next.js-1003%20Routes%20Compiled-blue?style=for-the-badge&logo=next.js)](sage-web/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-1236%20Routes-009688?style=for-the-badge&logo=fastapi)](app/)
-[![Version](https://img.shields.io/badge/version-11.7.0%20Kac--Moody%2C%20VOA%20%26%20Moonshine-gold?style=for-the-badge)](CHANGELOG.md)
-[![Compliance](https://img.shields.io/badge/compliance-SOC2%20Type%20II%20%7C%20ISO%2027001%20%7C%20FedRAMP-orange?style=for-the-badge)](app/services/audit_chain.py)
+[![Tests](https://img.shields.io/badge/tests-821%20passing-brightgreen?style=for-the-badge&logo=pytest)](tests/)
+[![Next.js](https://img.shields.io/badge/Next.js-1965%20Routes%20Compiled-blue?style=for-the-badge&logo=next.js)](sage-web/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-413%20Core%20Routes-009688?style=for-the-badge&logo=fastapi)](app/)
+[![Version](https://img.shields.io/badge/version-14.0.0-gold?style=for-the-badge)](pyproject.toml)
+[![Compliance](https://img.shields.io/badge/controls-SOC2%20%7C%20ISO%2027001%20%7C%20GDPR%20Mapped-orange?style=for-the-badge)](app/services/audit_chain.py)
 [![Dual Sync](https://img.shields.io/badge/remotes-GitHub%20%26%20GitLab-informational?style=for-the-badge&logo=git)](https://github.com/sagarpritam/SageAI.git)
 
 ---
@@ -625,12 +625,13 @@ Every OSINT module operates **immediately without mandatory API keys** using res
 
 ---
 
-## 🗄️ Database Architecture (17 Tables / 16 Model Modules)
+## 🗄️ Database Architecture (Core ORM Models)
 
 | Model | Table Name | Purpose |
 | :--- | :--- | :--- |
 | `Organization` | `organizations` | Multi-tenant tenant boundary & subscription tier |
-| `User` | `users` | User credentials, roles (`admin`, `manager`, `member`, `viewer`), MFA |
+| `User` | `users` | User credentials, roles (`admin`, `lead`, `reviewer`, `member`), MFA |
+| `OrgInvite` | `org_invites` | SHA-256 hashed organization team invitations with 7-day expiry |
 | `Scan` | `scans` | Vulnerability assessment run metadata and execution state |
 | `Finding` | `findings` | Atomic vulnerability entries with CVSS scores, OWASP, and CWE |
 | `Asset` | `assets` | External attack surface inventory with verification challenges |
@@ -652,9 +653,9 @@ Every OSINT module operates **immediately without mandatory API keys** using res
 ## 🚀 Quick Start Guide
 
 ### Prerequisites
-- **Python**: 3.13+
+- **Python**: 3.11+ (CI tests run on Python 3.13)
 - **Node.js**: 20+
-- **PostgreSQL**: 16+ or Supabase account
+- **Database**: PostgreSQL 16+ (or SQLite `aiosqlite` for local dev/testing)
 - **Git**
 
 ### 1. Clone Repository
@@ -666,31 +667,31 @@ cd SageAI
 ### 2. Backend Setup
 ```bash
 # Create and activate virtual environment
-python -m venv venv
-venv\Scripts\activate          # Windows PowerShell
-# source venv/bin/activate     # macOS/Linux
+python -m venv .venv
+.venv\Scripts\activate         # Windows PowerShell
+# source .venv/bin/activate    # macOS/Linux
 
 # Install dependencies
 pip install -r requirements.txt
 
 # Configure environment
 cp .env.example .env
-# Edit .env with your PostgreSQL credentials, SECRET_KEY, and optional LLM keys
+# Edit .env with DATABASE_URL, SECRET_KEY, and SAGEAI_ENABLE_LABS=false (recommended core mode)
 
 # Run database migrations
-alembic upgrade head
+python -m alembic upgrade head
 
 # Start FastAPI server
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
-Backend API will be live at `http://localhost:8000` with interactive Swagger docs at `http://localhost:8000/docs`.
+Backend API will be live at `http://localhost:8000` (interactive Swagger docs are enabled in development mode and disabled when `ENV=production`).
 
 ### 3. Frontend Setup
 ```bash
 cd sage-web
 
 # Install npm dependencies
-npm install
+npm install --legacy-peer-deps
 
 # Start Next.js development server
 npm run dev
@@ -730,18 +731,19 @@ pytest -q
 cd sage-web && npm run lint && npm run build && npm run test:e2e
 ```
 
-### Test Suite Summary:
+### Verified Phase 0 Baseline Summary
 ```text
-- Total Pytest Test Suite: 639 / 639 passing across 100 test suites (100% pass rate)
-- Playwright E2E Suite: 33 / 33 Chromium specs passing across 3 suites (standalone SSR server)
-- Next.js Turbopack Build: 478 / 478 static/API routes compiled (492 total App Router routes; 475 API routes) with 0 errors
-- FastAPI Microservices: 704 API endpoints registered across 171 routers (707 total routes / 685 OpenAPI paths)
-- Code Quality & Security: 100% Ruff lint/format, Mypy (--check-untyped-defs across app/sagestrike/scripts/tests/alembic), ESLint (--max-warnings 0), Alembic clean-DB upgrade check, and Bandit compliant
+- Backend Pytest Suite: 821 / 821 passing across 178 test files (0 failed)
+- FastAPI Core Routes (SAGEAI_ENABLE_LABS=false): 413 API routes across 94 URL prefixes (1,574 routes with LABS=true)
+- Next.js Turbopack Build: 1,965 App Router static/dynamic entries compiled with 0 ESLint warnings and 0 TypeScript errors
+- Code Quality & Security: 0 Ruff lint/format errors (1,911 files), 0 Bandit medium/high findings, Alembic head d5e6f7a8b9c0
 ```
 
 ---
 
-## 📡 API Reference Overview (704 Endpoints)
+## 📡 Core API Reference Overview
+
+*(See interactive OpenAPI docs at `/docs` in development mode for full schemas; experimental lab routes are disabled by default via `SAGEAI_ENABLE_LABS=false`.)*
 
 ### 1. Enterprise Security Grid & Orchestrator
 | Method | Endpoint | Description |
@@ -872,12 +874,13 @@ cd sage-web && npm run lint && npm run build && npm run test:e2e
 
 ---
 
-## 🔒 Enterprise Governance & Compliance
+## 🔒 Governance Control Mapping (Advisory Telemetry)
 
-- **SOC 2 Type II**: CC6.1 (Access Controls), CC6.6 (Perimeter Defense), CC6.8 (Malware Defense), CC7.2 (Event Logging).
-- **ISO/IEC 27001:2022**: Controls A.8.7 (Malware protection), A.8.16 (Monitoring activities), A.8.20 (Network security).
-- **NIST SP 800-53 Rev. 5**: Controls SI-3, SI-4, IR-4, AU-9 (Protection of Audit Information).
-- **FedRAMP High**: Non-repudiation cryptographic Merkle chaining and strict human-in-the-loop authorization gates.
+Control mappings below reflect internal telemetry, audit logging, and human-in-the-loop gates implemented in code (not external third-party compliance attestations):
+
+- **SOC 2 Controls**: CC6.1 (Access Controls), CC6.6 (Perimeter Defense), CC6.8 (Malware Defense), CC7.2 (Event Logging).
+- **ISO/IEC 27001:2022 Controls**: A.8.7 (Malware protection), A.8.16 (Monitoring activities), A.8.20 (Network security).
+- **NIST SP 800-53 Rev. 5 Controls**: SI-3, SI-4, IR-4, AU-9 (Audit Log Protection).
 
 ---
 
@@ -887,7 +890,7 @@ cd sage-web && npm run lint && npm run build && npm run test:e2e
 SageAI/
 ├── app/
 │   ├── core/              # Config, database engine, JWT, rate limiting, telemetry
-│   ├── models/            # 17 SQLAlchemy models (Scan, Finding, Asset, RemediationPatch...)
+│   ├── models/            # SQLAlchemy ORM models (Scan, Finding, Asset, OrgInvite, RemediationPatch...)
 │   ├── routers/           # 211 API router modules (Core, Waves 1-43 Trans-Century Defense & Sovereignty)
 │   ├── schemas/           # Pydantic request & response validators
 │   ├── services/
@@ -1194,7 +1197,7 @@ SageAI/
 │       ├── QuantumSafeStudio.tsx                 # NIST Kyber KEM, Dilithium DSA & Zero-Egress Sealer
 │       └── EnterpriseSecurityHub.tsx             # Sovereign Defense Grid Command Center
 ├── sage-web/tests/        # 33 Playwright E2E specs across 3 suites (standalone Next.js server)
-├── tests/                 # 698 pytest tests across 110 test suites (100% passing)
+├── tests/                 # 178 test files (821 pytest tests passing)
 ├── alembic/               # Database migrations & revision history
 └── docker/                # Multi-service Docker Compose configurations
 ```
