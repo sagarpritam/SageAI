@@ -663,6 +663,7 @@ if settings.labs_enabled:
         waldhausen_algebraic_k_routes,
         wave101_routes,
         wave102_routes,
+        wave103_routes,
         webster_klr_cat_routes,
         weil_conjectures_purity_routes,
         weyl_supergrid_routes,
@@ -1034,6 +1035,10 @@ if settings.labs_enabled:
     app.include_router(wave102_routes.seiberg_witten_router)
     app.include_router(wave102_routes.ks_wall_crossing_router)
     app.include_router(wave102_routes.planetary_van_allen_router)
+    app.include_router(wave103_routes.gromov_witten_router)
+    app.include_router(wave103_routes.floer_homology_router)
+    app.include_router(wave103_routes.khovanov_homology_router)
+    app.include_router(wave103_routes.planetary_schumann_grid_router)
 
 
 # ---------------------
