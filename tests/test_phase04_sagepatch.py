@@ -558,3 +558,75 @@ async def test_approve_dispatch_failure_recovery_and_post_approval_reject_guard(
         json={"reason": "Too late"},
     )
     assert rej_after.status_code == 400
+
+
+@pytest.mark.asyncio
+async def test_sagepatch_emits_audit_events(client, db_session):
+    """Proposing, approving, and rejecting patches emit tenant-scoped AuditLog events."""
+    headers, _, org_id = await get_test_tenant(client, "audit-patch")
+
+    # Propose + reject patch 1
+    p1 = await client.post(
+        "/autofix/propose",
+        headers=headers,
+        json={
+            "repository": "sec-org/audit-app",
+            "file_path": "app/config.json",
+            "vulnerability_type": "insecure_default",
+            "severity": "LOW",
+            "original_code": '{"ssl": false}\n',
+            "patched_code": '{"ssl": true}\n',
+        },
+    )
+    assert p1.status_code == 201
+    p1_id = p1.json()["patch_id"]
+
+    r1 = await client.post(
+        f"/autofix/patches/{p1_id}/reject",
+        headers=headers,
+        json={"reason": "Handled via Terraform config instead."},
+    )
+    assert r1.status_code == 200
+
+    # Propose + approve patch 2 (simulated dispatch)
+    p2 = await client.post(
+        "/autofix/propose",
+        headers=headers,
+        json={
+            "repository": "sec-org/audit-app",
+            "file_path": "app/auth.json",
+            "vulnerability_type": "weak_hash",
+            "severity": "MEDIUM",
+            "original_code": '{"alg": "md5"}\n',
+            "patched_code": '{"alg": "sha256"}\n',
+        },
+    )
+    assert p2.status_code == 201
+    p2_id = p2.json()["patch_id"]
+
+    with (
+        patch(
+            "app.services.integrations.github_service.GitHubService.create_branch",
+            new_callable=AsyncMock,
+        ),
+        patch(
+            "app.services.integrations.github_service.GitHubService.commit_file",
+            new_callable=AsyncMock,
+        ),
+        patch(
+            "app.services.integrations.github_service.GitHubService.create_pull_request",
+            new=AsyncMock(return_value="https://github.com/sec-org/audit-app/pull/9"),
+        ),
+    ):
+        a2 = await client.post(
+            f"/autofix/patches/{p2_id}/approve?simulate=true",
+            headers=headers,
+        )
+        assert a2.status_code == 200
+
+    logs_res = await client.get("/org/audit-logs?limit=20", headers=headers)
+    assert logs_res.status_code == 200
+    actions = {entry["action"] for entry in logs_res.json()}
+    assert "PATCH_PROPOSED" in actions
+    assert "PATCH_REJECTED" in actions
+    assert "PATCH_APPROVED" in actions

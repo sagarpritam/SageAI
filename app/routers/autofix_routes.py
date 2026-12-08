@@ -23,6 +23,7 @@ from app.core.rate_limit import limiter
 from app.core.security import get_current_user
 from app.models.organization import Organization
 from app.models.remediation_patch import RemediationPatch
+from app.services.audit_service import log_audit_event
 from app.services.sagepatch.engine import (
     ApprovalRequiredError,
     SagePatchEngine,
@@ -205,6 +206,21 @@ async def propose_patch(
             finding_id=payload.finding_id,
             test_code=payload.test_code,
         )
+        await log_audit_event(
+            db=db,
+            organization_id=current_user["org"],
+            user_id=current_user.get("sub"),
+            action="PATCH_PROPOSED",
+            resource_type="remediation_patch",
+            resource_id=patch.id,
+            details={
+                "repository": payload.repository,
+                "file_path": payload.file_path,
+                "vulnerability_type": payload.vulnerability_type,
+                "severity": payload.severity,
+            },
+            ip_address=request.client.host if request.client else None,
+        )
         return {
             "status": "proposed",
             "message": "Patch passed sandboxed validation and is awaiting human review.",
@@ -272,6 +288,21 @@ async def approve_patch(
             user_role=user_role,
             github_token=github_token,
         )
+        await log_audit_event(
+            db=db,
+            organization_id=current_user["org"],
+            user_id=current_user.get("sub"),
+            action="PATCH_APPROVED",
+            resource_type="remediation_patch",
+            resource_id=patch.id,
+            details={
+                "repository": patch.repository,
+                "file_path": patch.file_path,
+                "pr_number": patch.pr_number,
+                "pr_url": patch.pr_url,
+            },
+            ip_address=request.client.host if request.client else None,
+        )
         return {
             "status": "approved",
             "message": "Patch approved by human reviewer. Pull Request opened on isolated branch.",
@@ -322,6 +353,20 @@ async def reject_patch(
             organization_id=current_user["org"],
             rejected_by=current_user.get("sub", "user"),
             reason=payload.reason,
+        )
+        await log_audit_event(
+            db=db,
+            organization_id=current_user["org"],
+            user_id=current_user.get("sub"),
+            action="PATCH_REJECTED",
+            resource_type="remediation_patch",
+            resource_id=patch.id,
+            details={
+                "repository": patch.repository,
+                "file_path": patch.file_path,
+                "reason": payload.reason,
+            },
+            ip_address=request.client.host if request.client else None,
         )
         return {
             "status": "rejected",
