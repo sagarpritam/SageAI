@@ -101,3 +101,53 @@ async def test_org_stats_and_scans_projection(client, auth_headers):
     scans_res = await client.get("/scans?limit=10&offset=0", headers=auth_headers)
     assert scans_res.status_code == 200
     assert isinstance(scans_res.json(), list)
+
+
+@pytest.mark.asyncio
+async def test_email_report_config_shared_cache_and_validation(client, auth_headers):
+    cache.clear_local()
+
+    default_res = await client.get("/email-reports/config", headers=auth_headers)
+    assert default_res.status_code == 200
+    assert default_res.json() == {
+        "recipients": [],
+        "frequency": "weekly",
+        "enabled": False,
+        "format": "pdf",
+    }
+
+    bad_res = await client.post(
+        "/email-reports/config",
+        json={"recipients": ["not-an-email"], "frequency": "hourly"},
+        headers=auth_headers,
+    )
+    assert bad_res.status_code == 422
+
+    save_res = await client.post(
+        "/email-reports/config",
+        json={
+            "recipients": ["SecOps@Example.com", "secops@example.com"],
+            "frequency": "biweekly",
+            "enabled": True,
+            "format": "csv",
+        },
+        headers=auth_headers,
+    )
+    assert save_res.status_code == 200
+    assert save_res.json() == {
+        "recipients": ["secops@example.com"],
+        "frequency": "biweekly",
+        "enabled": True,
+        "format": "csv",
+    }
+
+    get_res = await client.get("/email-reports/config", headers=auth_headers)
+    assert get_res.status_code == 200
+    assert get_res.json()["enabled"] is True
+    assert get_res.json()["recipients"] == ["secops@example.com"]
+
+    logs_res = await client.get(
+        "/org/audit-logs?action=EMAIL_REPORT_CONFIG_UPDATED", headers=auth_headers
+    )
+    assert logs_res.status_code == 200
+    assert len(logs_res.json()) >= 1

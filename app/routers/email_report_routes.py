@@ -1,72 +1,81 @@
-import json
-import logging
-from typing import Any, Dict
+from typing import Literal
 
-import redis.asyncio as redis
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, Request
+from pydantic import BaseModel, EmailStr, Field
+from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.config import settings
+from app.core.cache import cache
+from app.core.database import get_db
+from app.core.rate_limit import limiter
 from app.core.security import get_current_user
+from app.services.audit_service import log_audit_event
 
 router = APIRouter(prefix="/email-reports", tags=["Email"])
-logger = logging.getLogger(__name__)
+
+_EMAIL_CONFIG_TTL_SECONDS = 30 * 24 * 60 * 60  # 30 days
 
 
-async def get_redis_client():
-    client = None
-    try:
-        client = redis.from_url(settings.REDIS_URL, decode_responses=True)
-        yield client
-    except Exception as e:
-        logger.error(f"Redis connection error: {e}")
-        yield None
-    finally:
-        if client:
-            try:
-                await client.aclose()
-            except Exception:
-                pass
+class EmailReportConfig(BaseModel):
+    recipients: list[EmailStr] = Field(default_factory=list, max_length=25)
+    frequency: Literal["daily", "weekly", "biweekly", "monthly"] = "weekly"
+    enabled: bool = False
+    format: Literal["pdf", "csv", "json"] = "pdf"
 
 
-@router.get("/config")
+def _config_cache_key(current_user: dict) -> str:
+    org_id = current_user.get("org", "default")
+    user_id = current_user.get("sub", "user")
+    return f"email_config:{org_id}:{user_id}"
+
+
+@router.get("/config", response_model=EmailReportConfig)
+@limiter.limit("60/minute")
 async def get_email_config(
+    request: Request,
     current_user: dict = Depends(get_current_user),
-    redis_client=Depends(get_redis_client),
 ):
-    if not redis_client:
-        return {"recipients": [], "frequency": "weekly", "enabled": False}
+    """Fetch the user's scheduled email report configuration."""
+    cached = await cache.get_json(_config_cache_key(current_user))
+    if isinstance(cached, dict):
+        return EmailReportConfig.model_validate(cached)
 
-    user_id = current_user.get("sub")
-    try:
-        config_str = await redis_client.get(f"email_config:{user_id}")
-        if config_str:
-            return json.loads(config_str)
-    except Exception as e:
-        logger.error(f"Error fetching email config from Redis: {e}")
-
-    return {"recipients": [], "frequency": "weekly", "enabled": False}
+    return EmailReportConfig()
 
 
-@router.post("/config")
+@router.post("/config", response_model=EmailReportConfig)
+@limiter.limit("30/minute")
 async def save_email_config(
-    data: Dict[str, Any],
+    request: Request,
+    payload: EmailReportConfig,
     current_user: dict = Depends(get_current_user),
-    redis_client=Depends(get_redis_client),
+    db: AsyncSession = Depends(get_db),
 ):
-    if not redis_client:
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Settings service unavailable",
-        )
+    """Validate and save the user's scheduled email report configuration."""
+    normalized = EmailReportConfig(
+        recipients=sorted({str(r).lower() for r in payload.recipients}),
+        frequency=payload.frequency,
+        enabled=payload.enabled,
+        format=payload.format,
+    )
+    await cache.set_json(
+        _config_cache_key(current_user),
+        normalized.model_dump(mode="json"),
+        ttl_seconds=_EMAIL_CONFIG_TTL_SECONDS,
+    )
 
-    user_id = current_user.get("sub")
-    try:
-        await redis_client.set(f"email_config:{user_id}", json.dumps(data))
-    except Exception as e:
-        logger.error(f"Error saving email config to Redis: {e}")
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="Failed to save configuration",
-        )
+    await log_audit_event(
+        db=db,
+        organization_id=current_user["org"],
+        user_id=current_user.get("sub"),
+        action="EMAIL_REPORT_CONFIG_UPDATED",
+        resource_type="email_report_config",
+        details={
+            "frequency": normalized.frequency,
+            "enabled": normalized.enabled,
+            "format": normalized.format,
+            "recipients_count": len(normalized.recipients),
+        },
+        ip_address=request.client.host if request.client else None,
+    )
 
-    return data
+    return normalized
