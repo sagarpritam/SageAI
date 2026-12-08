@@ -664,6 +664,7 @@ if settings.labs_enabled:
         wave101_routes,
         wave102_routes,
         wave103_routes,
+        wave104_routes,
         webster_klr_cat_routes,
         weil_conjectures_purity_routes,
         weyl_supergrid_routes,
@@ -1039,6 +1040,10 @@ if settings.labs_enabled:
     app.include_router(wave103_routes.floer_homology_router)
     app.include_router(wave103_routes.khovanov_homology_router)
     app.include_router(wave103_routes.planetary_schumann_grid_router)
+    app.include_router(wave104_routes.fukaya_ainf_router)
+    app.include_router(wave104_routes.syz_mirror_router)
+    app.include_router(wave104_routes.resurgent_ecalle_router)
+    app.include_router(wave104_routes.planetary_geodynamo_router)
 
 
 # ---------------------
