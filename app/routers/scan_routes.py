@@ -9,6 +9,7 @@ from sqlalchemy import desc, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.agents.analyzer import analyze_findings
+from app.core.cache import cache
 from app.core.config import settings
 from app.core.database import get_db
 from app.core.observability import record_scan_observation
@@ -155,6 +156,10 @@ async def create_scan(
     db.add(scan)
     await db.commit()
     await db.refresh(scan)
+    await cache.delete(
+        f"org:plan:{current_user['org']}",
+        f"org:stats:{current_user['org']}",
+    )
 
     # Audit log scan initiation
     await log_audit_event(
@@ -237,6 +242,10 @@ async def create_scan(
 
     await db.commit()
     await db.refresh(scan)
+    await cache.delete(
+        f"org:plan:{current_user['org']}",
+        f"org:stats:{current_user['org']}",
+    )
 
     # Multi-channel alerting (Slack, Discord, Teams, Webhook)
     if scan.status == "completed" and scan.risk_level in ("Critical", "High", "Medium"):
@@ -675,25 +684,33 @@ async def list_scans(
     """List all scans for the current user's organization (multi-tenant)."""
 
     result = await db.execute(
-        select(Scan)
+        select(
+            Scan.id,
+            Scan.target,
+            Scan.status,
+            Scan.risk_score,
+            Scan.risk_level,
+            Scan.is_authorized,
+            Scan.created_at,
+        )
         .where(Scan.organization_id == current_user["org"])
         .order_by(Scan.created_at.desc())
         .offset(offset)
         .limit(limit)
     )
-    scans = result.scalars().all()
+    rows = result.all()
 
     return [
         ScanListItem(
-            id=s.id,
-            target=s.target,
-            status=s.status,
-            risk_score=s.risk_score,
-            risk_level=s.risk_level,
-            is_authorized=bool(s.is_authorized),
-            created_at=s.created_at,
+            id=row.id,
+            target=row.target,
+            status=row.status,
+            risk_score=row.risk_score,
+            risk_level=row.risk_level,
+            is_authorized=bool(row.is_authorized),
+            created_at=row.created_at,
         )
-        for s in scans
+        for row in rows
     ]
 
 

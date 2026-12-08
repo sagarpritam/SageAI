@@ -9,6 +9,7 @@ from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy import desc, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.cache import cache
 from app.core.database import get_db
 from app.core.rate_limit import limiter
 from app.core.security import (
@@ -40,9 +41,13 @@ async def get_current_plan(
     db: AsyncSession = Depends(get_db),
 ):
     """Get the current organization's subscription plan details."""
-    result = await db.execute(
-        select(Organization).where(Organization.id == current_user["org"])
-    )
+    org_id = current_user["org"]
+    cache_key = f"org:plan:{org_id}"
+    cached = await cache.get_json(cache_key)
+    if cached is not None:
+        return cached
+
+    result = await db.execute(select(Organization).where(Organization.id == org_id))
     org = result.scalar_one_or_none()
     if not org:
         raise HTTPException(status_code=404, detail="Organization not found")
@@ -61,7 +66,7 @@ async def get_current_plan(
 
     plan = get_plan(org.plan)
 
-    return {
+    payload = {
         "organization": org.name,
         "plan": org.plan,
         "require_verified_domains": bool(org.require_verified_domains),
@@ -71,6 +76,8 @@ async def get_current_plan(
             "users_count": total_users,
         },
     }
+    await cache.set_json(cache_key, payload, ttl_seconds=30)
+    return payload
 
 
 @router.get("/plans")
@@ -137,6 +144,10 @@ async def get_org_stats(
 ):
     """Get organization statistics."""
     org_id = current_user["org"]
+    cache_key = f"org:stats:{org_id}"
+    cached = await cache.get_json(cache_key)
+    if cached is not None:
+        return cached
 
     scan_count = await db.execute(
         select(func.count(Scan.id)).where(Scan.organization_id == org_id)
@@ -151,13 +162,15 @@ async def get_org_stats(
         .where(Scan.organization_id == org_id, Scan.status == "completed")
         .group_by(Scan.risk_level)
     )
-    risk_dist = {row[0]: row[1] for row in scans_result.all()}
+    risk_dist = {str(row[0]): int(row[1]) for row in scans_result.all()}
 
-    return {
+    payload = {
         "total_scans": scan_count.scalar() or 0,
         "total_users": user_count.scalar() or 0,
         "risk_distribution": risk_dist,
     }
+    await cache.set_json(cache_key, payload, ttl_seconds=30)
+    return payload
 
 
 class OrgPolicyUpdate(BaseModel):
@@ -201,6 +214,8 @@ async def update_org_policy(
         },
         ip_address=request.client.host if request.client else None,
     )
+
+    await cache.delete(f"org:plan:{org.id}", f"org:stats:{org.id}")
 
     return {
         "status": "updated",
@@ -513,6 +528,11 @@ async def accept_org_invite(
         resource_id=invite.id,
         details={"email": user.email, "role": user.role},
         ip_address=request.client.host if request.client else None,
+    )
+
+    await cache.delete(
+        f"org:plan:{invite.organization_id}",
+        f"org:stats:{invite.organization_id}",
     )
 
     claims = {
