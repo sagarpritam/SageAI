@@ -30,6 +30,7 @@ PUBLIC_CORE_ALLOWLIST = {
     "/billing/webhook",
     "/payments/webhook",
     "/org/plans",
+    "/org/invites/accept",
     "/reports/languages",
     "/explain/{finding_type}",
     "/gdpr/retention",
