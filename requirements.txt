@@ -39,7 +39,7 @@ aiohttp>=3.10.11
 defusedxml>=0.7.1
 dnspython>=2.6.1
 stripe
-email-validator>=2.0.0
+email-validator>=2.4.0
 
 # === AI & LLM ===
 google-generativeai
