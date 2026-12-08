@@ -151,3 +151,17 @@ async def test_email_report_config_shared_cache_and_validation(client, auth_head
     )
     assert logs_res.status_code == 200
     assert len(logs_res.json()) >= 1
+
+
+@pytest.mark.asyncio
+async def test_public_repo_badge_caching(client):
+    cache.clear_local()
+
+    r1 = await client.get("/badge/repo/sagarpritam/SageAI.svg")
+    assert r1.status_code == 200
+    assert r1.headers["content-type"].startswith("image/svg+xml")
+    assert "SageAI Security" in r1.text
+
+    r2 = await client.get("/badge/repo/sagarpritam/SageAI.svg")
+    assert r2.status_code == 200
+    assert r2.text == r1.text

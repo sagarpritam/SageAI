@@ -145,9 +145,11 @@ async def lifespan(app: FastAPI):
     logger.info("📡 War Room Manager started (background)")
 
     yield
+    from app.core.cache import cache
     from app.services.worker.fleet_manager import fleet_manager
 
     await fleet_manager.drain_local_tasks(timeout=1.5)
+    await cache.close()
     logger.info("👋 Shutting down SageAI v2.0")
 
 

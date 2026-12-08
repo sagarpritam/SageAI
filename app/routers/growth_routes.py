@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.cache import cache
 from app.core.database import get_db
 from app.core.rate_limit import limiter
 from app.core.security import get_current_user, resolve_org_id
@@ -63,6 +64,11 @@ async def get_scan_security_badge(
 ):
     """Public SVG security badge derived strictly from a shared scan token."""
     clean_token = share_token.removesuffix(".svg")
+    cache_key = f"badge:scan:{clean_token}"
+    cached_svg = await cache.get_json(cache_key)
+    if isinstance(cached_svg, str):
+        return _svg_response(cached_svg)
+
     res = await db.execute(select(Scan).where(Scan.share_token == clean_token))
     scan = res.scalar_one_or_none()
     if not scan:
@@ -86,6 +92,7 @@ async def get_scan_security_badge(
         value=f"Grade {grade} · {score}/100",
         color=color,
     )
+    await cache.set_json(cache_key, svg, ttl_seconds=300)
     return _svg_response(svg)
 
 
@@ -100,6 +107,11 @@ async def get_repo_security_badge(
 ):
     """Public SVG security badge for a repository verified via SageAI CI Gate."""
     clean_repo = f"{owner}/{repo.removesuffix('.svg')}"
+    cache_key = f"badge:repo:{clean_repo}"
+    cached = await cache.get_json(cache_key)
+    if isinstance(cached, dict) and isinstance(cached.get("svg"), str):
+        return _svg_response(cached["svg"], max_age=int(cached.get("max_age", 300)))
+
     row = await db.get(RepoSecurityGrade, clean_repo)
     if not row:
         svg = render_badge_svg(
@@ -107,6 +119,7 @@ async def get_repo_security_badge(
             value="Scan Free",
             color="#059669",
         )
+        await cache.set_json(cache_key, {"svg": svg, "max_age": 60}, ttl_seconds=60)
         return _svg_response(svg, max_age=60)
 
     color = (
@@ -123,6 +136,7 @@ async def get_repo_security_badge(
         value=f"Grade {row.grade} · {row.score}/100",
         color=color,
     )
+    await cache.set_json(cache_key, {"svg": svg, "max_age": 300}, ttl_seconds=300)
     return _svg_response(svg)
 
 
