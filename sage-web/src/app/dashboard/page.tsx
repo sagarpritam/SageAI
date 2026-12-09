@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 import {
   LayoutDashboard,
@@ -1051,6 +1051,16 @@ export default function DashboardPage() {
     : tabs.filter(
         (t) => CORE_TAB_IDS.has(t.id) || CLOUD_TAB_IDS.has(t.id) || OFFENSIVE_TAB_IDS.has(t.id)
       );
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const requestedTab = new URLSearchParams(window.location.search).get("tab");
+    if (requestedTab && visibleTabs.some((t) => t.id === requestedTab)) {
+      setActiveTab(requestedTab as TabId);
+    }
+    // Sync initial URL query param once on mount
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const filteredTabs = visibleTabs.filter((tab) => {
     if (searchQuery.trim()) {
