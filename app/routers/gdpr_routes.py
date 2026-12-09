@@ -1,16 +1,23 @@
 """GDPR and Data Privacy compliance routes."""
 
+from datetime import timedelta
 from typing import Any, Dict
 
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
-from sqlalchemy import select
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
+from pydantic import BaseModel, Field
+from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.cache import cache
 from app.core.database import get_db
-from app.core.security import get_current_user
+from app.core.rate_limit import limiter
+from app.core.security import get_current_user, require_role
+from app.models.org_invite import OrgInvite
 from app.models.organization import Organization
 from app.models.scan import Scan
 from app.models.user import User
+from app.services.audit_service import log_audit_event
+from app.utils.helpers import utc_now
 
 router = APIRouter(prefix="/gdpr", tags=["Compliance"])
 
@@ -107,7 +114,107 @@ async def delete_account(
 async def retention_policy():
     """Information about data retention policies."""
     return {
-        "policy": "Data is retained for the lifetime of the account.",
+        "policy": (
+            "Scan results and expired invites are eligible for scheduled retention "
+            "purging; audit logs are preserved for compliance traceability."
+        ),
+        "scans_retention_days": 90,
+        "expired_invites_retention_days": 30,
+        "audit_logs_retention_days": 365,
         "deletion_sla_days": 30,
         "contact": "privacy@sageai.com",
+    }
+
+
+class RetentionPurgeRequest(BaseModel):
+    retention_days: int = Field(
+        default=90,
+        ge=7,
+        le=3650,
+        description="Delete completed/failed/cancelled scans and expired invites older than this many days",
+    )
+    dry_run: bool = Field(
+        default=True,
+        description="If true, report eligible record counts without deleting",
+    )
+
+
+@router.post("/retention/purge")
+@limiter.limit("10/minute")
+async def purge_expired_org_data(
+    request: Request,
+    payload: RetentionPurgeRequest,
+    current_user: dict = Depends(require_role("admin")),
+    db: AsyncSession = Depends(get_db),
+):
+    """Enforce org-scoped retention policy on old scans and expired invites (admin only)."""
+    org_id = current_user["org"]
+    cutoff = utc_now() - timedelta(days=payload.retention_days)
+    final_scan_statuses = ("completed", "failed", "cancelled")
+    expired_invite_statuses = ("expired", "revoked")
+
+    scans_count_res = await db.execute(
+        select(func.count(Scan.id)).where(
+            Scan.organization_id == org_id,
+            Scan.status.in_(final_scan_statuses),
+            Scan.created_at < cutoff,
+        )
+    )
+    eligible_scans = int(scans_count_res.scalar() or 0)
+
+    invites_count_res = await db.execute(
+        select(func.count(OrgInvite.id)).where(
+            OrgInvite.organization_id == org_id,
+            OrgInvite.status.in_(expired_invite_statuses),
+            OrgInvite.created_at < cutoff,
+        )
+    )
+    eligible_invites = int(invites_count_res.scalar() or 0)
+
+    if not payload.dry_run:
+        if eligible_scans > 0:
+            await db.execute(
+                delete(Scan).where(
+                    Scan.organization_id == org_id,
+                    Scan.status.in_(final_scan_statuses),
+                    Scan.created_at < cutoff,
+                )
+            )
+            await cache.delete(f"org:plan:{org_id}", f"org:stats:{org_id}")
+
+        if eligible_invites > 0:
+            await db.execute(
+                delete(OrgInvite).where(
+                    OrgInvite.organization_id == org_id,
+                    OrgInvite.status.in_(expired_invite_statuses),
+                    OrgInvite.created_at < cutoff,
+                )
+            )
+
+        await db.commit()
+
+    await log_audit_event(
+        db=db,
+        organization_id=org_id,
+        user_id=current_user.get("sub"),
+        action=(
+            "RETENTION_PURGE_DRY_RUN" if payload.dry_run else "RETENTION_PURGE_EXECUTED"
+        ),
+        resource_type="retention_policy",
+        details={
+            "retention_days": payload.retention_days,
+            "cutoff": cutoff.isoformat(),
+            "dry_run": payload.dry_run,
+            "scans_affected": eligible_scans,
+            "invites_affected": eligible_invites,
+        },
+        ip_address=request.client.host if request.client else None,
+    )
+
+    return {
+        "status": "dry_run" if payload.dry_run else "purged",
+        "retention_days": payload.retention_days,
+        "cutoff": cutoff.isoformat(),
+        "scans_affected": eligible_scans,
+        "invites_affected": eligible_invites,
     }
