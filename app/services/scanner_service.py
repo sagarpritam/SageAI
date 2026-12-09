@@ -1,4 +1,5 @@
 import logging
+from datetime import datetime, timezone
 
 import httpx
 
@@ -248,14 +249,31 @@ async def run_all_scans(
             raise
         await _progress("dns", 6, 0)
 
-    # Collect Phase 1
-    findings = []
+    # Collect Phase 1 with confirmed probe attribution
+    collected_at = datetime.now(timezone.utc).isoformat()
+    findings: list[dict] = []
     for result in http_results:
         if isinstance(result, dict):
-            findings.append(result)
-    for result_list in [ssl_results, port_results, dns_results]:
+            item = dict(result)
+            item.setdefault("source", "http_scanner")
+            item.setdefault("collected_at", collected_at)
+            item.setdefault("evidence_type", "confirmed_probe")
+            item.setdefault("confidence", "confirmed")
+            findings.append(item)
+    for source_name, result_list in (
+        ("ssl_scanner", ssl_results),
+        ("port_scanner", port_results),
+        ("dns_scanner", dns_results),
+    ):
         if isinstance(result_list, list):
-            findings.extend(result_list)
+            for entry in result_list:
+                if isinstance(entry, dict):
+                    item = dict(entry)
+                    item.setdefault("source", source_name)
+                    item.setdefault("collected_at", collected_at)
+                    item.setdefault("evidence_type", "confirmed_probe")
+                    item.setdefault("confidence", "confirmed")
+                    findings.append(item)
 
     await _progress("osint_start", 6, len(findings))
 
@@ -272,22 +290,26 @@ async def run_all_scans(
     except Exception as e:
         logger.warning(f"Failed to fetch server header for CVE check: {e}")
 
+    osint_specs = [
+        ("shodan_internetdb", lookup_ip(hostname)),
+        ("crtsh", search_certificates(hostname)),
+        ("mozilla_observatory", analyze_site(hostname)),
+        ("virustotal", check_url_reputation(target)),
+        ("nvd_cve", check_server_cves(server_header)),
+        ("censys", censys_scan(target)),
+        ("phishstats", phishstats_scan(hostname)),
+        ("breach_intel", breach_scan(hostname, "domain")),
+        ("recon_ng", recon_ng_scan(hostname)),
+        ("spiderfoot", spiderfoot_scan(hostname)),
+        ("urlhaus", urlhaus_scan(target)),
+        ("intelx", intelx_search(hostname)),
+        ("darkweb", darkweb_search(hostname)),
+    ]
+
     try:
         osint_results = await asyncio.wait_for(
             asyncio.gather(
-                lookup_ip(hostname),
-                search_certificates(hostname),
-                analyze_site(hostname),
-                check_url_reputation(target),
-                check_server_cves(server_header),
-                censys_scan(target),
-                phishstats_scan(hostname),
-                breach_scan(hostname, "domain"),
-                recon_ng_scan(hostname),
-                spiderfoot_scan(hostname),
-                urlhaus_scan(target),
-                intelx_search(hostname),
-                darkweb_search(hostname),
+                *(coro for _, coro in osint_specs),
                 return_exceptions=True,
             ),
             timeout=25.0,
@@ -298,11 +320,25 @@ async def run_all_scans(
         )
         osint_results = []
 
-    for osint_item in osint_results:
+    osint_timestamp = datetime.now(timezone.utc).isoformat()
+    succeeded_sources = sum(
+        1 for item in osint_results if not isinstance(item, Exception)
+    )
+    coverage_label = f"{succeeded_sources}/{len(osint_specs)}"
+
+    for (source_name, _), osint_item in zip(osint_specs, osint_results):
         if isinstance(osint_item, Exception):
-            logger.error(f"OSINT execution failed: {osint_item}")
+            logger.error(f"OSINT source '{source_name}' failed: {osint_item}")
         elif isinstance(osint_item, list):
-            findings.extend(osint_item)
+            for entry in osint_item:
+                if isinstance(entry, dict):
+                    tagged = dict(entry)
+                    tagged.setdefault("source", source_name)
+                    tagged.setdefault("collected_at", osint_timestamp)
+                    tagged.setdefault("evidence_type", "osint_enrichment")
+                    tagged.setdefault("confidence", "inferred")
+                    tagged.setdefault("osint_coverage", coverage_label)
+                    findings.append(tagged)
         elif isinstance(osint_item, dict):
             if osint_item.get("status") == "success":
                 findings.append(
@@ -313,6 +349,11 @@ async def run_all_scans(
                         if osint_item.get("total_breaches", 0) > 0
                         else "Info",
                         "module": "breach_intel",
+                        "source": source_name,
+                        "collected_at": osint_timestamp,
+                        "evidence_type": "osint_enrichment",
+                        "confidence": "inferred",
+                        "osint_coverage": coverage_label,
                         "data": osint_item,
                     }
                 )
