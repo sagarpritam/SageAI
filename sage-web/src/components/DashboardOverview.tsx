@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { BarChart3, Shield, AlertTriangle, Zap } from "lucide-react";
+import { BarChart3, Shield, AlertTriangle, Zap, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import axios from "axios";
 import { AnalyticsCharts } from "./AnalyticsCharts";
@@ -16,14 +16,21 @@ interface ScanSummary {
 
 export function DashboardOverview() {
   const [recentScans, setRecentScans] = useState<ScanSummary[]>([]);
+  const [verifiedAssetsCount, setVerifiedAssetsCount] = useState<number>(0);
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   useEffect(() => {
-    axios
-      .get("/api/scans")
-      .then((r) => {
-        setRecentScans(Array.isArray(r.data) ? r.data.slice(0, 5) : []);
+    Promise.all([
+      axios.get("/api/scans"),
+      axios.get("/api/assets?limit=100").catch(() => ({ data: [] })),
+    ])
+      .then(([scansRes, assetsRes]) => {
+        setRecentScans(Array.isArray(scansRes.data) ? scansRes.data.slice(0, 5) : []);
+        const assets = Array.isArray(assetsRes.data) ? assetsRes.data : [];
+        setVerifiedAssetsCount(
+          assets.filter((a: { is_verified?: boolean }) => Boolean(a?.is_verified)).length
+        );
         setErrorMsg(null);
       })
       .catch((err: unknown) => {
@@ -44,6 +51,7 @@ export function DashboardOverview() {
 
   const cards = [
     { label: "Total Scans", value: totalScans, icon: BarChart3, color: "text-emerald-400" },
+    { label: "Verified Assets", value: verifiedAssetsCount, icon: ShieldCheck, color: "text-sky-400" },
     { label: "Avg Risk Score", value: avgRisk, icon: Shield, color: avgRisk >= 70 ? "text-red-400" : avgRisk >= 40 ? "text-amber-400" : "text-emerald-400" },
     { label: "Critical Targets", value: criticalCount, icon: AlertTriangle, color: "text-red-400" },
   ];
@@ -60,8 +68,25 @@ export function DashboardOverview() {
         </div>
       )}
 
+      {/* Core Workflow Quick Actions */}
+      <div className="flex flex-wrap items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-950/60 px-4 py-3 text-xs font-mono">
+        <span className="text-zinc-500 mr-1">Core Workflow:</span>
+        <Link href="/dashboard?tab=asm" className="rounded bg-zinc-900 border border-zinc-800 px-2.5 py-1 text-sky-300 hover:border-sky-500/40">
+          1. Verify Assets
+        </Link>
+        <Link href="/scan" className="rounded bg-zinc-900 border border-zinc-800 px-2.5 py-1 text-emerald-300 hover:border-emerald-500/40">
+          2. Run Scoped Scan
+        </Link>
+        <Link href="/history" className="rounded bg-zinc-900 border border-zinc-800 px-2.5 py-1 text-amber-300 hover:border-amber-500/40">
+          3. Triage &amp; Export
+        </Link>
+        <Link href="/settings" className="rounded bg-zinc-900 border border-zinc-800 px-2.5 py-1 text-zinc-300 hover:border-zinc-600">
+          4. Retention &amp; Audit
+        </Link>
+      </div>
+
       {/* Stat Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {cards.map((c) => (
           <div key={c.label} className="bg-zinc-900/60 border border-emerald-900/30 rounded-xl p-6 flex items-center gap-4">
             <c.icon className={`w-8 h-8 ${c.color}`} />
@@ -88,7 +113,11 @@ export function DashboardOverview() {
         ) : (
           <div className="space-y-2">
             {recentScans.map((scan) => (
-              <div key={scan.id} className="flex items-center justify-between bg-zinc-900/40 border border-zinc-800 rounded-lg px-4 py-3">
+              <Link
+                key={scan.id}
+                href={`/history/${scan.id}`}
+                className="flex items-center justify-between bg-zinc-900/40 border border-zinc-800 hover:border-emerald-500/40 rounded-lg px-4 py-3 transition-colors"
+              >
                 <div>
                   <p className="text-white font-mono text-sm">{scan.target}</p>
                   <p className="text-xs text-zinc-500">{scan.created_at ? new Date(scan.created_at).toLocaleString() : "—"}</p>
@@ -107,7 +136,7 @@ export function DashboardOverview() {
                     </span>
                   )}
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         )}
