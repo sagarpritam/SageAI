@@ -45,6 +45,8 @@ const ACTION_FILTER_OPTIONS = [
   { value: "API_KEY_REVOKED", label: "API Key Revoked" },
   { value: "SCAN_STARTED", label: "Scan Started" },
   { value: "SCAN_COMPLETED", label: "Scan Completed" },
+  { value: "RETENTION_PURGE_DRY_RUN", label: "Retention Purge Preview" },
+  { value: "RETENTION_PURGE_EXECUTED", label: "Retention Purge Executed" },
 ];
 
 const actionIcons: Record<string, typeof LogIn> = {
@@ -63,6 +65,8 @@ const actionIcons: Record<string, typeof LogIn> = {
   patch_rejected: UserCog,
   api_key_created: Key,
   api_key_revoked: Key,
+  retention_purge_dry_run: ShieldCheck,
+  retention_purge_executed: ShieldCheck,
   mfa_enabled: ShieldCheck,
   mfa_disabled: ShieldCheck,
 };
@@ -83,6 +87,8 @@ const actionColors: Record<string, string> = {
   patch_rejected: "text-red-400 bg-red-400/10",
   api_key_created: "text-purple-400 bg-purple-400/10",
   api_key_revoked: "text-red-400 bg-red-400/10",
+  retention_purge_dry_run: "text-amber-400 bg-amber-400/10",
+  retention_purge_executed: "text-red-400 bg-red-400/10",
   mfa_enabled: "text-emerald-400 bg-emerald-400/10",
   mfa_disabled: "text-red-400 bg-red-400/10",
 };
