@@ -85,3 +85,34 @@ async def test_finding_evidence_remediation_and_false_positive_triage(
     assert triage_res.status_code == 200
     assert triage_res.json()["status"] == "false_positive"
     assert triage_res.json()["resolved_at"] is not None
+
+
+@pytest.mark.asyncio
+async def test_idempotent_scan_cancellation(client, auth_headers):
+    from unittest.mock import AsyncMock, patch
+
+    with patch(
+        "app.services.worker.fleet_manager.fleet_manager.dispatch_scan",
+        new=AsyncMock(return_value=None),
+    ):
+        scan_res = await client.post(
+            "/scan",
+            json={"target": "https://example.com", "async_mode": True},
+            headers=auth_headers,
+        )
+    assert scan_res.status_code == 201
+    scan_id = scan_res.json()["id"]
+
+    c1 = await client.post(f"/scan/{scan_id}/cancel", headers=auth_headers)
+    assert c1.status_code == 200
+    assert c1.json()["status"] == "cancelled"
+
+    # Repeating cancel on an already-cancelled scan is idempotent
+    c2 = await client.post(f"/scan/{scan_id}/cancel", headers=auth_headers)
+    assert c2.status_code == 200
+    assert c2.json()["status"] == "cancelled"
+
+    missing = await client.post(
+        "/scan/nonexistent-scan-id/cancel", headers=auth_headers
+    )
+    assert missing.status_code == 404

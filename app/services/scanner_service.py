@@ -170,8 +170,7 @@ async def run_all_scans(
     from app.services.virustotal_client import check_url_reputation
 
     hostname = target.replace("http://", "").replace("https://", "").split("/")[0]
-    loop = asyncio.get_event_loop()
-    executor = ThreadPoolExecutor(max_workers=3)
+    loop = asyncio.get_running_loop()
 
     # Helper to broadcast progress
     async def _progress(
@@ -211,27 +210,43 @@ async def run_all_scans(
         sum(1 for r in http_results if isinstance(r, dict)),
     )
 
-    # Socket-based scans in thread pool
-    try:
-        ssl_results = await loop.run_in_executor(executor, scan_ssl, hostname)
-    except Exception as e:
-        logger.error(f"Scanner failed (SSL): {str(e)}")
-        raise
-    await _progress("ssl", 4, 0)
+    # Socket-based scans in bounded thread pool
+    ssl_results: list = []
+    port_results: list = []
+    dns_results: list = []
+    with ThreadPoolExecutor(max_workers=3) as executor:
+        try:
+            ssl_results = await asyncio.wait_for(
+                loop.run_in_executor(executor, scan_ssl, hostname), timeout=20.0
+            )
+        except asyncio.TimeoutError:
+            logger.warning(f"SSL scan timed out for {hostname}")
+        except Exception as e:
+            logger.error(f"Scanner failed (SSL): {str(e)}")
+            raise
+        await _progress("ssl", 4, 0)
 
-    try:
-        port_results = await loop.run_in_executor(executor, scan_ports, hostname)
-    except Exception as e:
-        logger.error(f"Scanner failed (Ports): {str(e)}")
-        raise
-    await _progress("ports", 5, 0)
+        try:
+            port_results = await asyncio.wait_for(
+                loop.run_in_executor(executor, scan_ports, hostname), timeout=20.0
+            )
+        except asyncio.TimeoutError:
+            logger.warning(f"Port scan timed out for {hostname}")
+        except Exception as e:
+            logger.error(f"Scanner failed (Ports): {str(e)}")
+            raise
+        await _progress("ports", 5, 0)
 
-    try:
-        dns_results = await loop.run_in_executor(executor, scan_dns, target)
-    except Exception as e:
-        logger.error(f"Scanner failed (DNS): {str(e)}")
-        raise
-    await _progress("dns", 6, 0)
+        try:
+            dns_results = await asyncio.wait_for(
+                loop.run_in_executor(executor, scan_dns, target), timeout=20.0
+            )
+        except asyncio.TimeoutError:
+            logger.warning(f"DNS scan timed out for {target}")
+        except Exception as e:
+            logger.error(f"Scanner failed (DNS): {str(e)}")
+            raise
+        await _progress("dns", 6, 0)
 
     # Collect Phase 1
     findings = []
@@ -257,22 +272,31 @@ async def run_all_scans(
     except Exception as e:
         logger.warning(f"Failed to fetch server header for CVE check: {e}")
 
-    osint_results = await asyncio.gather(
-        lookup_ip(hostname),
-        search_certificates(hostname),
-        analyze_site(hostname),
-        check_url_reputation(target),
-        check_server_cves(server_header),
-        censys_scan(target),
-        phishstats_scan(hostname),
-        breach_scan(hostname, "domain"),
-        recon_ng_scan(hostname),
-        spiderfoot_scan(hostname),
-        urlhaus_scan(target),
-        intelx_search(hostname),
-        darkweb_search(hostname),
-        return_exceptions=True,
-    )
+    try:
+        osint_results = await asyncio.wait_for(
+            asyncio.gather(
+                lookup_ip(hostname),
+                search_certificates(hostname),
+                analyze_site(hostname),
+                check_url_reputation(target),
+                check_server_cves(server_header),
+                censys_scan(target),
+                phishstats_scan(hostname),
+                breach_scan(hostname, "domain"),
+                recon_ng_scan(hostname),
+                spiderfoot_scan(hostname),
+                urlhaus_scan(target),
+                intelx_search(hostname),
+                darkweb_search(hostname),
+                return_exceptions=True,
+            ),
+            timeout=25.0,
+        )
+    except asyncio.TimeoutError:
+        logger.warning(
+            f"OSINT enrichment timed out for {target}; returning partial findings"
+        )
+        osint_results = []
 
     for osint_item in osint_results:
         if isinstance(osint_item, Exception):
