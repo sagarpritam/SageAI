@@ -25,6 +25,10 @@ interface Finding {
   recommendation?: string;
   remediation_steps?: string | null;
   evidence?: string | null;
+  source?: string | null;
+  confidence?: number | null;
+  advisory?: boolean;
+  advisory_notice?: string | null;
   created_at?: string | null;
 }
 
@@ -329,6 +333,21 @@ export default function ScanDetailPage() {
                           <Icon className="w-3 h-3" /> {f.severity}
                         </span>
                         <h3 className="font-bold text-white text-sm flex-1">{f.title}</h3>
+                        {f.source && (
+                          <span className="rounded bg-zinc-800 px-2 py-0.5 text-[10px] font-mono text-zinc-300">
+                            {f.source}
+                          </span>
+                        )}
+                        {typeof f.confidence === "number" && (
+                          <span className="rounded bg-zinc-800 px-2 py-0.5 text-[10px] font-mono text-emerald-400">
+                            {Math.round(f.confidence * 100)}%
+                          </span>
+                        )}
+                        {f.advisory && (
+                          <span className="rounded border border-amber-500/40 bg-amber-950/40 px-2 py-0.5 text-[10px] font-mono text-amber-300">
+                            Advisory AI
+                          </span>
+                        )}
                         {f.created_at && (
                           <span className="text-[11px] font-mono text-zinc-500">
                             {new Date(f.created_at).toLocaleString()}
