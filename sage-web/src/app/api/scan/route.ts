@@ -35,10 +35,14 @@ export async function POST(req: Request) {
   const claims = decodeJwtPayload(token);
   const userId = typeof claims?.sub === "string" && claims.sub ? claims.sub : "unknown";
 
-  const parsedBody = await safeJsonBody<{ target?: unknown }>(req);
+  const parsedBody = await safeJsonBody<{
+    target?: unknown;
+    allow_active_probes?: unknown;
+  }>(req);
   if (!parsedBody.ok) {
     return parsedBody.response;
   }
+  const allowActiveProbes = parsedBody.data.allow_active_probes === true;
 
   const targetCheck = validateScanTarget(parsedBody.data.target);
   if (!targetCheck.ok) {
@@ -73,7 +77,10 @@ export async function POST(req: Request) {
       {
         method: "POST",
         headers,
-        body: JSON.stringify({ target: cleanTarget }),
+        body: JSON.stringify({
+          target: cleanTarget,
+          allow_active_probes: allowActiveProbes,
+        }),
       },
       10000
     );

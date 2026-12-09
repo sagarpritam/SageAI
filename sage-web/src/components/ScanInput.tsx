@@ -6,12 +6,13 @@ import { Button } from "@/components/ui/button";
 import { Search } from "lucide-react";
 
 interface ScanInputProps {
-  onStartScan: (target: string) => void;
+  onStartScan: (target: string, allowActiveProbes: boolean) => void;
   isLoading: boolean;
 }
 
 export function ScanInput({ onStartScan, isLoading }: ScanInputProps) {
   const [target, setTarget] = useState("");
+  const [allowActiveProbes, setAllowActiveProbes] = useState(false);
 
   const [error, setError] = useState<string | null>(null);
 
@@ -31,7 +32,7 @@ export function ScanInput({ onStartScan, isLoading }: ScanInputProps) {
       return;
     }
 
-    onStartScan(cleaned);
+    onStartScan(cleaned, allowActiveProbes);
   };
 
   return (
@@ -62,6 +63,19 @@ export function ScanInput({ onStartScan, isLoading }: ScanInputProps) {
           )}
         </Button>
       </form>
+      <label className="flex items-center gap-2 text-xs font-mono text-zinc-400 cursor-pointer select-none px-1">
+        <input
+          type="checkbox"
+          checked={allowActiveProbes}
+          onChange={(e) => setAllowActiveProbes(e.target.checked)}
+          disabled={isLoading}
+          className="rounded border-emerald-500/40 bg-black/60 text-emerald-500 focus:ring-emerald-500/50"
+        />
+        <span>
+          Enable active vulnerability probes (XSS / SQLi) —{" "}
+          <span className="text-emerald-400/90">requires verified asset ownership</span>
+        </span>
+      </label>
       {error && (
         <div
           role="alert"

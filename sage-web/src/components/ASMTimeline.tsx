@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { Activity, AlertCircle, AlertTriangle, Info, Shield } from "lucide-react";
 import axios from "axios";
+import { AssetVerificationPanel } from "@/components/AssetVerificationPanel";
 
 interface ASMEvent {
   id: string;
@@ -41,7 +42,8 @@ export function ASMTimeline() {
   }, [fetchEvents]);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
+      <AssetVerificationPanel />
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-bold text-zinc-400 flex items-center gap-2">
           <Activity className="w-4 h-4 text-emerald-400" /> Attack Surface Events

@@ -25,6 +25,7 @@ export default function Home() {
   const [scanState, setScanState] = useState<"idle" | "running" | "completed">("idle");
   const [scanId, setScanId] = useState<string | null>(null);
   const [scanError, setScanError] = useState<string | null>(null);
+  const [cancelling, setCancelling] = useState(false);
   const [logs, setLogs] = useState<string[]>([]);
   
   // Results State
@@ -41,7 +42,30 @@ export default function Home() {
 
   // Clean up timers and sockets on unmount
   useEffect(() => {
-    return () => {
+    const handleCancelScan = async () => {
+    if (!scanId || cancelling) return;
+    setCancelling(true);
+    try {
+      await axios.post(`/api/scan/${encodeURIComponent(scanId)}/cancel`);
+      if (activeWsRef.current) {
+        activeWsRef.current.close();
+        activeWsRef.current = null;
+      }
+      if (pollTimerRef.current) {
+        clearTimeout(pollTimerRef.current);
+        pollTimerRef.current = null;
+      }
+      isPollingRef.current = false;
+      setScanState("idle");
+      setLogs((prev) => [...prev, "[-] Scan cancelled by user."]);
+    } catch {
+      setScanError("Failed to cancel scan. It may have already completed.");
+    } finally {
+      setCancelling(false);
+    }
+  };
+
+  return () => {
       if (activeWsRef.current) {
         activeWsRef.current.close();
         activeWsRef.current = null;
@@ -53,7 +77,7 @@ export default function Home() {
     };
   }, []);
 
-  const startScan = async (target: string) => {
+  const startScan = async (target: string, allowActiveProbes = false) => {
     // Reset connection refs for new scan
     if (activeWsRef.current) {
       activeWsRef.current.close();
@@ -68,14 +92,18 @@ export default function Home() {
 
     setScanState("running");
     setScanError(null);
+    setCancelling(false);
     setLogs([]);
-    posthog.capture('scan_initiated', { target });
+    posthog.capture('scan_initiated', { target, allow_active_probes: allowActiveProbes });
 
     let newScanId: string | null = null;
 
     try {
       // Proxy through Next.js API for rate limiting 
-      const res = await axios.post("/api/scan", { target });
+      const res = await axios.post("/api/scan", {
+        target,
+        allow_active_probes: allowActiveProbes,
+      });
       
       if (res.data?.limitReached) {
         setScanState("idle");
@@ -315,6 +343,29 @@ export default function Home() {
     checkStatus();
   };
 
+  const handleCancelScan = async () => {
+    if (!scanId || cancelling) return;
+    setCancelling(true);
+    try {
+      await axios.post(`/api/scan/${encodeURIComponent(scanId)}/cancel`);
+      if (activeWsRef.current) {
+        activeWsRef.current.close();
+        activeWsRef.current = null;
+      }
+      if (pollTimerRef.current) {
+        clearTimeout(pollTimerRef.current);
+        pollTimerRef.current = null;
+      }
+      isPollingRef.current = false;
+      setScanState("idle");
+      setLogs((prev) => [...prev, "[-] Scan cancelled by user."]);
+    } catch {
+      setScanError("Failed to cancel scan. It may have already completed.");
+    } finally {
+      setCancelling(false);
+    }
+  };
+
   return (
     <main className="min-h-screen bg-black text-emerald-50 font-sans selection:bg-emerald-500/30 selection:text-emerald-200">
       {/* Background aesthetics */}
@@ -343,11 +394,23 @@ export default function Home() {
             <ScanInput onStartScan={startScan} isLoading={false} />
           )}
           {scanState === "running" && (
-            <div className="text-center space-y-4">
+            <div className="w-full max-w-2xl text-center space-y-4">
               <ScanInput onStartScan={() => {}} isLoading={true} />
               <div className="w-full h-2 bg-emerald-900/30 rounded-full overflow-hidden">
                 <div className="h-full bg-emerald-500 w-full rounded-full animate-[progress_7s_ease-in-out_forwards]" />
               </div>
+              {scanId && (
+                <div className="flex justify-center">
+                  <button
+                    type="button"
+                    onClick={handleCancelScan}
+                    disabled={cancelling}
+                    className="px-4 py-1.5 rounded-md border border-rose-500/40 bg-rose-950/40 text-xs font-mono text-rose-300 hover:bg-rose-900/50 transition disabled:opacity-50"
+                  >
+                    {cancelling ? "Cancelling..." : "Cancel Scan"}
+                  </button>
+                </div>
+              )}
             </div>
           )}
           {scanError && (
@@ -365,6 +428,13 @@ export default function Home() {
                 {scanError.toLowerCase().includes("limit") && (
                   <Link href="/pricing" className="underline text-emerald-400 hover:text-emerald-300">
                     View Plans →
+                  </Link>
+                )}
+                {(scanError.toLowerCase().includes("verif") ||
+                  scanError.toLowerCase().includes("ownership") ||
+                  scanError.toLowerCase().includes("scope")) && (
+                  <Link href="/dashboard?tab=asm" className="underline text-emerald-400 hover:text-emerald-300">
+                    Verify Asset Ownership →
                   </Link>
                 )}
                 <button
