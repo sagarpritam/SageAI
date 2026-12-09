@@ -69,17 +69,23 @@ async def test_phase02_core_workflow_end_to_end(client, auth_headers, db_session
             "description": "CSP header is not configured on the target.",
             "evidence": "HTTP/1.1 200 OK (no Content-Security-Policy header)",
             "remediation": "Add a strict Content-Security-Policy response header.",
-            "remediation_steps": ["Define default-src 'self'", "Deploy header via reverse proxy"],
+            "remediation_steps": [
+                "Define default-src 'self'",
+                "Deploy header via reverse proxy",
+            ],
             "confidence": 0.95,
             "source": "security_headers",
         }
     ]
-    with patch(
-        "app.routers.scan_routes.run_all_scans",
-        new=AsyncMock(return_value=mock_findings),
-    ), patch(
-        "app.core.ssrf.validate_public_url",
-        return_value=(True, ""),
+    with (
+        patch(
+            "app.routers.scan_routes.run_all_scans",
+            new=AsyncMock(return_value=mock_findings),
+        ),
+        patch(
+            "app.core.ssrf.validate_public_url",
+            return_value=(True, ""),
+        ),
     ):
         scan_res = await client.post(
             "/scan",
@@ -93,9 +99,7 @@ async def test_phase02_core_workflow_end_to_end(client, auth_headers, db_session
     scan_id = scan_res.json()["id"]
 
     # 5. Review findings with evidence and triage finding as false_positive
-    findings_res = await client.get(
-        f"/scan/{scan_id}/findings", headers=auth_headers
-    )
+    findings_res = await client.get(f"/scan/{scan_id}/findings", headers=auth_headers)
     assert findings_res.status_code == 200
     findings = findings_res.json()
     assert len(findings) >= 1
@@ -127,5 +131,9 @@ async def test_phase02_core_workflow_end_to_end(client, auth_headers, db_session
     audit_res = await client.get("/org/audit-logs", headers=auth_headers)
     assert audit_res.status_code == 200
     audit_body = audit_res.json()
-    events = audit_body.get("items", audit_body) if isinstance(audit_body, dict) else audit_body
+    events = (
+        audit_body.get("items", audit_body)
+        if isinstance(audit_body, dict)
+        else audit_body
+    )
     assert len(events) >= 1
