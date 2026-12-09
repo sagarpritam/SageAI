@@ -77,6 +77,8 @@ export default function ScanDetailPage() {
   const [downloading, setDownloading] = useState<string | null>(null);
   const [updatingFindingId, setUpdatingFindingId] = useState<string | null>(null);
   const [triageError, setTriageError] = useState("");
+  const [severityFilter, setSeverityFilter] = useState<string>("all");
+  const [statusFilter, setStatusFilter] = useState<string>("all");
 
   useEffect(() => {
     const loadReport = async () => {
@@ -173,6 +175,72 @@ export default function ScanDetailPage() {
     }
   };
 
+  const downloadSarif = async () => {
+    setDownloading("sarif");
+    setDownloadError("");
+    try {
+      const res = await fetch(`/api/reports/${id}/sarif`);
+      if (!res.ok) {
+        const err = (await res.json().catch(() => null)) as { error?: string } | null;
+        throw new Error(err?.error || `SARIF export failed (${res.status})`);
+      }
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `sageai-${id?.toString().slice(0, 8)}.sarif.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch (err: unknown) {
+      setDownloadError(
+        err instanceof Error ? err.message : "SARIF export failed."
+      );
+    } finally {
+      setDownloading(null);
+    }
+  };
+
+  const escapeCsvCell = (value: unknown): string => {
+    const raw = String(value ?? "");
+    const safe = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+    return `"${safe.replace(/"/g, '""')}"`;
+  };
+
+  const downloadCsv = () => {
+    const header = [
+      "Title",
+      "Severity",
+      "Status",
+      "Source",
+      "Confidence",
+      "Evidence",
+      "Remediation",
+      "Created At",
+    ].join(",");
+    const rows = filteredFindings.map((f) =>
+      [
+        escapeCsvCell(f.title),
+        escapeCsvCell(f.severity),
+        escapeCsvCell(f.status || "new"),
+        escapeCsvCell(f.source || ""),
+        escapeCsvCell(
+          typeof f.confidence === "number" ? `${Math.round(f.confidence * 100)}%` : ""
+        ),
+        escapeCsvCell(f.evidence || ""),
+        escapeCsvCell(f.remediation_steps || f.recommendation || ""),
+        escapeCsvCell(f.created_at || ""),
+      ].join(",")
+    );
+    const csvContent = [header, ...rows].join("\n");
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `sageai-findings-${id?.toString().slice(0, 8)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   const handleTriageStatus = async (findingId: string, newStatus: string) => {
     setUpdatingFindingId(findingId);
     setTriageError("");
@@ -195,6 +263,14 @@ export default function ScanDetailPage() {
 
   const displayFindings =
     persistedFindings.length > 0 ? persistedFindings : report?.findings || [];
+  const filteredFindings = displayFindings.filter((f) => {
+    const sevOk =
+      severityFilter === "all" ||
+      (f.severity || "").toLowerCase() === severityFilter;
+    const statusOk =
+      statusFilter === "all" || (f.status || "new") === statusFilter;
+    return sevOk && statusOk;
+  });
 
   const riskGradient =
     report?.risk_level === "Critical"
@@ -278,6 +354,23 @@ export default function ScanDetailPage() {
                 {downloading === "h1" ? <Loader2 className="w-4 h-4 animate-spin" /> : <FileText className="w-4 h-4" />}
                 HackerOne Report
               </button>
+              <button
+                onClick={downloadSarif}
+                disabled={downloading === "sarif"}
+                className="flex items-center gap-2 px-5 py-2.5 bg-zinc-800 hover:bg-zinc-700 disabled:bg-zinc-800/50 text-white font-bold rounded-lg transition-colors text-sm border border-zinc-700"
+              >
+                {downloading === "sarif" ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
+                SARIF 2.1.0
+              </button>
+              <button
+                type="button"
+                onClick={downloadCsv}
+                disabled={filteredFindings.length === 0}
+                className="flex items-center gap-2 px-5 py-2.5 bg-zinc-800 hover:bg-zinc-700 disabled:bg-zinc-800/50 text-white font-bold rounded-lg transition-colors text-sm border border-zinc-700"
+              >
+                <Download className="w-4 h-4" />
+                Export CSV
+              </button>
             </div>
 
             {downloadError && (
@@ -301,9 +394,39 @@ export default function ScanDetailPage() {
             )}
 
             {/* Findings */}
-            <h2 className="text-xl font-black text-white mb-4 flex items-center gap-2">
-              <Bug className="w-5 h-5 text-emerald-400" /> Vulnerability Findings
-            </h2>
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <h2 className="text-xl font-black text-white flex items-center gap-2">
+                <Bug className="w-5 h-5 text-emerald-400" /> Vulnerability Findings ({filteredFindings.length}/{displayFindings.length})
+              </h2>
+              <div className="flex flex-wrap items-center gap-2">
+                <select
+                  aria-label="Filter findings by severity"
+                  value={severityFilter}
+                  onChange={(e) => setSeverityFilter(e.target.value)}
+                  className="bg-zinc-900 border border-zinc-800 rounded-lg px-2.5 py-1.5 text-xs font-mono text-zinc-200 focus:outline-none focus:border-emerald-500"
+                >
+                  <option value="all">All Severities</option>
+                  <option value="critical">Critical</option>
+                  <option value="high">High</option>
+                  <option value="medium">Medium</option>
+                  <option value="low">Low</option>
+                  <option value="info">Info</option>
+                </select>
+                <select
+                  aria-label="Filter findings by status"
+                  value={statusFilter}
+                  onChange={(e) => setStatusFilter(e.target.value)}
+                  className="bg-zinc-900 border border-zinc-800 rounded-lg px-2.5 py-1.5 text-xs font-mono text-zinc-200 focus:outline-none focus:border-emerald-500"
+                >
+                  <option value="all">All Statuses</option>
+                  {FINDING_STATUS_OPTIONS.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
 
             {triageError && (
               <div
@@ -315,14 +438,18 @@ export default function ScanDetailPage() {
               </div>
             )}
 
-            {displayFindings.length === 0 ? (
+            {filteredFindings.length === 0 ? (
               <div className="bg-zinc-900/60 border border-zinc-800 rounded-xl p-8 text-center">
                 <Shield className="w-10 h-10 text-emerald-400/40 mx-auto mb-3" />
-                <p className="text-zinc-500 font-mono">No vulnerabilities found. Target appears secure.</p>
+                <p className="text-zinc-500 font-mono">
+                  {displayFindings.length === 0
+                    ? "No vulnerabilities found. Target appears secure."
+                    : "No findings match the current severity/status filter."}
+                </p>
               </div>
             ) : (
               <div className="space-y-4">
-                {displayFindings.map((f, i) => {
+                {filteredFindings.map((f, i) => {
                   const sev = f.severity?.toLowerCase() || "info";
                   const Icon = severityIcon[sev] || Info;
                   const remediation = f.remediation_steps || f.recommendation;
