@@ -17,12 +17,26 @@ import {
 import axios from "axios";
 
 interface Finding {
+  id?: string;
   title: string;
   severity: string;
   description: string;
+  status?: string;
   recommendation?: string;
-  evidence?: string;
+  remediation_steps?: string | null;
+  evidence?: string | null;
+  created_at?: string | null;
 }
+
+const FINDING_STATUS_OPTIONS = [
+  { value: "new", label: "New" },
+  { value: "confirmed", label: "Confirmed" },
+  { value: "in_progress", label: "In Progress" },
+  { value: "fixed", label: "Fixed" },
+  { value: "accepted_risk", label: "Accepted Risk" },
+  { value: "false_positive", label: "False Positive" },
+  { value: "reopened", label: "Reopened" },
+];
 
 interface ReportData {
   id: string;
@@ -52,16 +66,25 @@ const severityIcon: Record<string, typeof Bug> = {
 export default function ScanDetailPage() {
   const { id } = useParams<{ id: string }>();
   const [report, setReport] = useState<ReportData | null>(null);
+  const [persistedFindings, setPersistedFindings] = useState<Finding[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [downloadError, setDownloadError] = useState("");
   const [downloading, setDownloading] = useState<string | null>(null);
+  const [updatingFindingId, setUpdatingFindingId] = useState<string | null>(null);
+  const [triageError, setTriageError] = useState("");
 
   useEffect(() => {
     const loadReport = async () => {
       try {
-        const { data } = await axios.get(`/api/reports/${id}`);
-        setReport(data);
+        const [reportRes, findingsRes] = await Promise.all([
+          axios.get(`/api/reports/${id}`),
+          axios.get(`/api/scan/${id}/findings`).catch(() => ({ data: [] })),
+        ]);
+        setReport(reportRes.data);
+        if (Array.isArray(findingsRes.data)) {
+          setPersistedFindings(findingsRes.data);
+        }
       } catch (err: unknown) {
         const status = axios.isAxiosError(err) ? err.response?.status : undefined;
         const errData = axios.isAxiosError(err)
@@ -145,6 +168,29 @@ export default function ScanDetailPage() {
       setDownloading(null);
     }
   };
+
+  const handleTriageStatus = async (findingId: string, newStatus: string) => {
+    setUpdatingFindingId(findingId);
+    setTriageError("");
+    try {
+      await axios.patch(`/api/scan/${id}/findings/${findingId}/status`, {
+        status: newStatus,
+      });
+      setPersistedFindings((prev) =>
+        prev.map((f) => (f.id === findingId ? { ...f, status: newStatus } : f))
+      );
+    } catch (err: unknown) {
+      const msg = axios.isAxiosError(err)
+        ? err.response?.data?.error || err.response?.data?.detail || "Failed to update finding status."
+        : "Failed to update finding status.";
+      setTriageError(String(msg));
+    } finally {
+      setUpdatingFindingId(null);
+    }
+  };
+
+  const displayFindings =
+    persistedFindings.length > 0 ? persistedFindings : report?.findings || [];
 
   const riskGradient =
     report?.risk_level === "Critical"
@@ -255,23 +301,54 @@ export default function ScanDetailPage() {
               <Bug className="w-5 h-5 text-emerald-400" /> Vulnerability Findings
             </h2>
 
-            {(!report.findings || report.findings.length === 0) ? (
+            {triageError && (
+              <div
+                role="alert"
+                className="mb-4 bg-red-950/30 border border-red-900/50 rounded-xl px-4 py-3 text-red-300 font-mono text-xs flex items-center gap-2"
+              >
+                <AlertTriangle className="w-4 h-4 shrink-0 text-red-400" />
+                <span>{triageError}</span>
+              </div>
+            )}
+
+            {displayFindings.length === 0 ? (
               <div className="bg-zinc-900/60 border border-zinc-800 rounded-xl p-8 text-center">
                 <Shield className="w-10 h-10 text-emerald-400/40 mx-auto mb-3" />
                 <p className="text-zinc-500 font-mono">No vulnerabilities found. Target appears secure.</p>
               </div>
             ) : (
               <div className="space-y-4">
-                {report.findings.map((f, i) => {
+                {displayFindings.map((f, i) => {
                   const sev = f.severity?.toLowerCase() || "info";
                   const Icon = severityIcon[sev] || Info;
+                  const remediation = f.remediation_steps || f.recommendation;
                   return (
-                    <div key={i} className="bg-zinc-900/60 border border-zinc-800 rounded-xl p-5 hover:border-emerald-900/40 transition-colors">
-                      <div className="flex items-start gap-3 mb-3">
+                    <div key={f.id || i} className="bg-zinc-900/60 border border-zinc-800 rounded-xl p-5 hover:border-emerald-900/40 transition-colors">
+                      <div className="flex flex-wrap items-center gap-3 mb-3">
                         <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold uppercase ${severityColor[sev] || "bg-zinc-700 text-white"}`}>
                           <Icon className="w-3 h-3" /> {f.severity}
                         </span>
                         <h3 className="font-bold text-white text-sm flex-1">{f.title}</h3>
+                        {f.created_at && (
+                          <span className="text-[11px] font-mono text-zinc-500">
+                            {new Date(f.created_at).toLocaleString()}
+                          </span>
+                        )}
+                        {f.id && (
+                          <select
+                            aria-label={`Triage status for ${f.title}`}
+                            value={f.status || "new"}
+                            disabled={updatingFindingId === f.id}
+                            onChange={(e) => handleTriageStatus(f.id!, e.target.value)}
+                            className="bg-black/60 border border-zinc-700 rounded-lg px-2.5 py-1 text-xs font-mono text-white focus:outline-none focus:border-emerald-500 disabled:opacity-50"
+                          >
+                            {FINDING_STATUS_OPTIONS.map((opt) => (
+                              <option key={opt.value} value={opt.value}>
+                                {opt.label}
+                              </option>
+                            ))}
+                          </select>
+                        )}
                       </div>
                       <p className="text-sm text-zinc-400 leading-relaxed mb-3">{f.description}</p>
                       {f.evidence && (
@@ -280,10 +357,10 @@ export default function ScanDetailPage() {
                           <code className="text-xs text-amber-400 font-mono whitespace-pre-wrap break-all">{f.evidence}</code>
                         </div>
                       )}
-                      {f.recommendation && (
+                      {remediation && (
                         <div className="bg-emerald-950/30 border border-emerald-900/30 rounded-lg p-3">
                           <p className="text-xs text-emerald-500 font-mono uppercase mb-1">Recommendation</p>
-                          <p className="text-sm text-emerald-300/80">{f.recommendation}</p>
+                          <p className="text-sm text-emerald-300/80">{remediation}</p>
                         </div>
                       )}
                     </div>

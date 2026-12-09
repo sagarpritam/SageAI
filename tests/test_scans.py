@@ -41,3 +41,47 @@ async def test_list_scans(client, auth_headers):
 async def test_scan_requires_auth(client):
     r = await client.post("/scan", json={"target": "https://example.com"})
     assert r.status_code == 401
+
+
+@pytest.mark.asyncio
+async def test_finding_evidence_remediation_and_false_positive_triage(
+    client, auth_headers
+):
+    from unittest.mock import AsyncMock, patch
+
+    fake_findings = [
+        {
+            "type": "Missing Security Headers",
+            "description": "Strict-Transport-Security missing",
+            "severity": "Medium",
+            "missing_headers": ["Strict-Transport-Security"],
+            "recommendation": "Add Strict-Transport-Security header with max-age=31536000.",
+        }
+    ]
+    with patch(
+        "app.routers.scan_routes.run_all_scans",
+        new=AsyncMock(return_value=fake_findings),
+    ):
+        scan_res = await client.post(
+            "/scan", json={"target": "https://example.com"}, headers=auth_headers
+        )
+    assert scan_res.status_code == 201
+    scan_id = scan_res.json()["id"]
+
+    findings_res = await client.get(f"/scan/{scan_id}/findings", headers=auth_headers)
+    assert findings_res.status_code == 200
+    items = findings_res.json()
+    assert len(items) >= 1
+    first = items[0]
+    assert first["remediation_steps"]
+    assert first["evidence"]
+    assert "Strict-Transport-Security" in first["evidence"]
+
+    triage_res = await client.patch(
+        f"/scan/{scan_id}/findings/{first['id']}/status",
+        json={"status": "false_positive", "notes": "Handled at CDN edge"},
+        headers=auth_headers,
+    )
+    assert triage_res.status_code == 200
+    assert triage_res.json()["status"] == "false_positive"
+    assert triage_res.json()["resolved_at"] is not None

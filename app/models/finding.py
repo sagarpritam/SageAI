@@ -29,6 +29,7 @@ class FindingStatus(str, enum.Enum):
     in_progress = "in_progress"
     fixed = "fixed"
     accepted_risk = "accepted_risk"
+    false_positive = "false_positive"
     reopened = "reopened"
 
 

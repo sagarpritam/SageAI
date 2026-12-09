@@ -1,3 +1,4 @@
+import json
 import logging
 import time
 from datetime import datetime, timezone
@@ -234,6 +235,22 @@ async def create_scan(
 
         # V2 compliance: Store in robust Findings table
         for f in findings_data:
+            raw_evidence = f.get("evidence")
+            if raw_evidence is None and (f.get("missing_headers") or f.get("data")):
+                raw_evidence = json.dumps(
+                    {
+                        k: v
+                        for k, v in (
+                            ("missing_headers", f.get("missing_headers")),
+                            ("data", f.get("data")),
+                        )
+                        if v is not None
+                    },
+                    default=str,
+                )
+            elif isinstance(raw_evidence, (dict, list)):
+                raw_evidence = json.dumps(raw_evidence, default=str)
+
             finding = Finding(
                 scan_id=scan.id,
                 title=f.get("type", "Unknown Vulnerability"),
@@ -241,6 +258,8 @@ async def create_scan(
                 severity=f.get("severity", "Low").capitalize(),
                 cvss_score=f.get("cvss", 0.0),
                 asset_identified=target_url,
+                remediation_steps=f.get("recommendation") or f.get("remediation"),
+                evidence=raw_evidence,
             )
             db.add(finding)
             formatted_findings.append(f)
@@ -546,6 +565,8 @@ async def get_scan_findings(
             "resolved_at": f.resolved_at.isoformat() if f.resolved_at else None,
             "notes": f.notes,
             "asset_identified": f.asset_identified,
+            "remediation_steps": f.remediation_steps,
+            "evidence": f.evidence,
             "created_at": f.created_at,
         }
         for f in findings
@@ -555,7 +576,7 @@ async def get_scan_findings(
 class FindingStatusUpdate(BaseModel):
     status: str = Field(
         ...,
-        description="Lifecycle status: new, confirmed, in_progress, fixed, accepted_risk, reopened",
+        description="Lifecycle status: new, confirmed, in_progress, fixed, accepted_risk, false_positive, reopened",
     )
     assigned_to: str | None = None
     notes: str | None = None
@@ -619,7 +640,11 @@ async def update_finding_status(
     if payload.notes is not None:
         finding.notes = payload.notes
 
-    if new_status in (FindingStatus.fixed, FindingStatus.accepted_risk):
+    if new_status in (
+        FindingStatus.fixed,
+        FindingStatus.accepted_risk,
+        FindingStatus.false_positive,
+    ):
         finding.resolved_at = datetime.now(timezone.utc)
     elif new_status in (
         FindingStatus.new,
@@ -635,6 +660,7 @@ async def update_finding_status(
     if new_status in (
         FindingStatus.confirmed,
         FindingStatus.accepted_risk,
+        FindingStatus.false_positive,
         FindingStatus.fixed,
     ):
         from app.services.growth.telemetry_flywheel import record_exploit_outcome
@@ -647,7 +673,7 @@ async def update_finding_status(
             if hasattr(finding.severity, "value")
             else str(finding.severity),
             poc_verified=new_status in (FindingStatus.confirmed, FindingStatus.fixed),
-            is_false_positive=(new_status == FindingStatus.accepted_risk),
+            is_false_positive=(new_status == FindingStatus.false_positive),
             verification_method="human_triage",
             scan_id=scan_id,
             finding_id=finding.id,
