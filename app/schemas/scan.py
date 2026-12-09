@@ -17,6 +17,10 @@ class ScanRequest(BaseModel):
     deep_scan: bool = Field(
         False, description="Enable deep network template and port scans"
     )
+    allow_active_probes: bool = Field(
+        False,
+        description="Explicit opt-in for active XSS/SQLi probing (requires verified domain ownership)",
+    )
 
     model_config = ConfigDict(extra="ignore")
 

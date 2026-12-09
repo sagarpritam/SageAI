@@ -1,121 +1,31 @@
 import asyncio
 import hashlib
 import hmac
-import ipaddress
 import json
 import logging
 import secrets
-import socket
-from urllib.parse import urlparse
 
-import httpx
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
 from app.core.security import require_role
+from app.core.ssrf import (
+    create_safe_async_client,
+)
+from app.core.ssrf import (
+    is_restricted_ip as _is_restricted_ip,  # noqa: F401
+)
+from app.core.ssrf import (
+    validate_public_url as is_safe_webhook_url,
+)
 from app.models.webhook import Webhook
 from app.schemas.notification import mask_webhook_url
 from app.services.audit_service import log_audit_event
 
 logger = logging.getLogger("SageAI.webhooks")
 router = APIRouter(prefix="/webhooks", tags=["Webhooks"])
-
-
-_NAT64_PREFIX = ipaddress.ip_network("64:ff9b::/96")
-
-
-def _is_restricted_ip(ip: ipaddress.IPv4Address | ipaddress.IPv6Address) -> bool:
-    """Checks if an IP address is private, loopback, link-local, reserved, multicast, or unspecified.
-
-    Handles RFC 6052 NAT64 prefixes (64:ff9b::/96) by inspecting the embedded IPv4 address.
-    """
-    if ip.version == 6 and ip in _NAT64_PREFIX:
-        embedded_v4 = ipaddress.IPv4Address(int(ip) & 0xFFFFFFFF)
-        return (
-            embedded_v4.is_private
-            or embedded_v4.is_loopback
-            or embedded_v4.is_link_local
-            or embedded_v4.is_reserved
-            or embedded_v4.is_multicast
-            or embedded_v4.is_unspecified
-        )
-    return (
-        ip.is_private
-        or ip.is_loopback
-        or ip.is_link_local
-        or ip.is_reserved
-        or ip.is_multicast
-        or ip.is_unspecified
-    )
-
-
-def is_safe_webhook_url(url: str) -> tuple[bool, str]:
-    """Validate that a webhook target URL is safe and not an internal/private endpoint.
-
-    Protects against SSRF attacking internal services, localhost, or cloud metadata endpoints.
-    """
-    if not url or not isinstance(url, str):
-        return False, "URL is required"
-
-    try:
-        parsed = urlparse(url.strip())
-    except Exception:
-        return False, "Invalid URL format"
-
-    if parsed.scheme not in ("http", "https"):
-        return False, "Webhook URL must use http or https scheme"
-
-    hostname = parsed.hostname
-    if not hostname:
-        return False, "Webhook URL must include a valid hostname"
-
-    # Blocked hostnames (cloud metadata, loopbacks, internal names)
-    blocked_hosts = {
-        "metadata.google.internal",
-        "metadata",
-        "instance-data",
-        "localhost",
-    }
-    lowered = hostname.lower()
-    if (
-        lowered in blocked_hosts
-        or lowered.endswith(".internal")
-        or lowered.endswith(".local")
-    ):
-        return False, f"Target host '{hostname}' is not permitted"
-
-    # Check IP literal directly
-    try:
-        ip = ipaddress.ip_address(hostname)
-        if _is_restricted_ip(ip):
-            return (
-                False,
-                f"Target IP {hostname} is a restricted/private network address",
-            )
-    except ValueError:
-        pass
-
-    # Resolve hostname to check against private/reserved ranges
-    try:
-        addr_info = socket.getaddrinfo(hostname, None)
-        for item in addr_info:
-            ip_str = item[4][0]
-            try:
-                ip = ipaddress.ip_address(ip_str)
-                if _is_restricted_ip(ip):
-                    return (
-                        False,
-                        f"Target resolves to a restricted/private network ({ip_str})",
-                    )
-            except ValueError:
-                continue
-    except socket.gaierror:
-        # If hostname cannot be resolved at registration, allow if not explicitly blocked
-        pass
-
-    return True, ""
 
 
 @router.post("")
@@ -294,7 +204,7 @@ async def deliver_single_webhook(
     }
 
     last_error = ""
-    async with httpx.AsyncClient(timeout=10) as client:
+    async with create_safe_async_client(timeout=10.0, follow_redirects=False) as client:
         for attempt in range(max_attempts):
             try:
                 response = await client.post(url, content=body, headers=headers)

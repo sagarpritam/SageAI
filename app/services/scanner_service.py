@@ -2,13 +2,17 @@ import logging
 
 import httpx
 
+from app.core.ssrf import SSRFBlockedError, create_safe_async_client
+
 logger = logging.getLogger("sageai.scanner")
 
 
 async def check_security_headers(target: str) -> dict | None:
     """Check for missing security headers on the target URL."""
     try:
-        async with httpx.AsyncClient(timeout=10, follow_redirects=True) as client:
+        async with create_safe_async_client(
+            timeout=10.0, follow_redirects=True
+        ) as client:
             response = await client.get(target)
 
         required_headers = [
@@ -34,6 +38,9 @@ async def check_security_headers(target: str) -> dict | None:
                 "missing_headers": missing,
             }
         return None
+    except SSRFBlockedError as e:
+        logger.warning(f"Blocked unsafe redirect in security header check: {e}")
+        return None
     except httpx.RequestError:
         return None
 
@@ -51,8 +58,8 @@ async def test_xss(target: str) -> dict | None:
     logger = logging.getLogger("sageai.scanner")
 
     try:
-        async with httpx.AsyncClient(
-            timeout=10, follow_redirects=True, verify=True
+        async with create_safe_async_client(
+            timeout=10.0, follow_redirects=True, verify=True
         ) as client:
             for payload in payloads:
                 test_url = f"{target}{'&' if '?' in target else '?'}q={payload}"
@@ -64,6 +71,9 @@ async def test_xss(target: str) -> dict | None:
                         "description": "The target reflects unsanitized script input back into the page.",
                         "severity": "High",
                     }
+    except SSRFBlockedError as e:
+        logger.warning(f"Blocked unsafe redirect in XSS test for {target}: {e}")
+        return None
     except httpx.RequestError as e:
         logger.warning(f"XSS test failed for {target}: {e}")
         return None
@@ -100,8 +110,8 @@ async def test_sqli(target: str) -> dict | None:
     logger = logging.getLogger("sageai.scanner")
 
     try:
-        async with httpx.AsyncClient(
-            timeout=10, follow_redirects=True, verify=True
+        async with create_safe_async_client(
+            timeout=10.0, follow_redirects=True, verify=True
         ) as client:
             for payload in payloads:
                 test_url = f"{target}{'&' if '?' in target else '?'}id={payload}"
@@ -114,6 +124,9 @@ async def test_sqli(target: str) -> dict | None:
                         "description": "The target shows database error messages when injected with SQL payloads.",
                         "severity": "Critical",
                     }
+    except SSRFBlockedError as e:
+        logger.warning(f"Blocked unsafe redirect in SQLi test for {target}: {e}")
+        return None
     except httpx.RequestError as e:
         logger.warning(f"SQLi test failed for {target}: {e}")
         return None
@@ -124,16 +137,17 @@ async def test_sqli(target: str) -> dict | None:
     return None
 
 
-async def run_all_scans(target: str, scan_id: str = "") -> list[dict]:
-    """Run all scan checks against a target and return findings.
+async def run_all_scans(
+    target: str,
+    scan_id: str = "",
+    *,
+    allow_active_probes: bool = False,
+) -> list[dict]:
+    """Run scan checks against a target and return findings.
 
-    Phase 1 — Core Scans (6 checks):
-      Security Headers, XSS, SQLi, SSL/TLS, Ports, DNS
-
-    Phase 2 — OSINT Enrichment (5 sources):
-      Shodan InternetDB, CRT.sh, Mozilla Observatory, VirusTotal, NVD CVE
-
-    If scan_id is provided, broadcasts real-time progress via WebSocket.
+    Safe passive checks (Security Headers, SSL/TLS, Ports, DNS) always run.
+    Active probes (XSS, SQLi) run only when ``allow_active_probes=True``
+    (verified asset ownership + explicit caller opt-in).
     """
     import asyncio
     from concurrent.futures import ThreadPoolExecutor
@@ -183,13 +197,19 @@ async def run_all_scans(target: str, scan_id: str = "") -> list[dict]:
     # ── Phase 1: Core Scans ──────────────────────────
     await _progress("headers", 0, 0)
 
+    probe_tasks = [check_security_headers(target)]
+    if allow_active_probes:
+        probe_tasks.extend([test_xss(target), test_sqli(target)])
+
     http_results = await asyncio.gather(
-        check_security_headers(target),
-        test_xss(target),
-        test_sqli(target),
+        *probe_tasks,
         return_exceptions=True,
     )
-    await _progress("xss_sqli", 3, sum(1 for r in http_results if isinstance(r, dict)))
+    await _progress(
+        "xss_sqli" if allow_active_probes else "headers_complete",
+        3,
+        sum(1 for r in http_results if isinstance(r, dict)),
+    )
 
     # Socket-based scans in thread pool
     try:
@@ -227,9 +247,13 @@ async def run_all_scans(target: str, scan_id: str = "") -> list[dict]:
     # ── Phase 2: OSINT Enrichment ────────────────────
     server_header = ""
     try:
-        async with httpx.AsyncClient(timeout=5, follow_redirects=True) as client:
+        async with create_safe_async_client(
+            timeout=5.0, follow_redirects=True
+        ) as client:
             resp = await client.head(target)
             server_header = resp.headers.get("server", "")
+    except SSRFBlockedError as e:
+        logger.warning(f"Blocked unsafe redirect while fetching server header: {e}")
     except Exception as e:
         logger.warning(f"Failed to fetch server header for CVE check: {e}")
 

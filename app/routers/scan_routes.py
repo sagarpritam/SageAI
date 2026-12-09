@@ -82,9 +82,9 @@ async def create_scan(
         )
 
     # SSRF & Private IP Target Validation
-    from app.routers.webhook_routes import is_safe_webhook_url
+    from app.core.ssrf import validate_public_url
 
-    is_safe, error_msg = is_safe_webhook_url(target_url)
+    is_safe, error_msg = validate_public_url(target_url)
     if not is_safe:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -94,6 +94,12 @@ async def create_scan(
     # Asset Ownership Verification Check (including domain hierarchy)
     target_domain = extract_target_domain(target_url)
     is_authorized = await is_target_authorized(db, current_user["org"], target_url)
+
+    if payload.allow_active_probes and not is_authorized:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail=f"Active vulnerability probing (XSS/SQLi) requires verified asset ownership for '{target_domain}'.",
+        )
 
     # Check scan limit based on org's plan (current calendar month only)
     org_result = await db.execute(
@@ -173,6 +179,7 @@ async def create_scan(
             "target": target_url,
             "target_domain": target_domain,
             "is_authorized": is_authorized,
+            "allow_active_probes": bool(payload.allow_active_probes and is_authorized),
             "idempotency_key": idempotency_key,
             "async_mode": payload.async_mode,
         },
@@ -206,7 +213,11 @@ async def create_scan(
     formatted_findings = []
     scan_t0 = time.perf_counter()
     try:
-        raw_findings = await run_all_scans(target_url, scan_id=scan.id)
+        raw_findings = await run_all_scans(
+            target_url,
+            scan_id=scan.id,
+            allow_active_probes=bool(payload.allow_active_probes and is_authorized),
+        )
 
         # Pass raw reconnaissance data to the AI agent to determine actual exploitability
         findings_data = analyze_findings(raw_findings)
