@@ -58,6 +58,15 @@ const PROTECTED_ENDPOINTS: ProxyEndpointCase[] = [
   { method: 'POST', path: '/api/dast/scan', data: { target: 'https://example.com' } },
   { method: 'GET', path: '/api/warroom' },
   { method: 'POST', path: '/api/warroom', data: { event: 'ping' } },
+  { method: 'GET', path: '/api/assets' },
+  { method: 'POST', path: '/api/assets/discover', data: { target: 'https://example.com' } },
+  { method: 'DELETE', path: '/api/assets/a1' },
+  { method: 'GET', path: '/api/assets/a1/challenge' },
+  { method: 'POST', path: '/api/assets/a1/verify', data: { method: 'dns' } },
+  { method: 'POST', path: '/api/scan/s1/cancel' },
+  { method: 'GET', path: '/api/scan/s1/findings' },
+  { method: 'PATCH', path: '/api/scan/s1/findings/f1/status', data: { status: 'false_positive' } },
+  { method: 'POST', path: '/api/gdpr/retention/purge', data: {} },
 ];
 
 test.describe('API Proxy Authentication, Path-Traversal & SSRF Security Suite', () => {
