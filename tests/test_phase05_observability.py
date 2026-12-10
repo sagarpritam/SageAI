@@ -290,43 +290,47 @@ async def test_dast_active_mode_on_authorized_staging_asset():
 
 @pytest.mark.asyncio
 async def test_dast_api_endpoint_authorization_enforcement(client):
-    """POST /dast/scan returns 403 Forbidden when active mode is requested without authorization."""
+    """POST /dast/scan enforces SSRF and DB-backed asset verification for active mode."""
     headers, _ = await get_test_tenant(client, "dast_api")
 
-    # Unauthorized active probe -> 403
-    res_denied = await client.post(
-        "/dast/scan",
-        headers=headers,
-        json={
-            "target": "https://unauthorized-domain.com",
-            "mode": "active",
-            "is_authorized": False,
-        },
-    )
-    assert res_denied.status_code == 403
-    assert "not an authorized staging asset" in res_denied.json()["detail"]
-
-    # Authorized passive scan -> 200
     with patch(
-        "app.services.dast.zap_scanner.StagedDASTScanner.scan_target",
-        new_callable=AsyncMock,
-    ) as mock_scan:
-        mock_scan.return_value = {
-            "status": "completed",
-            "target": "https://staging.authorized.com",
-            "mode": "passive",
-            "findings_count": 2,
-            "findings": [{"title": "Missing HSTS", "type": "dast_missing_header"}],
-        }
-
-        res_ok = await client.post(
+        "app.core.ssrf.socket.getaddrinfo",
+        return_value=[(2, 1, 6, "", ("93.184.216.34", 0))],
+    ):
+        # Client claiming is_authorized=True on unverified domain -> still denied (403)
+        res_denied = await client.post(
             "/dast/scan",
             headers=headers,
             json={
-                "target": "https://staging.authorized.com",
-                "mode": "passive",
+                "target": "https://unauthorized-domain.com",
+                "mode": "active",
                 "is_authorized": True,
             },
         )
-        assert res_ok.status_code == 200
-        assert res_ok.json()["status"] == "completed"
+        assert res_denied.status_code == 403
+        assert "not an authorized staging asset" in res_denied.json()["detail"]
+
+        # Authorized passive scan -> 200
+        with patch(
+            "app.services.dast.zap_scanner.StagedDASTScanner.scan_target",
+            new_callable=AsyncMock,
+        ) as mock_scan:
+            mock_scan.return_value = {
+                "status": "completed",
+                "target": "https://staging.authorized.com",
+                "mode": "passive",
+                "findings_count": 2,
+                "findings": [{"title": "Missing HSTS", "type": "dast_missing_header"}],
+            }
+
+            res_ok = await client.post(
+                "/dast/scan",
+                headers=headers,
+                json={
+                    "target": "https://staging.authorized.com",
+                    "mode": "passive",
+                    "is_authorized": False,
+                },
+            )
+            assert res_ok.status_code == 200
+            assert res_ok.json()["status"] == "completed"

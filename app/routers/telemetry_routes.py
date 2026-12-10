@@ -184,18 +184,34 @@ async def replay_org_dlq_job(
 async def run_dast_scan(
     payload: DASTScanRequest,
     current_user: dict = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
 ):
     """Run staged DAST verification.
 
     - Mode 'passive': Safe baseline response header, cookie, and disclosure analysis.
-    - Mode 'active': Controlled probing restricted strictly to authorized staging assets.
+    - Mode 'active': Controlled probing restricted strictly to DB-verified staging assets.
     """
+    from app.core.ssrf import validate_public_url
+    from app.services.asset_inventory.verification_service import is_target_authorized
+
+    is_safe, ssrf_reason = validate_public_url(payload.target)
+    if not is_safe:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Target URL is not permitted for DAST scanning: {ssrf_reason}",
+        )
+
+    mode = payload.mode.lower()
+    org_id = resolve_org_id(current_user)
+    db_verified = await is_target_authorized(db, org_id, payload.target)
+    is_authorized_staging = bool(payload.is_authorized and db_verified)
+
     scanner = StagedDASTScanner()
     try:
         results = await scanner.scan_target(
             target_url=payload.target,
-            is_authorized_staging=payload.is_authorized,
-            mode=payload.mode.lower(),
+            is_authorized_staging=is_authorized_staging,
+            mode=mode,
         )
         return results
     except DASTAuthorizationError as dae:

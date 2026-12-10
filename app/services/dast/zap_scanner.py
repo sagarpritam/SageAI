@@ -13,6 +13,8 @@ from urllib.parse import urljoin, urlparse
 
 import httpx
 
+from app.core.ssrf import create_safe_async_client
+
 logger = logging.getLogger("SageAI.dast")
 
 
@@ -71,9 +73,9 @@ class StagedDASTScanner:
         findings: List[Dict[str, Any]] = []
 
         # 2. Tier 1: Passive Baseline Scan (Safe for all valid targets)
-        async with httpx.AsyncClient(
-            verify=False, timeout=self.timeout, follow_redirects=True
-        ) as client:  # nosec B501
+        async with create_safe_async_client(
+            timeout=self.timeout, follow_redirects=True
+        ) as client:
             try:
                 resp = await client.get(target_url)
                 passive_findings = self._evaluate_passive_baseline(target_url, resp)
