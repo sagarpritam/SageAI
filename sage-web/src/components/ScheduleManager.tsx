@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Clock, Plus, Trash2, RefreshCw, AlertCircle } from "lucide-react";
+import { Clock, Plus, Trash2, RefreshCw, AlertCircle, Play, CheckCircle2 } from "lucide-react";
+import Link from "next/link";
 import axios from "axios";
 
 interface Schedule {
@@ -20,6 +21,8 @@ export function ScheduleManager() {
   const [newTarget, setNewTarget] = useState("");
   const [newFreq, setNewFreq] = useState("weekly");
   const [creating, setCreating] = useState(false);
+  const [runningId, setRunningId] = useState<string | null>(null);
+  const [triggeredScan, setTriggeredScan] = useState<{ id: string; target: string } | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const fetchSchedules = () => {
@@ -59,6 +62,29 @@ export function ScheduleManager() {
       setErrorMsg(msg);
     } finally {
       setCreating(false);
+    }
+  };
+
+  const handleRunNow = async (schedule: Schedule) => {
+    setRunningId(schedule.id);
+    setErrorMsg(null);
+    setTriggeredScan(null);
+    try {
+      const res = await axios.post<{ id?: string; scan_id?: string }>("/api/scan", {
+        target: schedule.target,
+        allow_active_probes: false,
+      });
+      const scanId = res.data?.id || res.data?.scan_id;
+      if (scanId) {
+        setTriggeredScan({ id: scanId, target: schedule.target });
+      }
+    } catch (e: unknown) {
+      const msg = axios.isAxiosError(e)
+        ? e.response?.data?.detail || e.response?.data?.error || "Failed to trigger scan"
+        : "Failed to trigger scan";
+      setErrorMsg(String(msg));
+    } finally {
+      setRunningId(null);
     }
   };
 
@@ -148,6 +174,17 @@ export function ScheduleManager() {
             <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} />
           </button>
         </div>
+        {triggeredScan && (
+          <div className="mb-3 flex items-center justify-between gap-3 rounded-lg border border-emerald-500/40 bg-emerald-950/40 px-3 py-2 text-xs text-emerald-300 font-mono">
+            <span className="flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
+              Scan started for {triggeredScan.target}
+            </span>
+            <Link href={`/history/${triggeredScan.id}`} className="underline text-emerald-200 hover:text-white">
+              View Scan →
+            </Link>
+          </div>
+        )}
         {loading ? (
           <p className="text-zinc-500 font-mono text-sm animate-pulse">Loading schedules...</p>
         ) : schedules.length === 0 ? (
@@ -166,6 +203,16 @@ export function ScheduleManager() {
                   <span className={`text-xs font-bold px-2 py-1 rounded ${freqColors[s.frequency] || "bg-zinc-800 text-zinc-400"}`}>
                     {s.frequency}
                   </span>
+                  <button
+                    type="button"
+                    onClick={() => handleRunNow(s)}
+                    disabled={runningId === s.id}
+                    className="inline-flex items-center gap-1 rounded border border-emerald-500/40 bg-emerald-950/30 px-2 py-1 text-[11px] font-mono text-emerald-300 hover:bg-emerald-900/40 disabled:opacity-50"
+                    aria-label={`Run scan now for ${s.target}`}
+                  >
+                    <Play className="w-3 h-3" />
+                    {runningId === s.id ? "Starting..." : "Run Now"}
+                  </button>
                   <button onClick={() => handleDelete(s.id)} className="text-zinc-600 hover:text-red-400 transition-colors" aria-label="Delete schedule">
                     <Trash2 className="w-4 h-4" />
                   </button>

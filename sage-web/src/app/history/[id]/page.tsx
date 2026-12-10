@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import axios from "axios";
+import { ShareButton } from "@/components/ShareButton";
 
 interface Finding {
   id?: string;
@@ -371,6 +372,7 @@ export default function ScanDetailPage() {
                 <Download className="w-4 h-4" />
                 Export CSV
               </button>
+              <ShareButton scanId={id} />
             </div>
 
             {downloadError && (
