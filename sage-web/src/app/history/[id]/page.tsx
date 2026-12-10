@@ -218,6 +218,7 @@ export default function ScanDetailPage() {
       "Confidence",
       "Evidence",
       "Remediation",
+      "Notes",
       "Created At",
     ].join(",");
     const rows = filteredFindings.map((f) =>
@@ -231,6 +232,7 @@ export default function ScanDetailPage() {
         ),
         escapeCsvCell(f.evidence || ""),
         escapeCsvCell(f.remediation_steps || f.recommendation || ""),
+        escapeCsvCell(f.notes || ""),
         escapeCsvCell(f.created_at || ""),
       ].join(",")
     );
@@ -416,6 +418,22 @@ export default function ScanDetailPage() {
                 >
                   <X className="w-4 h-4" />
                 </button>
+              </div>
+            )}
+
+            {report.executive_summary && (
+              <div className="mb-8 rounded-xl border border-amber-500/30 bg-zinc-900/70 p-5 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="text-sm font-bold text-amber-300 uppercase tracking-wider font-mono">
+                    Advisory Executive Summary
+                  </h2>
+                  <span className="rounded border border-amber-500/30 bg-amber-950/40 px-2 py-0.5 text-[10px] font-mono text-amber-300">
+                    Advisory AI
+                  </span>
+                </div>
+                <p className="text-sm text-zinc-300 leading-relaxed whitespace-pre-line">
+                  {report.executive_summary}
+                </p>
               </div>
             )}
 
