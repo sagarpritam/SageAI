@@ -6,6 +6,7 @@ webhooks, notification channels, or audit logs.
 """
 
 import uuid
+from unittest.mock import patch
 
 import pytest
 
@@ -51,11 +52,15 @@ async def test_cross_tenant_scan_and_finding_isolation(client, db_session):
     headers_b = await create_tenant_client(client, "tenant_b")
 
     # Tenant A launches a scan
-    scan_res = await client.post(
-        "/scan",
-        json={"target": "https://tenant-a-test.com"},
-        headers=headers_a,
-    )
+    with patch(
+        "app.core.ssrf.socket.getaddrinfo",
+        return_value=[(2, 1, 6, "", ("93.184.216.34", 0))],
+    ):
+        scan_res = await client.post(
+            "/scan",
+            json={"target": "https://tenant-a-test.com"},
+            headers=headers_a,
+        )
     assert scan_res.status_code == 201
     scan_a_id = scan_res.json()["id"]
 
@@ -193,10 +198,14 @@ async def test_cross_tenant_webhook_isolation(client):
     headers_b = await create_tenant_client(client, "wh_b")
 
     # Tenant A registers a webhook
-    create_res = await client.post(
-        "/webhooks?url=https://external-siem-a.com/events&event=scan.completed",
-        headers=headers_a,
-    )
+    with patch(
+        "app.core.ssrf.socket.getaddrinfo",
+        return_value=[(2, 1, 6, "", ("93.184.216.34", 0))],
+    ):
+        create_res = await client.post(
+            "/webhooks?url=https://external-siem-a.com/events&event=scan.completed",
+            headers=headers_a,
+        )
     assert create_res.status_code == 200
     webhook_a_id = create_res.json()["id"]
 

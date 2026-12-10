@@ -3,6 +3,15 @@ from unittest.mock import AsyncMock, patch
 import pytest
 
 
+@pytest.fixture(autouse=True)
+def _mock_public_dns():
+    with patch(
+        "app.core.ssrf.socket.getaddrinfo",
+        return_value=[(2, 1, 6, "", ("93.184.216.34", 0))],
+    ):
+        yield
+
+
 @pytest.fixture
 def mock_run_scans():
     with patch(

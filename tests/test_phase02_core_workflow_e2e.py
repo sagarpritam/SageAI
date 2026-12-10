@@ -29,15 +29,19 @@ async def test_phase02_core_workflow_end_to_end(client, auth_headers, db_session
     await db_session.commit()
     await db_session.refresh(asset)
 
-    denied = await client.post(
-        "/scan",
-        json={
-            "target": "https://e2e-verified.example.com",
-            "allow_active_probes": True,
-        },
-        headers=auth_headers,
-    )
-    assert denied.status_code == 403
+    with patch(
+        "app.core.ssrf.socket.getaddrinfo",
+        return_value=[(2, 1, 6, "", ("93.184.216.34", 0))],
+    ):
+        denied = await client.post(
+            "/scan",
+            json={
+                "target": "https://e2e-verified.example.com",
+                "allow_active_probes": True,
+            },
+            headers=auth_headers,
+        )
+        assert denied.status_code == 403
 
     # 3. Fetch ownership challenge and verify via DNS TXT
     challenge_res = await client.get(

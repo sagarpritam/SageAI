@@ -5,6 +5,7 @@
 """
 
 import asyncio
+import socket
 import uuid
 from unittest.mock import AsyncMock, patch
 
@@ -60,9 +61,17 @@ async def test_worker_denies_cross_tenant_scan_and_unverified_active_probes(
     org_a_id, scan_a = await _create_tenant_and_scan(client, db_session, "worker_a")
     org_b_id, _ = await _create_tenant_and_scan(client, db_session, "worker_b")
 
-    with patch(
-        "app.services.scanner_service.run_all_scans", new_callable=AsyncMock
-    ) as mock_scan:
+    with (
+        patch(
+            "app.core.ssrf.socket.getaddrinfo",
+            return_value=[
+                (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.216.34", 0))
+            ],
+        ),
+        patch(
+            "app.services.scanner_service.run_all_scans", new_callable=AsyncMock
+        ) as mock_scan,
+    ):
         # 1. Cross-tenant worker invocation (Org B tries to run Org A's scan_id) -> denied
         await fleet_manager._execute_scan_worker(
             scan_a.id,
@@ -136,11 +145,19 @@ async def test_celery_task_enforces_scope_forwards_probes_and_is_idempotent(
         }
     ]
 
-    with patch(
-        "app.services.scanner_service.run_all_scans",
-        new_callable=AsyncMock,
-        return_value=sample_findings,
-    ) as mock_scan:
+    with (
+        patch(
+            "app.core.ssrf.socket.getaddrinfo",
+            return_value=[
+                (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.216.34", 0))
+            ],
+        ),
+        patch(
+            "app.services.scanner_service.run_all_scans",
+            new_callable=AsyncMock,
+            return_value=sample_findings,
+        ) as mock_scan,
+    ):
         # 1. Wrong org in Celery task -> denied, scanner never invoked
         denied_res = await asyncio.to_thread(
             run_scan_task,

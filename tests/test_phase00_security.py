@@ -104,38 +104,42 @@ async def test_require_verified_domains_policy_enforcement(client, db_session):
     assert patch_res.json()["require_verified_domains"] is True
 
     # 2. Attempt to scan unverified target -> 403 Forbidden
-    scan_res = await client.post(
-        "/scan",
-        json={"target": "https://unverified-domain.com"},
-        headers=headers,
-    )
-    assert scan_res.status_code == 403
-    assert "not verified" in scan_res.json()["detail"]
-
-    # 3. Add verified domain to org
-    org = (
-        await db_session.execute(
-            select(Organization).where(Organization.name == org_name)
+    with patch(
+        "app.core.ssrf.socket.getaddrinfo",
+        return_value=[(2, 1, 6, "", ("93.184.216.34", 0))],
+    ):
+        scan_res = await client.post(
+            "/scan",
+            json={"target": "https://unverified-domain.com"},
+            headers=headers,
         )
-    ).scalar_one()
+        assert scan_res.status_code == 403
+        assert "not verified" in scan_res.json()["detail"]
 
-    asset = Asset(
-        organization_id=org.id,
-        asset_type=AssetType.domain,
-        value="verified-allowed.com",
-        is_verified=True,
-    )
-    db_session.add(asset)
-    await db_session.commit()
+        # 3. Add verified domain to org
+        org = (
+            await db_session.execute(
+                select(Organization).where(Organization.name == org_name)
+            )
+        ).scalar_one()
 
-    # 4. Scanning verified domain succeeds -> 201 Created
-    scan_ok = await client.post(
-        "/scan",
-        json={"target": "https://verified-allowed.com"},
-        headers=headers,
-    )
-    assert scan_ok.status_code == 201
-    assert scan_ok.json()["is_authorized"] is True
+        asset = Asset(
+            organization_id=org.id,
+            asset_type=AssetType.domain,
+            value="verified-allowed.com",
+            is_verified=True,
+        )
+        db_session.add(asset)
+        await db_session.commit()
+
+        # 4. Scanning verified domain succeeds -> 201 Created
+        scan_ok = await client.post(
+            "/scan",
+            json={"target": "https://verified-allowed.com"},
+            headers=headers,
+        )
+        assert scan_ok.status_code == 201
+        assert scan_ok.json()["is_authorized"] is True
 
 
 @pytest.mark.asyncio
@@ -144,11 +148,15 @@ async def test_finding_lifecycle_status_transitions(client, db_session):
     headers, _ = await get_test_tenant(client, "lifecycle")
 
     # Run scan to create scan record
-    scan_res = await client.post(
-        "/scan",
-        json={"target": "https://test-lifecycle.com"},
-        headers=headers,
-    )
+    with patch(
+        "app.core.ssrf.socket.getaddrinfo",
+        return_value=[(2, 1, 6, "", ("93.184.216.34", 0))],
+    ):
+        scan_res = await client.post(
+            "/scan",
+            json={"target": "https://test-lifecycle.com"},
+            headers=headers,
+        )
     assert scan_res.status_code == 201
     scan_id = scan_res.json()["id"]
 

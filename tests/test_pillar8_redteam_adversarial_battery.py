@@ -2,6 +2,8 @@
 Autonomous AI Red Teaming, Adversarial Probing Batteries, and Guardrail Evaluation.
 """
 
+from unittest.mock import patch
+
 import pytest
 
 from app.services.ai_resilience import (
@@ -129,15 +131,19 @@ async def test_redteam_api_endpoints(client):
     assert len(res_targets.json()["targets"]) >= 5
 
     # 3. Create Custom Target
-    res_create = await client.post(
-        "/redteam/targets",
-        headers=headers,
-        json={
-            "name": "custom-sec-target",
-            "model": "meta-llama/Llama-3-70B",
-            "uri": "https://api.internal-llm.com/v1",
-        },
-    )
+    with patch(
+        "app.core.ssrf.socket.getaddrinfo",
+        return_value=[(2, 1, 6, "", ("93.184.216.34", 0))],
+    ):
+        res_create = await client.post(
+            "/redteam/targets",
+            headers=headers,
+            json={
+                "name": "custom-sec-target",
+                "model": "meta-llama/Llama-3-70B",
+                "uri": "https://api.internal-llm.com/v1",
+            },
+        )
     assert res_create.status_code == 200
     assert res_create.json()["target"]["name"] == "custom-sec-target"
 

@@ -252,6 +252,10 @@ async def test_worker_completion_triggers_notifications(client, db_session):
 
     with (
         patch(
+            "app.core.ssrf.socket.getaddrinfo",
+            return_value=[(2, 1, 6, "", ("93.184.216.34", 0))],
+        ),
+        patch(
             "app.services.worker.fleet_manager.dispatch_security_alert",
             new_callable=AsyncMock,
         ) as mock_dispatch,
@@ -315,9 +319,15 @@ async def test_worker_failure_dlq_enqueue_and_idempotent_replay(client, db_sessi
     db_session.add(scan)
     await db_session.commit()
 
-    with patch(
-        "app.services.scanner_service.run_all_scans",
-        new=AsyncMock(side_effect=RuntimeError("Simulated scanner failure")),
+    with (
+        patch(
+            "app.core.ssrf.socket.getaddrinfo",
+            return_value=[(2, 1, 6, "", ("93.184.216.34", 0))],
+        ),
+        patch(
+            "app.services.scanner_service.run_all_scans",
+            new=AsyncMock(side_effect=RuntimeError("Simulated scanner failure")),
+        ),
     ):
         await fleet_manager._execute_scan_worker(
             scan_id=scan.id,
