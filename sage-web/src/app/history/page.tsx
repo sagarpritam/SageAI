@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Shield, ArrowLeft, ExternalLink, Download, AlertTriangle, X } from "lucide-react";
+import { Shield, ArrowLeft, ExternalLink, Download, AlertTriangle, X, GitCompare, Search } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import axios from "axios";
@@ -28,14 +28,33 @@ const statusColors: Record<string, string> = {
   completed: "bg-emerald-900/50 text-emerald-400 border-emerald-700",
   running: "bg-blue-900/50 text-blue-400 border-blue-700",
   failed: "bg-red-900/50 text-red-400 border-red-700",
+  cancelled: "bg-amber-900/40 text-amber-300 border-amber-700",
   pending: "bg-zinc-800 text-zinc-400 border-zinc-700",
 };
+
+interface DiffFinding {
+  title: string;
+  severity: string;
+}
+
+interface ScanDiffResult {
+  baseScan: ScanItem;
+  headScan: ScanItem;
+  added: DiffFinding[];
+  resolved: DiffFinding[];
+  unchanged: DiffFinding[];
+}
 
 export default function HistoryPage() {
   const [scans, setScans] = useState<ScanItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [targetQuery, setTargetQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [comparing, setComparing] = useState(false);
+  const [diffResult, setDiffResult] = useState<ScanDiffResult | null>(null);
 
   useEffect(() => {
     const fetchScans = async () => {
@@ -90,6 +109,67 @@ export default function HistoryPage() {
       setActionError(err instanceof Error ? err.message : "PDF download failed.");
     }
   };
+
+  const toggleCompareId = (scanId: string) => {
+    setDiffResult(null);
+    setSelectedIds((prev) => {
+      if (prev.includes(scanId)) {
+        return prev.filter((id) => id !== scanId);
+      }
+      if (prev.length >= 2) {
+        return [prev[1], scanId];
+      }
+      return [...prev, scanId];
+    });
+  };
+
+  const runComparison = async () => {
+    if (selectedIds.length !== 2) return;
+    const first = scans.find((s) => s.id === selectedIds[0]);
+    const second = scans.find((s) => s.id === selectedIds[1]);
+    if (!first || !second) return;
+
+    const [baseScan, headScan] =
+      new Date(first.created_at).getTime() <= new Date(second.created_at).getTime()
+        ? [first, second]
+        : [second, first];
+
+    setComparing(true);
+    setActionError(null);
+    try {
+      const [baseRes, headRes] = await Promise.all([
+        axios.get<DiffFinding[]>(`/api/scan/${encodeURIComponent(baseScan.id)}/findings`),
+        axios.get<DiffFinding[]>(`/api/scan/${encodeURIComponent(headScan.id)}/findings`),
+      ]);
+      const baseList = Array.isArray(baseRes.data) ? baseRes.data : [];
+      const headList = Array.isArray(headRes.data) ? headRes.data : [];
+
+      const keyOf = (f: DiffFinding) =>
+        `${(f.title || "").trim().toLowerCase()}::${(f.severity || "").trim().toLowerCase()}`;
+      const baseKeys = new Set(baseList.map(keyOf));
+      const headKeys = new Set(headList.map(keyOf));
+
+      setDiffResult({
+        baseScan,
+        headScan,
+        added: headList.filter((f) => !baseKeys.has(keyOf(f))),
+        resolved: baseList.filter((f) => !headKeys.has(keyOf(f))),
+        unchanged: headList.filter((f) => baseKeys.has(keyOf(f))),
+      });
+    } catch {
+      setActionError("Failed to compare selected scans.");
+    } finally {
+      setComparing(false);
+    }
+  };
+
+  const filteredScans = scans.filter((scan) => {
+    const qOk =
+      !targetQuery.trim() ||
+      scan.target.toLowerCase().includes(targetQuery.trim().toLowerCase());
+    const sOk = statusFilter === "all" || scan.status === statusFilter;
+    return qOk && sOk;
+  });
 
   return (
     <main className="min-h-screen bg-black text-emerald-50 font-sans selection:bg-emerald-500/30">
@@ -170,7 +250,124 @@ export default function HistoryPage() {
 
         {!loading && scans.length > 0 && (
           <div className="space-y-4">
-            {scans.map((scan, i) => (
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-800 bg-zinc-950/70 p-3">
+              <div className="flex flex-wrap items-center gap-2 flex-1 min-w-[220px]">
+                <div className="relative flex-1 min-w-[180px] max-w-sm">
+                  <Search className="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={targetQuery}
+                    onChange={(e) => setTargetQuery(e.target.value)}
+                    placeholder="Filter by target domain..."
+                    aria-label="Filter scans by target"
+                    className="w-full rounded-lg border border-zinc-800 bg-black/60 pl-8 pr-3 py-1.5 text-xs font-mono text-zinc-100 placeholder:text-zinc-600 focus:border-emerald-500/50 focus:outline-none"
+                  />
+                </div>
+                <select
+                  aria-label="Filter scans by status"
+                  value={statusFilter}
+                  onChange={(e) => setStatusFilter(e.target.value)}
+                  className="rounded-lg border border-zinc-800 bg-black/60 px-2.5 py-1.5 text-xs font-mono text-zinc-200 focus:border-emerald-500/50 focus:outline-none"
+                >
+                  <option value="all">All Statuses</option>
+                  <option value="completed">Completed</option>
+                  <option value="running">Running</option>
+                  <option value="cancelled">Cancelled</option>
+                  <option value="failed">Failed</option>
+                </select>
+              </div>
+              <div className="flex items-center gap-2">
+                {selectedIds.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedIds([]);
+                      setDiffResult(null);
+                    }}
+                    className="text-xs font-mono text-zinc-400 hover:text-white px-2 py-1"
+                  >
+                    Clear ({selectedIds.length}/2)
+                  </button>
+                )}
+                <button
+                  type="button"
+                  disabled={selectedIds.length !== 2 || comparing}
+                  onClick={runComparison}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-950/40 px-3 py-1.5 text-xs font-mono text-emerald-300 hover:bg-emerald-900/40 disabled:opacity-40"
+                >
+                  <GitCompare className="w-3.5 h-3.5" />
+                  {comparing ? "Comparing..." : `Compare Scans (${selectedIds.length}/2)`}
+                </button>
+              </div>
+            </div>
+
+            {diffResult && (
+              <div className="rounded-xl border border-emerald-500/30 bg-zinc-950/90 p-5 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-3">
+                  <div>
+                    <h3 className="text-sm font-bold text-emerald-300 flex items-center gap-2">
+                      <GitCompare className="w-4 h-4" /> Scan Comparison Diff
+                    </h3>
+                    <p className="text-xs font-mono text-zinc-400 mt-0.5">
+                      Baseline: {diffResult.baseScan.target} ({diffResult.baseScan.id.slice(0, 8)}) → Latest: {diffResult.headScan.target} ({diffResult.headScan.id.slice(0, 8)})
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setDiffResult(null)}
+                    className="text-xs font-mono text-zinc-400 hover:text-white"
+                  >
+                    Close Diff
+                  </button>
+                </div>
+                <div className="grid gap-3 md:grid-cols-3 text-xs font-mono">
+                  <div className="rounded-lg border border-rose-500/30 bg-rose-950/20 p-3">
+                    <div className="text-rose-300 font-bold mb-1">
+                      New Findings ({diffResult.added.length})
+                    </div>
+                    {diffResult.added.length === 0 ? (
+                      <div className="text-zinc-500">None</div>
+                    ) : (
+                      <ul className="space-y-1 text-zinc-300">
+                        {diffResult.added.map((f, idx) => (
+                          <li key={idx}>• [{f.severity}] {f.title}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                  <div className="rounded-lg border border-emerald-500/30 bg-emerald-950/20 p-3">
+                    <div className="text-emerald-300 font-bold mb-1">
+                      Resolved Findings ({diffResult.resolved.length})
+                    </div>
+                    {diffResult.resolved.length === 0 ? (
+                      <div className="text-zinc-500">None</div>
+                    ) : (
+                      <ul className="space-y-1 text-zinc-300">
+                        {diffResult.resolved.map((f, idx) => (
+                          <li key={idx}>• [{f.severity}] {f.title}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                  <div className="rounded-lg border border-zinc-800 bg-black/40 p-3">
+                    <div className="text-zinc-300 font-bold mb-1">
+                      Persistent Findings ({diffResult.unchanged.length})
+                    </div>
+                    <div className="text-zinc-400">
+                      Risk Delta:{" "}
+                      <span className="text-white font-bold">
+                        {typeof diffResult.headScan.risk_score === "number" &&
+                        typeof diffResult.baseScan.risk_score === "number"
+                          ? `${diffResult.headScan.risk_score - diffResult.baseScan.risk_score >= 0 ? "+" : ""}${diffResult.headScan.risk_score - diffResult.baseScan.risk_score}`
+                          : "N/A"}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {filteredScans.map((scan, i) => (
               <motion.div
                 key={scan.id}
                 initial={{ opacity: 0, y: 10 }}
@@ -180,7 +377,15 @@ export default function HistoryPage() {
                 <Card className="bg-zinc-950/80 border-emerald-900/30 hover:border-emerald-500/40 transition-all duration-300 group">
                   <CardContent className="p-0">
                     <div className="flex items-center justify-between p-5">
-                      <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-3 flex-1 min-w-0">
+                        <input
+                          type="checkbox"
+                          checked={selectedIds.includes(scan.id)}
+                          onChange={() => toggleCompareId(scan.id)}
+                          aria-label={`Select scan ${scan.target} for comparison`}
+                          className="rounded border-zinc-700 bg-black/60 text-emerald-500 focus:ring-emerald-500/50"
+                        />
+                        <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-3 mb-2">
                           <h3 className="font-mono text-lg text-emerald-50 truncate">
                             {scan.target}
@@ -194,6 +399,7 @@ export default function HistoryPage() {
                         <p className="text-xs text-zinc-500 font-mono">
                           {new Date(scan.created_at).toLocaleString()} • ID: {scan.id.slice(0, 8)}…
                         </p>
+                      </div>
                       </div>
 
                       <div className="flex items-center gap-3 ml-4">
