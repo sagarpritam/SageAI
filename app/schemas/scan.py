@@ -67,3 +67,15 @@ class ScanListItem(BaseModel):
     risk_level: str
     is_authorized: bool = False
     created_at: datetime
+
+
+class ScanJobContract(BaseModel):
+    """Validated scan execution contract shared by API, FleetManager, and Celery."""
+
+    scan_id: str = Field(..., min_length=1)
+    organization_id: str = Field(..., min_length=1)
+    target: str = Field(..., min_length=1)
+    scan_type: str = "full"
+    deep_scan: bool = False
+    allow_active_probes: bool = False
+    idempotency_key: Optional[str] = None

@@ -78,97 +78,123 @@ def run_scan_task(self, scan_id: str, target: str, org_id: str, **kwargs):
 
     Updates the Scan DB record with results, progress, and dispatches alerts on completion.
     """
+    from app.agents.analyzer import analyze_findings
+    from app.schemas.scan import ScanJobContract
     from app.services.alerting.dispatcher import dispatch_security_alert
+    from app.services.asset_inventory.verification_service import (
+        ScanAuthorizationError,
+        verify_worker_scan_scope,
+    )
     from app.services.audit_service import log_audit_event
     from app.services.risk_engine import calculate_risk
     from app.services.scanner_service import run_all_scans
 
     async def _execute():
-        from sqlalchemy import select
+        from sqlalchemy import delete, select
 
-        from app.core.database import AsyncSessionLocal
+        import app.core.database as database_module
         from app.models.finding import Finding
         from app.models.scan import Scan
 
-        async with AsyncSessionLocal() as db:
+        job = ScanJobContract(
+            scan_id=scan_id,
+            organization_id=org_id,
+            target=target,
+            scan_type=str(kwargs.get("scan_type", "full")),
+            deep_scan=bool(kwargs.get("deep_scan", False)),
+            allow_active_probes=bool(kwargs.get("allow_active_probes", False)),
+            idempotency_key=kwargs.get("idempotency_key"),
+        )
+
+        async with database_module.AsyncSessionLocal() as db:
             scan_t0 = time.perf_counter()
             try:
-                self.update_state(
-                    state="SCANNING", meta={"target": target, "progress": 25}
-                )
+                scan, effective_active_probes = await verify_worker_scan_scope(db, job)
+                if scan.status == "cancelled":
+                    logger.info(
+                        "Task %s: scan already cancelled prior to execution", scan_id
+                    )
+                    return {"scan_id": scan_id, "status": "cancelled"}
+
+                if getattr(self.request, "id", None):
+                    self.update_state(
+                        state="SCANNING", meta={"target": scan.target, "progress": 25}
+                    )
                 logger.info(
-                    "Task %s: scanning %s (kwargs: %s)", scan_id, target, kwargs
+                    "Task %s: scanning %s (org=%s, active_probes=%s)",
+                    scan_id,
+                    scan.target,
+                    org_id,
+                    effective_active_probes,
                 )
 
                 # Set running state
-                scan_res = await db.execute(select(Scan).where(Scan.id == scan_id))
-                scan = scan_res.scalar_one_or_none()
-                if scan:
-                    scan.status = "running"
-                    scan.stage = "network_scanning"
-                    scan.progress = 30
-                    await db.commit()
+                scan.status = "running"
+                scan.stage = "network_scanning"
+                scan.progress = 30
+                await db.commit()
 
-                findings = await run_all_scans(target, scan_id=scan_id)
+                raw_findings = await run_all_scans(
+                    scan.target,
+                    scan_id=scan_id,
+                    allow_active_probes=effective_active_probes,
+                )
+                findings = analyze_findings(raw_findings)
                 risk = calculate_risk(findings)
 
-                # Update scan record
-                result = await db.execute(select(Scan).where(Scan.id == scan_id))
+                # Refresh scan record strictly scoped to tenant
+                result = await db.execute(
+                    select(Scan).where(
+                        Scan.id == scan_id, Scan.organization_id == org_id
+                    )
+                )
                 scan = result.scalar_one_or_none()
+                if not scan or scan.status == "cancelled":
+                    return {"scan_id": scan_id, "status": "cancelled"}
 
-                if scan:
-                    scan.set_findings(findings)
-                    scan.risk_score = risk["risk_score"]
-                    scan.risk_level = risk["risk_level"]
-                    scan.status = "completed"
-                    scan.stage = "completed"
-                    scan.progress = 100
+                scan.set_findings(findings)
+                scan.risk_score = risk["risk_score"]
+                scan.risk_level = risk["risk_level"]
+                scan.status = "completed"
+                scan.stage = "completed"
+                scan.progress = 100
 
-                    # Persist individual findings
-                    for f in findings:
-                        finding = Finding(
-                            scan_id=scan.id,
-                            title=f.get("type", "Unknown Vulnerability"),
-                            description=f.get("description", ""),
-                            severity=f.get("severity", "Low").capitalize(),
-                            cvss_score=f.get("cvss", 0.0),
-                            asset_identified=target,
-                        )
-                        db.add(finding)
+                # Replace findings idempotently across retries
+                await db.execute(delete(Finding).where(Finding.scan_id == scan.id))
+                for f in findings:
+                    db.add(Finding.from_scan_result(scan.id, scan.target, f))
 
-                    await db.commit()
-                    from app.core.observability import record_scan_observation
+                await db.commit()
+                from app.core.observability import record_scan_observation
 
-                    record_scan_observation(
-                        "completed", "celery", time.perf_counter() - scan_t0
-                    )
-                    logger.info(
-                        "Task %s: completed with %d findings", scan_id, len(findings)
-                    )
+                record_scan_observation(
+                    "completed", "celery", time.perf_counter() - scan_t0
+                )
+                logger.info(
+                    "Task %s: completed with %d findings", scan_id, len(findings)
+                )
 
-                    # Trigger alert dispatch
-                    await dispatch_security_alert(
-                        db=db,
-                        organization_id=org_id,
-                        title=f"Scan Completed: {target} ({scan.risk_level} Risk)",
-                        target=target,
-                        severity=scan.risk_level.lower()
-                        if scan.risk_level
-                        else "medium",
-                        risk_score=float(scan.risk_score or 0.0),
-                        details=f"Scan completed with {len(findings)} findings identified.",
-                        findings_count=len(findings),
-                        metadata={"scan_id": scan.id, "risk_score": scan.risk_score},
-                    )
+                # Trigger alert dispatch
+                await dispatch_security_alert(
+                    db=db,
+                    organization_id=org_id,
+                    title=f"Scan Completed: {scan.target} ({scan.risk_level} Risk)",
+                    target=scan.target,
+                    severity=scan.risk_level.lower() if scan.risk_level else "medium",
+                    risk_score=float(scan.risk_score or 0.0),
+                    details=f"Scan completed with {len(findings)} findings identified.",
+                    findings_count=len(findings),
+                    metadata={"scan_id": scan.id, "risk_score": scan.risk_score},
+                )
 
-                    await log_audit_event(
-                        db=db,
-                        organization_id=org_id,
-                        action="SCAN_COMPLETED",
-                        resource_type="scan",
-                        resource_id=scan.id,
-                        details={"target": target, "findings_count": len(findings)},
-                    )
+                await log_audit_event(
+                    db=db,
+                    organization_id=org_id,
+                    action="SCAN_COMPLETED",
+                    resource_type="scan",
+                    resource_id=scan.id,
+                    details={"target": scan.target, "findings_count": len(findings)},
+                )
 
                 return {
                     "scan_id": scan_id,
@@ -176,6 +202,26 @@ def run_scan_task(self, scan_id: str, target: str, org_id: str, **kwargs):
                     "findings_count": len(findings),
                     "risk_score": risk["risk_score"],
                     "risk_level": risk["risk_level"],
+                }
+            except ScanAuthorizationError as auth_exc:
+                logger.warning(
+                    "Task %s denied by tenant/scope authorization: %s",
+                    scan_id,
+                    auth_exc,
+                )
+                await log_audit_event(
+                    db=db,
+                    organization_id=org_id,
+                    action="SCAN_DENIED",
+                    resource_type="scan",
+                    resource_id=scan_id,
+                    details={"target": target, "reason": str(auth_exc)},
+                )
+                await db.commit()
+                return {
+                    "scan_id": scan_id,
+                    "status": "denied",
+                    "error": str(auth_exc),
                 }
             except Exception as exc:
                 logger.error("Task %s failed: %s", scan_id, exc, exc_info=True)
@@ -186,10 +232,14 @@ def run_scan_task(self, scan_id: str, target: str, org_id: str, **kwargs):
                     "failed", "celery", time.perf_counter() - scan_t0
                 )
 
-                # Mark scan as failed in DB
+                # Mark scan as failed in DB (strictly tenant-scoped)
                 try:
                     await db.rollback()
-                    result = await db.execute(select(Scan).where(Scan.id == scan_id))
+                    result = await db.execute(
+                        select(Scan).where(
+                            Scan.id == scan_id, Scan.organization_id == org_id
+                        )
+                    )
                     scan = result.scalar_one_or_none()
                     attempts = 1
                     if scan:

@@ -1,4 +1,3 @@
-import json
 import logging
 import time
 from datetime import datetime, timezone
@@ -199,6 +198,7 @@ async def create_scan(
             scan_type="deep" if payload.deep_scan else "full",
             idempotency_key=idempotency_key,
             deep_scan=payload.deep_scan,
+            allow_active_probes=bool(payload.allow_active_probes and is_authorized),
         )
         return ScanResponse(
             id=scan.id,
@@ -235,33 +235,7 @@ async def create_scan(
 
         # V2 compliance: Store in robust Findings table
         for f in findings_data:
-            raw_evidence = f.get("evidence")
-            if raw_evidence is None and (f.get("missing_headers") or f.get("data")):
-                raw_evidence = json.dumps(
-                    {
-                        k: v
-                        for k, v in (
-                            ("missing_headers", f.get("missing_headers")),
-                            ("data", f.get("data")),
-                        )
-                        if v is not None
-                    },
-                    default=str,
-                )
-            elif isinstance(raw_evidence, (dict, list)):
-                raw_evidence = json.dumps(raw_evidence, default=str)
-
-            finding = Finding(
-                scan_id=scan.id,
-                title=f.get("type", "Unknown Vulnerability"),
-                description=f.get("description", ""),
-                severity=f.get("severity", "Low").capitalize(),
-                cvss_score=f.get("cvss", 0.0),
-                asset_identified=target_url,
-                remediation_steps=f.get("recommendation") or f.get("remediation"),
-                evidence=raw_evidence,
-            )
-            db.add(finding)
+            db.add(Finding.from_scan_result(scan.id, target_url, f))
             formatted_findings.append(f)
 
         record_scan_observation("completed", "sync", time.perf_counter() - scan_t0)

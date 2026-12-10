@@ -15,14 +15,19 @@ import urllib.parse
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, Optional, cast
 
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 import app.core.database as database_module
 from app.core.observability import record_scan_observation
 from app.models.finding import Finding
 from app.models.scan import Scan
+from app.schemas.scan import ScanJobContract
 from app.services.alerting.dispatcher import dispatch_security_alert
+from app.services.asset_inventory.verification_service import (
+    ScanAuthorizationError,
+    verify_worker_scan_scope,
+)
 from app.services.audit_service import log_audit_event
 from app.services.risk_engine import calculate_risk
 from app.services.worker.dlq import enqueue_dead_letter
@@ -65,10 +70,21 @@ class FleetManager:
         self._local_tasks: Dict[str, asyncio.Task[Any]] = {}
 
     def _spawn_local_worker(
-        self, scan_id: str, target: str, org_id: str, deep_scan: bool
+        self,
+        scan_id: str,
+        target: str,
+        org_id: str,
+        deep_scan: bool,
+        allow_active_probes: bool = False,
     ) -> None:
         task = asyncio.create_task(
-            self._execute_scan_worker(scan_id, target, org_id, deep_scan)
+            self._execute_scan_worker(
+                scan_id,
+                target,
+                org_id,
+                deep_scan,
+                allow_active_probes=allow_active_probes,
+            )
         )
         self._local_tasks[scan_id] = task
 
@@ -109,22 +125,36 @@ class FleetManager:
         scan_type: str = "full",
         idempotency_key: Optional[str] = None,
         deep_scan: bool = False,
+        allow_active_probes: bool = False,
     ) -> Dict[str, Any]:
         """
         Dispatch a scan to the distributed Celery worker fleet.
         Falls back to resilient async background execution if broker is offline.
         """
-        # Fetch and initialize scan state
-        res = await db.execute(select(Scan).where(Scan.id == scan_id))
+        job = ScanJobContract(
+            scan_id=scan_id,
+            organization_id=org_id,
+            target=target,
+            scan_type=scan_type,
+            deep_scan=deep_scan,
+            allow_active_probes=allow_active_probes,
+            idempotency_key=idempotency_key,
+        )
+        # Fetch and initialize scan state strictly scoped to org_id
+        res = await db.execute(
+            select(Scan).where(
+                Scan.id == job.scan_id, Scan.organization_id == job.organization_id
+            )
+        )
         scan = res.scalar_one_or_none()
         if not scan:
             raise ValueError(f"Scan '{scan_id}' not found")
 
-        idem_key = idempotency_key or generate_scan_idempotency_key(
-            org_id, target, scan_type
+        idem_key = job.idempotency_key or generate_scan_idempotency_key(
+            job.organization_id, job.target, job.scan_type
         )
         scan.idempotency_key = idem_key
-        scan.scan_type = scan_type
+        scan.scan_type = job.scan_type
         scan.status = "queued"
         scan.stage = "queued"
         scan.progress = 5
@@ -140,8 +170,13 @@ class FleetManager:
 
                 # Attempt Celery dispatch
                 task = cast(Any, run_scan_task).apply_async(
-                    args=[scan_id, target, org_id],
-                    kwargs={"deep_scan": deep_scan, "scan_type": scan_type},
+                    args=[job.scan_id, job.target, job.organization_id],
+                    kwargs={
+                        "deep_scan": job.deep_scan,
+                        "scan_type": job.scan_type,
+                        "allow_active_probes": job.allow_active_probes,
+                        "idempotency_key": idem_key,
+                    },
                     countdown=0,
                     retry=False,
                 )
@@ -156,13 +191,25 @@ class FleetManager:
                     f"Celery broker unavailable ({e}); falling back to in-process worker fleet runner."
                 )
                 dispatched_via = "local_fleet_async"
-                self._spawn_local_worker(scan_id, target, org_id, deep_scan)
+                self._spawn_local_worker(
+                    job.scan_id,
+                    job.target,
+                    job.organization_id,
+                    job.deep_scan,
+                    allow_active_probes=job.allow_active_probes,
+                )
         else:
             logger.info(
                 "Redis broker offline; using resilient in-process worker fleet runner."
             )
             dispatched_via = "local_fleet_async"
-            self._spawn_local_worker(scan_id, target, org_id, deep_scan)
+            self._spawn_local_worker(
+                job.scan_id,
+                job.target,
+                job.organization_id,
+                job.deep_scan,
+                allow_active_probes=job.allow_active_probes,
+            )
 
         return {
             "scan_id": scan.id,
@@ -182,16 +229,27 @@ class FleetManager:
         org_id: str,
         deep_scan: bool = False,
         session: Optional[AsyncSession] = None,
+        allow_active_probes: bool = False,
     ) -> None:
         """Durable scan executor with staged progress tracking and alert notification hooks."""
         if session is not None:
             await self._run_worker_with_session(
-                session, scan_id, target, org_id, deep_scan
+                session,
+                scan_id,
+                target,
+                org_id,
+                deep_scan,
+                allow_active_probes=allow_active_probes,
             )
         else:
             async with database_module.AsyncSessionLocal() as db:
                 await self._run_worker_with_session(
-                    db, scan_id, target, org_id, deep_scan
+                    db,
+                    scan_id,
+                    target,
+                    org_id,
+                    deep_scan,
+                    allow_active_probes=allow_active_probes,
                 )
 
     async def _run_worker_with_session(
@@ -201,13 +259,30 @@ class FleetManager:
         target: str,
         org_id: str,
         deep_scan: bool = False,
+        allow_active_probes: bool = False,
     ) -> None:
         """Internal execution body for worker scan."""
         from app.services.scanner_service import run_all_scans
 
-        res = await db.execute(select(Scan).where(Scan.id == scan_id))
-        scan = res.scalar_one_or_none()
-        if not scan:
+        job = ScanJobContract(
+            scan_id=scan_id,
+            organization_id=org_id,
+            target=target,
+            deep_scan=deep_scan,
+            allow_active_probes=allow_active_probes,
+        )
+        try:
+            scan, effective_active_probes = await verify_worker_scan_scope(db, job)
+        except ScanAuthorizationError as auth_err:
+            logger.warning(
+                "Worker scan %s rejected by scope/tenant guard: %s",
+                scan_id,
+                auth_err,
+            )
+            return
+
+        if scan.status == "cancelled":
+            logger.info("Worker scan %s already cancelled prior to start.", scan_id)
             return
 
         worker_t0 = time.perf_counter()
@@ -223,7 +298,11 @@ class FleetManager:
             scan.progress = 50
             await db.commit()
 
-            raw_findings = await run_all_scans(target, scan_id=scan.id)
+            raw_findings = await run_all_scans(
+                scan.target,
+                scan_id=scan.id,
+                allow_active_probes=effective_active_probes,
+            )
 
             # Stage 3: Risk evaluation & finding persistence
             scan.stage = "risk_analysis"
@@ -242,19 +321,10 @@ class FleetManager:
             scan.stage = "completed"
             scan.progress = 100
 
-            # Persist DB findings
+            # Replace any prior findings idempotently on retry
+            await db.execute(delete(Finding).where(Finding.scan_id == scan.id))
             for f in findings_data:
-                severity_val = (f.get("severity") or "Low").capitalize()
-                cvss_val = f.get("cvss_score") or f.get("cvss")
-                finding_entry = Finding(
-                    scan_id=scan.id,
-                    title=f.get("title") or f.get("type", "Security Finding"),
-                    description=f.get("description") or f.get("detail", ""),
-                    severity=severity_val,
-                    cvss_score=float(cvss_val) if cvss_val is not None else 0.0,
-                    asset_identified=f.get("target") or target,
-                )
-                db.add(finding_entry)
+                db.add(Finding.from_scan_result(scan.id, scan.target, f))
 
             await db.commit()
             record_scan_observation(

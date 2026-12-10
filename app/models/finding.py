@@ -4,8 +4,9 @@ Stores individual vulnerability findings linked to scans.
 """
 
 import enum
+import json
 from datetime import datetime
-from typing import Optional
+from typing import Any, Optional
 
 from sqlalchemy import DateTime, Float, ForeignKey, String, Text
 from sqlalchemy import Enum as SAEnum
@@ -81,3 +82,51 @@ class Finding(Base):
 
     # Relationship
     scan = relationship("Scan", back_populates="db_findings")
+
+    @classmethod
+    def from_scan_result(
+        cls, scan_id: str, target: str, data: dict[str, Any]
+    ) -> "Finding":
+        """Build a Finding row consistently from a normalized/raw scan finding dict."""
+        raw_evidence = data.get("evidence")
+        if raw_evidence is None and (data.get("missing_headers") or data.get("data")):
+            raw_evidence = json.dumps(
+                {
+                    k: v
+                    for k, v in (
+                        ("missing_headers", data.get("missing_headers")),
+                        ("data", data.get("data")),
+                    )
+                    if v is not None
+                },
+                default=str,
+            )
+        elif isinstance(raw_evidence, (dict, list)):
+            raw_evidence = json.dumps(raw_evidence, default=str)
+
+        raw_remediation = (
+            data.get("remediation_steps")
+            or data.get("recommendation")
+            or data.get("remediation")
+        )
+        if isinstance(raw_remediation, list):
+            remediation_text = "\n".join(str(step) for step in raw_remediation)
+        elif isinstance(raw_remediation, str):
+            remediation_text = raw_remediation
+        else:
+            remediation_text = None
+
+        cvss_raw = data.get("cvss_score")
+        if cvss_raw is None:
+            cvss_raw = data.get("cvss")
+
+        return cls(
+            scan_id=scan_id,
+            title=str(data.get("title") or data.get("type") or "Unknown Vulnerability"),
+            description=str(data.get("description") or data.get("detail") or ""),
+            severity=str(data.get("severity") or "Low").capitalize(),
+            cvss_score=float(cvss_raw) if cvss_raw is not None else 0.0,
+            asset_identified=str(data.get("target") or target),
+            remediation_steps=remediation_text,
+            evidence=str(raw_evidence) if raw_evidence is not None else None,
+        )

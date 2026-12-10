@@ -10,7 +10,7 @@ import asyncio
 import ipaddress
 import logging
 import uuid
-from typing import Optional, Tuple
+from typing import Any, Optional, Tuple
 
 import httpx
 from sqlalchemy import select
@@ -265,3 +265,52 @@ async def is_target_authorized(
             return True
 
     return False
+
+
+class ScanAuthorizationError(PermissionError):
+    """Raised when a worker scan fails tenant isolation, SSRF, or scope authorization."""
+
+
+async def verify_worker_scan_scope(db: AsyncSession, job: Any) -> Tuple[Any, bool]:
+    """Enforce tenant ownership, SSRF safety, and probe policy inside worker execution."""
+    from app.core.ssrf import validate_public_url
+    from app.models.organization import Organization
+    from app.models.scan import Scan
+
+    scan_res = await db.execute(
+        select(Scan).where(
+            Scan.id == job.scan_id,
+            Scan.organization_id == job.organization_id,
+        )
+    )
+    scan = scan_res.scalar_one_or_none()
+    if not scan:
+        raise ScanAuthorizationError(
+            f"Scan '{job.scan_id}' not found for organization '{job.organization_id}'"
+        )
+
+    is_safe, ssrf_reason = validate_public_url(scan.target)
+    if not is_safe:
+        raise ScanAuthorizationError(
+            f"Scan target blocked by SSRF guard: {ssrf_reason}"
+        )
+
+    is_authorized = await is_target_authorized(db, job.organization_id, scan.target)
+    target_domain = extract_target_domain(scan.target)
+
+    if job.allow_active_probes and not is_authorized:
+        raise ScanAuthorizationError(
+            f"Active vulnerability probing requires verified asset ownership for '{target_domain}'."
+        )
+
+    org_res = await db.execute(
+        select(Organization).where(Organization.id == job.organization_id)
+    )
+    org = org_res.scalar_one_or_none()
+    if org and getattr(org, "require_verified_domains", False) and not is_authorized:
+        raise ScanAuthorizationError(
+            f"Target domain '{target_domain}' is not verified for this organization."
+        )
+
+    scan.is_authorized = is_authorized
+    return scan, bool(job.allow_active_probes and is_authorized)
