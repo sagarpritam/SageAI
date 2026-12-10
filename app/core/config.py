@@ -85,11 +85,20 @@ class Settings(BaseSettings):
     APP_NAME: str = "SageAI Security Scanner"
     ENV: str = "development"
     DEBUG: bool = False
-    SAGEAI_ENABLE_LABS: bool = True
+    SAGEAI_ENABLE_EXPERIMENTAL: bool = False
+    SAGEAI_ENABLE_LABS: bool = False
+
+    @property
+    def experimental_routes_enabled(self) -> bool:
+        """Enable experimental non-core security research routers (default: False)."""
+        raw = os.getenv("SAGEAI_ENABLE_EXPERIMENTAL")
+        if raw is not None:
+            return raw.strip().lower() in ("true", "1", "yes", "on")
+        return self.SAGEAI_ENABLE_EXPERIMENTAL
 
     @property
     def labs_enabled(self) -> bool:
-        """Enable experimental Frontier Labs routers (override via SAGEAI_ENABLE_LABS)."""
+        """Enable experimental Frontier Labs routers (default: False)."""
         raw = os.getenv("SAGEAI_ENABLE_LABS")
         if raw is not None:
             return raw.strip().lower() in ("true", "1", "yes", "on")

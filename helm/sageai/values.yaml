@@ -12,6 +12,7 @@ image:
 
 env:
   ENV: production
+  SAGEAI_ENABLE_EXPERIMENTAL: "false"
   SAGEAI_ENABLE_LABS: "false"
   SAGEAI_SANDBOX_RUNTIME: docker
   OTEL_EXPORTER_OTLP_ENDPOINT: ""

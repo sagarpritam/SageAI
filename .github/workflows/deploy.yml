@@ -50,6 +50,7 @@ jobs:
           env_vars: |-
             ENV=production
             DEBUG=false
+            SAGEAI_ENABLE_EXPERIMENTAL=false
             SAGEAI_ENABLE_LABS=false
             WEB_CONCURRENCY=2
             REDIS_URL=${{ secrets.REDIS_URL }}

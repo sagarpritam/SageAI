@@ -101,6 +101,9 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
       - name: Install, Lint, Build & Run E2E Tests (Next.js)
         working-directory: sage-web
+        # Full Playwright matrix includes legacy wave*.spec.ts; production builds default NEXT_PUBLIC_ENABLE_LABS to false.
+        env:
+          NEXT_PUBLIC_ENABLE_LABS: "true"
         run: |
           npm install --legacy-peer-deps
           npm run lint

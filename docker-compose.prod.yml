@@ -63,6 +63,7 @@ services:
     environment:
       ENV: production
       DEBUG: "false"
+      SAGEAI_ENABLE_EXPERIMENTAL: ${SAGEAI_ENABLE_EXPERIMENTAL:-false}
       SAGEAI_ENABLE_LABS: ${SAGEAI_ENABLE_LABS:-false}
       OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
       WEB_CONCURRENCY: "2"

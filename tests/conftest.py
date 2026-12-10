@@ -1,6 +1,12 @@
 """Pytest configuration and fixtures for SageAI tests."""
 
+import os
 import uuid
+
+# Full pytest matrix exercises experimental and frontier lab test modules unless
+# explicitly overridden by subprocess contract tests verifying safe defaults.
+os.environ.setdefault("SAGEAI_ENABLE_EXPERIMENTAL", "true")
+os.environ.setdefault("SAGEAI_ENABLE_LABS", "true")
 
 from app.core.rate_limit import limiter
 

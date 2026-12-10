@@ -1,13 +1,12 @@
 # 🛡️ SageAI — Sovereign Autonomous Enterprise Cybersecurity & OSINT Intelligence Platform
 
-> **SageAI** is a multi-tenant AI-assisted security scanner, attack surface inventory, OSINT enrichment, and human-reviewed patch remediation platform built with **FastAPI**, **Next.js (Turbopack)**, and **PostgreSQL / SQLite**.
-> In default production configuration (`SAGEAI_ENABLE_LABS=false`), SageAI exposes **413 core commercial API routes** (`1,574` total routes only when experimental lab modules are explicitly enabled via `SAGEAI_ENABLE_LABS=true`).
+> **SageAI** is a multi-tenant defensive security scanner, asset-verification platform, OSINT enrichment hub, and human-reviewed patch remediation workflow built with **FastAPI**, **Next.js (Turbopack)**, and **PostgreSQL / SQLite**.
+> In default configuration (`SAGEAI_ENABLE_EXPERIMENTAL=false`, `SAGEAI_ENABLE_LABS=false`), SageAI exposes **189 core/internal/compat API operations** (`162 supported` + `13 internal` + `14 deprecated` aliases across 39 prefixes). Research modules and Frontier Labs sandboxes remain disabled (`404`) by default unless explicitly opted in. See [`docs/PRODUCT_SCOPE_AND_CLAIMS.md`](docs/PRODUCT_SCOPE_AND_CLAIMS.md) for the authoritative route inventory and claims register.
 
-[![Tests](https://img.shields.io/badge/tests-821%20passing-brightgreen?style=for-the-badge&logo=pytest)](tests/)
-[![Next.js](https://img.shields.io/badge/Next.js-1965%20Routes%20Compiled-blue?style=for-the-badge&logo=next.js)](sage-web/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-413%20Core%20Routes-009688?style=for-the-badge&logo=fastapi)](app/)
+[![Next.js](https://img.shields.io/badge/Next.js-16_App_Router-blue?style=for-the-badge&logo=next.js)](sage-web/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-162_Supported_Core_Routes-009688?style=for-the-badge&logo=fastapi)](app/core/product_scope.py)
 [![Version](https://img.shields.io/badge/version-14.0.0-gold?style=for-the-badge)](pyproject.toml)
-[![Compliance](https://img.shields.io/badge/controls-SOC2%20%7C%20ISO%2027001%20%7C%20GDPR%20Mapped-orange?style=for-the-badge)](app/services/audit_chain.py)
+[![Scope](https://img.shields.io/badge/scope-Evidence--Backed_Core-brightgreen?style=for-the-badge)](docs/PRODUCT_SCOPE_AND_CLAIMS.md)
 [![Dual Sync](https://img.shields.io/badge/remotes-GitHub%20%26%20GitLab-informational?style=for-the-badge&logo=git)](https://github.com/sagarpritam/SageAI.git)
 
 ---
@@ -676,7 +675,7 @@ pip install -r requirements.txt
 
 # Configure environment
 cp .env.example .env
-# Edit .env with DATABASE_URL, SECRET_KEY, and SAGEAI_ENABLE_LABS=false (recommended core mode)
+# Edit .env with DATABASE_URL and SECRET_KEY (experimental/labs routes default to false)
 
 # Run database migrations
 python -m alembic upgrade head
@@ -731,19 +730,19 @@ pytest -q
 cd sage-web && npm run lint && npm run build && npm run test:e2e
 ```
 
-### Verified Phase 0 Baseline Summary
+### Measured Scope & Runtime Modes (see `GET /health` & `docs/PRODUCT_SCOPE_AND_CLAIMS.md`)
 ```text
-- Backend Pytest Suite: 821 / 821 passing across 178 test files (0 failed)
-- FastAPI Core Routes (SAGEAI_ENABLE_LABS=false): 413 API routes across 94 URL prefixes (1,574 routes with LABS=true)
-- Next.js Turbopack Build: 1,965 App Router static/dynamic entries compiled with 0 ESLint warnings and 0 TypeScript errors
-- Code Quality & Security: 0 Ruff lint/format errors (1,911 files), 0 Bandit medium/high findings, Alembic head d5e6f7a8b9c0
+- Default Core Mode (SAGEAI_ENABLE_EXPERIMENTAL=false, SAGEAI_ENABLE_LABS=false): 189 mounted HTTP operations (162 supported, 13 internal, 14 deprecated aliases, 0 experimental)
+- Extended Experimental Mode (SAGEAI_ENABLE_EXPERIMENTAL=true): 416 mounted HTTP operations across 95 prefixes
+- Full Frontier Labs Mode (SAGEAI_ENABLE_EXPERIMENTAL=true, SAGEAI_ENABLE_LABS=true): 1,577 mounted HTTP operations across 464 prefixes
+- Verification: enforced programmatically by tests/test_phase05_product_scope_contract.py and tests/test_route_security_contract.py
 ```
 
 ---
 
 ## 📡 Core API Reference Overview
 
-*(See interactive OpenAPI docs at `/docs` in development mode for full schemas; experimental lab routes are disabled by default via `SAGEAI_ENABLE_LABS=false`.)*
+*(See interactive OpenAPI docs at `/docs` in development mode and [`docs/PRODUCT_SCOPE_AND_CLAIMS.md`](docs/PRODUCT_SCOPE_AND_CLAIMS.md) for verified vs. experimental classification; experimental and lab routes are disabled by default via `SAGEAI_ENABLE_EXPERIMENTAL=false` and `SAGEAI_ENABLE_LABS=false`.)*
 
 ### 1. Enterprise Security Grid & Orchestrator
 | Method | Endpoint | Description |

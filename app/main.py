@@ -2,7 +2,7 @@ import asyncio
 from contextlib import asynccontextmanager
 from typing import Any, cast
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from slowapi import _rate_limit_exceeded_handler
@@ -16,97 +16,42 @@ from app.core.database import init_db
 # Observability
 # ---------------------
 from app.core.observability import logger, setup_sentry
+from app.core.product_scope import build_scope_summary, get_full_product_scope_report
+from app.core.security import get_current_user
 from app.core.telemetry import TracingMiddleware
 from app.middleware.audit import AuditLogMiddleware
 from app.middleware.security import SecurityHeadersMiddleware
 from app.routers import (
-    adversary_routes,
-    agent_routes,
-    ai_chat_routes,
-    ai_command_routes,
-    ai_soc_routes,
-    ai_spm_routes,
-    airgap_llm_guard_routes,
-    api_shield_routes,
     apikey_routes,
-    apt_attribution_routes,
     asm_routes,
     asset_routes,
-    atomic_redteam_routes,
     auth_routes,
     autofix_routes,
     benchmarks_routes,
     billing_routes,
-    binary_deobfuscator_routes,
-    bloodhound_routes,
-    canary_fabric_routes,
-    cart_routes,
-    cas_redteam_swarm_routes,
     ci_routes,
-    cloud_forensics_routes,
-    consensus_routes,
     copilot_routes,
-    crossplane_mesh_routes,
-    cspm_routes,
-    cti_routes,
-    d3fend_routes,
-    darkweb_radar_routes,
-    deception_routes,
-    deep_analysis_routes,
-    dspm_routes,
-    easm_routes,
-    ebpf_routes,
     email_report_routes,
-    enclave_attestation_routes,
-    enclave_routes,
-    enterprise_routes,
     explain_routes,
-    firmware_attestation_routes,
-    forensics_routes,
     gdpr_routes,
     growth_routes,
-    iac_drift_routes,
     incident_routes,
-    industrial_scada_routes,
     integration_routes,
     intelligence_hub_routes,
-    intrusion_routes,
-    itdr_routes,
-    kms_hsm_routes,
-    kyber_mesh_vpn_routes,
-    labyrinth_honeynet_routes,
-    malware_routes,
     mfa_routes,
-    micro_hotpatch_routes,
     notification_routes,
     org_routes,
     password_routes,
     payment_routes,
     posture_routes,
-    pqc_routes,
-    ransomware_routes,
-    redteam_routes,
-    regulatory_commander_routes,
     report_routes,
-    rule_synthesizer_routes,
-    sbom_vex_routes,
     scan_routes,
     schedule_routes,
     scim_routes,
-    sdn_shield_routes,
-    simulation_routes,
     sso_routes,
-    supply_chain_routes,
     telemetry_routes,
-    threat_hunting_routes,
-    threat_hunting_swarm_routes,
-    threat_modeling_routes,
-    web3_security_routes,
     webhook_routes,
-    workload_identity_routes,
     ws_routes,
-    zkp_routes,
-    ztna_routes,
 )
 from app.services.warroom_service import warroom_manager
 
@@ -214,105 +159,187 @@ except ImportError:
 
 
 # ---------------------
-# Routers
+# Routers (Supported Core Workflow, Internal Ops, & Compatibility Aliases)
 # ---------------------
 app.include_router(auth_routes.router)
-app.include_router(scan_routes.router)
-app.include_router(report_routes.router)
-app.include_router(explain_routes.router)
-app.include_router(org_routes.router)
-app.include_router(apikey_routes.router)
-app.include_router(webhook_routes.router)
-app.include_router(billing_routes.router)
-app.include_router(schedule_routes.router)
 app.include_router(mfa_routes.router)
 app.include_router(password_routes.router)
-app.include_router(ws_routes.router)
-app.include_router(ai_chat_routes.router)
-app.include_router(ai_command_routes.router)
-app.include_router(integration_routes.router)
-app.include_router(autofix_routes.router)
+app.include_router(sso_routes.router)
+app.include_router(org_routes.router)
+app.include_router(apikey_routes.router)
+app.include_router(scim_routes.router)
 app.include_router(asset_routes.router)
-app.include_router(agent_routes.router)
-app.include_router(intelligence_hub_routes.router, prefix="/intelligence")
-app.include_router(intelligence_hub_routes.router, prefix="/intel")
 app.include_router(asm_routes.router)
-app.include_router(redteam_routes.router)
-app.include_router(payment_routes.router)
-app.include_router(posture_routes.router)
-app.include_router(posture_routes.compliance_router)
-app.include_router(gdpr_routes.router)
-app.add_api_route(
-    "/export", gdpr_routes.export_data, methods=["GET"], tags=["Compliance"]
-)
-app.add_api_route(
-    "/export", gdpr_routes.export_data, methods=["POST"], tags=["Compliance"]
-)
-app.include_router(email_report_routes.router)
-app.include_router(notification_routes.router)
-app.include_router(notification_routes.inbox_router)
+app.include_router(scan_routes.router)
+app.include_router(schedule_routes.router)
+app.include_router(report_routes.router)
+app.include_router(explain_routes.router)
+app.include_router(autofix_routes.router)
 app.include_router(ci_routes.router)
+app.include_router(intelligence_hub_routes.router, prefix="/intelligence")
 app.include_router(copilot_routes.router)
 app.include_router(copilot_routes.threat_feed_router)
-app.include_router(telemetry_routes.router)
-app.include_router(deception_routes.router)
+app.include_router(notification_routes.router)
+app.include_router(notification_routes.inbox_router)
+app.include_router(webhook_routes.router)
+app.include_router(email_report_routes.router)
+app.include_router(integration_routes.router)
+app.include_router(gdpr_routes.router)
+app.include_router(posture_routes.router)
+app.include_router(posture_routes.compliance_router)
 app.include_router(incident_routes.router)
-app.include_router(consensus_routes.router)
-app.include_router(deep_analysis_routes.router)
-app.include_router(malware_routes.router)
-app.include_router(rule_synthesizer_routes.router)
-app.include_router(intrusion_routes.router)
-app.include_router(simulation_routes.router)
-app.include_router(enterprise_routes.router)
-app.include_router(enclave_routes.router)
-app.include_router(sso_routes.router)
-app.include_router(threat_modeling_routes.router)
-app.include_router(pqc_routes.router)
-app.include_router(ebpf_routes.router)
-app.include_router(cspm_routes.router)
-app.include_router(supply_chain_routes.router)
-app.include_router(ztna_routes.router)
-app.include_router(adversary_routes.router)
-app.include_router(easm_routes.router)
-app.include_router(ai_soc_routes.router)
-app.include_router(threat_hunting_routes.router)
-app.include_router(ransomware_routes.router)
-app.include_router(dspm_routes.router)
-app.include_router(cti_routes.router)
-app.include_router(atomic_redteam_routes.router)
-app.include_router(iac_drift_routes.router)
-app.include_router(sbom_vex_routes.router)
-app.include_router(itdr_routes.router)
-app.include_router(cart_routes.router)
-app.include_router(ai_spm_routes.router)
-app.include_router(kms_hsm_routes.router)
-app.include_router(bloodhound_routes.router)
-app.include_router(forensics_routes.router)
-app.include_router(api_shield_routes.router)
-app.include_router(web3_security_routes.router)
-app.include_router(sdn_shield_routes.router)
-app.include_router(darkweb_radar_routes.router)
-app.include_router(zkp_routes.router)
-app.include_router(d3fend_routes.router)
-app.include_router(enclave_attestation_routes.router)
-app.include_router(threat_hunting_swarm_routes.router)
-app.include_router(canary_fabric_routes.router)
-app.include_router(binary_deobfuscator_routes.router)
-app.include_router(workload_identity_routes.router)
-app.include_router(micro_hotpatch_routes.router)
-app.include_router(cas_redteam_swarm_routes.router)
-app.include_router(apt_attribution_routes.router)
-app.include_router(cloud_forensics_routes.router)
-app.include_router(crossplane_mesh_routes.router)
-app.include_router(kyber_mesh_vpn_routes.router)
-app.include_router(labyrinth_honeynet_routes.router)
-app.include_router(airgap_llm_guard_routes.router)
-app.include_router(firmware_attestation_routes.router)
-app.include_router(industrial_scada_routes.router)
-app.include_router(regulatory_commander_routes.router)
+app.include_router(billing_routes.router)
+app.include_router(payment_routes.router)
+app.include_router(ws_routes.router)
 app.include_router(growth_routes.router)
 app.include_router(benchmarks_routes.router)
-app.include_router(scim_routes.router)
+app.include_router(telemetry_routes.router)
+
+# Deprecated compatibility aliases (use /intelligence and /gdpr/export instead)
+app.include_router(
+    intelligence_hub_routes.router,
+    prefix="/intel",
+    deprecated=True,
+)
+app.add_api_route(
+    "/export",
+    gdpr_routes.export_data,
+    methods=["GET"],
+    tags=["Compliance (Deprecated Alias)"],
+    deprecated=True,
+)
+app.add_api_route(
+    "/export",
+    gdpr_routes.export_data,
+    methods=["POST"],
+    tags=["Compliance (Deprecated Alias)"],
+    deprecated=True,
+)
+
+# ---------------------
+# Experimental Non-Core Research Routers (disabled by default via SAGEAI_ENABLE_EXPERIMENTAL=false)
+# ---------------------
+if settings.experimental_routes_enabled:
+    from app.routers import (
+        adversary_routes,
+        agent_routes,
+        ai_chat_routes,
+        ai_command_routes,
+        ai_soc_routes,
+        ai_spm_routes,
+        airgap_llm_guard_routes,
+        api_shield_routes,
+        apt_attribution_routes,
+        atomic_redteam_routes,
+        binary_deobfuscator_routes,
+        bloodhound_routes,
+        canary_fabric_routes,
+        cart_routes,
+        cas_redteam_swarm_routes,
+        cloud_forensics_routes,
+        consensus_routes,
+        crossplane_mesh_routes,
+        cspm_routes,
+        cti_routes,
+        d3fend_routes,
+        darkweb_radar_routes,
+        deception_routes,
+        deep_analysis_routes,
+        dspm_routes,
+        easm_routes,
+        ebpf_routes,
+        enclave_attestation_routes,
+        enclave_routes,
+        enterprise_routes,
+        firmware_attestation_routes,
+        forensics_routes,
+        iac_drift_routes,
+        industrial_scada_routes,
+        intrusion_routes,
+        itdr_routes,
+        kms_hsm_routes,
+        kyber_mesh_vpn_routes,
+        labyrinth_honeynet_routes,
+        malware_routes,
+        micro_hotpatch_routes,
+        pqc_routes,
+        ransomware_routes,
+        redteam_routes,
+        regulatory_commander_routes,
+        rule_synthesizer_routes,
+        sbom_vex_routes,
+        sdn_shield_routes,
+        simulation_routes,
+        supply_chain_routes,
+        threat_hunting_routes,
+        threat_hunting_swarm_routes,
+        threat_modeling_routes,
+        web3_security_routes,
+        workload_identity_routes,
+        zkp_routes,
+        ztna_routes,
+    )
+
+    for _exp_router in (
+        ai_chat_routes.router,
+        ai_command_routes.router,
+        agent_routes.router,
+        redteam_routes.router,
+        deception_routes.router,
+        consensus_routes.router,
+        deep_analysis_routes.router,
+        malware_routes.router,
+        rule_synthesizer_routes.router,
+        intrusion_routes.router,
+        simulation_routes.router,
+        enterprise_routes.router,
+        enclave_routes.router,
+        threat_modeling_routes.router,
+        pqc_routes.router,
+        ebpf_routes.router,
+        cspm_routes.router,
+        supply_chain_routes.router,
+        ztna_routes.router,
+        adversary_routes.router,
+        easm_routes.router,
+        ai_soc_routes.router,
+        threat_hunting_routes.router,
+        ransomware_routes.router,
+        dspm_routes.router,
+        cti_routes.router,
+        atomic_redteam_routes.router,
+        iac_drift_routes.router,
+        sbom_vex_routes.router,
+        itdr_routes.router,
+        cart_routes.router,
+        ai_spm_routes.router,
+        kms_hsm_routes.router,
+        bloodhound_routes.router,
+        forensics_routes.router,
+        api_shield_routes.router,
+        web3_security_routes.router,
+        sdn_shield_routes.router,
+        darkweb_radar_routes.router,
+        zkp_routes.router,
+        d3fend_routes.router,
+        enclave_attestation_routes.router,
+        threat_hunting_swarm_routes.router,
+        canary_fabric_routes.router,
+        binary_deobfuscator_routes.router,
+        workload_identity_routes.router,
+        micro_hotpatch_routes.router,
+        cas_redteam_swarm_routes.router,
+        apt_attribution_routes.router,
+        cloud_forensics_routes.router,
+        crossplane_mesh_routes.router,
+        kyber_mesh_vpn_routes.router,
+        labyrinth_honeynet_routes.router,
+        airgap_llm_guard_routes.router,
+        firmware_attestation_routes.router,
+        industrial_scada_routes.router,
+        regulatory_commander_routes.router,
+    ):
+        app.include_router(_exp_router)
 
 if settings.labs_enabled:
     from app.routers import (
@@ -1052,46 +1079,37 @@ if settings.labs_enabled:
 @app.get("/", tags=["Health"])
 @app.get("/health", tags=["Health"])
 async def health_check():
-    """Production-grade health check with DB connectivity and connection pool telemetry."""
+    """Production-grade health check with DB connectivity and measured product scope telemetry."""
     from app.core.database import check_db_connectivity
 
     db_health = await check_db_connectivity()
     db_ok = db_health["database"] == "connected"
+    scope_summary = build_scope_summary(
+        app,
+        experimental_enabled=settings.experimental_routes_enabled,
+        labs_enabled=settings.labs_enabled,
+    )
 
     return {
         "status": "healthy" if db_ok else "degraded",
         "app": settings.APP_NAME,
-        "version": "14.0.0",
+        "version": app.version,
         "environment": settings.ENV,
-        "labs_enabled": settings.labs_enabled,
         "database": db_health["database"],
         "database_latency_ms": db_health["latency_ms"],
         "database_pool": db_health["pool"],
-        "scanners": 11,
-        "intelligence_modules": 10,
-        "endpoints": 65,
-        "new_in_v2": [
-            "Asset Inventory",
-            "Attack Surface Management",
-            "AI Copilot",
-            "Bug Bounty Reports",
-            "Multi-Agent AI Team",
-            "Security Knowledge Graph",
-            "Plugin Marketplace",
-        ],
-        "new_in_v3": [
-            "Shodan Panopticon",
-            "Maltego Link Analysis",
-            "Babel X Dark Web",
-            "SpiderFoot Recon",
-            "Social Links De-Masking",
-            "Intel X Archives",
-            "Recon-ng Framework",
-            "Censys Global Radar",
-            "OSINT Industries Interceptor",
-            "Deep Search: The Abyss",
-        ],
+        **scope_summary,
     }
+
+
+@app.get("/product-scope", tags=["Product Scope"])
+async def get_product_scope(current_user: dict = Depends(get_current_user)):
+    """Return verified core workflow capabilities and live classified route inventory."""
+    return get_full_product_scope_report(
+        app,
+        experimental_enabled=settings.experimental_routes_enabled,
+        labs_enabled=settings.labs_enabled,
+    )
 
 
 @app.get("/health/ready", tags=["Health"])

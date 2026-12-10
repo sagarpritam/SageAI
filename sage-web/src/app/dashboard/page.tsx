@@ -1037,7 +1037,7 @@ const OFFENSIVE_TAB_IDS = new Set([
   "airgap-exploit-swarm",
 ]);
 
-const ENABLE_LABS = process.env.NEXT_PUBLIC_ENABLE_LABS !== "false";
+const ENABLE_LABS = process.env.NEXT_PUBLIC_ENABLE_LABS === "true";
 
 export default function DashboardPage() {
   const [activeTab, setActiveTab] = useState<TabId>("overview");
@@ -1095,11 +1095,15 @@ export default function DashboardPage() {
               <div className="flex items-center gap-2.5 flex-wrap">
                 <h1 className="text-2xl font-black tracking-tight text-white">Command Center</h1>
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                  v{PLATFORM_VERSION} &bull; {PLATFORM_WAVES_RANGE} &bull; {PLATFORM_CAPABILITIES_COUNT} Capabilities
+                  {ENABLE_LABS
+                    ? `v${PLATFORM_VERSION} • ${PLATFORM_WAVES_RANGE} • ${PLATFORM_CAPABILITIES_COUNT} Labs Enabled`
+                    : `v${PLATFORM_VERSION} • Supported Core Workflow`}
                 </span>
               </div>
               <p className="text-xs text-zinc-500 font-mono">
-                SageAI {ENABLE_LABS ? "Sovereign Defense Grid" : "Enterprise AppSec"} &bull; {visibleTabs.length} Active Modules &bull; 10-Pillar Orchestration
+                {ENABLE_LABS
+                  ? `SageAI Experimental Grid • ${visibleTabs.length} Mounted Modules`
+                  : `SageAI Defensive Scanner • ${visibleTabs.length} Core & Cloud Modules (Experimental Labs Disabled)`}
               </p>
             </div>
           </div>
