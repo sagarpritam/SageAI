@@ -290,6 +290,17 @@ export default function ScanDetailPage() {
 
   const displayFindings =
     persistedFindings.length > 0 ? persistedFindings : report?.findings || [];
+  const triagedCount = displayFindings.filter(
+    (f) => f.status && f.status !== "new"
+  ).length;
+  const severityCounts = displayFindings.reduce<Record<string, number>>(
+    (acc, f) => {
+      const sev = (f.severity || "info").toLowerCase();
+      acc[sev] = (acc[sev] || 0) + 1;
+      return acc;
+    },
+    {}
+  );
   const filteredFindings = displayFindings.filter((f) => {
     const sevOk =
       severityFilter === "all" ||
@@ -434,6 +445,49 @@ export default function ScanDetailPage() {
                 <p className="text-sm text-zinc-300 leading-relaxed whitespace-pre-line">
                   {report.executive_summary}
                 </p>
+              </div>
+            )}
+
+            {displayFindings.length > 0 && (
+              <div className="mb-6 rounded-xl border border-zinc-800 bg-zinc-950/70 p-4 flex flex-wrap items-center justify-between gap-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  {(["critical", "high", "medium", "low", "info"] as const).map((sev) => {
+                    const count = severityCounts[sev] || 0;
+                    if (count === 0) return null;
+                    const active = severityFilter === sev;
+                    return (
+                      <button
+                        key={sev}
+                        type="button"
+                        onClick={() => setSeverityFilter(active ? "all" : sev)}
+                        className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-mono transition ${
+                          active
+                            ? "ring-2 ring-emerald-400 " + (severityColor[sev] || "bg-zinc-700 text-white")
+                            : (severityColor[sev] || "bg-zinc-800 text-zinc-300") + " opacity-85 hover:opacity-100"
+                        }`}
+                      >
+                        <span className="uppercase font-bold">{sev}</span>
+                        <span>{count}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="flex items-center gap-3 text-xs font-mono text-zinc-400">
+                  <span>
+                    Triaged:{" "}
+                    <span className="text-emerald-400 font-bold">
+                      {triagedCount}/{displayFindings.length}
+                    </span>
+                  </span>
+                  <div className="w-24 h-1.5 rounded-full bg-zinc-800 overflow-hidden">
+                    <div
+                      className="h-full bg-emerald-500 transition-all"
+                      style={{
+                        width: `${Math.round((triagedCount / displayFindings.length) * 100)}%`,
+                      }}
+                    />
+                  </div>
+                </div>
               </div>
             )}
 
