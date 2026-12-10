@@ -8,6 +8,8 @@ Provides:
 - Role-based access control with hierarchy
 """
 
+import hashlib
+import hmac
 import ipaddress
 import logging
 import uuid
@@ -76,6 +78,30 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
 def needs_rehash(hashed_password: str) -> bool:
     """Check if an existing hash uses deprecated parameters and needs an upgrade."""
     return pwd_context.needs_update(hashed_password)
+
+
+_API_KEY_DIGEST_PREFIX = "sha256$"
+
+
+def hash_api_key(raw_key: str) -> str:
+    """Compute a deterministic SHA-256 storage digest for a high-entropy API key."""
+    digest = hashlib.sha256(raw_key.encode("utf-8")).hexdigest()
+    return f"{_API_KEY_DIGEST_PREFIX}{digest}"
+
+
+def format_api_key_prefix(raw_key: str) -> str:
+    """Return a non-secret display prefix for an API key without exposing the secret."""
+    return f"{raw_key[:12]}..."
+
+
+def verify_api_key_digest(raw_key: str, stored_value: str) -> bool:
+    """Constant-time comparison supporting sha256$ digests and legacy raw entries."""
+    if not raw_key or not stored_value:
+        return False
+    expected_digest = hash_api_key(raw_key)
+    if stored_value.startswith(_API_KEY_DIGEST_PREFIX):
+        return hmac.compare_digest(stored_value, expected_digest)
+    return hmac.compare_digest(stored_value, raw_key)
 
 
 # ---------------------
@@ -286,21 +312,41 @@ async def get_current_user(
         api_key_candidate = token
 
     if api_key_candidate:
-        from sqlalchemy import select
+        from sqlalchemy import or_, select
 
         from app.models.api_key import APIKey
 
+        key_digest = hash_api_key(api_key_candidate)
         res = await db.execute(
             select(APIKey).where(
-                APIKey.key == api_key_candidate,
+                or_(
+                    APIKey.key == key_digest,
+                    APIKey.key == api_key_candidate,
+                ),
                 APIKey.is_active == True,  # noqa: E712
             )
         )
         key_record = res.scalar_one_or_none()
-        if not key_record:
+        if not key_record or not verify_api_key_digest(
+            api_key_candidate, key_record.key
+        ):
             raise credentials_exception
 
         now = datetime.now(timezone.utc)
+        expires_at = getattr(key_record, "expires_at", None)
+        if expires_at is not None:
+            if expires_at.tzinfo is None:
+                expires_at = expires_at.replace(tzinfo=timezone.utc)
+            if expires_at <= now:
+                raise credentials_exception
+
+        # Automatically migrate legacy raw keys to digest storage on first verified use
+        if not key_record.key.startswith(_API_KEY_DIGEST_PREFIX):
+            key_record.key = key_digest
+            if not getattr(key_record, "key_prefix", None):
+                key_record.key_prefix = format_api_key_prefix(api_key_candidate)
+            await db.commit()
+
         last_used = key_record.last_used_at
         if last_used is not None and last_used.tzinfo is None:
             last_used = last_used.replace(tzinfo=timezone.utc)
