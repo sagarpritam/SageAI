@@ -71,7 +71,9 @@ async def get_scan_security_badge(
 
     res = await db.execute(select(Scan).where(Scan.share_token == clean_token))
     scan = res.scalar_one_or_none()
-    if not scan:
+    from app.routers.scan_routes import is_share_token_active
+
+    if not scan or not is_share_token_active(scan):
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Shared scan badge not found.",

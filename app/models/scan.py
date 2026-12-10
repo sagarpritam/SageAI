@@ -49,6 +49,12 @@ class Scan(Base):
     share_token: Mapped[Optional[str]] = mapped_column(
         String, unique=True, nullable=True
     )
+    share_expires_at: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    share_revoked_at: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
     is_authorized: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
 
     created_at: Mapped[datetime] = mapped_column(

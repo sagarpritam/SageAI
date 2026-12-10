@@ -1,9 +1,10 @@
 import logging
+import secrets
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
+from fastapi import APIRouter, Body, Depends, HTTPException, Query, Request, status
 from pydantic import BaseModel, Field
 from sqlalchemy import desc, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -725,17 +726,39 @@ async def list_scans(
     ]
 
 
+class ShareLinkRequest(BaseModel):
+    """Optional configuration when generating a public share link."""
+
+    expires_in_hours: int = Field(
+        default=168,
+        ge=1,
+        le=720,
+        description="Validity duration in hours (default 7 days, max 30 days)",
+    )
+
+
+def is_share_token_active(scan: Scan) -> bool:
+    """Return True if a scan's public share link exists, is unrevoked, and unexpired."""
+    if not scan.share_token or scan.share_revoked_at is not None:
+        return False
+    if scan.share_expires_at is None:
+        return True
+    exp = scan.share_expires_at
+    if exp.tzinfo is None:
+        exp = exp.replace(tzinfo=timezone.utc)
+    return exp > datetime.now(timezone.utc)
+
+
 @router.post("/{scan_id}/share")
 @limiter.limit("30/minute")
 async def generate_share_link(
     request: Request,
     scan_id: str,
+    payload: ShareLinkRequest | None = Body(default=None),
     current_user: dict = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
-    """Generate a unique public share token for a scan."""
-    import uuid
-
+    """Generate or refresh a time-bounded public share token for a scan."""
     result = await db.execute(
         select(Scan).where(
             Scan.id == scan_id, Scan.organization_id == current_user["org"]
@@ -745,11 +768,68 @@ async def generate_share_link(
     if not scan:
         raise HTTPException(status_code=404, detail="Scan not found")
 
-    if not scan.share_token:
-        scan.share_token = str(uuid.uuid4())
-        await db.commit()
+    ttl_hours = payload.expires_in_hours if payload is not None else 168
+    now = datetime.now(timezone.utc)
+    scan.share_token = secrets.token_urlsafe(32)
+    scan.share_revoked_at = None
+    scan.share_expires_at = now + timedelta(hours=ttl_hours)
+    await db.commit()
 
-    return {"share_token": scan.share_token}
+    await log_audit_event(
+        db=db,
+        organization_id=current_user["org"],
+        user_id=current_user.get("sub"),
+        action="SCAN_SHARE_CREATED",
+        resource_type="scan",
+        resource_id=scan.id,
+        details={"expires_in_hours": ttl_hours},
+        ip_address=request.client.host if request.client else None,
+    )
+
+    return {
+        "share_token": scan.share_token,
+        "expires_at": scan.share_expires_at.isoformat(),
+    }
+
+
+@router.delete("/{scan_id}/share")
+@limiter.limit("30/minute")
+async def revoke_share_link(
+    request: Request,
+    scan_id: str,
+    current_user: dict = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    """Immediately revoke an active public share link for a scan."""
+    result = await db.execute(
+        select(Scan).where(
+            Scan.id == scan_id, Scan.organization_id == current_user["org"]
+        )
+    )
+    scan = result.scalar_one_or_none()
+    if not scan:
+        raise HTTPException(status_code=404, detail="Scan not found")
+
+    old_token = scan.share_token
+    scan.share_token = None
+    scan.share_revoked_at = datetime.now(timezone.utc)
+    scan.share_expires_at = None
+    await db.commit()
+
+    if old_token:
+        await cache.delete(f"badge:scan:{old_token}")
+
+    await log_audit_event(
+        db=db,
+        organization_id=current_user["org"],
+        user_id=current_user.get("sub"),
+        action="SCAN_SHARE_REVOKED",
+        resource_type="scan",
+        resource_id=scan.id,
+        ip_address=request.client.host if request.client else None,
+    )
+
+    return {"status": "revoked", "scan_id": scan.id}
 
 
 @router.get("/public/{share_token}")
@@ -759,24 +839,43 @@ async def get_public_scan(
     share_token: str,
     db: AsyncSession = Depends(get_db),
 ):
-    """Fetch a scan's results publicly using its share token."""
-    result = await db.execute(select(Scan).where(Scan.share_token == share_token))
-    scan = result.scalar_one_or_none()
+    """Fetch redacted public scan results using an active, unexpired share token."""
+    from app.utils.sanitize import redact_finding_for_public
 
-    if not scan:
+    if not share_token or not share_token.strip():
         raise HTTPException(
             status_code=404, detail="Scan not found or share link is invalid."
         )
 
-    findings = scan.get_findings()
+    result = await db.execute(select(Scan).where(Scan.share_token == share_token))
+    scan = result.scalar_one_or_none()
+
+    if not scan or not is_share_token_active(scan):
+        raise HTTPException(
+            status_code=404,
+            detail="Scan not found or share link is invalid or expired.",
+        )
+
+    await log_audit_event(
+        db=db,
+        organization_id=scan.organization_id,
+        action="SCAN_SHARE_ACCESSED",
+        resource_type="scan",
+        resource_id=scan.id,
+        ip_address=request.client.host if request.client else None,
+    )
+
+    raw_findings = scan.get_findings() or []
+    safe_findings = [
+        redact_finding_for_public(f) for f in raw_findings if isinstance(f, dict)
+    ]
     risk = {"risk_score": scan.risk_score, "risk_level": scan.risk_level}
 
-    # We only expose safe data publicly.
     return {
-        "id": scan.id,
         "target": scan.target,
         "status": scan.status,
         "timestamp": scan.created_at,
+        "expires_at": scan.share_expires_at,
         "risk_summary": risk,
-        "findings": findings,
+        "findings": safe_findings,
     }

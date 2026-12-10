@@ -25,6 +25,7 @@ const PROTECTED_ENDPOINTS: ProxyEndpointCase[] = [
   { method: 'POST', path: '/api/scan', data: { target: 'https://example.com' } },
   { method: 'GET', path: '/api/scan/s1' },
   { method: 'POST', path: '/api/scan/s1/share' },
+  { method: 'DELETE', path: '/api/scan/s1/share' },
   { method: 'GET', path: '/api/scan/s1/pdf' },
   { method: 'GET', path: '/api/org' },
   { method: 'PATCH', path: '/api/org', data: { user_id: 'u1', role: 'admin' } },
