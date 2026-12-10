@@ -23,6 +23,7 @@ interface Finding {
   severity: string;
   description: string;
   status?: string;
+  notes?: string | null;
   recommendation?: string;
   remediation_steps?: string | null;
   evidence?: string | null;
@@ -80,6 +81,7 @@ export default function ScanDetailPage() {
   const [triageError, setTriageError] = useState("");
   const [severityFilter, setSeverityFilter] = useState<string>("all");
   const [statusFilter, setStatusFilter] = useState<string>("all");
+  const [noteDrafts, setNoteDrafts] = useState<Record<string, string>>({});
 
   useEffect(() => {
     const loadReport = async () => {
@@ -256,6 +258,28 @@ export default function ScanDetailPage() {
       const msg = axios.isAxiosError(err)
         ? err.response?.data?.error || err.response?.data?.detail || "Failed to update finding status."
         : "Failed to update finding status.";
+      setTriageError(String(msg));
+    } finally {
+      setUpdatingFindingId(null);
+    }
+  };
+
+  const handleSaveNote = async (findingId: string, currentStatus: string) => {
+    setUpdatingFindingId(findingId);
+    setTriageError("");
+    const noteText = noteDrafts[findingId] ?? "";
+    try {
+      await axios.patch(`/api/scan/${id}/findings/${findingId}/status`, {
+        status: currentStatus || "new",
+        notes: noteText,
+      });
+      setPersistedFindings((prev) =>
+        prev.map((f) => (f.id === findingId ? { ...f, notes: noteText } : f))
+      );
+    } catch (err: unknown) {
+      const msg = axios.isAxiosError(err)
+        ? err.response?.data?.error || err.response?.data?.detail || "Failed to save triage note."
+        : "Failed to save triage note.";
       setTriageError(String(msg));
     } finally {
       setUpdatingFindingId(null);
@@ -509,6 +533,31 @@ export default function ScanDetailPage() {
                         <div className="bg-emerald-950/30 border border-emerald-900/30 rounded-lg p-3">
                           <p className="text-xs text-emerald-500 font-mono uppercase mb-1">Recommendation</p>
                           <p className="text-sm text-emerald-300/80">{remediation}</p>
+                        </div>
+                      )}
+                      {f.id && (
+                        <div className="mt-3 flex flex-wrap items-center gap-2">
+                          <input
+                            type="text"
+                            aria-label={`Analyst triage note for ${f.title}`}
+                            value={noteDrafts[f.id] ?? f.notes ?? ""}
+                            onChange={(e) =>
+                              setNoteDrafts((prev) => ({
+                                ...prev,
+                                [f.id!]: e.target.value,
+                              }))
+                            }
+                            placeholder="Add analyst triage note (e.g., ticket ID or verification context)..."
+                            className="flex-1 min-w-[220px] bg-black/50 border border-zinc-800 rounded-lg px-3 py-1.5 text-xs font-mono text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:border-emerald-500"
+                          />
+                          <button
+                            type="button"
+                            disabled={updatingFindingId === f.id}
+                            onClick={() => handleSaveNote(f.id!, f.status || "new")}
+                            className="rounded-lg border border-zinc-700 bg-zinc-800 hover:bg-zinc-700 px-3 py-1.5 text-xs font-mono text-zinc-200 disabled:opacity-50"
+                          >
+                            Save Note
+                          </button>
                         </div>
                       )}
                     </div>
