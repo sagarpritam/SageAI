@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import Link from "next/link";
 import axios from "axios";
 import {
   CheckCircle2,
@@ -284,7 +285,14 @@ export function AssetVerificationPanel() {
                 )}
               </div>
               <div className="flex items-center gap-2">
-                {!asset.is_verified && (
+                {asset.is_verified ? (
+                  <Link
+                    href={`/scan?target=${encodeURIComponent(asset.value)}`}
+                    className="rounded border border-sky-500/40 bg-sky-950/30 px-2.5 py-1 text-[11px] font-mono text-sky-300 hover:bg-sky-900/40"
+                  >
+                    Scan →
+                  </Link>
+                ) : (
                   <button
                     type="button"
                     onClick={() => handleOpenChallenge(asset.id)}
