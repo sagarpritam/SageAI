@@ -82,13 +82,27 @@ jobs:
           DATABASE_URL: "postgresql+asyncpg://sageai:test_password@localhost:5432/sageai_test"
           SECRET_KEY: "test-secret-key-for-ci"
 
-      - run: pytest tests/ -v --tb=short --cov=app
+      - run: pytest tests/ -v --tb=short --cov=app --junitxml=junit-backend.xml
         env:
           DATABASE_URL: "sqlite+aiosqlite:///./test.db"
           SECRET_KEY: "test-secret-key-for-ci"
           ALGORITHM: "HS256"
           ACCESS_TOKEN_EXPIRE_MINUTES: "60"
           REFRESH_TOKEN_EXPIRE_DAYS: "7"
+
+      - name: Generate CI release metrics artifact
+        if: always()
+        run: |
+          python scripts/generate_release_metrics.py --junit-xml junit-backend.xml --output release-metrics.json --markdown-output release-metrics.md
+          cat release-metrics.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: release-metrics
+          path: |
+            release-metrics.json
+            release-metrics.md
 
   # ––– Frontend Build –––
   test-frontend:

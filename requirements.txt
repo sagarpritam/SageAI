@@ -1,14 +1,9 @@
 # --------------------------------------------------------------------
-# Runtime dependencies are declared in ``pyproject.toml``.
-# In CI we install the package directly with:
-#
-#   pip install .
-#
-# If you need a static requirements file for local development, run:
-#
-#   pip install pip-tools
-#   pip-compile --output-file=requirements.txt pyproject.toml
-#
+# Canonical Python dependency manifests:
+# - Runtime dependencies: ``requirements.txt`` (installed by CI & Docker)
+# - Dev / CI tooling:     ``requirements-dev.txt``
+# - CLI entrypoint/meta:  ``pyproject.toml``
+# - Frontend lockfile:    ``sage-web/package-lock.json``
 # --------------------------------------------------------------------
 
 # === Core Framework ===

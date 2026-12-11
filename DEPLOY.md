@@ -1,12 +1,13 @@
 # SageAI — Enterprise Production Deployment Guide
 
-SageAI is built for hybrid production deployments: containerized orchestration (Docker Compose / Kubernetes) and serverless frontend hosting (Vercel).
+> **Canonical Supported Production Path:** Deploy **stateless `sage-web` on Vercel** (root [`vercel.json`](vercel.json) + [`.vercelignore`](.vercelignore)) paired with **backend, Celery workers, PostgreSQL 16, and Redis 7 via [`docker-compose.prod.yml`](docker-compose.prod.yml)** (with `SAGEAI_ENABLE_EXPERIMENTAL=false`, `SAGEAI_ENABLE_LABS=false`, `SAGEAI_ENABLE_SAGESTRIKE=false`, `NEXT_PUBLIC_ENABLE_LABS=false`). Keep durable scan jobs out of Vercel serverless handlers.
+> See [`docs/DEPLOYMENT_AND_OPERATIONS.md`](docs/DEPLOYMENT_AND_OPERATIONS.md) for the operational runbook and CI-generated `release-metrics.json`.
 
 ---
 
-## 1. Quick Start (Production Docker Compose with HTTPS)
+## 1. Canonical Backend & Worker Deployment (`docker-compose.prod.yml`)
 
-The recommended self-hosted production deployment runs on any Linux VPS or VM (AWS EC2, GCP Compute Engine, DigitalOcean Droplet, Hetzner) using Caddy reverse proxy for automated Let's Encrypt TLS.
+Run the stateful backend, Celery workers, PostgreSQL, Redis, and Caddy TLS reverse proxy on a Linux VM/VPS (AWS EC2, GCP Compute Engine, DigitalOcean, Hetzner):
 
 ```bash
 # 1. Clone repository
@@ -53,7 +54,7 @@ The Next.js 16 frontend (`sage-web`) is optimized for Vercel deployment with Tur
    - `STRIPE_WEBHOOK_SECRET`: `whsec_...`
    - `STRIPE_PRO_PRICE_ID`: `price_...`
    - `GOOGLE_GENERATIVE_AI_API_KEY`: `AIza...`
-5. Click **Deploy**. Vercel will compile all 598 static/API pages (612 total App Router routes spanning `/` through `/dashboard` across 194 studios + 595 API proxies).
+5. Click **Deploy**. Route counts and build status are recorded automatically by CI in the `release-metrics` artifact (`scripts/generate_release_metrics.py`) rather than maintained by hand.
 
 > [!TIP]
 > Root [`vercel.json`](vercel.json) and path-anchored [`.vercelignore`](.vercelignore) (`/app/`, `/api/`, `/scripts/`, `/tests/`) ensure backend exclusions never strip `sage-web/src/app/**` or `sage-web/scripts/**` from the Vercel serverless bundle.
@@ -78,9 +79,12 @@ docker compose -f docker-compose.prod.yml up -d --scale worker=4
 
 ---
 
-## 4. Kubernetes Microservices Fleet (`k8s/`)
+## 4. Secondary / Non-Canonical Deployment Templates (`k8s/`, `render.yaml`, `railway.*`)
 
-For enterprise Kubernetes clusters (GKE, EKS, AKS):
+> [!NOTE]
+> The primary supported production path is `docker-compose.prod.yml` + Vercel (`sage-web`). Kubernetes (`k8s/`), Render (`render.yaml`), Railway (`railway.json`), and `docker/docker-compose.yml` are provided as secondary community/reference manifests.
+
+For Kubernetes clusters (GKE, EKS, AKS):
 
 ```bash
 # 1. Create namespace, secrets, and ConfigMap
@@ -134,16 +138,16 @@ kubectl apply -f k8s/ingress.yaml
 Run these verification checks immediately after deploying:
 
 ```bash
-# 1. API Health Check
-curl -i https://api.yourdomain.com/
-# HTTP/2 200 {"status": "ok", "message": "SageAI API is running"}
+# 1. API Health & Measured Product Scope Check
+curl -i https://api.yourdomain.com/health
+# HTTP/2 200 {"status": "healthy", "product_scope_mode": "core-supported", ...}
 
-# 2. Operational Metrics Scorecard
-curl -i https://api.yourdomain.com/metrics/operations
+# 2. Operational Metrics Scorecard (authenticated)
+curl -i https://api.yourdomain.com/metrics/operations -H "Authorization: Bearer <TOKEN>"
 # Verifies Celery worker queue depth, Alert SLA latency, Threat freshness, and SagePatch velocity
 
-# 3. Distributed Tracing Smoke Test
-curl -i https://api.yourdomain.com/telemetry/traces
+# 3. Distributed Tracing Smoke Test (authenticated)
+curl -i https://api.yourdomain.com/telemetry/traces -H "Authorization: Bearer <TOKEN>"
 # Verifies W3C trace ring buffer storage
 
 # 4. Prometheus Scrape Target
@@ -167,28 +171,6 @@ docker compose -f docker-compose.prod.yml exec backend alembic current
 
 ---
 
-## 8. Multi-AI Council & 10-Pillar Sovereign Defense Grid Verification
+## 8. Optional Experimental Research Modules (Disabled by Default)
 
-Verify the autonomous defense grid endpoints:
-
-```bash
-# 1. Multi-AI Council Telemetry (Claude, OpenAI, Gemini, DeepSeek, NVIDIA)
-curl -s https://api.yourdomain.com/consensus/council-health -H "Authorization: Bearer <TOKEN>"
-
-# 2. Deep Emerging Attack Vector Suite (Cloud SSRF, OAuth Confusion, Cache Poisoning)
-curl -s -X POST https://api.yourdomain.com/deep-analysis/audit -H "Authorization: Bearer <TOKEN>" \
-  -H "Content-Type: application/json" -d '{"target_url": "https://example.com"}'
-
-# 3. Malware & Virus Detonation Lab
-curl -s -X POST https://api.yourdomain.com/malware/analyze -H "Authorization: Bearer <TOKEN>" \
-  -H "Content-Type: application/json" -d '{"filename": "agent.exe", "file_bytes_base64": "TVqQAAMAAAAEAAAA//8AALgA"}'
-
-# 4. Autonomous Threat Rule Synthesizer (YARA, Sigma, Nuclei, WAF)
-curl -s https://api.yourdomain.com/rules/templates -H "Authorization: Bearer <TOKEN>"
-
-# 5. Deception Honeytokens & Canary Mesh
-curl -s https://api.yourdomain.com/deception/tokens -H "Authorization: Bearer <TOKEN>"
-
-# 6. Ingress WAF & Cryptographic Merkle Audit Chain
-curl -s https://api.yourdomain.com/intrusion/audit-chain -H "Authorization: Bearer <TOKEN>"
-```
+Experimental research routes (`/consensus/*`, `/deep-analysis/*`, `/malware/*`, `/rules/*`, `/deception/*`, `/intrusion/*`) return `404` in canonical `core-supported` production deployments unless explicitly opted in with `SAGEAI_ENABLE_EXPERIMENTAL=true`. See [`docs/PRODUCT_SCOPE_AND_CLAIMS.md`](docs/PRODUCT_SCOPE_AND_CLAIMS.md) for route classification and verification status.

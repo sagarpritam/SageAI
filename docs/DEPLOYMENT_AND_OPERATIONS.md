@@ -1,5 +1,11 @@
 # SageAI Deployment, Operations & Controlled Release Runbook
 
+> **Canonical Production Topology:** Stateless **Next.js (`sage-web`) on Vercel** (`vercel.json` + `.vercelignore`) + separately operated **FastAPI, Celery Workers, PostgreSQL 16, and Redis 7 via [`docker-compose.prod.yml`](../docker-compose.prod.yml)** with `SAGEAI_ENABLE_EXPERIMENTAL=false`, `SAGEAI_ENABLE_LABS=false`, `SAGEAI_ENABLE_SAGESTRIKE=false`, and `NEXT_PUBLIC_ENABLE_LABS=false`. Keep durable/background scan work out of Vercel request handlers. Secondary templates (`render.yaml`, `railway.json`, `k8s/`, `docker/docker-compose.yml`) are non-canonical reference configurations.
+
+> **Canonical Dependency Manifests:** Python runtime dependencies live in `requirements.txt` (dev/CI tools in `requirements-dev.txt`); frontend dependencies are locked in `sage-web/package-lock.json`.
+
+> **CI Release Truth:** Authoritative release counts (version, Alembic head, mounted core route count, and pytest results) are generated in CI by [`scripts/generate_release_metrics.py`](../scripts/generate_release_metrics.py) (`release-metrics` workflow artifact) rather than maintained by hand.
+
 This runbook documents installation, configuration, supported scan types, authorization requirements, data retention, backup/migration verification, rollback, and incident reporting for SageAI.
 
 ---
