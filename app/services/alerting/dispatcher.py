@@ -5,6 +5,7 @@ with SSRF protection, severity thresholds, and timeout controls.
 """
 
 import logging
+import time
 from typing import Any, Dict, List, Optional
 
 import httpx
@@ -209,6 +210,7 @@ async def send_to_channel(
         )
 
     try:
+        start_ts = time.perf_counter()
         async with httpx.AsyncClient(timeout=5.0) as client:
             res = await client.post(
                 channel.webhook_url,
@@ -218,7 +220,13 @@ async def send_to_channel(
                     "User-Agent": "SageAI-Alerting/2.0",
                 },
             )
+            elapsed_ms = (time.perf_counter() - start_ts) * 1000.0
             if res.is_success:
+                from app.services.monitoring.metrics_service import (
+                    record_alert_dispatch_timing,
+                )
+
+                record_alert_dispatch_timing(elapsed_ms)
                 logger.info(
                     f"Successfully dispatched alert to channel '{channel.name}' [{channel_type}]"
                 )

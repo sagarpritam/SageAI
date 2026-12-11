@@ -86,3 +86,44 @@ def test_verify_frontend_connected_and_degraded_modes():
         )
     by_name = {r.name: r for r in deg_res}
     assert by_name["frontend:/api/health"].passed is False
+
+
+def test_verify_backend_check_worker_healthy_and_degraded():
+    def healthy_handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/health/worker":
+            return httpx.Response(
+                200, json={"status": "healthy", "dlq_pending_count": 0}
+            )
+        if request.url.path in ("/health", "/health/ready"):
+            return httpx.Response(200, json={"status": "healthy"})
+        if request.url.path == "/org/plans":
+            return httpx.Response(200, json={"free": {}})
+        return httpx.Response(401)
+
+    with httpx.Client(transport=httpx.MockTransport(healthy_handler)) as client:
+        res = verify_backend(
+            client,
+            "https://api.example.com",
+            retries=1,
+            retry_delay=0.0,
+            check_worker=True,
+        )
+    by_name = {r.name: r for r in res}
+    assert by_name["backend:/health/worker"].passed is True
+
+    def degraded_handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/health/worker":
+            return httpx.Response(503, json={"status": "degraded"})
+        return healthy_handler(request)
+
+    with httpx.Client(transport=httpx.MockTransport(degraded_handler)) as client:
+        bad_res = verify_backend(
+            client,
+            "https://api.example.com",
+            retries=1,
+            retry_delay=0.0,
+            check_worker=True,
+        )
+    bad_by_name = {r.name: r for r in bad_res}
+    assert bad_by_name["backend:/health/worker"].passed is False
+    assert bad_by_name["backend:/health/worker"].status_code == 503

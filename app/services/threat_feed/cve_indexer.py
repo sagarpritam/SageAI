@@ -294,6 +294,14 @@ class CVEIndexer:
 
                 self._last_synced = datetime.now(timezone.utc)
                 self._save_cache()
+                try:
+                    from app.services.monitoring.metrics_service import (
+                        record_feed_sync_timestamp,
+                    )
+
+                    record_feed_sync_timestamp(self._last_synced.timestamp())
+                except Exception:
+                    pass
                 logger.info(
                     f"CISA KEV sync complete. Total threats indexed: {len(self._index)}"
                 )

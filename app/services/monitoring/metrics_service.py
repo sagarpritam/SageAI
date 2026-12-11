@@ -23,9 +23,149 @@ from app.models.remediation_patch import RemediationPatch
 from app.models.scan import Scan
 from app.services.worker.fleet_manager import fleet_manager
 
-# Recorded alert dispatch timings in-memory (ms)
-_ALERT_LATENCY_SAMPLES: List[float] = [85.0, 110.0, 142.0, 95.0, 120.0, 180.0, 210.0]
-_LAST_FEED_SYNC_TIME: float = time.time() - 3600  # Default 1 hr ago
+# Recorded alert dispatch timings in-memory (ms); empty until real alerts fire
+_ALERT_LATENCY_SAMPLES: List[float] = []
+_LAST_FEED_SYNC_TIME: float = time.time() - 3600  # Initialized at boot until feed sync
+
+SLO_TARGETS: Dict[str, Dict[str, Any]] = {
+    "scan_queue_delay_p95_ms": {
+        "name": "Scan Queue Delay P95",
+        "operator": "<=",
+        "target": 5000.0,
+        "unit": "ms",
+    },
+    "scan_completion_rate": {
+        "name": "Scan Completion Rate",
+        "operator": ">=",
+        "target": 0.95,
+        "unit": "ratio",
+    },
+    "alert_dispatch_p95_ms": {
+        "name": "Alert Dispatch P95 Latency",
+        "operator": "<=",
+        "target": 1000.0,
+        "unit": "ms",
+    },
+    "threat_feed_freshness_hours": {
+        "name": "Threat Feed Max Staleness",
+        "operator": "<=",
+        "target": 24.0,
+        "unit": "hours",
+    },
+    "worker_dlq_pending": {
+        "name": "Pending Dead-Letter Jobs",
+        "operator": "==",
+        "target": 0,
+        "unit": "jobs",
+    },
+    "production_broker_availability": {
+        "name": "Production Worker Broker Availability",
+        "operator": "==",
+        "target": True,
+        "unit": "boolean",
+    },
+}
+
+
+def evaluate_slos(
+    *,
+    queue_delay_ms: Dict[str, Any],
+    finished_scans: int,
+    error_rate: float,
+    alert_p95_ms: float,
+    alert_sample_count: int,
+    hours_since_sync: float,
+    pending_dlq: int,
+    broker_connected: bool,
+    is_production: bool,
+) -> Dict[str, Any]:
+    """Evaluate SLO compliance strictly from collected operational telemetry."""
+    q_samples = int(queue_delay_ms.get("sample_count", 0) or 0)
+    q_p95 = float(queue_delay_ms.get("p95", 0.0) or 0.0)
+    completion_rate = round(1.0 - error_rate, 4) if finished_scans > 0 else None
+
+    objectives: List[Dict[str, Any]] = [
+        {
+            "id": "scan_queue_delay_p95_ms",
+            **SLO_TARGETS["scan_queue_delay_p95_ms"],
+            "observed": q_p95 if q_samples > 0 else None,
+            "sample_count": q_samples,
+            "measured": q_samples > 0,
+            "status": (
+                "insufficient_data"
+                if q_samples == 0
+                else ("met" if q_p95 <= 5000.0 else "breached")
+            ),
+        },
+        {
+            "id": "scan_completion_rate",
+            **SLO_TARGETS["scan_completion_rate"],
+            "observed": completion_rate,
+            "sample_count": finished_scans,
+            "measured": finished_scans > 0,
+            "status": (
+                "insufficient_data"
+                if finished_scans == 0
+                else ("met" if (completion_rate or 0.0) >= 0.95 else "breached")
+            ),
+        },
+        {
+            "id": "alert_dispatch_p95_ms",
+            **SLO_TARGETS["alert_dispatch_p95_ms"],
+            "observed": alert_p95_ms if alert_sample_count > 0 else None,
+            "sample_count": alert_sample_count,
+            "measured": alert_sample_count > 0,
+            "status": (
+                "insufficient_data"
+                if alert_sample_count == 0
+                else ("met" if alert_p95_ms <= 1000.0 else "breached")
+            ),
+        },
+        {
+            "id": "threat_feed_freshness_hours",
+            **SLO_TARGETS["threat_feed_freshness_hours"],
+            "observed": round(hours_since_sync, 2),
+            "sample_count": 1,
+            "measured": True,
+            "status": "met" if hours_since_sync <= 24.0 else "breached",
+        },
+        {
+            "id": "worker_dlq_pending",
+            **SLO_TARGETS["worker_dlq_pending"],
+            "observed": pending_dlq,
+            "sample_count": 1,
+            "measured": True,
+            "status": "met" if pending_dlq == 0 else "breached",
+        },
+        {
+            "id": "production_broker_availability",
+            **SLO_TARGETS["production_broker_availability"],
+            "observed": broker_connected,
+            "sample_count": 1,
+            "measured": is_production,
+            "status": (
+                "not_applicable"
+                if not is_production
+                else ("met" if broker_connected else "breached")
+            ),
+        },
+    ]
+
+    met_count = sum(1 for o in objectives if o["status"] == "met")
+    breached_count = sum(1 for o in objectives if o["status"] == "breached")
+    insufficient_count = sum(
+        1 for o in objectives if o["status"] == "insufficient_data"
+    )
+    return {
+        "targets": SLO_TARGETS,
+        "objectives": objectives,
+        "summary": {
+            "met": met_count,
+            "breached": breached_count,
+            "insufficient_data": insufficient_count,
+            "overall_slo_compliant": breached_count == 0,
+        },
+    }
 
 
 def record_alert_dispatch_timing(latency_ms: float) -> None:
@@ -198,10 +338,13 @@ async def get_operational_metrics(db: AsyncSession) -> Dict[str, Any]:
             "dlq_pending_count": pending_dlq,
         },
         "alert_operations": {
+            "sample_count": len(_ALERT_LATENCY_SAMPLES),
             "p50_latency_ms": alert_percentiles["p50"],
             "p95_latency_ms": alert_percentiles["p95"],
             "p99_latency_ms": alert_percentiles["p99"],
-            "sla_compliant": alert_percentiles["p95"] < 1000.0,  # P50/P95 under 1s SLA
+            "sla_compliant": (
+                alert_percentiles["p95"] < 1000.0 if _ALERT_LATENCY_SAMPLES else None
+            ),
             "active_channels_count": sum(active_channels.values()),
             "channels_breakdown": active_channels,
         },
@@ -231,4 +374,15 @@ async def get_operational_metrics(db: AsyncSession) -> Dict[str, Any]:
             "active_count": len(active_alerts),
             "active": active_alerts,
         },
+        "slos": evaluate_slos(
+            queue_delay_ms=telemetry["queue_delay_ms"],
+            finished_scans=finished_scans,
+            error_rate=error_rate,
+            alert_p95_ms=alert_percentiles["p95"],
+            alert_sample_count=len(_ALERT_LATENCY_SAMPLES),
+            hours_since_sync=hours_since_sync,
+            pending_dlq=pending_dlq,
+            broker_connected=fleet_stat.get("broker_connected", False),
+            is_production=settings.is_production,
+        ),
     }

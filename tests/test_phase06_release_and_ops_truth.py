@@ -34,6 +34,8 @@ def test_build_release_metrics_reports_measured_facts_without_fabrication():
     assert flags["SAGEAI_ENABLE_LABS"] is False
     assert flags["SAGEAI_ENABLE_SAGESTRIKE"] is False
     assert flags["NEXT_PUBLIC_ENABLE_LABS"] is False
+    assert "scan_queue_delay_p95_ms" in metrics["slo_targets"]
+    assert "scan_completion_rate" in metrics["slo_targets"]
 
 
 def test_parse_junit_xml_and_frontend_manifest_and_cli(tmp_path):

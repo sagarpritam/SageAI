@@ -55,6 +55,7 @@ def verify_backend(
     *,
     retries: int = 3,
     retry_delay: float = 2.0,
+    check_worker: bool = False,
 ) -> list[CheckResult]:
     """Run live smoke checks against a deployed FastAPI backend."""
     base = backend_url.rstrip("/")
@@ -70,6 +71,29 @@ def verify_backend(
                 passed=r.status_code == 200,
                 status_code=r.status_code,
                 detail=r.text[:160],
+            )
+        )
+
+    if check_worker:
+        w_r = _request_with_retry(
+            client,
+            "GET",
+            f"{base}/health/worker",
+            retries=retries,
+            retry_delay=retry_delay,
+        )
+        worker_ok = w_r.status_code == 200
+        if worker_ok:
+            try:
+                worker_ok = w_r.json().get("status") != "degraded"
+            except ValueError:
+                worker_ok = False
+        results.append(
+            CheckResult(
+                name="backend:/health/worker",
+                passed=worker_ok,
+                status_code=w_r.status_code,
+                detail=w_r.text[:160],
             )
         )
 
@@ -183,6 +207,11 @@ def main(argv: Optional[Iterable[str]] = None) -> int:
         action="store_true",
         help="Allow /api/health without mode=='connected'",
     )
+    parser.add_argument(
+        "--check-worker",
+        action="store_true",
+        help="Also verify GET /health/worker returns 200 healthy",
+    )
     parser.add_argument("--timeout", type=float, default=15.0)
     args = parser.parse_args(list(argv) if argv is not None else None)
 
@@ -192,7 +221,9 @@ def main(argv: Optional[Iterable[str]] = None) -> int:
     all_results: list[CheckResult] = []
     with httpx.Client(timeout=args.timeout, follow_redirects=True) as client:
         if args.backend_url:
-            all_results.extend(verify_backend(client, args.backend_url))
+            all_results.extend(
+                verify_backend(client, args.backend_url, check_worker=args.check_worker)
+            )
         if args.frontend_url:
             all_results.extend(
                 verify_frontend(

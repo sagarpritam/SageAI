@@ -85,10 +85,17 @@ This verifies:
 - Row-level database backup snapshot & restore integrity (`PRAGMA integrity_check` + sentinel row recovery)
 - Clean migration rollback (`alembic downgrade -1`) and idempotent re-upgrade (`alembic upgrade head && alembic check`)
 
-### Readiness Probes, Structured Metrics & Alert Runbook
-- `GET /health/ready` (`GET /health/db`): database connection & latency probe.
-- `GET /health/worker`: Celery/Redis broker connectivity (`execution_mode`: `celery_broker` vs `local_async_fallback`), active worker count, and pending DLQ count.
-- `GET /metrics/operations` (authenticated): exposes `scan_fleet.queue_delay_ms` (`p50`, `p95`, `avg`), `duration_ms`, `error_rate`, `total_retries`, `osint_source_coverage`, `cost_per_scan_usd`, and evaluated `alerts.active`:
+### Readiness Probes, Structured Metrics, SLOs & Alert Runbook
+- `GET /health/ready` (`GET /health/db`): fail-closed database connection & latency probe (returns HTTP `503` when unreachable).
+- `GET /health/worker`: Celery/Redis broker connectivity (`execution_mode`: `celery_broker` vs `local_async_fallback`), active worker count, and pending DLQ count (returns HTTP `503` when `strict=true` and degraded).
+- `GET /metrics/operations` (authenticated): exposes `scan_fleet.queue_delay_ms` (`p50`, `p95`, `avg`), `duration_ms`, `error_rate`, `total_retries`, `osint_source_coverage`, `cost_per_scan_usd`, evaluated `alerts.active`, and runtime-measured `slos` (`insufficient_data` when zero samples exist—never fabricated metrics):
+  - **Defined SLO Targets (`slos.targets`):**
+    - `scan_queue_delay_p95_ms`: `<= 5000.0 ms` (mitigate by scaling Celery workers).
+    - `scan_completion_rate`: `>= 0.95` across finished scans (mitigate by inspecting `/ops/dlq` & worker DNS/SSRF failures).
+    - `alert_dispatch_p95_ms`: `<= 1000.0 ms` when alert dispatches occur (mitigate by checking slow webhook endpoints).
+    - `threat_feed_freshness_hours`: `<= 24.0 hours` (mitigate via `POST /threat-feed/sync` and CISA/NVD egress check).
+    - `worker_dlq_pending`: `== 0` jobs (mitigate via `/ops/dlq` inspection & replay).
+    - `production_broker_availability`: `true` when `ENV=production` (mitigate by restoring Redis/`REDIS_URL`).
   - `dlq_pending_alert`: Inspect via `GET /ops/dlq` (admin) and replay transient failures via `POST /ops/dlq/{job_id}/replay`.
   - `scan_error_rate_high` (`> 25%` across `>= 4` finished scans): Check worker logs, SSRF/DNS resolver health, and `/health/worker`.
   - `queue_backlog_high` (`>= 25` queued scans): Scale Celery workers (`docker compose -f docker-compose.prod.yml up -d --scale worker=4`) and confirm Redis connectivity.
@@ -97,9 +104,9 @@ This verifies:
 
 ### Live Deployment Smoke Verification
 ```bash
-python scripts/verify_live_deploy.py --backend-url https://api.example.com --frontend-url https://app.example.com
+python scripts/verify_live_deploy.py --backend-url https://api.example.com --frontend-url https://app.example.com --check-worker
 ```
-Verifies `/health`, `/ready`, `/metrics`, unauthenticated auth boundaries, and frontend availability.
+Verifies `/health`, `/health/ready`, `/health/worker`, `/org/plans`, fail-closed auth on `/org/plan` & `/scans`, and frontend `/api/health` availability.
 
 ### Rollback Procedure
 1. Roll back the application image/deployment to the previous tagged release on Render/Vercel/Cloud Run.

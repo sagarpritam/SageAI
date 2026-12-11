@@ -52,6 +52,8 @@ jobs:
             DEBUG=false
             SAGEAI_ENABLE_EXPERIMENTAL=false
             SAGEAI_ENABLE_LABS=false
+            SAGEAI_ENABLE_SAGESTRIKE=false
+            ENCRYPTION_KEY=${{ secrets.ENCRYPTION_KEY }}
             WEB_CONCURRENCY=2
             REDIS_URL=${{ secrets.REDIS_URL }}
             OTEL_EXPORTER_OTLP_ENDPOINT=${{ secrets.OTEL_EXPORTER_OTLP_ENDPOINT }}
@@ -131,7 +133,7 @@ jobs:
           echo "Verifying Backend endpoint: $BACKEND_URL"
           echo "Verifying Frontend endpoint: $FRONTEND_URL"
           python3 -m pip install -q httpx
-          python3 scripts/verify_live_deploy.py --backend-url "$BACKEND_URL" --frontend-url "$FRONTEND_URL"
+          python3 scripts/verify_live_deploy.py --backend-url "$BACKEND_URL" --frontend-url "$FRONTEND_URL" --check-worker
 
       - name: Deployment Summary & Live URLs
         if: always()

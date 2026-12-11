@@ -29,6 +29,10 @@ from alembic.config import Config
 from alembic.script import ScriptDirectory
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from app.services.monitoring.metrics_service import SLO_TARGETS  # noqa: E402
 
 
 def read_package_version(root: Path = ROOT) -> str:
@@ -159,6 +163,7 @@ def build_release_metrics(
             },
         },
         "default_core_scope": measure_core_route_scope(root),
+        "slo_targets": SLO_TARGETS,
         "backend_tests": test_results,
         "frontend_routes": frontend_routes,
     }
@@ -193,6 +198,11 @@ def format_markdown_summary(metrics: dict[str, Any]) -> str:
         lines.append(
             f"- **Next.js App Routes:** `{fe['total_routes']}` "
             f"(`{fe['static_routes']}` static, `{fe['dynamic_routes']}` dynamic)"
+        )
+    slo_targets = metrics.get("slo_targets") or {}
+    if slo_targets:
+        lines.append(
+            f"- **Defined SLO Objectives:** `{len(slo_targets)}` runtime-measured targets via `GET /metrics/operations`"
         )
     return "\n".join(lines) + "\n"
 

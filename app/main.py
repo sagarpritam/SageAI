@@ -5,6 +5,7 @@ from typing import Any, cast
 from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.responses import JSONResponse
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from slowapi.middleware import SlowAPIMiddleware
@@ -1115,15 +1116,18 @@ async def get_product_scope(current_user: dict = Depends(get_current_user)):
 @app.get("/health/ready", tags=["Health"])
 @app.get("/health/db", tags=["Health"])
 async def database_readiness_probe():
-    """Kubernetes/container readiness probe checking database connection and query latency."""
+    """Kubernetes/container readiness probe returning 503 if database is unreachable."""
     from app.core.database import check_db_connectivity
 
-    return await check_db_connectivity()
+    db_health = await check_db_connectivity()
+    if db_health.get("database") != "connected":
+        return JSONResponse(status_code=503, content=db_health)
+    return db_health
 
 
 @app.get("/health/worker", tags=["Health"])
-async def worker_fleet_readiness_probe():
-    """Celery worker fleet, Redis broker, and Dead-Letter Queue readiness probe."""
+async def worker_fleet_readiness_probe(strict: bool = False):
+    """Celery worker fleet, Redis broker, and DLQ probe (503 when strict=true and degraded)."""
     from sqlalchemy import func, select
 
     from app.core.database import AsyncSessionLocal
@@ -1139,7 +1143,10 @@ async def worker_fleet_readiness_probe():
         )
         pending_dlq = dlq_res.scalar() or 0
 
-    return {
+    payload = {
         **fleet_stat,
         "dlq_pending_count": pending_dlq,
     }
+    if strict and fleet_stat.get("status") == "degraded":
+        return JSONResponse(status_code=503, content=payload)
+    return payload
