@@ -1,10 +1,10 @@
 # 🛡️ SageAI — Sovereign Autonomous Enterprise Cybersecurity & OSINT Intelligence Platform
 
 > **SageAI** is a multi-tenant defensive security scanner, asset-verification platform, OSINT enrichment hub, and human-reviewed patch remediation workflow built with **FastAPI**, **Next.js (Turbopack)**, and **PostgreSQL / SQLite**.
-> In default configuration (`SAGEAI_ENABLE_EXPERIMENTAL=false`, `SAGEAI_ENABLE_LABS=false`), SageAI exposes **189 core/internal/compat API operations** (`162 supported` + `13 internal` + `14 deprecated` aliases across 39 prefixes). Research modules and Frontier Labs sandboxes remain disabled (`404`) by default unless explicitly opted in. See [`docs/PRODUCT_SCOPE_AND_CLAIMS.md`](docs/PRODUCT_SCOPE_AND_CLAIMS.md) for the authoritative route inventory and claims register.
+> In default configuration (`SAGEAI_ENABLE_EXPERIMENTAL=false`, `SAGEAI_ENABLE_LABS=false`), SageAI exposes **194 core/internal/compat API operations** (`167 supported` + `13 internal` + `14 deprecated` aliases across 39 prefixes). Research modules and Frontier Labs sandboxes remain disabled (`404`) by default unless explicitly opted in. See [`docs/PRODUCT_SCOPE_AND_CLAIMS.md`](docs/PRODUCT_SCOPE_AND_CLAIMS.md) for the authoritative route inventory and claims register.
 
 [![Next.js](https://img.shields.io/badge/Next.js-16_App_Router-blue?style=for-the-badge&logo=next.js)](sage-web/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-162_Supported_Core_Routes-009688?style=for-the-badge&logo=fastapi)](app/core/product_scope.py)
+[![FastAPI](https://img.shields.io/badge/FastAPI-167_Supported_Core_Routes-009688?style=for-the-badge&logo=fastapi)](app/core/product_scope.py)
 [![Version](https://img.shields.io/badge/version-14.0.0-gold?style=for-the-badge)](pyproject.toml)
 [![Scope](https://img.shields.io/badge/scope-Evidence--Backed_Core-brightgreen?style=for-the-badge)](docs/PRODUCT_SCOPE_AND_CLAIMS.md)
 [![Dual Sync](https://img.shields.io/badge/remotes-GitHub%20%26%20GitLab-informational?style=for-the-badge&logo=git)](https://github.com/sagarpritam/SageAI.git)
@@ -732,9 +732,9 @@ cd sage-web && npm run lint && npm run build && npm run test:e2e
 
 ### Measured Scope & Runtime Modes (see `GET /health` & `docs/PRODUCT_SCOPE_AND_CLAIMS.md`)
 ```text
-- Default Core Mode (SAGEAI_ENABLE_EXPERIMENTAL=false, SAGEAI_ENABLE_LABS=false): 189 mounted HTTP operations (162 supported, 13 internal, 14 deprecated aliases, 0 experimental)
-- Extended Experimental Mode (SAGEAI_ENABLE_EXPERIMENTAL=true): 416 mounted HTTP operations across 95 prefixes
-- Full Frontier Labs Mode (SAGEAI_ENABLE_EXPERIMENTAL=true, SAGEAI_ENABLE_LABS=true): 1,577 mounted HTTP operations across 464 prefixes
+- Default Core Mode (SAGEAI_ENABLE_EXPERIMENTAL=false, SAGEAI_ENABLE_LABS=false): 194 mounted HTTP operations (167 supported, 13 internal, 14 deprecated aliases, 0 experimental)
+- Extended Experimental Mode (SAGEAI_ENABLE_EXPERIMENTAL=true): 421 mounted HTTP operations across 95 prefixes
+- Full Frontier Labs Mode (SAGEAI_ENABLE_EXPERIMENTAL=true, SAGEAI_ENABLE_LABS=true): 1,582 mounted HTTP operations across 464 prefixes
 - Verification: enforced programmatically by tests/test_phase05_product_scope_contract.py and tests/test_route_security_contract.py
 ```
 
