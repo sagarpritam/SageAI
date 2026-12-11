@@ -40,6 +40,10 @@ celery_app.conf.update(
             "task": "SageAI.asm_scheduled_recon",
             "schedule": crontab(minute=0, hour="*/12"),
         },
+        "dispatch-due-scan-schedules": {
+            "task": "SageAI.dispatch_due_schedules",
+            "schedule": crontab(minute="*/15"),
+        },
         "cisa-kev-daily-sync": {
             "task": "SageAI.sync_threat_feeds",
             "schedule": crontab(minute=30, hour=2),  # Runs daily at 02:30 UTC
@@ -321,6 +325,20 @@ def asm_scheduled_recon():
 
     _run_async(run_asm_diff())
     return {"status": "dispatched"}
+
+
+@celery_app.task(name="SageAI.dispatch_due_schedules")
+def dispatch_due_schedules_task(limit: int = 50):
+    """Dispatch due passive recurring ScanSchedule jobs every 15 minutes."""
+
+    async def _run():
+        import app.core.database as database_module
+        from app.services.schedule_service import dispatch_due_schedules
+
+        async with database_module.AsyncSessionLocal() as db:
+            return await dispatch_due_schedules(db, limit=limit)
+
+    return _run_async(_run())
 
 
 @celery_app.task(name="SageAI.sync_threat_feeds")

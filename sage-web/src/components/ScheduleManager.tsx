@@ -1,7 +1,17 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Clock, Plus, Trash2, RefreshCw, AlertCircle, Play, CheckCircle2 } from "lucide-react";
+import {
+  Clock,
+  Plus,
+  Trash2,
+  RefreshCw,
+  AlertCircle,
+  Play,
+  Pause,
+  CheckCircle2,
+  ShieldCheck,
+} from "lucide-react";
 import Link from "next/link";
 import axios from "axios";
 
@@ -10,6 +20,7 @@ interface Schedule {
   target: string;
   frequency: string;
   is_active: boolean;
+  scan_mode?: string;
   run_count?: number;
   last_run_at?: string;
   next_run_at?: string;
@@ -22,6 +33,7 @@ export function ScheduleManager() {
   const [newFreq, setNewFreq] = useState("weekly");
   const [creating, setCreating] = useState(false);
   const [runningId, setRunningId] = useState<string | null>(null);
+  const [togglingId, setTogglingId] = useState<string | null>(null);
   const [triggeredScan, setTriggeredScan] = useState<{ id: string; target: string } | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -70,14 +82,15 @@ export function ScheduleManager() {
     setErrorMsg(null);
     setTriggeredScan(null);
     try {
-      const res = await axios.post<{ id?: string; scan_id?: string }>("/api/scan", {
-        target: schedule.target,
-        allow_active_probes: false,
+      const res = await axios.patch<{ id?: string; scan_id?: string }>("/api/schedules", {
+        id: schedule.id,
+        action: "trigger",
       });
-      const scanId = res.data?.id || res.data?.scan_id;
+      const scanId = res.data?.scan_id || res.data?.id;
       if (scanId) {
         setTriggeredScan({ id: scanId, target: schedule.target });
       }
+      fetchSchedules();
     } catch (e: unknown) {
       const msg = axios.isAxiosError(e)
         ? e.response?.data?.detail || e.response?.data?.error || "Failed to trigger scan"
@@ -85,6 +98,25 @@ export function ScheduleManager() {
       setErrorMsg(String(msg));
     } finally {
       setRunningId(null);
+    }
+  };
+
+  const handleToggleActive = async (schedule: Schedule) => {
+    setTogglingId(schedule.id);
+    setErrorMsg(null);
+    try {
+      await axios.patch("/api/schedules", {
+        id: schedule.id,
+        is_active: !schedule.is_active,
+      });
+      fetchSchedules();
+    } catch (e: unknown) {
+      const msg = axios.isAxiosError(e)
+        ? e.response?.data?.detail || e.response?.data?.error || "Failed to update schedule"
+        : "Failed to update schedule";
+      setErrorMsg(String(msg));
+    } finally {
+      setTogglingId(null);
     }
   };
 
@@ -111,9 +143,14 @@ export function ScheduleManager() {
     <div className="space-y-6">
       {/* Create Form */}
       <div className="bg-zinc-900/60 border border-emerald-900/30 rounded-xl p-5">
-        <h3 className="text-sm font-bold text-emerald-400 mb-3 flex items-center gap-2">
-          <Plus className="w-4 h-4" /> Schedule Recurring Scan
-        </h3>
+        <div className="flex items-center justify-between gap-2 mb-3">
+          <h3 className="text-sm font-bold text-emerald-400 flex items-center gap-2">
+            <Plus className="w-4 h-4" /> Schedule Recurring Scan
+          </h3>
+          <span className="inline-flex items-center gap-1 rounded border border-emerald-500/30 bg-emerald-950/30 px-2 py-0.5 text-[10px] font-mono text-emerald-300">
+            <ShieldCheck className="w-3 h-3" /> Passive Only
+          </span>
+        </div>
         <div className="flex flex-col sm:flex-row gap-3">
           <input
             value={newTarget}
@@ -194,15 +231,41 @@ export function ScheduleManager() {
             {schedules.map((s) => (
               <div key={s.id} className="flex items-center justify-between bg-zinc-900/40 border border-zinc-800 rounded-lg px-4 py-3">
                 <div className="flex-1 min-w-0">
-                  <p className="text-white font-mono text-sm truncate">{s.target}</p>
+                  <div className="flex items-center gap-2">
+                    <p className="text-white font-mono text-sm truncate">{s.target}</p>
+                    <span
+                      className={`text-[10px] font-mono px-1.5 py-0.5 rounded border ${
+                        s.is_active
+                          ? "border-emerald-500/30 bg-emerald-950/30 text-emerald-300"
+                          : "border-zinc-700 bg-zinc-800/60 text-zinc-400"
+                      }`}
+                    >
+                      {s.is_active ? "Active" : "Paused"}
+                    </span>
+                  </div>
                   <p className="text-xs text-zinc-500">
-                    Runs: {s.run_count || 0} · Last: {s.last_run_at ? new Date(s.last_run_at).toLocaleDateString() : "never"}
+                    Runs: {s.run_count || 0} · Last:{" "}
+                    {s.last_run_at ? new Date(s.last_run_at).toLocaleDateString() : "never"}
+                    {" · "}Next:{" "}
+                    {s.is_active && s.next_run_at
+                      ? new Date(s.next_run_at).toLocaleDateString()
+                      : "paused"}
                   </p>
                 </div>
                 <div className="flex items-center gap-3 ml-4">
                   <span className={`text-xs font-bold px-2 py-1 rounded ${freqColors[s.frequency] || "bg-zinc-800 text-zinc-400"}`}>
                     {s.frequency}
                   </span>
+                  <button
+                    type="button"
+                    onClick={() => handleToggleActive(s)}
+                    disabled={togglingId === s.id}
+                    className="inline-flex items-center gap-1 rounded border border-zinc-700 bg-zinc-900 px-2 py-1 text-[11px] font-mono text-zinc-300 hover:bg-zinc-800 disabled:opacity-50"
+                    aria-label={s.is_active ? `Pause schedule for ${s.target}` : `Resume schedule for ${s.target}`}
+                  >
+                    {s.is_active ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+                    {s.is_active ? "Pause" : "Resume"}
+                  </button>
                   <button
                     type="button"
                     onClick={() => handleRunNow(s)}

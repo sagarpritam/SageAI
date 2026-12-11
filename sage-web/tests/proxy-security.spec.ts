@@ -67,6 +67,10 @@ const PROTECTED_ENDPOINTS: ProxyEndpointCase[] = [
   { method: 'POST', path: '/api/scan/s1/cancel' },
   { method: 'GET', path: '/api/scan/s1/findings' },
   { method: 'PATCH', path: '/api/scan/s1/findings/f1/status', data: { status: 'false_positive' } },
+  { method: 'GET', path: '/api/schedules' },
+  { method: 'POST', path: '/api/schedules', data: { target: 'https://example.com', frequency: 'weekly' } },
+  { method: 'PATCH', path: '/api/schedules', data: { id: 'sched-1', is_active: false } },
+  { method: 'DELETE', path: '/api/schedules?id=sched-1' },
   { method: 'POST', path: '/api/gdpr/retention/purge', data: {} },
 ];
 
@@ -124,8 +128,10 @@ test.describe('API Proxy Authentication, Path-Traversal & SSRF Security Suite', 
       { method: 'GET', path: '/api/soc/escalation/report/foo%2Fbar' },
       { method: 'DELETE', path: '/api/api-keys?id=bad..id' },
       { method: 'DELETE', path: '/api/webhooks?id=bad..id' },
+      { method: 'DELETE', path: '/api/schedules?id=bad..id' },
       { method: 'DELETE', path: '/api/api-keys' },
       { method: 'DELETE', path: '/api/webhooks' },
+      { method: 'DELETE', path: '/api/schedules' },
     ];
 
     for (const endpoint of traversalEndpoints) {
@@ -198,6 +204,15 @@ test.describe('API Proxy Authentication, Path-Traversal & SSRF Security Suite', 
         data: { target },
       });
       expect(res.status(), `POST /api/scan should block SSRF target ${target}`).toBe(400);
+
+      const schedRes = await request.post('/api/schedules', {
+        headers: AUTH_HEADERS,
+        data: { target, frequency: 'weekly' },
+      });
+      expect(
+        schedRes.status(),
+        `POST /api/schedules should block SSRF target ${target}`
+      ).toBe(400);
     }
   });
 
@@ -223,6 +238,8 @@ test.describe('API Proxy Authentication, Path-Traversal & SSRF Security Suite', 
       { method: 'POST', path: '/api/autofix/patches/p1/reject' },
       { method: 'PATCH', path: '/api/org' },
       { method: 'POST', path: '/api/scan' },
+      { method: 'POST', path: '/api/schedules' },
+      { method: 'PATCH', path: '/api/schedules' },
       { method: 'POST', path: '/api/revops/drip-touch' },
     ];
 

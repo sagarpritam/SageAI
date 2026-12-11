@@ -424,4 +424,129 @@ test.describe("Phase 3 Core Defensive User Journeys & Error States", () => {
       /Report not found|Public report unavailable|Could not load report data/i
     );
   });
+
+  test("Scheduled passive scans handle SSRF error, pause/resume, and manual trigger", async ({
+    context,
+    page,
+  }) => {
+    await setAuthSession(context, page);
+
+    const schedules: Array<{
+      id: string;
+      target: string;
+      frequency: string;
+      is_active: boolean;
+      scan_mode: string;
+      run_count: number;
+      last_run_at: string | null;
+      next_run_at: string | null;
+    }> = [];
+
+    await page.route("**/api/schedules", async (route) => {
+      const method = route.request().method();
+      if (method === "GET") {
+        await route.fulfill({
+          status: 200,
+          contentType: "application/json",
+          body: JSON.stringify(schedules),
+        });
+        return;
+      }
+      if (method === "POST") {
+        const body = route.request().postDataJSON() as {
+          target: string;
+          frequency: string;
+        };
+        if (body.target.includes("127.0.0.1")) {
+          await route.fulfill({
+            status: 400,
+            contentType: "application/json",
+            body: JSON.stringify({
+              error: "Scanning private or loopback IP ranges is strictly prohibited.",
+            }),
+          });
+          return;
+        }
+        schedules.push({
+          id: "sched-e2e-1",
+          target: `https://${body.target.replace(/^https?:\/\//, "")}`,
+          frequency: body.frequency || "daily",
+          is_active: true,
+          scan_mode: "passive_only",
+          run_count: 0,
+          last_run_at: null,
+          next_run_at: "2026-12-12T10:00:00Z",
+        });
+        await route.fulfill({
+          status: 201,
+          contentType: "application/json",
+          body: JSON.stringify(schedules[schedules.length - 1]),
+        });
+        return;
+      }
+      if (method === "PATCH") {
+        const body = route.request().postDataJSON() as {
+          id: string;
+          action?: string;
+          is_active?: boolean;
+        };
+        const sched = schedules.find((s) => s.id === body.id);
+        if (!sched) {
+          await route.fulfill({ status: 404, body: "{}" });
+          return;
+        }
+        if (body.action === "trigger") {
+          sched.run_count += 1;
+          sched.last_run_at = "2026-12-11T10:55:00Z";
+          await route.fulfill({
+            status: 200,
+            contentType: "application/json",
+            body: JSON.stringify({
+              status: "dispatched",
+              scan_id: "scan-sched-101",
+              allow_active_probes: false,
+              schedule: sched,
+            }),
+          });
+          return;
+        }
+        if (typeof body.is_active === "boolean") {
+          sched.is_active = body.is_active;
+        }
+        await route.fulfill({
+          status: 200,
+          contentType: "application/json",
+          body: JSON.stringify(sched),
+        });
+        return;
+      }
+      await route.continue();
+    });
+
+    await page.goto("/dashboard?tab=schedules");
+    await expect(page.getByText("Passive Only")).toBeVisible();
+
+    const targetInput = page.locator('input[placeholder="example.com"]');
+    await targetInput.fill("127.0.0.1");
+    await page.getByRole("button", { name: "Add" }).click();
+    await expect(appAlert(page)).toContainText("private or loopback IP");
+
+    await targetInput.fill("app.example.com");
+    await page.getByLabel("Filter schedules").selectOption("daily");
+    await page.getByRole("button", { name: "Add" }).click();
+
+    await expect(page.getByText("https://app.example.com")).toBeVisible();
+    await expect(page.getByText("Active", { exact: true })).toBeVisible();
+
+    await page.getByRole("button", { name: "Pause schedule for https://app.example.com" }).click();
+    await expect(page.getByText("Paused", { exact: true })).toBeVisible();
+
+    await page.getByRole("button", { name: "Resume schedule for https://app.example.com" }).click();
+    await expect(page.getByText("Active", { exact: true })).toBeVisible();
+
+    await page.getByRole("button", { name: "Run scan now for https://app.example.com" }).click();
+    await expect(page.getByText("Scan started for https://app.example.com")).toBeVisible();
+    await expect(page.locator('a[href="/history/scan-sched-101"]')).toBeVisible();
+    await expect(page.getByText(/Runs:\s*1/)).toBeVisible();
+  });
 });
