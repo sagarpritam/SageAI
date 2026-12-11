@@ -3,14 +3,13 @@
 from __future__ import annotations
 
 import logging
-import re
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, cast
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.ssrf import validate_public_url
+from app.core.ssrf import normalize_and_validate_http_target, validate_public_url
 from app.models.organization import Organization
 from app.models.scan import Scan
 from app.models.schedule import ScanSchedule
@@ -29,8 +28,6 @@ FREQUENCY_DELTAS: Dict[str, timedelta] = {
     "weekly": timedelta(days=7),
     "monthly": timedelta(days=30),
 }
-
-_SCHEME_PREFIX_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:(?!\d+(?:$|/|:|\?|#))")
 
 
 def _utc_now(now: Optional[datetime] = None) -> datetime:
@@ -56,16 +53,7 @@ def normalize_and_validate_schedule_target(raw_target: str) -> str:
     if not cleaned:
         raise ValueError("Schedule target is required")
 
-    if "://" not in cleaned and not _SCHEME_PREFIX_RE.match(cleaned):
-        cleaned = f"https://{cleaned}"
-
-    if not cleaned.startswith(("http://", "https://")):
-        raise ValueError("Target must be a valid HTTP or HTTPS URL or public domain")
-
-    is_safe, error_msg = validate_public_url(cleaned)
-    if not is_safe:
-        raise ValueError(f"Target URL is not permitted for scheduling: {error_msg}")
-    return cleaned
+    return normalize_and_validate_http_target(cleaned, validator=validate_public_url)
 
 
 async def dispatch_single_schedule(

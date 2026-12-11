@@ -3,21 +3,26 @@ SageAI 2.0 — Asset Inventory Routes
 REST API for Attack Surface Management.
 """
 
+import csv
+import io
 import json
 import logging
 from datetime import datetime
-from typing import Optional
+from typing import Any, List, Optional
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Request
+from fastapi.responses import Response
 from sqlalchemy import and_, desc, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.database import get_db
+from app.core.database import AsyncSessionLocal, get_db
 from app.core.rate_limit import limiter
 from app.core.security import get_current_user, require_role
+from app.core.ssrf import normalize_and_validate_http_target
 from app.models.asset import Asset, AssetStatus, AssetType
 from app.schemas.asset import DiscoveryRequest
 from app.services.asset_inventory.asset_discovery_service import discover_assets
+from app.services.asset_inventory.verification_service import extract_target_domain
 from app.services.audit_service import log_audit_event
 
 router = APIRouter(prefix="/assets", tags=["Asset Inventory"])
@@ -48,6 +53,54 @@ def _parse_asset(a: Asset) -> dict:
     }
 
 
+async def _run_discovery_background(
+    org_id: str, target_domain: str, scan_id: Optional[str]
+) -> None:
+    """Run asset discovery in an independent session after request completion."""
+    try:
+        async with AsyncSessionLocal() as bg_db:
+            await discover_assets(org_id, target_domain, bg_db, scan_id)
+            await bg_db.commit()
+    except Exception as exc:
+        logger.warning(
+            "Background asset discovery failed for %s: %s", target_domain, exc
+        )
+
+
+def _escape_csv_cell(value: Any) -> str:
+    """Prevent spreadsheet CSV formula injection by prefixing trigger chars."""
+    raw = str(value if value is not None else "")
+    if raw.startswith(("=", "+", "-", "@", "\t", "\r")):
+        return f"'{raw}"
+    return raw
+
+
+def _apply_asset_filters(
+    org_id: str,
+    *,
+    asset_type: Optional[str] = None,
+    risk_level: Optional[str] = None,
+    status: Optional[str] = None,
+    is_verified: Optional[bool] = None,
+    q: Optional[str] = None,
+):
+    stmt = select(Asset).where(Asset.organization_id == org_id)
+    if asset_type:
+        stmt = stmt.where(Asset.asset_type == asset_type)
+    if risk_level:
+        stmt = stmt.where(Asset.risk_level == risk_level)
+    if status:
+        stmt = stmt.where(Asset.status == status)
+    if is_verified is not None:
+        stmt = stmt.where(Asset.is_verified == is_verified)
+    if q and q.strip():
+        escaped = (
+            q.strip().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+        )
+        stmt = stmt.where(Asset.value.ilike(f"%{escaped}%", escape="\\"))
+    return stmt
+
+
 @router.post("/discover", summary="Trigger Asset Discovery")
 @limiter.limit("10/minute")
 async def trigger_discovery(
@@ -59,18 +112,36 @@ async def trigger_discovery(
 ):
     """
     Trigger full attack surface discovery for a root domain.
-    Runs the full pipeline: crt.sh → DNS → Shodan → HTTP probe → risk scoring → DB upsert.
+    Runs the full pipeline: crt.sh -> DNS -> Shodan -> HTTP probe -> risk scoring -> DB upsert.
     """
     org_id = current_user["org"]
     if not org_id:
         raise HTTPException(status_code=400, detail="User has no organization")
 
-    # Run in background for large scans
-    background_tasks.add_task(discover_assets, org_id, req.target, db, req.scan_id)
+    try:
+        validated_url = normalize_and_validate_http_target(req.target)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    target_domain = extract_target_domain(validated_url)
+
+    await log_audit_event(
+        db=db,
+        organization_id=org_id,
+        user_id=current_user.get("sub"),
+        action="ASSET_DISCOVERY_STARTED",
+        resource_type="asset",
+        resource_id=target_domain,
+        details={"target": target_domain, "mode": "async"},
+    )
+    await db.commit()
+
+    background_tasks.add_task(
+        _run_discovery_background, org_id, target_domain, req.scan_id
+    )
     return {
         "status": "discovery_started",
-        "target": req.target,
-        "message": f"Asset discovery started for {req.target}. Check /assets/summary for results.",
+        "target": target_domain,
+        "message": f"Asset discovery started for {target_domain}. Check /assets/summary for results.",
     }
 
 
@@ -91,7 +162,22 @@ async def trigger_discovery_sync(
         raise HTTPException(status_code=400, detail="User has no organization")
 
     try:
-        summary = await discover_assets(org_id, req.target, db, req.scan_id)
+        validated_url = normalize_and_validate_http_target(req.target)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    target_domain = extract_target_domain(validated_url)
+
+    try:
+        await log_audit_event(
+            db=db,
+            organization_id=org_id,
+            user_id=current_user.get("sub"),
+            action="ASSET_DISCOVERY_STARTED",
+            resource_type="asset",
+            resource_id=target_domain,
+            details={"target": target_domain, "mode": "sync"},
+        )
+        summary = await discover_assets(org_id, target_domain, db, req.scan_id)
         return summary
     except Exception as e:
         logger.error(f"Discovery failed: {e}")
@@ -145,26 +231,111 @@ async def list_assets(
     asset_type: Optional[str] = Query(None),
     risk_level: Optional[str] = Query(None),
     status: Optional[str] = Query(None),
+    is_verified: Optional[bool] = Query(None),
+    q: Optional[str] = Query(None, max_length=128),
     limit: int = Query(100, le=500),
     offset: int = Query(0),
     db: AsyncSession = Depends(get_db),
     current_user: dict = Depends(get_current_user),
 ):
-    """List discovered assets with optional filtering by type, risk level, and status."""
+    """List discovered assets filtered by type, risk level, status, verification, and search."""
     org_id = current_user["org"]
-    q = select(Asset).where(Asset.organization_id == org_id)
-
-    if asset_type:
-        q = q.where(Asset.asset_type == asset_type)
-    if risk_level:
-        q = q.where(Asset.risk_level == risk_level)
-    if status:
-        q = q.where(Asset.status == status)
-
-    q = q.order_by(desc(Asset.risk_score)).offset(offset).limit(limit)
-    result = await db.execute(q)
+    stmt = (
+        _apply_asset_filters(
+            org_id,
+            asset_type=asset_type,
+            risk_level=risk_level,
+            status=status,
+            is_verified=is_verified,
+            q=q,
+        )
+        .order_by(desc(Asset.risk_score))
+        .offset(offset)
+        .limit(limit)
+    )
+    result = await db.execute(stmt)
     assets = result.scalars().all()
     return [_parse_asset(a) for a in assets]
+
+
+@router.get("/export", summary="Export Filtered Asset Inventory")
+async def export_assets(
+    format: str = Query("csv", description="Export format: csv or json"),
+    asset_type: Optional[str] = Query(None),
+    risk_level: Optional[str] = Query(None),
+    status: Optional[str] = Query(None),
+    is_verified: Optional[bool] = Query(None),
+    q: Optional[str] = Query(None, max_length=128),
+    db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
+):
+    """Export organization asset inventory as formula-safe CSV or JSON."""
+    fmt = format.strip().lower()
+    if fmt not in ("csv", "json"):
+        raise HTTPException(status_code=400, detail="Format must be csv or json")
+
+    org_id = current_user["org"]
+    stmt = (
+        _apply_asset_filters(
+            org_id,
+            asset_type=asset_type,
+            risk_level=risk_level,
+            status=status,
+            is_verified=is_verified,
+            q=q,
+        )
+        .order_by(desc(Asset.risk_score))
+        .limit(500)
+    )
+    rows: List[Asset] = list((await db.execute(stmt)).scalars().all())
+    parsed = [_parse_asset(a) for a in rows]
+
+    if fmt == "json":
+        return Response(
+            content=json.dumps({"count": len(parsed), "assets": parsed}, indent=2),
+            media_type="application/json",
+            headers={
+                "Content-Disposition": 'attachment; filename="sageai-assets.json"'
+            },
+        )
+
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    writer.writerow(
+        [
+            "id",
+            "value",
+            "asset_type",
+            "risk_level",
+            "risk_score",
+            "is_verified",
+            "verification_method",
+            "status",
+            "ip_address",
+            "last_seen",
+        ]
+    )
+    for item in parsed:
+        writer.writerow(
+            [
+                _escape_csv_cell(item["id"]),
+                _escape_csv_cell(item["value"]),
+                _escape_csv_cell(item["asset_type"]),
+                _escape_csv_cell(item["risk_level"]),
+                _escape_csv_cell(item["risk_score"]),
+                _escape_csv_cell(item["is_verified"]),
+                _escape_csv_cell(item["verification_method"]),
+                _escape_csv_cell(item["status"]),
+                _escape_csv_cell(item["ip_address"]),
+                _escape_csv_cell(item["last_seen"]),
+            ]
+        )
+
+    return Response(
+        content=buf.getvalue(),
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": 'attachment; filename="sageai-assets.csv"'},
+    )
 
 
 @router.get("/high-risk", summary="Get High Risk Assets")
@@ -252,9 +423,9 @@ async def delete_asset(
     asset = result.scalar_one_or_none()
     if not asset:
         raise HTTPException(status_code=404, detail="Asset not found")
+    deleted_domain = asset.value
+    deleted_type = asset.asset_type
     await db.delete(asset)
-    await db.commit()
-
     await log_audit_event(
         db=db,
         organization_id=current_user["org"],
@@ -262,8 +433,9 @@ async def delete_asset(
         action="ASSET_DELETED",
         resource_type="asset",
         resource_id=asset_id,
-        details={"domain": asset.value, "asset_type": asset.asset_type},
+        details={"domain": deleted_domain, "asset_type": deleted_type},
     )
+    await db.commit()
 
     return {"status": "deleted", "id": asset_id}
 

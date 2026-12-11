@@ -23,10 +23,10 @@ from typing import Any, List, Tuple
 from sqlalchemy import and_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.ssrf import SSRFBlockedError, create_safe_async_client
 from app.models.asm_event import ASMEvent, ASMEventSeverity, ASMEventType
 from app.models.asset import Asset, AssetStatus, AssetType
 from app.services import crtsh_client, dns_scanner, shodan_client
-from app.utils.http_client import get_http_client
 
 logger = logging.getLogger("sageai.asset_discovery")
 
@@ -73,12 +73,14 @@ SENSITIVE_KEYWORDS = [
 
 
 async def _probe_http(subdomain: str) -> Tuple[int | None, str | None, List[str]]:
-    """HTTP HEAD/GET probe — returns (status, title, technologies)."""
+    """SSRF-safe HTTP probe — returns (status, title, technologies)."""
     techs = []
     for scheme in ["https", "http"]:
         url = f"{scheme}://{subdomain}"
         try:
-            async with get_http_client(follow_redirects=True, timeout=8) as client:
+            async with create_safe_async_client(
+                follow_redirects=True, timeout=8.0, verify=True
+            ) as client:
                 resp = await client.get(url)
                 status = resp.status_code
 
@@ -100,6 +102,9 @@ async def _probe_http(subdomain: str) -> Tuple[int | None, str | None, List[str]
                         title = raw[start + 7 : end].strip()[:120]
 
                 return status, title, list(set(techs))
+        except SSRFBlockedError:
+            logger.warning("Blocked SSRF target during asset HTTP probe: %s", url)
+            return None, None, []
         except Exception:
             continue
     return None, None, techs

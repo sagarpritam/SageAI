@@ -8,6 +8,7 @@ validation, and pinned-IP TCP connections to defeat DNS TOCTOU rebinding.
 from __future__ import annotations
 
 import ipaddress
+import re
 import socket
 import typing
 from urllib.parse import urlparse
@@ -139,6 +140,37 @@ def validate_public_url(
         hostname, fail_on_dns_error=fail_on_dns_error
     )
     return is_safe, reason
+
+
+_SCHEME_PREFIX_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:(?!\d+(?:$|/|:|\?|#))")
+
+
+def normalize_and_validate_http_target(
+    raw_target: str,
+    *,
+    fail_on_dns_error: bool = True,
+    validator: typing.Callable[..., tuple[bool, str]] | None = None,
+) -> str:
+    """Normalize a domain or URL to HTTP(S) and enforce SSRF protections."""
+    cleaned = (raw_target or "").strip()
+    if not cleaned:
+        raise ValueError("Target domain or URL is required")
+
+    if "://" not in cleaned and not _SCHEME_PREFIX_RE.match(cleaned):
+        cleaned = f"https://{cleaned}"
+
+    if not cleaned.startswith(("http://", "https://")):
+        raise ValueError("Target must be a valid HTTP or HTTPS URL or public domain")
+
+    check_fn = validator or validate_public_url
+    is_safe, error_msg = (
+        check_fn(cleaned)
+        if fail_on_dns_error
+        else check_fn(cleaned, fail_on_dns_error=False)
+    )
+    if not is_safe:
+        raise ValueError(f"Target URL is not permitted: {error_msg}")
+    return cleaned
 
 
 async def ssrf_safe_request_hook(request: httpx.Request) -> None:

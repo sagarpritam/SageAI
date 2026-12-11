@@ -60,6 +60,7 @@ const PROTECTED_ENDPOINTS: ProxyEndpointCase[] = [
   { method: 'GET', path: '/api/warroom' },
   { method: 'POST', path: '/api/warroom', data: { event: 'ping' } },
   { method: 'GET', path: '/api/assets' },
+  { method: 'GET', path: '/api/assets/export?format=csv' },
   { method: 'POST', path: '/api/assets/discover', data: { target: 'https://example.com' } },
   { method: 'DELETE', path: '/api/assets/a1' },
   { method: 'GET', path: '/api/assets/a1/challenge' },
@@ -180,6 +181,11 @@ test.describe('API Proxy Authentication, Path-Traversal & SSRF Security Suite', 
       data: { user_id: 'bad..id', role: 'admin' },
     });
     expect(badOrgUser.status()).toBe(400);
+
+    const badAssetExport = await request.get('/api/assets/export?format=xml', {
+      headers: AUTH_HEADERS,
+    });
+    expect(badAssetExport.status()).toBe(400);
   });
 
   test('blocks SSRF targets and dangerous URI schemes on POST /api/scan', async ({
@@ -212,6 +218,15 @@ test.describe('API Proxy Authentication, Path-Traversal & SSRF Security Suite', 
       expect(
         schedRes.status(),
         `POST /api/schedules should block SSRF target ${target}`
+      ).toBe(400);
+
+      const discoverRes = await request.post('/api/assets/discover', {
+        headers: AUTH_HEADERS,
+        data: { target },
+      });
+      expect(
+        discoverRes.status(),
+        `POST /api/assets/discover should block SSRF target ${target}`
       ).toBe(400);
     }
   });

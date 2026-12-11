@@ -181,6 +181,13 @@ test.describe("Phase 3 Core Defensive User Journeys & Error States", () => {
     await expect(appAlert(page)).toContainText("HTTP challenge verified");
     await expect(page.getByText("Verified", { exact: true })).toBeVisible();
     await expect(page.locator('a[href="/scan?target=app.example.com"]')).toBeVisible();
+
+    // Inventory filter & formula-safe CSV export controls
+    await page.getByLabel("Filter assets").fill("nonexistent.invalid");
+    await expect(page.getByText("No assets match current filters.")).toBeVisible();
+    await page.getByLabel("Filter assets").fill("app.example");
+    await expect(page.getByText("app.example.com")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Export CSV" })).toBeEnabled();
   });
 
   test("Scan page handles unverified probe 403, quota 402, polling progress, and cancellation", async ({

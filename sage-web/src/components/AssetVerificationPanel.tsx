@@ -1,14 +1,16 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import Link from "next/link";
 import axios from "axios";
 import {
   CheckCircle2,
   Clock,
+  Download,
   Globe,
   Plus,
   RefreshCw,
+  Search,
   ShieldCheck,
   Trash2,
 } from "lucide-react";
@@ -17,7 +19,9 @@ interface AssetItem {
   id: string;
   asset_type: string;
   value: string;
+  ip_address?: string | null;
   risk_level?: string;
+  risk_score?: number;
   is_verified: boolean;
   verification_method?: string | null;
   verified_at?: string | null;
@@ -53,6 +57,56 @@ export function AssetVerificationPanel() {
   const [verifyingMethod, setVerifyingMethod] = useState<"dns" | "http" | null>(
     null
   );
+  const [searchQuery, setSearchQuery] = useState("");
+  const [verifiedFilter, setVerifiedFilter] = useState<"all" | "verified" | "unverified">("all");
+  const [riskFilter, setRiskFilter] = useState<string>("all");
+
+  const filteredAssets = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return assets.filter((asset) => {
+      if (verifiedFilter === "verified" && !asset.is_verified) return false;
+      if (verifiedFilter === "unverified" && asset.is_verified) return false;
+      if (riskFilter !== "all" && (asset.risk_level || "Low") !== riskFilter) {
+        return false;
+      }
+      if (
+        q &&
+        !asset.value.toLowerCase().includes(q) &&
+        !(asset.ip_address || "").toLowerCase().includes(q)
+      ) {
+        return false;
+      }
+      return true;
+    });
+  }, [assets, searchQuery, verifiedFilter, riskFilter]);
+
+  const handleExportCsv = () => {
+    const escapeCell = (val: unknown): string => {
+      const raw = String(val ?? "");
+      const safe = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+      return `"${safe.replace(/"/g, '""')}"`;
+    };
+    const header = ["Domain", "Type", "Risk Level", "Verified", "Method", "IP Address"].join(",");
+    const rows = filteredAssets.map((a) =>
+      [
+        escapeCell(a.value),
+        escapeCell(a.asset_type),
+        escapeCell(a.risk_level || "Low"),
+        escapeCell(a.is_verified ? "true" : "false"),
+        escapeCell(a.verification_method || ""),
+        escapeCell(a.ip_address || ""),
+      ].join(",")
+    );
+    const blob = new Blob([[header, ...rows].join("\n")], {
+      type: "text/csv;charset=utf-8;",
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "sageai-assets-inventory.csv";
+    link.click();
+    URL.revokeObjectURL(url);
+  };
 
   const fetchAssets = useCallback(() => {
     setLoading(true);
@@ -253,15 +307,67 @@ export function AssetVerificationPanel() {
         </div>
       )}
 
+      {assets.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="relative flex-1 min-w-[180px]">
+            <Search className="w-3.5 h-3.5 text-zinc-500 absolute left-2.5 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              aria-label="Filter assets"
+              placeholder="Filter assets by domain or IP..."
+              className="w-full rounded-md border border-zinc-800 bg-black/50 pl-8 pr-3 py-1.5 text-xs font-mono text-zinc-200 placeholder:text-zinc-600 focus:border-emerald-500/50 focus:outline-none"
+            />
+          </div>
+          <select
+            aria-label="Filter by verification"
+            value={verifiedFilter}
+            onChange={(e) =>
+              setVerifiedFilter(e.target.value as "all" | "verified" | "unverified")
+            }
+            className="rounded-md border border-zinc-800 bg-black/50 px-2.5 py-1.5 text-xs font-mono text-zinc-300"
+          >
+            <option value="all">All Statuses</option>
+            <option value="verified">Verified Assets</option>
+            <option value="unverified">Pending Assets</option>
+          </select>
+          <select
+            aria-label="Filter by risk level"
+            value={riskFilter}
+            onChange={(e) => setRiskFilter(e.target.value)}
+            className="rounded-md border border-zinc-800 bg-black/50 px-2.5 py-1.5 text-xs font-mono text-zinc-300"
+          >
+            <option value="all">All Risks</option>
+            <option value="Critical">Critical</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+          <button
+            type="button"
+            onClick={handleExportCsv}
+            disabled={filteredAssets.length === 0}
+            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-900 hover:bg-zinc-800 px-2.5 py-1.5 text-xs font-mono text-zinc-300 disabled:opacity-50"
+          >
+            <Download className="w-3.5 h-3.5" /> Export CSV
+          </button>
+        </div>
+      )}
+
       {loading ? (
         <div className="h-16 rounded-lg bg-zinc-900/40 animate-pulse" />
       ) : assets.length === 0 ? (
         <div className="text-xs font-mono text-zinc-500 py-4 text-center">
           No assets registered yet. Add a domain above to begin verification.
         </div>
+      ) : filteredAssets.length === 0 ? (
+        <div className="text-xs font-mono text-zinc-500 py-4 text-center">
+          No assets match current filters.
+        </div>
       ) : (
         <div className="divide-y divide-zinc-800/80 border border-zinc-800/80 rounded-lg overflow-hidden">
-          {assets.map((asset) => (
+          {filteredAssets.map((asset) => (
             <div
               key={asset.id}
               className="flex flex-wrap items-center justify-between gap-3 px-3 py-2.5 bg-black/40 text-xs"
@@ -274,6 +380,11 @@ export function AssetVerificationPanel() {
                 <span className="rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] font-mono text-zinc-400">
                   {asset.asset_type}
                 </span>
+                {asset.risk_level && (
+                  <span className="rounded bg-zinc-900 border border-zinc-700 px-1.5 py-0.5 text-[10px] font-mono text-zinc-300">
+                    {asset.risk_level}
+                  </span>
+                )}
                 {asset.is_verified ? (
                   <span className="inline-flex items-center gap-1 rounded bg-emerald-950/60 border border-emerald-500/30 px-2 py-0.5 text-[10px] font-bold text-emerald-400">
                     <CheckCircle2 className="w-3 h-3" /> Verified
