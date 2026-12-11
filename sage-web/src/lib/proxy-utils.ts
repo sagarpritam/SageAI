@@ -495,3 +495,24 @@ export function offlineBackendResponse(
 ): NextResponse {
   return NextResponse.json({ error: message }, { status: 502 });
 }
+
+export const ALLOWED_FINDING_STATUSES = new Set([
+  "new",
+  "confirmed",
+  "in_progress",
+  "fixed",
+  "accepted_risk",
+  "false_positive",
+  "reopened",
+]);
+
+/**
+ * Normalizes and validates a finding lifecycle status string against the allowlist.
+ */
+export function normalizeFindingStatus(value: unknown): string | null {
+  if (typeof value !== "string") {
+    return null;
+  }
+  const normalized = value.trim().toLowerCase();
+  return ALLOWED_FINDING_STATUSES.has(normalized) ? normalized : null;
+}

@@ -82,6 +82,9 @@ export default function ScanDetailPage() {
   const [severityFilter, setSeverityFilter] = useState<string>("all");
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [noteDrafts, setNoteDrafts] = useState<Record<string, string>>({});
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [bulkStatus, setBulkStatus] = useState<string>("confirmed");
+  const [bulkUpdating, setBulkUpdating] = useState(false);
 
   useEffect(() => {
     const loadReport = async () => {
@@ -285,6 +288,36 @@ export default function ScanDetailPage() {
       setTriageError(String(msg));
     } finally {
       setUpdatingFindingId(null);
+    }
+  };
+
+  const toggleFindingSelection = (findingId: string) => {
+    setSelectedIds((prev) =>
+      prev.includes(findingId) ? prev.filter((item) => item !== findingId) : [...prev, findingId]
+    );
+  };
+
+  const handleBulkTriage = async () => {
+    if (selectedIds.length === 0 || bulkUpdating) return;
+    setBulkUpdating(true);
+    setTriageError("");
+    try {
+      await axios.patch(`/api/scan/${id}/findings/bulk-status`, {
+        finding_ids: selectedIds,
+        status: bulkStatus,
+      });
+      const updatedSet = new Set(selectedIds);
+      setPersistedFindings((prev) =>
+        prev.map((f) => (f.id && updatedSet.has(f.id) ? { ...f, status: bulkStatus } : f))
+      );
+      setSelectedIds([]);
+    } catch (err: unknown) {
+      const msg = axios.isAxiosError(err)
+        ? err.response?.data?.error || err.response?.data?.detail || "Bulk triage update failed."
+        : "Bulk triage update failed.";
+      setTriageError(String(msg));
+    } finally {
+      setBulkUpdating(false);
     }
   };
 
@@ -526,6 +559,43 @@ export default function ScanDetailPage() {
               </div>
             </div>
 
+            {selectedIds.length > 0 && (
+              <div className="mb-4 rounded-xl border border-emerald-500/30 bg-emerald-950/20 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+                <span className="text-emerald-300 font-bold">
+                  {selectedIds.length} finding(s) selected
+                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <select
+                    aria-label="Bulk triage status"
+                    value={bulkStatus}
+                    onChange={(e) => setBulkStatus(e.target.value)}
+                    className="bg-black/60 border border-zinc-700 rounded-lg px-2.5 py-1 text-xs font-mono text-white"
+                  >
+                    {FINDING_STATUS_OPTIONS.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                  <button
+                    type="button"
+                    disabled={bulkUpdating}
+                    onClick={handleBulkTriage}
+                    className="rounded-lg bg-emerald-600 hover:bg-emerald-500 px-3 py-1.5 font-bold text-white disabled:opacity-50"
+                  >
+                    {bulkUpdating ? "Updating..." : "Apply Bulk Triage"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedIds([])}
+                    className="rounded-lg border border-zinc-700 px-2.5 py-1.5 text-zinc-400 hover:text-white"
+                  >
+                    Clear
+                  </button>
+                </div>
+              </div>
+            )}
+
             {triageError && (
               <div
                 role="alert"
@@ -554,6 +624,15 @@ export default function ScanDetailPage() {
                   return (
                     <div key={f.id || i} className="bg-zinc-900/60 border border-zinc-800 rounded-xl p-5 hover:border-emerald-900/40 transition-colors">
                       <div className="flex flex-wrap items-center gap-3 mb-3">
+                        {f.id && (
+                          <input
+                            type="checkbox"
+                            aria-label={`Select ${f.title}`}
+                            checked={selectedIds.includes(f.id)}
+                            onChange={() => toggleFindingSelection(f.id!)}
+                            className="h-4 w-4 rounded border-zinc-700 bg-black text-emerald-500"
+                          />
+                        )}
                         <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold uppercase ${severityColor[sev] || "bg-zinc-700 text-white"}`}>
                           <Icon className="w-3 h-3" /> {f.severity}
                         </span>

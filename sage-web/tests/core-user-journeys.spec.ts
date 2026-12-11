@@ -356,6 +356,22 @@ test.describe("Phase 3 Core Defensive User Journeys & Error States", () => {
       });
     });
 
+    await page.route("**/api/scan/scan-triage-1/findings/bulk-status", async (route) => {
+      const payload = route.request().postDataJSON() as {
+        finding_ids: string[];
+        status: string;
+      };
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          scan_id: "scan-triage-1",
+          updated_count: payload.finding_ids.length,
+          status: payload.status,
+        }),
+      });
+    });
+
     await page.route("**/api/scan/scan-triage-1/share", async (route) => {
       if (route.request().method() === "DELETE") {
         await route.fulfill({
@@ -417,6 +433,14 @@ test.describe("Phase 3 Core Defensive User Journeys & Error States", () => {
 
     await page.getByRole("button", { name: "Revoke Link" }).click();
     await expect(page.getByText("Public share link revoked.")).toBeVisible();
+
+    // Bulk triage across both findings updates Triaged counter to 2/2
+    await page.getByLabel("Select Missing Security Headers").check();
+    await page.getByLabel("Select Certificate Transparency Subdomain").check();
+    await expect(page.getByText("2 finding(s) selected")).toBeVisible();
+    await page.getByLabel("Bulk triage status").selectOption("accepted_risk");
+    await page.getByRole("button", { name: "Apply Bulk Triage" }).click();
+    await expect(page.getByText("2/2")).toBeVisible();
   });
 
   test("Public report route handles invalid token and missing/expired report gracefully", async ({

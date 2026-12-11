@@ -68,6 +68,7 @@ const PROTECTED_ENDPOINTS: ProxyEndpointCase[] = [
   { method: 'POST', path: '/api/scan/s1/cancel' },
   { method: 'GET', path: '/api/scan/s1/findings' },
   { method: 'PATCH', path: '/api/scan/s1/findings/f1/status', data: { status: 'false_positive' } },
+  { method: 'PATCH', path: '/api/scan/s1/findings/bulk-status', data: { finding_ids: ['f1'], status: 'confirmed' } },
   { method: 'GET', path: '/api/schedules' },
   { method: 'POST', path: '/api/schedules', data: { target: 'https://example.com', frequency: 'weekly' } },
   { method: 'PATCH', path: '/api/schedules', data: { id: 'sched-1', is_active: false } },
@@ -186,6 +187,18 @@ test.describe('API Proxy Authentication, Path-Traversal & SSRF Security Suite', 
       headers: AUTH_HEADERS,
     });
     expect(badAssetExport.status()).toBe(400);
+
+    const badBulkScan = await request.patch('/api/scan/bad..id/findings/bulk-status', {
+      headers: AUTH_HEADERS,
+      data: { finding_ids: ['f1'], status: 'confirmed' },
+    });
+    expect(badBulkScan.status()).toBe(400);
+
+    const badBulkStatus = await request.patch('/api/scan/s1/findings/bulk-status', {
+      headers: AUTH_HEADERS,
+      data: { finding_ids: ['f1'], status: 'invalid_state' },
+    });
+    expect(badBulkStatus.status()).toBe(400);
   });
 
   test('blocks SSRF targets and dangerous URI schemes on POST /api/scan', async ({

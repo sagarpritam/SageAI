@@ -15,7 +15,7 @@ import urllib.parse
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, Optional, cast
 
-from sqlalchemy import delete, func, select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 import app.core.database as database_module
@@ -25,7 +25,6 @@ from app.core.observability import (
     record_scan_queue_delay,
     record_scan_retry,
 )
-from app.models.finding import Finding
 from app.models.scan import Scan
 from app.schemas.scan import ScanJobContract
 from app.services.alerting.dispatcher import dispatch_security_alert
@@ -34,6 +33,7 @@ from app.services.asset_inventory.verification_service import (
     verify_worker_scan_scope,
 )
 from app.services.audit_service import log_audit_event
+from app.services.finding_lifecycle_service import persist_findings_with_lifecycle
 from app.services.risk_engine import calculate_risk
 from app.services.worker.dlq import enqueue_dead_letter
 
@@ -327,10 +327,14 @@ class FleetManager:
             scan.stage = "completed"
             scan.progress = 100
 
-            # Replace any prior findings idempotently on retry
-            await db.execute(delete(Finding).where(Finding.scan_id == scan.id))
-            for f in findings_data:
-                db.add(Finding.from_scan_result(scan.id, scan.target, f))
+            # Replace any prior findings idempotently on retry with lifecycle continuity
+            await persist_findings_with_lifecycle(
+                db,
+                scan_id=scan.id,
+                organization_id=org_id,
+                target=scan.target,
+                findings_data=findings_data,
+            )
 
             await db.commit()
             record_scan_observation(

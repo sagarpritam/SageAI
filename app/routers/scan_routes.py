@@ -33,6 +33,11 @@ from app.services.asset_inventory.verification_service import (
     is_target_authorized,
 )
 from app.services.audit_service import log_audit_event
+from app.services.finding_lifecycle_service import (
+    apply_finding_status_transition,
+    persist_findings_with_lifecycle,
+    validate_finding_status,
+)
 from app.services.risk_engine import calculate_risk
 from app.services.scanner_service import run_all_scans
 from app.services.subscription import check_scan_limit, get_plan
@@ -236,10 +241,15 @@ async def create_scan(
         scan.stage = "completed"
         scan.progress = 100
 
-        # V2 compliance: Store in robust Findings table
-        for f in findings_data:
-            db.add(Finding.from_scan_result(scan.id, target_url, f))
-            formatted_findings.append(f)
+        # V2 compliance: Store in robust Findings table with lifecycle continuity
+        await persist_findings_with_lifecycle(
+            db,
+            scan_id=scan.id,
+            organization_id=str(current_user["org"]),
+            target=target_url,
+            findings_data=findings_data,
+        )
+        formatted_findings.extend(findings_data)
 
         record_scan_observation("completed", "sync", time.perf_counter() - scan_t0)
     except Exception:
@@ -628,6 +638,102 @@ class FindingStatusUpdate(BaseModel):
     notes: str | None = None
 
 
+class BulkFindingStatusUpdate(BaseModel):
+    finding_ids: list[str] = Field(..., min_length=1, max_length=200)
+    status: str = Field(
+        ...,
+        description="Lifecycle status: new, confirmed, in_progress, fixed, accepted_risk, false_positive, reopened",
+    )
+    assigned_to: str | None = None
+    notes: str | None = None
+
+
+@router.patch("/{scan_id}/findings/bulk-status")
+@limiter.limit("30/minute")
+async def bulk_update_finding_status(
+    request: Request,
+    scan_id: str,
+    payload: BulkFindingStatusUpdate,
+    current_user: dict = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    """Bulk update lifecycle status for multiple findings within a tenant-owned scan."""
+    scan_res = await db.execute(
+        select(Scan).where(
+            Scan.id == scan_id,
+            Scan.organization_id == current_user["org"],
+        )
+    )
+    if not scan_res.scalar_one_or_none():
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Scan not found"
+        )
+
+    try:
+        new_status = validate_finding_status(payload.status)
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)
+        ) from exc
+
+    unique_ids = list(
+        dict.fromkeys(fid.strip() for fid in payload.finding_ids if fid.strip())
+    )
+    if not unique_ids:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="At least one finding_id is required.",
+        )
+
+    f_res = await db.execute(
+        select(Finding).where(
+            Finding.scan_id == scan_id,
+            Finding.id.in_(unique_ids),
+        )
+    )
+    findings = list(f_res.scalars().all())
+    if not findings:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="No matching findings found for this scan",
+        )
+
+    updated_items = []
+    for finding in findings:
+        apply_finding_status_transition(
+            finding,
+            new_status,
+            assigned_to=payload.assigned_to,
+            notes=payload.notes,
+        )
+        updated_items.append(_serialize_finding(finding))
+
+    await db.commit()
+
+    await log_audit_event(
+        db=db,
+        organization_id=current_user["org"],
+        user_id=current_user.get("sub"),
+        action="FINDING_BULK_STATUS_CHANGED",
+        resource_type="scan",
+        resource_id=scan_id,
+        details={
+            "finding_ids": [f.id for f in findings],
+            "updated_count": len(findings),
+            "new_status": new_status.value,
+            "assigned_to": payload.assigned_to,
+        },
+        ip_address=request.client.host if request.client else None,
+    )
+
+    return {
+        "scan_id": scan_id,
+        "updated_count": len(findings),
+        "status": new_status.value,
+        "findings": updated_items,
+    }
+
+
 @router.patch("/{scan_id}/findings/{finding_id}/status")
 @limiter.limit("60/minute")
 async def update_finding_status(
@@ -667,37 +773,19 @@ async def update_finding_status(
 
     # 3. Validate status
     try:
-        new_status = FindingStatus(payload.status.lower().strip())
-    except ValueError:
-        valid_statuses = [s.value for s in FindingStatus]
+        new_status = validate_finding_status(payload.status)
+    except ValueError as exc:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail=f"Invalid finding status '{payload.status}'. Allowed: {valid_statuses}",
-        )
+            detail=str(exc),
+        ) from exc
 
-    old_status = (
-        finding.status.value
-        if hasattr(finding.status, "value")
-        else str(finding.status)
+    old_status = apply_finding_status_transition(
+        finding,
+        new_status,
+        assigned_to=payload.assigned_to,
+        notes=payload.notes,
     )
-    finding.status = new_status
-    if payload.assigned_to is not None:
-        finding.assigned_to = payload.assigned_to
-    if payload.notes is not None:
-        finding.notes = payload.notes
-
-    if new_status in (
-        FindingStatus.fixed,
-        FindingStatus.accepted_risk,
-        FindingStatus.false_positive,
-    ):
-        finding.resolved_at = datetime.now(timezone.utc)
-    elif new_status in (
-        FindingStatus.new,
-        FindingStatus.in_progress,
-        FindingStatus.reopened,
-    ):
-        finding.resolved_at = None
 
     await db.commit()
     await db.refresh(finding)

@@ -1,16 +1,10 @@
 import { NextResponse } from "next/server";
 import { proxyToBackend, requireUserToken } from "@/lib/backend-proxy";
-import { isValidResourceId, safeJsonBody } from "@/lib/proxy-utils";
-
-const ALLOWED_FINDING_STATUSES = new Set([
-  "new",
-  "confirmed",
-  "in_progress",
-  "fixed",
-  "accepted_risk",
-  "false_positive",
-  "reopened",
-]);
+import {
+  isValidResourceId,
+  normalizeFindingStatus,
+  safeJsonBody,
+} from "@/lib/proxy-utils";
 
 export async function PATCH(
   req: Request,
@@ -35,9 +29,8 @@ export async function PATCH(
     return parsed.response;
   }
 
-  const rawStatus =
-    typeof parsed.data.status === "string" ? parsed.data.status.trim().toLowerCase() : "";
-  if (!ALLOWED_FINDING_STATUSES.has(rawStatus)) {
+  const normalizedStatus = normalizeFindingStatus(parsed.data.status);
+  if (!normalizedStatus) {
     return NextResponse.json({ error: "Invalid finding status" }, { status: 400 });
   }
 
@@ -46,7 +39,7 @@ export async function PATCH(
     {
       method: "PATCH",
       body: {
-        status: rawStatus,
+        status: normalizedStatus,
         ...(typeof parsed.data.assigned_to === "string"
           ? { assigned_to: parsed.data.assigned_to }
           : {}),

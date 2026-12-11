@@ -94,11 +94,13 @@ def run_scan_task(self, scan_id: str, target: str, org_id: str, **kwargs):
     from app.services.scanner_service import run_all_scans
 
     async def _execute():
-        from sqlalchemy import delete, select
+        from sqlalchemy import select
 
         import app.core.database as database_module
-        from app.models.finding import Finding
         from app.models.scan import Scan
+        from app.services.finding_lifecycle_service import (
+            persist_findings_with_lifecycle,
+        )
 
         job = ScanJobContract(
             scan_id=scan_id,
@@ -167,10 +169,14 @@ def run_scan_task(self, scan_id: str, target: str, org_id: str, **kwargs):
                 scan.stage = "completed"
                 scan.progress = 100
 
-                # Replace findings idempotently across retries
-                await db.execute(delete(Finding).where(Finding.scan_id == scan.id))
-                for f in findings:
-                    db.add(Finding.from_scan_result(scan.id, scan.target, f))
+                # Replace findings idempotently across retries with lifecycle continuity
+                await persist_findings_with_lifecycle(
+                    db,
+                    scan_id=scan.id,
+                    organization_id=org_id,
+                    target=scan.target,
+                    findings_data=findings,
+                )
 
                 await db.commit()
                 from app.core.observability import record_scan_observation
