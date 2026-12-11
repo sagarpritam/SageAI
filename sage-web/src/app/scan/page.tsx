@@ -42,30 +42,7 @@ export default function Home() {
 
   // Clean up timers and sockets on unmount
   useEffect(() => {
-    const handleCancelScan = async () => {
-    if (!scanId || cancelling) return;
-    setCancelling(true);
-    try {
-      await axios.post(`/api/scan/${encodeURIComponent(scanId)}/cancel`);
-      if (activeWsRef.current) {
-        activeWsRef.current.close();
-        activeWsRef.current = null;
-      }
-      if (pollTimerRef.current) {
-        clearTimeout(pollTimerRef.current);
-        pollTimerRef.current = null;
-      }
-      isPollingRef.current = false;
-      setScanState("idle");
-      setLogs((prev) => [...prev, "[-] Scan cancelled by user."]);
-    } catch {
-      setScanError("Failed to cancel scan. It may have already completed.");
-    } finally {
-      setCancelling(false);
-    }
-  };
-
-  return () => {
+    return () => {
       if (activeWsRef.current) {
         activeWsRef.current.close();
         activeWsRef.current = null;
@@ -450,7 +427,7 @@ export default function Home() {
         </div>
 
         {/* Live Hacker Mode Logs */}
-        {(scanState === "running" || scanState === "completed") && (
+        {(scanState === "running" || scanState === "completed" || logs.length > 0) && (
           <div className="w-full mb-16 transition-all duration-700">
             <h2 className="text-2xl font-black mb-6 flex items-center gap-2 border-b border-white/10 pb-4">
               <span className="text-emerald-500">_</span> Live Scan Feed
