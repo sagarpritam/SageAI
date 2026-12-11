@@ -139,7 +139,7 @@ def run_scan_task(self, scan_id: str, target: str, org_id: str, **kwargs):
                     scan_id=scan_id,
                     allow_active_probes=effective_active_probes,
                 )
-                findings = analyze_findings(raw_findings)
+                findings = analyze_findings(raw_findings, target=scan.target)
                 risk = calculate_risk(findings)
 
                 # Refresh scan record strictly scoped to tenant

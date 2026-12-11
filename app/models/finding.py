@@ -13,6 +13,11 @@ from sqlalchemy import Enum as SAEnum
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.database import Base
+from app.schemas.scan import (
+    FINDING_SCHEMA_VERSION,
+    compute_finding_fingerprint,
+    enrich_finding_contract,
+)
 from app.utils.helpers import generate_uuid, utc_now
 
 
@@ -75,6 +80,17 @@ class Finding(Base):
         Text, nullable=True
     )  # Raw request/response snippet
 
+    # Phase 2 standardized schema & deduplication metadata
+    fingerprint: Mapped[Optional[str]] = mapped_column(
+        String(64), nullable=True, index=True
+    )
+    schema_version: Mapped[Optional[str]] = mapped_column(
+        String(16), nullable=True, default=FINDING_SCHEMA_VERSION
+    )
+    source: Mapped[Optional[str]] = mapped_column(String(128), nullable=True)
+    evidence_type: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
+    confidence: Mapped[Optional[str]] = mapped_column(String(32), nullable=True)
+
     # Timestamps
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utc_now
@@ -88,14 +104,18 @@ class Finding(Base):
         cls, scan_id: str, target: str, data: dict[str, Any]
     ) -> "Finding":
         """Build a Finding row consistently from a normalized/raw scan finding dict."""
-        raw_evidence = data.get("evidence")
-        if raw_evidence is None and (data.get("missing_headers") or data.get("data")):
+        normalized = enrich_finding_contract(data, default_target=target)
+
+        raw_evidence = normalized.get("evidence")
+        if raw_evidence is None and (
+            normalized.get("missing_headers") or normalized.get("data")
+        ):
             raw_evidence = json.dumps(
                 {
                     k: v
                     for k, v in (
-                        ("missing_headers", data.get("missing_headers")),
-                        ("data", data.get("data")),
+                        ("missing_headers", normalized.get("missing_headers")),
+                        ("data", normalized.get("data")),
                     )
                     if v is not None
                 },
@@ -105,9 +125,9 @@ class Finding(Base):
             raw_evidence = json.dumps(raw_evidence, default=str)
 
         raw_remediation = (
-            data.get("remediation_steps")
-            or data.get("recommendation")
-            or data.get("remediation")
+            normalized.get("remediation_steps")
+            or normalized.get("recommendation")
+            or normalized.get("remediation")
         )
         if isinstance(raw_remediation, list):
             remediation_text = "\n".join(str(step) for step in raw_remediation)
@@ -116,17 +136,50 @@ class Finding(Base):
         else:
             remediation_text = None
 
-        cvss_raw = data.get("cvss_score")
+        cvss_raw = normalized.get("cvss_score")
         if cvss_raw is None:
-            cvss_raw = data.get("cvss")
+            cvss_raw = normalized.get("cvss")
+
+        sources_list = normalized.get("sources")
+        source_val = normalized.get("source")
+        if not source_val and isinstance(sources_list, list) and sources_list:
+            source_val = ",".join(str(s) for s in sources_list)
+
+        title = str(
+            normalized.get("title")
+            or normalized.get("name")
+            or normalized.get("type")
+            or "Unknown Vulnerability"
+        )
+        asset = str(
+            normalized.get("affected_asset") or normalized.get("target") or target
+        )
+        fp = normalized.get("fingerprint") or compute_finding_fingerprint(
+            str(normalized.get("type") or title),
+            asset,
+            title=title,
+        )
 
         return cls(
             scan_id=scan_id,
-            title=str(data.get("title") or data.get("type") or "Unknown Vulnerability"),
-            description=str(data.get("description") or data.get("detail") or ""),
-            severity=str(data.get("severity") or "Low").capitalize(),
+            title=title,
+            description=str(
+                normalized.get("description") or normalized.get("detail") or ""
+            ),
+            severity=str(normalized.get("severity") or "Low").capitalize(),
             cvss_score=float(cvss_raw) if cvss_raw is not None else 0.0,
-            asset_identified=str(data.get("target") or target),
+            asset_identified=asset,
             remediation_steps=remediation_text,
             evidence=str(raw_evidence) if raw_evidence is not None else None,
+            fingerprint=str(fp),
+            schema_version=str(
+                normalized.get("schema_version") or FINDING_SCHEMA_VERSION
+            ),
+            source=str(source_val) if source_val else None,
+            evidence_type=str(normalized.get("evidence_type"))
+            if normalized.get("evidence_type")
+            else None,
+            confidence=str(normalized.get("confidence"))
+            if normalized.get("confidence")
+            else None,
         )

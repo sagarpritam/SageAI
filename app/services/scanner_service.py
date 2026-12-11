@@ -1,20 +1,60 @@
+import contextlib
 import logging
+import re
 from datetime import datetime, timezone
+from urllib.parse import quote_plus
 
 import httpx
 
 from app.core.ssrf import SSRFBlockedError, create_safe_async_client
+from app.schemas.scan import enrich_finding_contract
 
 logger = logging.getLogger("sageai.scanner")
 
+_SQL_ERROR_PATTERNS: tuple[re.Pattern[str], ...] = (
+    re.compile(r"you have an error in your sql syntax", re.IGNORECASE),
+    re.compile(r"warning:\s*mysql", re.IGNORECASE),
+    re.compile(r"mysqli?_(?:fetch|query|connect|num_rows)", re.IGNORECASE),
+    re.compile(r"supplied argument is not a valid mysql", re.IGNORECASE),
+    re.compile(r"sqlite3?\.(?:operationalerror|databaseerror|warning)", re.IGNORECASE),
+    re.compile(r"sqlite error", re.IGNORECASE),
+    re.compile(r"pg_query\(", re.IGNORECASE),
+    re.compile(r"pg::syntaxerror", re.IGNORECASE),
+    re.compile(r"unterminated quoted string at or near", re.IGNORECASE),
+    re.compile(r"unclosed quotation mark after the character string", re.IGNORECASE),
+    re.compile(r"quoted string not properly terminated", re.IGNORECASE),
+    re.compile(r"ora-\d{4,5}:", re.IGNORECASE),
+    re.compile(r"sqlstate\[[0-9a-z]{5}\]", re.IGNORECASE),
+    re.compile(r"odbc sql server driver", re.IGNORECASE),
+    re.compile(r"microsoft ole db provider for sql server", re.IGNORECASE),
+)
 
-async def check_security_headers(target: str) -> dict | None:
+
+@contextlib.asynccontextmanager
+async def _managed_http_client(
+    client: httpx.AsyncClient | None = None, *, timeout: float = 10.0
+):
+    if client is not None:
+        yield client
+    else:
+        async with create_safe_async_client(
+            timeout=timeout, follow_redirects=True, verify=True
+        ) as safe_client:
+            yield safe_client
+
+
+def _append_query_param(target: str, key: str, value: str) -> str:
+    sep = "&" if "?" in target else "?"
+    return f"{target}{sep}{key}={quote_plus(value)}"
+
+
+async def check_security_headers(
+    target: str, *, client: httpx.AsyncClient | None = None
+) -> dict | None:
     """Check for missing security headers on the target URL."""
     try:
-        async with create_safe_async_client(
-            timeout=10.0, follow_redirects=True
-        ) as client:
-            response = await client.get(target)
+        async with _managed_http_client(client, timeout=10.0) as http:
+            response = await http.get(target)
 
         required_headers = [
             "Content-Security-Policy",
@@ -32,12 +72,25 @@ async def check_security_headers(target: str) -> dict | None:
         ]
 
         if missing:
-            return {
-                "type": "Missing Security Headers",
-                "description": f"The target is missing {len(missing)} recommended security headers.",
-                "severity": "Medium",
-                "missing_headers": missing,
-            }
+            return enrich_finding_contract(
+                {
+                    "type": "Missing Security Headers",
+                    "description": f"The target is missing {len(missing)} recommended security headers.",
+                    "severity": "Medium",
+                    "missing_headers": missing,
+                    "source": "http_scanner",
+                    "evidence_type": "confirmed_probe",
+                    "confidence": "confirmed",
+                    "affected_asset": target,
+                    "evidence": f"Missing HTTP headers on {target}: {', '.join(missing)}",
+                    "recommendation": (
+                        "Configure missing HTTP security headers ("
+                        + ", ".join(missing)
+                        + ") at the application or reverse proxy edge."
+                    ),
+                },
+                default_target=target,
+            )
         return None
     except SSRFBlockedError as e:
         logger.warning(f"Blocked unsafe redirect in security header check: {e}")
@@ -46,32 +99,44 @@ async def check_security_headers(target: str) -> dict | None:
         return None
 
 
-async def test_xss(target: str) -> dict | None:
-    """Test for reflected XSS vulnerability."""
+async def test_xss(
+    target: str, *, client: httpx.AsyncClient | None = None
+) -> dict | None:
+    """Test for reflected XSS using baseline comparison to avoid static/escaped false positives."""
     payloads = [
         "<script>alert('xss')</script>",
         '"><img src=x onerror=prompt(1)>',
         "'-prompt(8)-'",
     ]
 
-    import logging
-
-    logger = logging.getLogger("sageai.scanner")
-
     try:
-        async with create_safe_async_client(
-            timeout=10.0, follow_redirects=True, verify=True
-        ) as client:
-            for payload in payloads:
-                test_url = f"{target}{'&' if '?' in target else '?'}q={payload}"
-                response = await client.get(test_url)
+        async with _managed_http_client(client, timeout=10.0) as http:
+            baseline_resp = await http.get(
+                _append_query_param(target, "q", "sageai_benign_probe")
+            )
+            baseline_text = baseline_resp.text
 
-                if payload in response.text:
-                    return {
-                        "type": "Reflected XSS",
-                        "description": "The target reflects unsanitized script input back into the page.",
-                        "severity": "High",
-                    }
+            for payload in payloads:
+                test_url = _append_query_param(target, "q", payload)
+                response = await http.get(test_url)
+
+                if payload in response.text and payload not in baseline_text:
+                    return enrich_finding_contract(
+                        {
+                            "type": "Reflected XSS",
+                            "description": "The target reflects unsanitized script input back into the HTML response.",
+                            "severity": "High",
+                            "source": "xss_scanner",
+                            "evidence_type": "confirmed_probe",
+                            "confidence": "confirmed",
+                            "affected_asset": target,
+                            "evidence": f"GET {test_url} reflected unescaped payload: {payload}",
+                            "recommendation": (
+                                "Apply context-aware HTML output encoding and enforce a restrictive Content-Security-Policy."
+                            ),
+                        },
+                        default_target=target,
+                    )
     except SSRFBlockedError as e:
         logger.warning(f"Blocked unsafe redirect in XSS test for {target}: {e}")
         return None
@@ -85,8 +150,10 @@ async def test_xss(target: str) -> dict | None:
     return None
 
 
-async def test_sqli(target: str) -> dict | None:
-    """Test for basic SQL injection indicators."""
+async def test_sqli(
+    target: str, *, client: httpx.AsyncClient | None = None
+) -> dict | None:
+    """Test for error-based SQL injection using baseline diffing and SQL-engine error patterns."""
     payloads = [
         "' OR '1'='1",
         "1' ORDER BY 1--+",
@@ -94,37 +161,40 @@ async def test_sqli(target: str) -> dict | None:
         "1; WAITFOR DELAY '0:0:5'",
     ]
 
-    error_indicators = [
-        "sql syntax",
-        "mysql",
-        "sqlite",
-        "postgresql",
-        "ora-",
-        "warning",
-        "unclosed quotation",
-        "unterminated string",
-        "syntax error",
-    ]
-
-    import logging
-
-    logger = logging.getLogger("sageai.scanner")
-
     try:
-        async with create_safe_async_client(
-            timeout=10.0, follow_redirects=True, verify=True
-        ) as client:
-            for payload in payloads:
-                test_url = f"{target}{'&' if '?' in target else '?'}id={payload}"
-                response = await client.get(test_url)
+        async with _managed_http_client(client, timeout=10.0) as http:
+            baseline_resp = await http.get(_append_query_param(target, "id", "1"))
+            baseline_matches = {
+                idx
+                for idx, pattern in enumerate(_SQL_ERROR_PATTERNS)
+                if pattern.search(baseline_resp.text)
+            }
 
-                body_lower = response.text.lower()
-                if any(indicator in body_lower for indicator in error_indicators):
-                    return {
-                        "type": "SQL Injection",
-                        "description": "The target shows database error messages when injected with SQL payloads.",
-                        "severity": "Critical",
-                    }
+            for payload in payloads:
+                test_url = _append_query_param(target, "id", payload)
+                response = await http.get(test_url)
+
+                for idx, pattern in enumerate(_SQL_ERROR_PATTERNS):
+                    if idx in baseline_matches:
+                        continue
+                    match = pattern.search(response.text)
+                    if match:
+                        return enrich_finding_contract(
+                            {
+                                "type": "SQL Injection",
+                                "description": "The target returned a database-engine SQL syntax/error signature when probed.",
+                                "severity": "Critical",
+                                "source": "sqli_scanner",
+                                "evidence_type": "confirmed_probe",
+                                "confidence": "confirmed",
+                                "affected_asset": target,
+                                "evidence": f"GET {test_url} matched SQL error signature: {match.group(0)}",
+                                "recommendation": (
+                                    "Replace string-interpolated SQL with parameterized queries or prepared statements."
+                                ),
+                            },
+                            default_target=target,
+                        )
     except SSRFBlockedError as e:
         logger.warning(f"Blocked unsafe redirect in SQLi test for {target}: {e}")
         return None
@@ -254,7 +324,7 @@ async def run_all_scans(
     findings: list[dict] = []
     for result in http_results:
         if isinstance(result, dict):
-            item = dict(result)
+            item = enrich_finding_contract(result, default_target=target)
             item.setdefault("source", "http_scanner")
             item.setdefault("collected_at", collected_at)
             item.setdefault("evidence_type", "confirmed_probe")
@@ -268,7 +338,7 @@ async def run_all_scans(
         if isinstance(result_list, list):
             for entry in result_list:
                 if isinstance(entry, dict):
-                    item = dict(entry)
+                    item = enrich_finding_contract(entry, default_target=target)
                     item.setdefault("source", source_name)
                     item.setdefault("collected_at", collected_at)
                     item.setdefault("evidence_type", "confirmed_probe")
@@ -332,7 +402,7 @@ async def run_all_scans(
         elif isinstance(osint_item, list):
             for entry in osint_item:
                 if isinstance(entry, dict):
-                    tagged = dict(entry)
+                    tagged = enrich_finding_contract(entry, default_target=target)
                     tagged.setdefault("source", source_name)
                     tagged.setdefault("collected_at", osint_timestamp)
                     tagged.setdefault("evidence_type", "osint_enrichment")
@@ -342,20 +412,23 @@ async def run_all_scans(
         elif isinstance(osint_item, dict):
             if osint_item.get("status") == "success":
                 findings.append(
-                    {
-                        "type": "Identity Breach Intelligence",
-                        "description": f"Target appeared in {osint_item.get('total_breaches', 0)} breaches/leaks.",
-                        "severity": "High"
-                        if osint_item.get("total_breaches", 0) > 0
-                        else "Info",
-                        "module": "breach_intel",
-                        "source": source_name,
-                        "collected_at": osint_timestamp,
-                        "evidence_type": "osint_enrichment",
-                        "confidence": "inferred",
-                        "osint_coverage": coverage_label,
-                        "data": osint_item,
-                    }
+                    enrich_finding_contract(
+                        {
+                            "type": "Identity Breach Intelligence",
+                            "description": f"Target appeared in {osint_item.get('total_breaches', 0)} breaches/leaks.",
+                            "severity": "High"
+                            if osint_item.get("total_breaches", 0) > 0
+                            else "Info",
+                            "module": "breach_intel",
+                            "source": source_name,
+                            "collected_at": osint_timestamp,
+                            "evidence_type": "osint_enrichment",
+                            "confidence": "inferred",
+                            "osint_coverage": coverage_label,
+                            "data": osint_item,
+                        },
+                        default_target=target,
+                    )
                 )
 
     await _progress("done", 16, len(findings), status="complete")

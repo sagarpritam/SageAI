@@ -16,6 +16,7 @@ import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+import httpx
 from sqlalchemy import desc, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -23,6 +24,7 @@ from app.models.benchmarks import BenchmarkRunRecord
 from app.services.detection.attack_detector import AttackDetector
 from app.services.sagepatch.engine import validate_sandbox
 from app.services.sagepatch.sandbox_runner import run_ephemeral_test_sandbox
+from app.services.scanner_service import check_security_headers, test_sqli, test_xss
 from app.utils.helpers import generate_uuid, utc_now
 from sageai_cli.main import scan_local_directory
 
@@ -225,6 +227,163 @@ _SUITE_RUNNERS = {
     "swe_bench_security": evaluate_swe_bench_security,
 }
 
+WEB_SCANNER_CORPUS: List[Dict[str, Any]] = [
+    {
+        "id": "WEB-HDR-01",
+        "probe": "headers",
+        "vulnerable": True,
+        "headers": {"content-type": "text/html"},
+        "body": "<html><body>Missing security headers</body></html>",
+    },
+    {
+        "id": "WEB-HDR-02",
+        "probe": "headers",
+        "vulnerable": False,
+        "headers": {
+            "Content-Security-Policy": "default-src 'self'",
+            "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+            "X-Frame-Options": "DENY",
+            "X-Content-Type-Options": "nosniff",
+            "X-XSS-Protection": "1; mode=block",
+            "Referrer-Policy": "strict-origin-when-cross-origin",
+        },
+        "body": "<html><body>Hardened headers</body></html>",
+    },
+    {
+        "id": "WEB-XSS-01",
+        "probe": "xss",
+        "vulnerable": True,
+        "headers": {"content-type": "text/html"},
+        "reflect_unescaped_param": "q",
+    },
+    {
+        "id": "WEB-XSS-02",
+        "probe": "xss",
+        "vulnerable": False,
+        "headers": {"content-type": "text/html"},
+        "reflect_escaped_param": "q",
+    },
+    {
+        "id": "WEB-XSS-03",
+        "probe": "xss",
+        "vulnerable": False,
+        "headers": {"content-type": "text/html"},
+        "body": "<html><script>alert('xss')</script><p>Static banner</p></html>",
+    },
+    {
+        "id": "WEB-SQL-01",
+        "probe": "sqli",
+        "vulnerable": True,
+        "sql_error": "You have an error in your SQL syntax; check the manual that corresponds to your MySQL server",
+    },
+    {
+        "id": "WEB-SQL-02",
+        "probe": "sqli",
+        "vulnerable": True,
+        "sql_error": 'sqlite3.OperationalError: unrecognized token: "\'"',
+    },
+    {
+        "id": "WEB-SQL-03",
+        "probe": "sqli",
+        "vulnerable": True,
+        "sql_error": 'ERROR: unterminated quoted string at or near "\'" (SQLSTATE[42601])',
+    },
+    {
+        "id": "WEB-SQL-04",
+        "probe": "sqli",
+        "vulnerable": False,
+        "body": "<html><body>Warning: scheduled MySQL maintenance tonight; syntax error FAQ resolved.</body></html>",
+    },
+    {
+        "id": "WEB-SQL-05",
+        "probe": "sqli",
+        "vulnerable": False,
+        "inject_body": "<html><body>Invalid numeric identifier supplied.</body></html>",
+        "body": "<html><body>Item details</body></html>",
+    },
+]
+
+
+async def evaluate_web_scanner_corpus() -> Dict[str, Any]:
+    """Evaluate core web/HTTP scanners (headers, XSS, SQLi) on a controlled corpus."""
+    import html as html_lib
+
+    t0 = time.perf_counter()
+    tp = fp = fn = tn = 0
+
+    for case in WEB_SCANNER_CORPUS:
+        case_url = f"https://corpus.example.test/{case['id'].lower()}"
+
+        def _handler(request: httpx.Request, current=case) -> httpx.Response:
+            params = dict(request.url.params)
+            if "reflect_unescaped_param" in current:
+                val = params.get(current["reflect_unescaped_param"], "")
+                return httpx.Response(
+                    200,
+                    headers=current.get("headers", {}),
+                    text=f"<html><body>Results for: {val}</body></html>",
+                )
+            if "reflect_escaped_param" in current:
+                val = params.get(current["reflect_escaped_param"], "")
+                return httpx.Response(
+                    200,
+                    headers=current.get("headers", {}),
+                    text=f"<html><body>Results for: {html_lib.escape(val)}</body></html>",
+                )
+            if "sql_error" in current:
+                id_val = params.get("id", "1")
+                if any(ch in id_val for ch in ("'", '"', ";", "UNION")):
+                    return httpx.Response(500, text=current["sql_error"])
+                return httpx.Response(200, text="<html><body>OK</body></html>")
+            id_val = params.get("id", "1")
+            if "inject_body" in current and any(
+                ch in id_val for ch in ("'", '"', ";", "UNION")
+            ):
+                return httpx.Response(400, text=current["inject_body"])
+            return httpx.Response(
+                200,
+                headers=current.get("headers", {}),
+                text=current.get("body", "<html><body>OK</body></html>"),
+            )
+
+        transport = httpx.MockTransport(_handler)
+        async with httpx.AsyncClient(transport=transport) as corpus_client:
+            if case["probe"] == "headers":
+                hit = await check_security_headers(case_url, client=corpus_client)
+            elif case["probe"] == "xss":
+                hit = await test_xss(case_url, client=corpus_client)
+            else:
+                hit = await test_sqli(case_url, client=corpus_client)
+
+        detected = isinstance(hit, dict) and not hit.get("error")
+        if case["vulnerable"] and detected:
+            tp += 1
+        elif case["vulnerable"] and not detected:
+            fn += 1
+        elif not case["vulnerable"] and detected:
+            fp += 1
+        else:
+            tn += 1
+
+    duration_s = max(time.perf_counter() - t0, 0.001)
+    precision, recall, f1 = _score_classification(tp, fp, fn)
+    fpr = round(fp / max(fp + tn, 1), 4)
+    return {
+        "suite_name": "web_scanner_corpus",
+        "corpus_version": "1.0",
+        "total_cases": len(WEB_SCANNER_CORPUS),
+        "true_positives": tp,
+        "true_negatives": tn,
+        "false_positives": fp,
+        "false_negatives": fn,
+        "false_positive_rate": fpr,
+        "precision": precision,
+        "recall": recall,
+        "f1_score": f1,
+        "mttr_seconds": round(duration_s / len(WEB_SCANNER_CORPUS), 4),
+        "patch_compile_pass_rate": 1.0,
+    }
+
 
 async def run_security_benchmarks(
     db: Optional[AsyncSession] = None,
@@ -236,10 +395,13 @@ async def run_security_benchmarks(
     now = utc_now()
 
     for name in selected:
-        runner = _SUITE_RUNNERS.get(name)
-        if not runner:
-            continue
-        metrics = runner()
+        if name == "web_scanner_corpus":
+            metrics = await evaluate_web_scanner_corpus()
+        else:
+            runner = _SUITE_RUNNERS.get(name)
+            if not runner:
+                continue
+            metrics = runner()
         results.append(metrics)
         if db is not None:
             db.add(

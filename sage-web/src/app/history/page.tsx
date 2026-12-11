@@ -35,6 +35,7 @@ const statusColors: Record<string, string> = {
 interface DiffFinding {
   title: string;
   severity: string;
+  fingerprint?: string | null;
 }
 
 interface ScanDiffResult {
@@ -145,6 +146,7 @@ export default function HistoryPage() {
       const headList = Array.isArray(headRes.data) ? headRes.data : [];
 
       const keyOf = (f: DiffFinding) =>
+        f.fingerprint ||
         `${(f.title || "").trim().toLowerCase()}::${(f.severity || "").trim().toLowerCase()}`;
       const baseKeys = new Set(baseList.map(keyOf));
       const headKeys = new Set(headList.map(keyOf));

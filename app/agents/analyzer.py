@@ -11,6 +11,7 @@ from typing import Any, Dict, List, Literal, Optional
 
 from pydantic import BaseModel, Field
 
+from app.schemas.scan import enrich_finding_contract
 from app.services.ai_service import call_llm
 
 logger = logging.getLogger(__name__)
@@ -48,17 +49,18 @@ class AnalyzerResponse(BaseModel):
     findings: List[AnalyzedFinding]
 
 
-def deduplicate_findings(raw_findings: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """Deduplicate findings across scanners/OSINT while preserving source attribution."""
-    deduped: Dict[tuple[str, str], Dict[str, Any]] = {}
+def deduplicate_findings(
+    raw_findings: List[Dict[str, Any]], *, target: str = ""
+) -> List[Dict[str, Any]]:
+    """Deduplicate findings using stable fingerprints while preserving source provenance."""
+    deduped: Dict[str, Dict[str, Any]] = {}
     for item in raw_findings:
-        title = str(item.get("name") or item.get("type") or "Unknown").strip()
-        desc = str(item.get("description") or "").strip().lower()
-        key = (title.lower(), desc[:160])
+        enriched = enrich_finding_contract(item, default_target=target)
+        key = str(enriched["fingerprint"])
 
-        source = str(item.get("source") or item.get("module") or "scanner")
+        source = str(enriched.get("source") or enriched.get("module") or "scanner")
         if key not in deduped:
-            copy = dict(item)
+            copy = dict(enriched)
             existing_sources = list(copy.get("sources") or [])
             if source not in existing_sources:
                 existing_sources.append(source)
@@ -71,11 +73,22 @@ def deduplicate_findings(raw_findings: List[Dict[str, Any]]) -> List[Dict[str, A
                 sources.append(source)
             existing["sources"] = sources
 
+            # Promote confirmed probe provenance when merging with inferred OSINT detections
+            if enriched.get("confidence") == "confirmed" or (
+                enriched.get("evidence_type") == "confirmed_probe"
+            ):
+                existing["confidence"] = "confirmed"
+                existing["evidence_type"] = "confirmed_probe"
+            if not existing.get("evidence") and enriched.get("evidence"):
+                existing["evidence"] = enriched["evidence"]
+
             # Keep highest reported severity when merging duplicate detections
             cur_sev = str(existing.get("severity") or "info").lower()
-            new_sev = str(item.get("severity") or "info").lower()
+            new_sev = str(enriched.get("severity") or "info").lower()
             if _SEVERITY_RANK.get(new_sev, 0) > _SEVERITY_RANK.get(cur_sev, 0):
-                existing["severity"] = item.get("severity", existing.get("severity"))
+                existing["severity"] = enriched.get(
+                    "severity", existing.get("severity")
+                )
 
     return list(deduped.values())
 
@@ -108,7 +121,9 @@ def _fallback_analysis(raw_findings: List[Dict[str, Any]]) -> List[Dict[str, Any
     return [_build_fallback_item(f) for f in raw_findings]
 
 
-def analyze_findings(raw_findings: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+def analyze_findings(
+    raw_findings: List[Dict[str, Any]], *, target: str = ""
+) -> List[Dict[str, Any]]:
     """Deduplicate and analyze raw vulnerability findings using schema-validated AI.
 
     Preserves underlying raw evidence, marks AI output as advisory, and falls back
@@ -117,7 +132,7 @@ def analyze_findings(raw_findings: List[Dict[str, Any]]) -> List[Dict[str, Any]]
     if not raw_findings:
         return []
 
-    unique_findings = deduplicate_findings(raw_findings)
+    unique_findings = deduplicate_findings(raw_findings, target=target)
     logger.info(
         "Starting AI Analyzer Agent — %d unique finding(s) (from %d raw)",
         len(unique_findings),

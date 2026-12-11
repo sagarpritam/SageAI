@@ -20,11 +20,13 @@ from app.models.finding import Finding, FindingStatus
 from app.models.organization import Organization
 from app.models.scan import Scan
 from app.schemas.scan import (
+    FINDING_SCHEMA_VERSION,
     RiskSummary,
     ScanListItem,
     ScanRequest,
     ScanResponse,
     Vulnerability,
+    compute_finding_fingerprint,
 )
 from app.services.asset_inventory.verification_service import (
     extract_target_domain,
@@ -222,7 +224,7 @@ async def create_scan(
         )
 
         # Pass raw reconnaissance data to the AI agent to determine actual exploitability
-        findings_data = analyze_findings(raw_findings)
+        findings_data = analyze_findings(raw_findings, target=target_url)
 
         risk = calculate_risk(findings_data)
 
@@ -495,6 +497,32 @@ async def get_scan_report(
     }
 
 
+def _serialize_finding(f: Finding) -> dict[str, Any]:
+    return {
+        "id": f.id,
+        "schema_version": f.schema_version or FINDING_SCHEMA_VERSION,
+        "fingerprint": f.fingerprint
+        or compute_finding_fingerprint(f.title, f.asset_identified or ""),
+        "title": f.title,
+        "description": f.description,
+        "severity": f.severity.value
+        if hasattr(f.severity, "value")
+        else str(f.severity),
+        "cvss_score": f.cvss_score,
+        "status": f.status.value if hasattr(f.status, "value") else str(f.status),
+        "assigned_to": f.assigned_to,
+        "resolved_at": f.resolved_at.isoformat() if f.resolved_at else None,
+        "notes": f.notes,
+        "asset_identified": f.asset_identified,
+        "source": f.source,
+        "evidence_type": f.evidence_type,
+        "confidence": f.confidence,
+        "remediation_steps": f.remediation_steps,
+        "evidence": f.evidence,
+        "created_at": f.created_at,
+    }
+
+
 @router.get("/{scan_id}/findings", response_model=list[dict])
 @limiter.limit("60/minute")
 async def get_scan_findings(
@@ -526,26 +554,69 @@ async def get_scan_findings(
     )
     findings = f_result.scalars().all()
 
-    return [
-        {
-            "id": f.id,
-            "title": f.title,
-            "description": f.description,
-            "severity": f.severity.value
-            if hasattr(f.severity, "value")
-            else str(f.severity),
-            "cvss_score": f.cvss_score,
-            "status": f.status.value if hasattr(f.status, "value") else str(f.status),
-            "assigned_to": f.assigned_to,
-            "resolved_at": f.resolved_at.isoformat() if f.resolved_at else None,
-            "notes": f.notes,
-            "asset_identified": f.asset_identified,
-            "remediation_steps": f.remediation_steps,
-            "evidence": f.evidence,
-            "created_at": f.created_at,
-        }
-        for f in findings
-    ]
+    return [_serialize_finding(f) for f in findings]
+
+
+@router.get("/{scan_id}/diff/{other_scan_id}")
+@limiter.limit("60/minute")
+async def compare_scans_by_fingerprint(
+    request: Request,
+    scan_id: str,
+    other_scan_id: str,
+    current_user: dict = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    """Compare two org-scoped scans using stable finding fingerprints."""
+    scans_res = await db.execute(
+        select(Scan).where(
+            Scan.id.in_([scan_id, other_scan_id]),
+            Scan.organization_id == current_user["org"],
+        )
+    )
+    found_scans = {s.id: s for s in scans_res.scalars().all()}
+    if scan_id not in found_scans or other_scan_id not in found_scans:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="One or both scans not found",
+        )
+
+    base_rows = (
+        (await db.execute(select(Finding).where(Finding.scan_id == scan_id).limit(500)))
+        .scalars()
+        .all()
+    )
+    head_rows = (
+        (
+            await db.execute(
+                select(Finding).where(Finding.scan_id == other_scan_id).limit(500)
+            )
+        )
+        .scalars()
+        .all()
+    )
+
+    base_map = {
+        (_serialize_finding(f)["fingerprint"]): _serialize_finding(f) for f in base_rows
+    }
+    head_map = {
+        (_serialize_finding(f)["fingerprint"]): _serialize_finding(f) for f in head_rows
+    }
+
+    added = [v for k, v in head_map.items() if k not in base_map]
+    resolved = [v for k, v in base_map.items() if k not in head_map]
+    unchanged = [v for k, v in head_map.items() if k in base_map]
+
+    return {
+        "schema_version": FINDING_SCHEMA_VERSION,
+        "baseline_scan_id": scan_id,
+        "target_scan_id": other_scan_id,
+        "added_count": len(added),
+        "resolved_count": len(resolved),
+        "unchanged_count": len(unchanged),
+        "added": added,
+        "resolved": resolved,
+        "unchanged": unchanged,
+    }
 
 
 class FindingStatusUpdate(BaseModel):
