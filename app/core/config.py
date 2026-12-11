@@ -87,6 +87,7 @@ class Settings(BaseSettings):
     DEBUG: bool = False
     SAGEAI_ENABLE_EXPERIMENTAL: bool = False
     SAGEAI_ENABLE_LABS: bool = False
+    SAGEAI_ENABLE_SAGESTRIKE: bool = False
 
     @property
     def experimental_routes_enabled(self) -> bool:
@@ -103,6 +104,14 @@ class Settings(BaseSettings):
         if raw is not None:
             return raw.strip().lower() in ("true", "1", "yes", "on")
         return self.SAGEAI_ENABLE_LABS
+
+    @property
+    def sagestrike_enabled(self) -> bool:
+        """Enable standalone SageStrike exploit component (default: False)."""
+        raw = os.getenv("SAGEAI_ENABLE_SAGESTRIKE")
+        if raw is not None:
+            return raw.strip().lower() in ("true", "1", "yes", "on")
+        return self.SAGEAI_ENABLE_SAGESTRIKE
 
     @field_validator("DEBUG", mode="before")
     @classmethod

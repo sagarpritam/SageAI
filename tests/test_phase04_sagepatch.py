@@ -630,3 +630,126 @@ async def test_sagepatch_emits_audit_events(client, db_session):
     assert "PATCH_PROPOSED" in actions
     assert "PATCH_REJECTED" in actions
     assert "PATCH_APPROVED" in actions
+
+
+@pytest.mark.asyncio
+async def test_autofix_run_and_ci_gate_queue_proposals_without_unapproved_pr(
+    client, db_session
+):
+    """POST /autofix/run and CI Gate always queue RemediationPatch proposals for human approval."""
+    from app.core.encryption import encrypt
+    from app.services.ci_gate_service import execute_ci_gate_loop
+    from app.services.tools.github_pr_tool import GitHubPRTool
+
+    headers, org_name, _ = await get_test_tenant(client, "proposal_gate")
+    org = (
+        await db_session.execute(
+            select(Organization).where(Organization.name == org_name)
+        )
+    ).scalar_one()
+    org.github_token_encrypted = encrypt("ghp_dummy_token_only")
+    org.ci_auto_remediate = True
+    await db_session.commit()
+
+    fake_patch_result = {
+        "file_path": "app/service.py",
+        "original_code": "def check(a):\n    return a == 'secret'\n",
+        "patched_code": "import hmac\n\ndef check(a: str):\n    return hmac.compare_digest(a, 'secret')\n",
+        "vulnerability": {
+            "type": "B105",
+            "severity": "HIGH",
+            "test_id": "B105",
+            "issue_text": "Hardcoded secret comparison",
+            "line": 2,
+        },
+        "guardrail_result": {"approved": True, "lines_changed": 3, "reasons": []},
+    }
+
+    with (
+        patch(
+            "app.services.tools.sast_scanner.SASTScanner.run",
+            new=AsyncMock(
+                return_value={
+                    "findings": [
+                        {
+                            "file": "app/service.py",
+                            "test_name": "B105",
+                            "severity": "HIGH",
+                        }
+                    ]
+                }
+            ),
+        ),
+        patch(
+            "app.services.agent.developer_agent.DeveloperAgent.generate_patch",
+            new=AsyncMock(return_value=fake_patch_result),
+        ),
+        patch(
+            "app.services.integrations.github_service.GitHubService.create_branch",
+            new_callable=AsyncMock,
+        ) as mock_branch,
+        patch(
+            "app.services.integrations.github_service.GitHubService.commit_file",
+            new_callable=AsyncMock,
+        ) as mock_commit,
+        patch(
+            "app.services.integrations.github_service.GitHubService.create_pull_request",
+            new_callable=AsyncMock,
+        ) as mock_pr,
+    ):
+        run_res = await client.post(
+            "/autofix/run",
+            headers=headers,
+            json={"repository": "sec-org/sample-app", "branch": "main"},
+        )
+        assert run_res.status_code == 200, run_res.text
+        run_body = run_res.json()
+        assert run_body["status"] == "proposed_for_review"
+        assert run_body["human_approval_required"] is True
+        assert run_body["fix_results"]["pull_requests"] == []
+        assert len(run_body["fix_results"]["proposed_patches"]) == 1
+        assert mock_branch.await_count == 0
+        assert mock_commit.await_count == 0
+        assert mock_pr.await_count == 0
+
+        # CI Gate auto-remediation also queues proposals without creating unapproved PRs
+        gate_out = await execute_ci_gate_loop(
+            db=db_session,
+            org=org,
+            repository="sec-org/sample-app",
+            commit_sha="deadbeef1234",
+            branch="main",
+            pr_number=12,
+            provided_findings=[
+                {
+                    "severity": "CRITICAL",
+                    "type": "B105",
+                    "test_name": "B105",
+                    "file": "app/service.py",
+                    "line": 2,
+                    "title": "Hardcoded secret comparison",
+                }
+            ],
+            trigger_autofix=True,
+        )
+        assert gate_out["remediation"]["human_approval_required"] is True
+        assert gate_out["remediation"]["pull_requests"] == []
+        assert len(gate_out["remediation"]["proposed_patches"]) == 1
+        assert "awaiting human approval" in gate_out["pr_comment_markdown"]
+        assert mock_branch.await_count == 0
+        assert mock_commit.await_count == 0
+        assert mock_pr.await_count == 0
+
+    # Calling GitHubPRTool with propose_only=False without human_approved=True fails closed
+    direct_res = await GitHubPRTool().run(
+        "sec-org/sample-app",
+        github_token="ghp_dummy_token_only",
+        findings=[{"file": "app/service.py", "test_name": "B105"}],
+        propose_only=False,
+    )
+    assert direct_res["human_approval_required"] is True
+    assert "prohibited" in direct_res["error"].lower()
+
+    logs_res = await client.get("/org/audit-logs?limit=20", headers=headers)
+    assert logs_res.status_code == 200
+    assert "AUTOFIX_PROPOSALS_QUEUED" in {e["action"] for e in logs_res.json()}

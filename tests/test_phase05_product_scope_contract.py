@@ -47,9 +47,10 @@ EXPECTED_PUBLIC_PATHS = {
 
 
 def test_settings_field_defaults_disable_experimental_and_labs():
-    """Experimental research and Frontier Labs routers must default to False in config."""
+    """Experimental research, Frontier Labs, and SageStrike must default to False in config."""
     assert Settings.model_fields["SAGEAI_ENABLE_EXPERIMENTAL"].default is False
     assert Settings.model_fields["SAGEAI_ENABLE_LABS"].default is False
+    assert Settings.model_fields["SAGEAI_ENABLE_SAGESTRIKE"].default is False
 
     dashboard_tsx = (
         ROOT / "sage-web" / "src" / "app" / "dashboard" / "page.tsx"

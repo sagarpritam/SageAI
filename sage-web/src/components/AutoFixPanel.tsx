@@ -1231,6 +1231,8 @@ export function AutoFixPanel() {
                 <p className="text-sm font-bold text-white">
                   {result.status === "clean"
                     ? "No Vulnerabilities Found 🎉"
+                    : result.status === "proposed_for_review"
+                    ? "Remediation Proposals Queued for Human Approval"
                     : "Auto-Fix Scan Completed"}
                 </p>
               </div>

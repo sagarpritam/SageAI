@@ -126,13 +126,18 @@ def build_pr_comment_markdown(
         f"| {counts['critical']} | {counts['high']} | {counts['medium']} | {counts['low']} | {evaluation['total_violations']} |",
         "",
     ]
-    if remediation_result and remediation_result.get("pull_requests"):
-        pr_links = ", ".join(
-            pr.get("url", "")
-            for pr in remediation_result["pull_requests"]
-            if pr.get("url")
+    if remediation_result and remediation_result.get("proposed_patches"):
+        lines.append(
+            f"- **SagePatch Proposals Queued:** {len(remediation_result['proposed_patches'])} "
+            "candidate patch(es) awaiting human approval in the Review Queue"
         )
-        lines.append(f"- **SagePatch Auto-PRs:** {pr_links}")
+    elif remediation_result and remediation_result.get("pull_requests"):
+        pr_links = ", ".join(
+            pr.get("url", "") if isinstance(pr, dict) else str(pr)
+            for pr in remediation_result["pull_requests"]
+            if (pr.get("url") if isinstance(pr, dict) else pr)
+        )
+        lines.append(f"- **SagePatch Approved PRs:** {pr_links}")
     lines.append(
         f"- **1-Click Action:** [Generate Verified SagePatch Fixes]({patch_cta})"
     )
@@ -299,7 +304,7 @@ async def execute_ci_gate_loop(
 
     if should_autofix and evaluation["violations"]:
         logger.info(
-            f"CI Gate failed for {repository}@{commit_sha}. Triggering SagePatch auto-remediation..."
+            f"CI Gate failed for {repository}@{commit_sha}. Queuing SagePatch proposals..."
         )
         pr_tool = GitHubPRTool()
         try:
@@ -309,9 +314,12 @@ async def execute_ci_gate_loop(
                 findings=evaluation["violations"][:5],
                 branch=branch,
                 org_id=org.id,
+                db=db,
+                requested_by=f"ci-gate:{commit_sha[:8]}",
+                propose_only=True,
             )
         except Exception as e:
-            logger.error(f"SagePatch auto-remediation error: {e}")
+            logger.error(f"SagePatch proposal generation error: {e}")
             remediation_result = {"error": str(e)}
 
     # 4. Multi-channel Alerting
@@ -323,8 +331,16 @@ async def execute_ci_gate_loop(
             f"Findings: {evaluation['counts']['critical']} Critical, "
             f"{evaluation['counts']['high']} High, {evaluation['counts']['medium']} Medium."
         )
-        if remediation_result and remediation_result.get("pull_requests"):
-            fix_urls = [pr["url"] for pr in remediation_result["pull_requests"]]
+        if remediation_result and remediation_result.get("proposed_patches"):
+            details += (
+                f"\n🛠️ SagePatch queued {len(remediation_result['proposed_patches'])} "
+                "remediation proposal(s) awaiting human approval."
+            )
+        elif remediation_result and remediation_result.get("pull_requests"):
+            fix_urls = [
+                pr["url"] if isinstance(pr, dict) else str(pr)
+                for pr in remediation_result["pull_requests"]
+            ]
             details += f"\n🛠️ SagePatch opened remediation PR: {', '.join(fix_urls)}"
 
         await dispatch_security_alert(

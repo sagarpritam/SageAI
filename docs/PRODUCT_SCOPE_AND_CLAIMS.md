@@ -51,3 +51,15 @@ Live per-deployment metrics are exposed dynamically at `GET /health` (summary) a
 | "100% zero false-positive detection" / "100% autonomous mitigation" | `README.md` | `app/services/deception/honeypot_service.py`, `app/services/simulation/cyber_range_simulator.py` | Unit tests with synthetic fixtures only | **Qualified (`experimental`)** | Synthetic unit assertions do not constitute production detection precision guarantees; modules gated off by default | `security-research` |
 | Wave 2–10 hardware enclaves, ZKP Groth16, ICS/SCADA micro-firewall, post-quantum VPN | `README.md`, `CHANGELOG.md` | `app/routers/zkp_routes.py`, `app/routers/industrial_scada_routes.py`, `app/routers/kyber_mesh_vpn_routes.py`, etc. | `tests/test_wave2*` – `tests/test_wave10*`, `tests/test_pqc_migration.py` | **Qualified (`experimental`)** | Simulation/protocol-model prototypes, not certified hardware/SCADA/ZK deployments; disabled by default (`SAGEAI_ENABLE_EXPERIMENTAL=false`) | `security-research` |
 | Wave 11–104 conceptual systems (e.g. warp anomalies, micro-singularities, planetary GW power dispatch) | `README.md`, `CHANGELOG.md` | `app/routers/wave101_routes.py` – `wave104_routes.py`, etc. | `tests/test_wave11*` – `tests/test_wave104*` | **Unverified Conceptual Sandbox (`experimental`)** | Non-physical mathematical/conceptual API simulations kept only for legacy compatibility; disabled by default (`SAGEAI_ENABLE_LABS=false`) | `frontier-labs` |
+
+---
+
+## 4. SageStrike Isolation & Human-Approval Governance
+
+- **SageStrike Component Decision (`sagestrike/`):** Excluded from the default core SaaS scanner (`core-supported`) and maintained strictly as a **separately governed opt-in component** (`SAGEAI_ENABLE_SAGESTRIKE=false` by default in `app/core/config.py`, `docker-compose.prod.yml`, and `.github/workflows/deploy.yml`).
+- **SageStrike Isolation & Release Gates:**
+  1. Isolated container/runtime definition under `sagestrike/Dockerfile` and `sagestrike/docker-compose.yml` rather than shared core request paths.
+  2. Fail-closed runtime policy (`sagestrike/exploit_engine.py`): disabled unless `SAGEAI_ENABLE_SAGESTRIKE=true` (or `enabled=True`), `authorized=True`, `allow_active_payloads=True`, exact non-wildcard target entry in `authorized_scope`, and public-IP SSRF/DNS check pass (`tests/test_phase01_sagestrike_scope_gate.py`).
+- **Human-Approved Remediation Policy (`app/routers/autofix_routes.py`, `app/services/tools/github_pr_tool.py`, `app/services/ci_gate_service.py`):**
+  - All remediation paths (`POST /autofix/propose`, `POST /autofix/run`, and CI Gate remediation triggers) default strictly to `propose_only=True`, queuing validated candidates into `RemediationPatch` (`status="proposed"`).
+  - Creating GitHub branches, commits, or Pull Requests requires explicit human review (`POST /autofix/patches/{id}/approve`) by an `admin`, `reviewer`, or `lead` role with immutable `AuditLog` tracking.

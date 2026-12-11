@@ -442,7 +442,7 @@ async def run_autofix(
 
     findings_to_fix = findings[: payload.max_fixes]
 
-    # Step 2 & 3: Run GitHub PR tool
+    # Step 2: Queue validated candidate patches for human approval (never auto-PR)
     pr_tool = GitHubPRTool()
     fix_results = await pr_tool.run(
         payload.repository,
@@ -450,10 +450,33 @@ async def run_autofix(
         findings=findings_to_fix,
         branch=payload.branch,
         org_id=org_id,
+        db=db,
+        requested_by=current_user.get("sub", "admin"),
+        propose_only=True,
+    )
+
+    await log_audit_event(
+        db=db,
+        organization_id=org_id,
+        user_id=current_user.get("sub"),
+        action="AUTOFIX_PROPOSALS_QUEUED",
+        resource_type="repository",
+        resource_id=payload.repository,
+        details={
+            "branch": payload.branch,
+            "findings_count": len(findings_to_fix),
+            "proposed_count": len(fix_results.get("proposed_patches", [])),
+        },
+        ip_address=request.client.host if request.client else None,
     )
 
     return {
-        "status": "completed",
+        "status": "proposed_for_review",
+        "human_approval_required": True,
+        "message": (
+            f"Queued {len(fix_results.get('proposed_patches', []))} candidate patch(es) "
+            "in the Review Queue for explicit human approval."
+        ),
         "scan_results": scan_results,
         "fix_results": fix_results,
     }
