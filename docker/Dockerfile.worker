@@ -66,5 +66,4 @@ USER sageai
 HEALTHCHECK --interval=30s --timeout=10s --retries=3 \
   CMD python -c "from app.tasks import celery_app; pong = celery_app.control.ping(timeout=3.0); raise SystemExit(0 if pong else 1)"
 
-ENTRYPOINT ["celery", "-A", "app.worker", "worker"]
-CMD ["--loglevel=info", "-c", "4", "-Q", "celery,scans,deep_scans"]
+CMD ["celery", "-A", "app.worker", "worker", "--loglevel=info", "-c", "4", "-Q", "celery,scans,deep_scans"]
