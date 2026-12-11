@@ -75,15 +75,25 @@ Required frontend environment variables:
 
 ## 4. Verification, Backups, Migrations & Rollback
 
-### Backup & Migration Verification
-Run before and after schema upgrades:
+### Backup, Restore & Migration Rollback Gate
+Run before and after schema upgrades (also enforced in `.github/workflows/ci.yml`):
 ```bash
-python scripts/verify_backup_and_migrations.py
+python scripts/verify_backup_and_migrations.py --run-migration-drill
 ```
 This verifies:
-- `alembic current` matches `alembic heads` (currently `e6f7a8b9c0d1`+)
-- Database backup & restore integrity on SQLite/PostgreSQL targets
-- Migration idempotency
+- `alembic upgrade head` + `alembic check` on a clean database (zero ORM drift)
+- Row-level database backup snapshot & restore integrity (`PRAGMA integrity_check` + sentinel row recovery)
+- Clean migration rollback (`alembic downgrade -1`) and idempotent re-upgrade (`alembic upgrade head && alembic check`)
+
+### Readiness Probes, Structured Metrics & Alert Runbook
+- `GET /health/ready` (`GET /health/db`): database connection & latency probe.
+- `GET /health/worker`: Celery/Redis broker connectivity (`execution_mode`: `celery_broker` vs `local_async_fallback`), active worker count, and pending DLQ count.
+- `GET /metrics/operations` (authenticated): exposes `scan_fleet.queue_delay_ms` (`p50`, `p95`, `avg`), `duration_ms`, `error_rate`, `total_retries`, `osint_source_coverage`, `cost_per_scan_usd`, and evaluated `alerts.active`:
+  - `dlq_pending_alert`: Inspect via `GET /ops/dlq` (admin) and replay transient failures via `POST /ops/dlq/{job_id}/replay`.
+  - `scan_error_rate_high` (`> 25%` across `>= 4` finished scans): Check worker logs, SSRF/DNS resolver health, and `/health/worker`.
+  - `queue_backlog_high` (`>= 25` queued scans): Scale Celery workers (`docker compose -f docker-compose.prod.yml up -d --scale worker=4`) and confirm Redis connectivity.
+  - `threat_feed_stale` (`> 24h` since feed sync): Trigger `POST /threat-feed/sync` or check egress to NVD/CISA KEV.
+  - `broker_offline_in_production`: Restore `redis` container / check `REDIS_URL`.
 
 ### Live Deployment Smoke Verification
 ```bash

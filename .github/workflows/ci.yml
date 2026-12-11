@@ -73,11 +73,12 @@ jobs:
           python-version: ${{ env.PYTHON_VERSION }}
       - run: pip install -r requirements.txt -r requirements-dev.txt
 
-      - name: Alembic migration check
+      - name: Alembic migration & backup/rollback gate
         run: |
           python -m alembic heads
           python -m alembic upgrade head
           python -m alembic check
+          python scripts/verify_backup_and_migrations.py --run-migration-drill
         env:
           DATABASE_URL: "postgresql+asyncpg://sageai:test_password@localhost:5432/sageai_test"
           SECRET_KEY: "test-secret-key-for-ci"

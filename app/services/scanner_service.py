@@ -394,6 +394,9 @@ async def run_all_scans(
     succeeded_sources = sum(
         1 for item in osint_results if not isinstance(item, Exception)
     )
+    from app.core.observability import record_osint_coverage
+
+    record_osint_coverage(succeeded_sources, len(osint_specs))
     coverage_label = f"{succeeded_sources}/{len(osint_specs)}"
 
     for (source_name, _), osint_item in zip(osint_specs, osint_results):

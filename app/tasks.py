@@ -116,6 +116,10 @@ def run_scan_task(self, scan_id: str, target: str, org_id: str, **kwargs):
                     )
                     return {"scan_id": scan_id, "status": "cancelled"}
 
+                from app.core.observability import record_scan_queue_delay
+
+                record_scan_queue_delay(getattr(scan, "created_at", None))
+
                 if getattr(self.request, "id", None):
                     self.update_state(
                         state="SCANNING", meta={"target": scan.target, "progress": 25}
@@ -225,12 +229,16 @@ def run_scan_task(self, scan_id: str, target: str, org_id: str, **kwargs):
                 }
             except Exception as exc:
                 logger.error("Task %s failed: %s", scan_id, exc, exc_info=True)
-                from app.core.observability import record_scan_observation
+                from app.core.observability import (
+                    record_scan_observation,
+                    record_scan_retry,
+                )
                 from app.services.worker.dlq import enqueue_dead_letter
 
                 record_scan_observation(
                     "failed", "celery", time.perf_counter() - scan_t0
                 )
+                record_scan_retry("celery")
 
                 # Mark scan as failed in DB (strictly tenant-scoped)
                 try:

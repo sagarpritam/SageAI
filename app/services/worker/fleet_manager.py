@@ -19,7 +19,12 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 import app.core.database as database_module
-from app.core.observability import record_scan_observation
+from app.core.config import settings
+from app.core.observability import (
+    record_scan_observation,
+    record_scan_queue_delay,
+    record_scan_retry,
+)
 from app.models.finding import Finding
 from app.models.scan import Scan
 from app.schemas.scan import ScanJobContract
@@ -285,6 +290,7 @@ class FleetManager:
             logger.info("Worker scan %s already cancelled prior to start.", scan_id)
             return
 
+        record_scan_queue_delay(getattr(scan, "created_at", None))
         worker_t0 = time.perf_counter()
         try:
             # Stage 1: Transition to running
@@ -382,6 +388,7 @@ class FleetManager:
                 f"Worker scan {scan_id} encountered fatal error: {e}", exc_info=True
             )
             record_scan_observation("failed", "worker", time.perf_counter() - worker_t0)
+            record_scan_retry("worker")
             await db.rollback()
             failed_scan = (
                 await db.execute(select(Scan).where(Scan.id == scan_id))
@@ -521,10 +528,19 @@ class FleetManager:
         )
         counts = {str(row[0]): int(row[1]) for row in status_counts_res.all()}
 
+        # Determine honest fleet health rather than trivial running>=0
+        pending_dlq = counts.get("failed", 0)
+        is_degraded = (
+            (settings.is_production and not broker_connected)
+            or counts.get("queued", 0) >= 50
+            or pending_dlq >= 50
+        )
+
         return {
-            "status": "healthy"
-            if (broker_connected or counts.get("running", 0) >= 0)
-            else "degraded",
+            "status": "degraded" if is_degraded else "healthy",
+            "execution_mode": "celery_broker"
+            if broker_connected
+            else "local_async_fallback",
             "broker_connected": broker_connected,
             "active_workers": active_workers,
             "scans": {
