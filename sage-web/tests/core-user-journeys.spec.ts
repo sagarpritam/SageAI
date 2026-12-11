@@ -559,12 +559,12 @@ test.describe("Phase 3 Core Defensive User Journeys & Error States", () => {
 
     const targetInput = page.locator('input[placeholder="example.com"]');
     await targetInput.fill("127.0.0.1");
-    await page.getByRole("button", { name: "Add" }).click();
+    await page.getByRole("button", { name: "Add", exact: true }).click();
     await expect(appAlert(page)).toContainText("private or loopback IP");
 
     await targetInput.fill("app.example.com");
     await page.getByLabel("Filter schedules").selectOption("daily");
-    await page.getByRole("button", { name: "Add" }).click();
+    await page.getByRole("button", { name: "Add", exact: true }).click();
 
     await expect(page.getByText("https://app.example.com")).toBeVisible();
     await expect(page.getByText("Active", { exact: true })).toBeVisible();
